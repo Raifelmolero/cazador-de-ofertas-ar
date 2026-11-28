@@ -337,6 +337,16 @@ export default function LandingBFPage({ l }: { l: LandingBF }) {
                   <span aria-hidden="true" className="shrink-0 text-yellow-400 transition-transform group-open:rotate-45">+</span>
                 </summary>
                 <p className="mt-2 text-sm text-zinc-400 leading-relaxed">{f.a}</p>
+                {/* Clics muertos en el texto de la respuesta (28/11): se ofrece el link al recomendado. */}
+                <a
+                  href={principal?.url ?? l.busqueda}
+                  target="_blank"
+                  rel="sponsored nofollow noopener"
+                  data-seccion={`bf_${l.slug}_faq`}
+                  className="mt-3 inline-flex min-h-11 items-center rounded-xl bg-yellow-400 px-4 text-sm font-black text-black"
+                >
+                  {principal ? 'Ver el que recomendamos en Mercado Libre ↗' : 'Ver ofertas en Mercado Libre ↗'}
+                </a>
               </details>
             ))}
           </div>

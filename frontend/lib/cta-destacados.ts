@@ -110,7 +110,7 @@ export const CTAS_DESTACADOS: Record<string, CtaDestacadoDef> = {
       { id: 'MLA56719132', nombre: 'Cocina multigas Philco Essential', detalle: '56 cm · blanca · PHCM56BL', nota: 'Multigas: gas natural o garrafa.' },
       { id: 'MLA18735482', nombre: 'Cocina a gas Longvie 12331X', detalle: '56 cm · acero inoxidable · cajón parrilla', nota: 'A gas, con cajón parrilla.' },
       { id: 'MLA35962100', nombre: 'Cocina eléctrica Kanji KJH-EKB001V', detalle: '50 cm · negra · con grill', nota: 'Eléctrica: para casas sin gas.' },
-      { id: 'MLA80241962', nombre: 'Cocina multigas Atma', detalle: '56 cm · negra', nota: 'Otra multigas de 56 cm.' },
+      { id: 'MLA76223941', nombre: 'Cocina multigas Siam', detalle: '51,5 cm · negra · 4 hornallas', nota: 'Otra multigas, en negro.' },
     ],
     verMas: { href: '/mejores/mejores-cocinas-y-hornos', texto: 'Comparativa de cocinas y hornos' },
   },
@@ -121,7 +121,7 @@ export const CTAS_DESTACADOS: Record<string, CtaDestacadoDef> = {
     items: [
       { id: 'MLA68210733', nombre: 'Smart TV TCL 50" 50S5K', detalle: 'Google TV · QLED · Full HD', nota: 'Google TV: más apps y Chromecast integrado.' },
       { id: 'MLA61729056', nombre: 'Smart TV LG 43" 43UA8050PSA', detalle: 'webOS · UHD 4K', nota: 'webOS, el sistema de LG.' },
-      { id: 'MLA65262384', nombre: 'Smart TV Samsung 43" F6000', detalle: 'Tizen · Full HD', nota: 'Tizen, el sistema de Samsung.' },
+      { id: 'MLA60251338', nombre: 'Smart TV Samsung 43" 43F6000', detalle: 'Tizen · Full HD', nota: 'Tizen, el sistema de Samsung.' },
       { id: 'MLA68385201', nombre: 'Smart TV Noblex 43" DB43X3110', detalle: 'Roku TV · Full HD', nota: 'Roku: el más simple.' },
     ],
     verMas: { href: '/mejores/black-friday-smart-tv', texto: 'Smart TV para el Black Friday' },

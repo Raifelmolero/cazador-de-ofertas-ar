@@ -15,6 +15,8 @@ const URL_PAGINA = `${DEALS_URL}/mejor/aires-acondicionados`
 const pesos = (n: number) => `$${n.toLocaleString('es-AR')}`
 const fechaAR = (iso: string) => iso.split('-').reverse().join('/')
 const verificado = fechaAR(AIRES_VERIFICADO)
+const ACTUALIZADO_ISO = '2026-11-29'
+const actualizadoPagina = fechaAR(ACTUALIZADO_ISO)
 const masBarato = AIRES_HOY.reduce((a, b) => (b.precio < a.precio ? b : a))
 const TITULO = 'Mejor aire acondicionado split inverter: cuál comprar y ofertas de hoy'
 
@@ -30,19 +32,31 @@ export const metadata: Metadata = {
   openGraph: { title: TITULO, description: DESC, url: URL_PAGINA, type: 'article', locale: 'es_AR', siteName: 'Cazador de Ofertas AR' },
 }
 
-const RESUMEN = `Para un ambiente de hasta unos 20 m² alcanza un split de 2.500 a 3.000 frigorías; para 30 m², cerca de 4.500. Hoy (${verificado}) el más barato que verificamos es ${masBarato.titulo}, a ${pesos(masBarato.precio)}. Conviene que sea inverter: gasta menos luz que uno on/off y mantiene la temperatura más estable.`
+const RESUMEN = `Para un ambiente de hasta unos 20 m² alcanza un split de 2.500 a 3.000 frigorías; para 30 m², cerca de 4.500. Hoy (${verificado}) el más barato que verificamos es ${masBarato.titulo}, a ${pesos(masBarato.precio)}. Conviene que sea inverter: gasta menos luz que uno on/off y mantiene la temperatura más estable. Si vas a comprar en Cyber Monday (30/11), ignorá el porcentaje anunciado: mirá el precio final, compará el mismo modelo entre vendedores y fijate el mínimo que registramos. Los precios de abajo son del ${verificado} y pueden haber cambiado.`
 
 const FAQS = [
   { q: '¿Cuántas frigorías necesito según los m²?', a: 'Como regla práctica, unas 100 a 150 frigorías por m², según cuánto sol recibe el ambiente, la altura del techo, cuántas personas lo usan y si hay cocina o equipos que dan calor. Orientativamente: hasta 15 m², 2.000 a 2.500 frigorías; hasta 20 m², 2.500 a 3.000; hasta 30 m², cerca de 4.500; más grande, 6.000 o más. Si dudás, es mejor pasarse un poco que quedarse corto: uno justo trabaja al máximo todo el día.' },
   { q: '¿Inverter o on/off?', a: 'El inverter regula la potencia del compresor en vez de prenderse y apagarse: consume menos, mantiene una temperatura más pareja y hace menos ruido. Cuesta más al comprarlo, pero se recupera con la factura de luz si lo usás muchas horas. El on/off es más barato y sirve para un uso ocasional.' },
   { q: '¿Cuánto consume un aire acondicionado?', a: 'Depende de la potencia (en watts) y de las horas de uso. Mirá la etiqueta de eficiencia (A o A++ es mejor) y calculá: potencia en kW × horas × precio del kWh. Podés hacer la cuenta con la calculadora de consumo eléctrico del sitio. El inverter suele gastar menos que el on/off de igual capacidad.' },
   { q: '¿Frío solo o frío/calor?', a: 'El frío/calor (bomba de calor) cuesta algo más pero te sirve también en invierno y suele ser más eficiente que una estufa eléctrica. Si vivís donde casi no hace frío, el de solo frío alcanza.' },
-  { q: '¿Cuándo conviene comprar un aire acondicionado?', a: 'Antes de que arranque el calor fuerte: en noviembre y diciembre hay más stock y promociones (Black Friday el 27/11), y todavía no hay demoras de instalación como en enero. En plena ola de calor los precios y los turnos de instalación empeoran. Pedí siempre la instalación aparte: no suele estar incluida.' },
+  { q: '¿Cuándo conviene comprar un aire acondicionado?', a: 'Antes de que arranque el calor fuerte: en noviembre y diciembre hay más stock y promociones (Black Friday y Cyber Monday, que es el lunes 30/11), y todavía no hay demoras de instalación como en enero. En plena ola de calor los precios y los turnos de instalación empeoran. Pedí siempre la instalación aparte: no suele estar incluida.' },
+  { q: '¿Conviene comprar el aire acondicionado en Cyber Monday?', a: 'Puede convenir, sobre todo si el precio final es de los más bajos del año y hay cuotas sin interés. Pero en aires es muy común que el «antes» tachado esté inflado, así que no te guíes por el porcentaje: comprobá el mínimo registrado del modelo, compará el mismo aire entre vendedores y sumá el costo de instalación, que casi nunca está incluido. Si el precio de hoy está cerca del mínimo, es una buena compra; si está muy por encima, esperá o buscá otro vendedor.' },
+  { q: '¿Cómo sé si el descuento de un aire es real?', a: 'Tres pasos: 1) anotá el precio final, no el porcentaje; 2) buscá el historial del modelo para ver cuánto costó antes del evento; 3) compará el mismo modelo con otros vendedores. En el sitio publicamos casos reales en la página de descuentos inflados. Un ejemplo: el 13/10 un Philco inverter 3750 W anunciaba 46 % de descuento sobre $1.499.999, pero ya había estado a $667.399 el 2 de agosto, así que el «antes» no reflejaba un precio que se hubiera cobrado en las semanas previas.' },
   { q: '¿Por qué no muestran el porcentaje de descuento?', a: 'Porque en varios aires el precio "antes" que muestra la publicación está inflado. Preferimos mostrar el precio real de hoy y compararlo entre vendedores. Los precios cambian todos los días: confirmalo en Mercado Libre antes de comprar.' },
   { q: '¿De dónde salen los precios?', a: `Los verificamos a mano en Mercado Libre Argentina el ${verificado}. Pueden haber cambiado desde entonces.` },
 ]
 
 const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: TITULO,
+    inLanguage: 'es-AR',
+    dateModified: ACTUALIZADO_ISO,
+    mainEntityOfPage: URL_PAGINA,
+    author: { '@type': 'Organization', name: 'Cazador de Ofertas AR', url: DEALS_URL },
+    publisher: { '@type': 'Organization', name: 'Cazador de Ofertas AR', url: DEALS_URL },
+  },
   {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -97,7 +111,7 @@ export default function MejorAiresPage() {
           <p className="max-w-3xl text-zinc-400 leading-relaxed [text-wrap:pretty]">
             Cuántas frigorías necesitás, si te conviene inverter, cuánto consumen y cuándo comprar. Más {AIRES_HOY.length} aires en oferta en Mercado Libre Argentina, con el precio que verificamos el {verificado}.
           </p>
-          <p className="mt-3 text-sm text-zinc-500">Precios verificados el {verificado}.</p>
+          <p className="mt-3 text-sm text-zinc-500">Guía actualizada el {actualizadoPagina}. Precios verificados el {verificado}.</p>
         </div>
       </section>
 
@@ -128,6 +142,34 @@ export default function MejorAiresPage() {
           <p className="mt-2 text-xs text-zinc-500">Sumá capacidad si el ambiente recibe mucho sol, tiene techo alto o hay mucha gente o equipos prendidos.</p>
         </section>
 
+        <section className="mb-10 max-w-3xl">
+          <h2 className="font-display text-xl sm:text-2xl font-black mb-3">Aire acondicionado en Cyber Monday (30/11): cómo no caer en un descuento inflado</h2>
+          <p className="mb-3 text-zinc-300 leading-relaxed [text-wrap:pretty]">
+            En aires el porcentaje que ves en la publicación casi siempre se calcula sobre un «antes» alto. Lo que importa es el precio final y cuánto costó el mismo modelo en las semanas previas.
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-zinc-800 text-left text-zinc-400">
+                  <th className="py-2 pr-4 font-semibold">Qué mirar</th>
+                  <th className="py-2 font-semibold">Cómo comprobarlo</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-zinc-900 text-zinc-200">
+                <tr><td className="py-2 pr-4">Precio final</td><td>El que pagás con envío y cuotas, no el porcentaje anunciado.</td></tr>
+                <tr><td className="py-2 pr-4">Mínimo registrado</td><td>Si hoy está cerca del más bajo que registramos, es buena señal; si está muy arriba, no es un piso.</td></tr>
+                <tr><td className="py-2 pr-4">Mismo modelo, otro vendedor</td><td>Con el código del modelo (por ejemplo, 2580F) y no con la marca; a veces hay 20 % de diferencia.</td></tr>
+                <tr><td className="py-2 pr-4">Instalación</td><td>Se paga aparte: pedí presupuesto antes de decidir.</td></tr>
+                <tr><td className="py-2 pr-4">Frigorías</td><td>Que alcance para tus m² (tabla de arriba); un aire corto trabaja al máximo todo el día.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-3 text-sm text-zinc-400 leading-relaxed [text-wrap:pretty]">
+            Caso real de nuestro registro: el 13/10 un Philco inverter 3750 W figuraba con 46 % de descuento sobre $1.499.999; el 2 de agosto había estado a $667.399. Más ejemplos en{' '}
+            <Link href="/descuentos-inflados" className="font-bold text-yellow-400 hover:underline">descuentos inflados</Link>.
+          </p>
+        </section>
+
         <section className="mb-10">
           <h2 className="font-display text-xl sm:text-2xl font-black mb-1">Aires en oferta hoy ({ordenados.length})</h2>
           <p className="mb-3 text-xs text-zinc-500">Ordenados de menor a mayor precio. Verificados el {verificado}; la capacidad es la que dice cada publicación.</p>
@@ -153,6 +195,12 @@ export default function MejorAiresPage() {
           <ul className="space-y-1.5">
             <li>
               <Link href="/mejores/mejores-aires-acondicionados" className="font-bold text-yellow-400 hover:underline">❄️ Comparativa de aires con precio y mínimo registrado →</Link>
+            </li>
+            <li>
+              <Link href="/mejores/black-friday-aires-acondicionados" className="font-bold text-yellow-400 hover:underline">🛒 Aires en Black Friday y Cyber Monday: los que elegimos →</Link>
+            </li>
+            <li>
+              <Link href="/descuentos-inflados" className="font-bold text-yellow-400 hover:underline">🚩 Descuentos inflados: cómo detectarlos →</Link>
             </li>
             <li>
               <Link href="/calculadora-consumo-electrico" className="font-bold text-yellow-400 hover:underline">⚡ Calculadora de consumo eléctrico →</Link>

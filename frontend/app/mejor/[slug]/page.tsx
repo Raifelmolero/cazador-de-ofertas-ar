@@ -14,7 +14,8 @@ import { armarPresupuesto, getPresupuesto, presupuestosConEquipos, type Presupue
 import { duelosConPrecio } from '@/lib/vs'
 import { etiquetaEdad } from '@/lib/frescura'
 import EnlaceNavidad from '@/components/EnlaceNavidad'
-import { enlaceNavidadVigente } from '@/lib/navidad-post-bf'
+import RegaloNavidadPresupuesto from '@/components/RegaloNavidadPresupuesto'
+import { enlaceNavidadVigente, FAQ_ENVIO_NAVIDAD } from '@/lib/navidad-post-bf'
 
 const DEALS_URL = 'https://cazadordeofertas.com.ar'
 const TELEGRAM_URL = 'https://t.me/cazadordeofertasar'
@@ -122,6 +123,8 @@ export default async function PresupuestoPage({ params }: { params: Promise<{ sl
     { q: `¿Cuál es ${fem ? 'la mejor' : 'el mejor'} ${nombre(x)} hasta $${x.p.texto}?`, a: resumen(x, hoy) },
     { q: `¿Cómo elegimos ${fem ? 'la que más trae' : 'el que más trae'}?`, a: COMO_ELEGIMOS[x.p.comparador] },
     { q: '¿De dónde salen los precios?', a: `Son los ${plural(x)} en oferta hoy en Mercado Libre Argentina y los que seguimos día por día (vistos en la última semana). Guardamos el precio de cada uno para mostrar el más bajo registrado. Los precios cambian todos los días: confirmalo en Mercado Libre antes de comprar.` },
+    // Navidad: la misma FAQ de envíos en la página y en el JSON-LD (genérica, sin fechas de ML).
+    ...(enlaceNavidadVigente() ? FAQ_ENVIO_NAVIDAD : []),
   ]
 
   const jsonLd = [
@@ -196,6 +199,7 @@ export default async function PresupuestoPage({ params }: { params: Promise<{ sl
 
         {/* Del Black Friday a Navidad: debajo del CTA principal, para no taparlo */}
         <EnlaceNavidad seccion={`navidad_mejor_${x.p.slug}`} className="mb-8" />
+        <RegaloNavidadPresupuesto rubro={x.p.comparador} seccion={`navidad_presupuesto_${x.p.slug}`} className="mb-8" />
 
         <section className="mb-8">
           <ul className="grid gap-3 sm:grid-cols-2">

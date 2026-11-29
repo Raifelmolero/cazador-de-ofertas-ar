@@ -1,5 +1,5 @@
 {
-  "generado": "2026-11-29T19:00:10+00:00",
+  "generado": "2026-11-29T22:07:45+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -10,7 +10,7 @@
       "frecuencia": "3 veces por día (12:00, 17:00 y 21:00)",
       "badge": "Automático · 3×/día",
       "ventana_horas": 18,
-      "ultima_actividad": "2026-11-29T05:24:55+00:00",
+      "ultima_actividad": "2026-11-29T22:07:44+00:00",
       "agentes": [
         {
           "nombre": "Cazador (bot)",
@@ -32,7 +32,7 @@
         }
       ],
       "metricas_titulo": "Publicaciones en las últimas 24 h",
-      "ultimo_trabajo": "Macbook Air 13'' M5 Cpu 10 Core 512gb Ssd 24gb Ram Silver Plateado"
+      "ultimo_trabajo": "Apple iPhone 17 Pro Max (256 GB) - Color plata"
     },
     {
       "id": "investigacion",

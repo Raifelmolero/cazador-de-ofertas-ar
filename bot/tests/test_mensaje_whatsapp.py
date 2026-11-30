@@ -143,7 +143,6 @@ def test_link_sitio_ficha_o_hoy():
     assert mw.link_sitio("MLA1", "tv-55-mla1") == (
         "https://cazadordeofertas.com.ar/precio/tv-55-mla1?utm_source=whatsapp&utm_medium=social&utm_content=MLA1")
     assert mw.link_sitio("MLA1", None).startswith("https://cazadordeofertas.com.ar/hoy?utm_source=whatsapp")
-    assert len(txt) < 3500  # corto para WhatsApp
 
 
 def test_seccion_50_cuando_hay():

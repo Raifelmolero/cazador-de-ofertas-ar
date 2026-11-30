@@ -2,7 +2,7 @@
 
 - calcml → sitio de ofertas: bloque post-BF (AvisoOfertasCalculadora) y link «Ofertas de hoy» en
   CalcHeader, con utm_source=calcml y destinos del sitio (nunca listados de ML).
-- /hoy: franja de notebooks con 8 lugares, techo de orden $4,5 M y Gigabyte.
+- /hoy: franja de notebooks con 8 lugares, Gigabyte, y las de más de $2 M al final.
 - «Completá tu compra» (lib/bundles-notebook): accesorios reales, precio fresco, sin marcas excluidas.
 """
 import re
@@ -51,9 +51,9 @@ class TestNotebooksHoy(unittest.TestCase):
         bloque = self.hoy.split("const notebooks = vidrieraTecno({", 1)[1].split("})", 1)[0]
         cantidad = int(re.search(r"cantidad: Math\.max\((\d+),", bloque).group(1))
         self.assertGreaterEqual(cantidad, 8)
-        techo = int(re.search(r"hasta: ([\d_]+)", bloque).group(1).replace("_", ""))
-        self.assertGreater(techo, 2_000_000)
-        # El orden por rango se mantiene (las de arriba del techo van al final)
+        # `hasta` $2 M es el rango preferido (el que más se vende); lo de arriba entra igual, al final.
+        preferido = int(re.search(r"hasta: ([\d_]+)", bloque).group(1).replace("_", ""))
+        self.assertEqual(preferido, 2_000_000)
         self.assertIn("const enRango = (i: ItemTecno) => (hasta && i.precio_actual > hasta ? 1 : 0)", self.vid)
 
     def test_gigabyte_en_vidriera_y_comparador(self):

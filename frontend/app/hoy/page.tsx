@@ -146,12 +146,12 @@ export default function HoyPage() {
   // Notebooks: solo lo que entra en el tope de computación sobre el total de destacados
   // (5 de hoy + 6 que más sube + 6 celulares + 3 compras grandes).
   const notebooks = vidrieraTecno({
-    // 30/11: franja dedicada más larga (8) y techo de orden en $4,5 M: las que más dejaron en noviembre
-    // (TUF A15 ~$2 M, Gigabyte Aero X16 ~$3,9 M) quedaban afuera. El tope del 20 % sigue para las mezclas.
+    // 30/11: franja dedicada de 8 (el tope del 20 % sigue para las mezclas). `hasta` $2 M ordena
+    // primero el rango que más se vende; TUF A15 y Gigabyte Aero (>$2 M) entran igual, al final.
     cantidad: Math.max(8, cupoComputacion(5 + 6 + 6 + 3)),
     excluir: verificadasIds,
     solo: 'notebook',
-    hasta: 4_500_000,
+    hasta: 2_000_000,
   })
   const accesorios = accesoriosNotebook(getOfertas(), slugPorId())
   const tecno = vidrieraTecno({ cantidad: 6, excluir: [...verificadasIds, ...notebooks.map(o => o.id_ml)], solo: 'celular' })

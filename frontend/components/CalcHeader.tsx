@@ -1,8 +1,10 @@
 import Link from 'next/link'
 import AvisoBFCalculadora from '@/components/AvisoBFCalculadora'
+import AvisoOfertasCalculadora, { OFERTAS_HOY_CALC } from '@/components/AvisoOfertasCalculadora'
 
 // Encabezado de las páginas de calculadoraml.com.ar (vendedores).
-// Debajo, hasta el 30/11, el bloque amarillo del Black Friday (AvisoBFCalculadora).
+// Debajo, hasta el 30/11, el bloque amarillo del Black Friday (AvisoBFCalculadora); desde el 1/12,
+// el de ofertas de hoy (AvisoOfertasCalculadora). Nunca los dos juntos.
 export default function CalcHeader() {
   return (
     <>
@@ -18,10 +20,15 @@ export default function CalcHeader() {
             <Link href="/vender" className="text-zinc-300 hover:text-yellow-400">
               Guías para vender
             </Link>
+            {/* Al sitio de ofertas (otro dominio) con utm_source=calcml */}
+            <a href={OFERTAS_HOY_CALC} className="text-yellow-400 hover:text-yellow-300">
+              Ofertas de hoy
+            </a>
           </div>
         </nav>
       </header>
       <AvisoBFCalculadora />
+      <AvisoOfertasCalculadora />
     </>
   )
 }

@@ -1,5 +1,6 @@
 import { getProductosCalc, getProductoById, fichasParecidas, fichaPrincipal, getFichasPorPrecio } from '@/lib/productos'
 import AvisoBFCalculadora from '@/components/AvisoBFCalculadora'
+import AvisoOfertasCalculadora from '@/components/AvisoOfertasCalculadora'
 import { CALC_URL } from '@/lib/vender'
 import { MAX_DESCRIPCION, conDiferencia, diferenciadores, tituloSeo } from '@/lib/seo'
 import { permanentRedirect } from 'next/navigation'
@@ -102,6 +103,7 @@ export default async function CalculadoraPage({ params }: { params: Promise<{ id
       </header>
       {/* Black Friday 27/11 (hasta el 30/11): link al sitio de ofertas */}
       <AvisoBFCalculadora />
+      <AvisoOfertasCalculadora />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-5">
         {/* Product hero card */}

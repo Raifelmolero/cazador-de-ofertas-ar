@@ -128,6 +128,7 @@ const MARCAS_NB: [RegExp, string][] = [
   [/\bacer\b/, 'Acer'],
   [/\bdell\b/, 'Dell'],
   [/\b(msi)\b/, 'MSI'],
+  [/\bgigabyte\b/, 'Gigabyte'],
   [/\bsamsung\b/, 'Samsung'],
   [/\b(bgh)\b/, 'BGH'],
   [/\b(exo)\b/, 'EXO'],
@@ -148,9 +149,12 @@ function procesador(t: string): [string, number] | null {
   return null
 }
 
+/** Marca de una notebook por el título ('Otra' si no es de las conocidas). */
+export const marcaNotebook = (titulo: string) => MARCAS_NB.find(([re]) => re.test(normalizar(titulo)))?.[1] ?? 'Otra'
+
 function parseNotebook(titulo: string): Pick<Equipo, 'marca' | 'specs' | 'orden'> {
   const t = normalizar(titulo)
-  const marca = MARCAS_NB.find(([re]) => re.test(t))?.[1] ?? 'Otra'
+  const marca = marcaNotebook(titulo)
   const cpu = procesador(t)
   const nums = numerosGb(t)
   const ssdTag = t.match(/(\d{3,4})\s?gb\s?(?:de\s)?(?:ssd|emmc|nvme)|ssd\s?(?:de\s)?(\d{3,4})\s?gb|(\d)\s?tb/)

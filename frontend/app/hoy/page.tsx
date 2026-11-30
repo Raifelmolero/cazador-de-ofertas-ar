@@ -34,6 +34,9 @@ import LoMasSeCompra from '@/components/LoMasSeCompra'
 import TendenciasML from '@/components/TendenciasML'
 import { TICKET_ALTO_DESDE } from '@/lib/ticketalto'
 import VidrieraTecno from '@/components/VidrieraTecno'
+import CompletaTuCompra from '@/components/CompletaTuCompra'
+import { accesoriosNotebook } from '@/lib/bundles-notebook'
+import { slugPorId } from '@/lib/seguimiento'
 import { vidrieraTecno } from '@/lib/vidrieratecno'
 import { getTendencias } from '@/lib/tendencias'
 import ColchonesDestacados from '@/components/ColchonesDestacados'
@@ -143,11 +146,14 @@ export default function HoyPage() {
   // Notebooks: solo lo que entra en el tope de computación sobre el total de destacados
   // (5 de hoy + 6 que más sube + 6 celulares + 3 compras grandes).
   const notebooks = vidrieraTecno({
-    cantidad: Math.max(1, cupoComputacion(5 + 6 + 6 + 3)),
+    // 30/11: franja dedicada más larga (8) y techo de orden en $4,5 M: las que más dejaron en noviembre
+    // (TUF A15 ~$2 M, Gigabyte Aero X16 ~$3,9 M) quedaban afuera. El tope del 20 % sigue para las mezclas.
+    cantidad: Math.max(8, cupoComputacion(5 + 6 + 6 + 3)),
     excluir: verificadasIds,
     solo: 'notebook',
-    hasta: 2_000_000,
+    hasta: 4_500_000,
   })
+  const accesorios = accesoriosNotebook(getOfertas(), slugPorId())
   const tecno = vidrieraTecno({ cantidad: 6, excluir: [...verificadasIds, ...notebooks.map(o => o.id_ml)], solo: 'celular' })
   const tecnoIds = new Set(tecno.map(o => o.id_ml))
   const premiumIds = [...verificadasIds, ...notebooks.map(o => o.id_ml), ...tecnoIds]
@@ -439,6 +445,8 @@ export default function HoyPage() {
         ]}
         className="max-w-7xl mx-auto px-4 sm:px-6 pt-4 pb-2"
       />
+      {/* 30/11: bundle de prueba para subir el ticket de la notebook (lib/bundles-notebook). */}
+      <CompletaTuCompra items={accesorios} />
       <VidrieraTecno
         items={tecno}
         titulo="📱 Celulares destacados"

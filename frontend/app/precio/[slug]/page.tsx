@@ -7,7 +7,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import Footer from '@/components/Footer'
-import { getProductoById } from '@/lib/productos'
+import { getOfertas, getProductoById } from '@/lib/productos'
 import { disponibilidadLD } from '@/lib/bf-jsonld'
 import { seoManual } from '@/lib/seguidos-manuales'
 import { CALC_URL } from '@/lib/vender'
@@ -30,11 +30,15 @@ import {
   getSeguido,
   getSeguidosPrincipales,
   principalDe,
+  slugPorId,
   precioActual,
   seguidosDeCategoria,
   vigente,
   type Seguido,
 } from '@/lib/seguimiento'
+
+import CompletaTuCompra from '@/components/CompletaTuCompra'
+import { accesoriosNotebook } from '@/lib/bundles-notebook'
 
 const DEALS_URL = 'https://cazadordeofertas.com.ar'
 const TELEGRAM_URL = 'https://t.me/cazadordeofertasar'
@@ -137,6 +141,8 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
   const verificado = ficha && ficha.precio_actual === hoy ? ficha.precio_visto : undefined
   const relacionados = sinOmen(hermanos(s, cat ? seguidosDeCategoria(cat.slug) : getSeguidosPrincipales()))
   const nombre = nombreCorto(s)
+  // Ficha de notebook: «Completá tu compra» con funda, mochila y mouse vigentes (30/11)
+  const accesorios = cat?.slug === 'notebooks' ? accesoriosNotebook(getOfertas(), slugPorId()) : []
   const tambien = sinOmen(relacionadosDePrecio(s, 8)).slice(0, 4)
   const tambienExtras = extrasDeCategoria(cat?.slug)
   // Sin campo de marca en los datos: se deduce del título solo si es inequívoca
@@ -396,6 +402,8 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
             ))}
           </div>
         </section>
+
+        <CompletaTuCompra items={accesorios} className="mb-8" />
 
         {(cat || nicho || comparativas.length > 0 || preciosHoy.length > 0) && (
           <nav aria-label="Relacionados" className="mb-8 text-sm">

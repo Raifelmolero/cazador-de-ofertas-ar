@@ -128,14 +128,21 @@ def test_formato_del_mensaje():
     lineas = txt.splitlines()
     assert lineas[0] == "🔥 *OFERTAS DE HOY EN MERCADO LIBRE* (23/10)"
     assert "`MODONUBE`" in txt and "$8.000 OFF" in txt and "$80.000" in txt and "23:59" in txt
-    assert txt.index("MODONUBE") < txt.index("mercadolibre")  # cupón arriba
+    assert txt.index("MODONUBE") < txt.index("utm_content=")  # cupón arriba
     assert "*Más del 20 % OFF real* 👇" in txt and "*También hoy*" in txt
     assert "Más de 2.300 ofertas" in txt
-    assert "https://cazadordeofertas.com.ar/?utm_source=whatsapp" in txt
+    assert "https://cazadordeofertas.com.ar/?utm_source=whatsapp&utm_medium=social" in txt
     assert lineas[-1] == "_Precios y stock pueden cambiar en el día._"
-    links = [l for l in lineas if "mercadolibre.com.ar" in l]
-    assert len(links) == 10 and all("matt_word=whatsapp&matt_tool=37267219" in l for l in links)
-    assert "matt_word=web" not in txt
+    # 29/11: cada oferta va al sitio con UTM, nunca directo a ML ni a la calculadora.
+    links = [l for l in lineas if l.startswith("https://cazadordeofertas.com.ar/") and "utm_content=" in l]
+    assert len(links) == 10 and all("utm_source=whatsapp&utm_medium=social" in l for l in links)
+    assert "mercadolibre" not in txt and "calculadoraml" not in txt
+
+
+def test_link_sitio_ficha_o_hoy():
+    assert mw.link_sitio("MLA1", "tv-55-mla1") == (
+        "https://cazadordeofertas.com.ar/precio/tv-55-mla1?utm_source=whatsapp&utm_medium=social&utm_content=MLA1")
+    assert mw.link_sitio("MLA1", None).startswith("https://cazadordeofertas.com.ar/hoy?utm_source=whatsapp")
     assert len(txt) < 3500  # corto para WhatsApp
 
 

@@ -68,7 +68,7 @@ def texto_tuit(p: dict) -> str:
     titulo = p["titulo"] if len(p["titulo"]) <= 90 else p["titulo"][:87].rstrip() + "…"
     return (f"📉 Precio más bajo que registramos en {p['dias']} días de seguimiento\n\n"
             f"{titulo}\n{pesos(p['precio'])} (lo vimos a {pesos(p['lista'])}: -{p['desc']} % real)\n\n"
-            f"Historial y link 👉 {SITIO}/precio/{p['slug']}?utm_source=x")
+            f"Historial y link 👉 {SITIO}/precio/{p['slug']}?utm_source=x&utm_medium=social")
 
 
 def ya_publicados(lineas: list[str], ahora: datetime) -> set[str]:

@@ -40,7 +40,10 @@ function shareWhatsApp(e: React.MouseEvent, producto: OfertaLight) {
   e.preventDefault()
   e.stopPropagation()
   // Sin %: descuento_pct sale del tachado de ML, no del historial.
-  const texto = `Mirá esta oferta: ${producto.titulo}\n${precio(producto.precio_actual)}\n\n${producto.url_producto}`
+  // 29/11: el link compartido va al sitio con UTM (convierte 6,9 %), no directo a ML.
+  const ruta = producto.historial ? `/precio/${producto.historial}` : '/hoy'
+  const link = `https://cazadordeofertas.com.ar${ruta}?utm_source=whatsapp&utm_medium=social&utm_content=${producto.id_ml}`
+  const texto = `Mirá esta oferta: ${producto.titulo}\n${precio(producto.precio_actual)}\n\n${link}`
   window.open(`https://wa.me/?text=${encodeURIComponent(texto)}`, '_blank', 'noopener,noreferrer')
 }
 

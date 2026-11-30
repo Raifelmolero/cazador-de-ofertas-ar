@@ -484,7 +484,7 @@ class TestSitioEnLosPosts(unittest.TestCase):
     def test_site_url_lleva_utm_source_del_canal(self):
         self.assertEqual(
             bot.site_url("telegram"),
-            "https://cazadordeofertas.com.ar/?utm_source=telegram",
+            "https://cazadordeofertas.com.ar/?utm_source=telegram&utm_medium=social",
         )
 
     def test_threads_mantiene_el_link_directo_y_suma_el_sitio(self):
@@ -509,7 +509,7 @@ class TestSitioEnLosPosts(unittest.TestCase):
         filas = enviados[0]["reply_markup"]["inline_keyboard"]
         urls = [b["url"] for fila in filas for b in fila]
         self.assertEqual(urls[0], self.LINK)
-        self.assertIn("https://cazadordeofertas.com.ar/?utm_source=telegram", urls)
+        self.assertIn("https://cazadordeofertas.com.ar/?utm_source=telegram&utm_medium=social", urls)
 
 
 class TestComisionEstimada(unittest.TestCase):
@@ -828,8 +828,9 @@ class TestWaKit(unittest.TestCase):
             for i in range(5)
         ]
         txt = bot.wa_kit(deals, "aff", "whatsapp")
-        self.assertEqual(txt.count("matt_word=whatsapp"), 3)
-        self.assertIn("utm_source=whatsapp", txt)
+        # 29/11: cada oferta va al sitio con UTM (sin ficha → /hoy), ya no a ML directo.
+        self.assertEqual(txt.count("/hoy?utm_source=whatsapp&utm_medium=social"), 3)
+        self.assertNotIn("ml.com/p/", txt)
         self.assertIn("afiliado", txt)
         self.assertNotIn("Producto 3", txt)
 
@@ -1010,11 +1011,13 @@ class TestTelegramAWeb(unittest.TestCase):
         self.assertEqual(kb[0][0]["url"], link)
         self.assertEqual(kb[1][0]["url"], ml)
 
-    def test_sin_ficha_sigue_ml_directo(self):
+    def test_sin_ficha_va_al_sitio_y_ml_queda_secundario(self):
+        # 29/11: sin ficha, el principal va a la comparativa del rubro en el sitio, con UTM.
         link, ml = bot.telegram_links(self.DEAL, "aff", "telegram", {})
-        self.assertIsNone(ml)
-        self.assertIn("matt_word=telegram", link)
-        self.assertEqual(bot.tg_keyboard(self.DEAL, link)["inline_keyboard"][0][0]["url"], link)
+        self.assertEqual(
+            link, f"https://{bot.SITE_DOMAIN}/mejores/mejores-aires-acondicionados"
+                  "?utm_source=telegram&utm_medium=social&utm_content=MLA1")
+        self.assertIn("matt_word=telegram", ml)
 
     def test_exclusiva_del_canal_no_manda_a_la_web(self):
         deal = dict(self.DEAL, canal_exclusiva=True)

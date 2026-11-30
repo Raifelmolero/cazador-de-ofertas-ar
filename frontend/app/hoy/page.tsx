@@ -137,23 +137,27 @@ export default function HoyPage() {
   // Esos ids no se repiten en «Las 5 de hoy» ni en la vidriera de notebooks.
   const verificadas = ofertasVerificadasHome(ofertasLight)
   const verificadasIds = verificadas.map(v => v.id)
-  const top5 = elegirMezcla(ofertasLight, 5, verificadasIds)
-  const top3Ids = new Set(top5.map(o => o.id_ml))
-  const mezclaTendencia = elegirMezcla(ofertasLight, 6, top3Ids)
-  const sacarIds = ofertasLight.filter(esExcluidaDeDestacados).map(o => o.id_ml)
-  const usadosMezcla = new Set([...top3Ids, ...mezclaTendencia.map(o => o.id_ml), ...sacarIds])
-  const comprasGrandes = elegirMezcla(ofertasLight, 3, usadosMezcla)
-  const usadosTodos = [...usadosMezcla, ...comprasGrandes.map(o => o.id_ml), ...verificadasIds]
-  // Notebooks: solo lo que entra en el tope de computación sobre el total de destacados.
-  const totalDestacados = top5.length + mezclaTendencia.length + 6 + comprasGrandes.length
+  // 29/11 (semana 22-28/11: el sitio convierte 6,9 %; notebooks y celulares son lo que se vende):
+  // las vidrieras de notebooks y celulares premium van arriba de todo, apenas pasa el hero,
+  // y se eligen primero; la mezcla de categorías (aires, heladeras...) se arma con lo que queda.
+  // Notebooks: solo lo que entra en el tope de computación sobre el total de destacados
+  // (5 de hoy + 6 que más sube + 6 celulares + 3 compras grandes).
   const notebooks = vidrieraTecno({
-    cantidad: Math.max(1, cupoComputacion(totalDestacados)),
-    excluir: usadosTodos,
+    cantidad: Math.max(1, cupoComputacion(5 + 6 + 6 + 3)),
+    excluir: verificadasIds,
     solo: 'notebook',
     hasta: 2_000_000,
   })
-  const tecno = vidrieraTecno({ cantidad: 6, excluir: [...usadosTodos, ...notebooks.map(o => o.id_ml)], solo: 'celular' })
+  const tecno = vidrieraTecno({ cantidad: 6, excluir: [...verificadasIds, ...notebooks.map(o => o.id_ml)], solo: 'celular' })
   const tecnoIds = new Set(tecno.map(o => o.id_ml))
+  const premiumIds = [...verificadasIds, ...notebooks.map(o => o.id_ml), ...tecnoIds]
+  const top5 = elegirMezcla(ofertasLight, 5, premiumIds)
+  const top3Ids = new Set(top5.map(o => o.id_ml))
+  const mezclaTendencia = elegirMezcla(ofertasLight, 6, [...top3Ids, ...premiumIds])
+  const sacarIds = ofertasLight.filter(esExcluidaDeDestacados).map(o => o.id_ml)
+  const usadosMezcla = new Set([...top3Ids, ...mezclaTendencia.map(o => o.id_ml), ...sacarIds, ...premiumIds])
+  const comprasGrandes = elegirMezcla(ofertasLight, 3, usadosMezcla)
+  const usadosTodos = [...usadosMezcla, ...comprasGrandes.map(o => o.id_ml)]
   // Panel 11-17/11: herramientas y bicis pagan 15 % de comisión directa y
   // dejaron el 27 % de la ganancia con 3 ventas (una bici $64.500). El título
   // tiene que EMPEZAR con el producto: así quedan afuera mechas, baterías, cascos.
@@ -420,6 +424,28 @@ export default function HoyPage() {
         </div>
       </section>
 
+      {/* 29/11: notebooks y celulares premium apenas pasa el hero, antes que «Las 5 de hoy»,
+          aires y heladeras (semana 22-28/11: es lo que se vende desde el sitio). */}
+      <VidrieraTecno
+        items={corregirConcurso(notebooks)}
+        titulo="💻 Notebooks en oferta hoy"
+        seccion="portada-notebooks"
+        id="notebooks-hoy"
+        atajos={[
+          { href: '/mejor/notebook-hasta-800-mil', texto: 'Hasta $800 mil' },
+          { href: '/mejor/notebook-hasta-1-millon', texto: 'Hasta $1 millón' },
+          { href: '/mejor/notebook-hasta-1-5-millones', texto: 'Hasta $1,5 millones' },
+          { href: '/comparador/notebooks', texto: 'Comparar notebooks' },
+        ]}
+        className="max-w-7xl mx-auto px-4 sm:px-6 pt-4 pb-2"
+      />
+      <VidrieraTecno
+        items={tecno}
+        titulo="📱 Celulares destacados"
+        seccion="portada-ticket-alto"
+        id="tecno-hoy"
+      />
+
       <TopConcurso seccion="top_concurso_hoy" id="top-concurso-hoy" />
       {/* Black Friday (27/11): landings de ticket alto, a un toque. Se apaga solo después del evento. */}
       {etapaBlackFriday().etapa !== 'despues' && (
@@ -545,23 +571,9 @@ export default function HoyPage() {
       </section>
 
       {/* Fecha comercial vigente: una sola fuente en lib/temporada.ts (se evalúa en cada rebuild, 3×/día) */}
-      {/* Celular: las 3 ofertas con botón a ML van primero (order) y los banners
-          debajo; en escritorio se respeta el orden del DOM. Clarity 16-18/10:
-          scroll medio 28% en celular y 0 clics a ML en la home. */}
-      <div className="flex flex-col">
-        <div className="order-2 sm:order-none">
-          <DesdeAsistenteIA />
-          <BannerTemporada />
-        </div>
-        <div className="order-1 sm:order-none">
-          <VidrieraTecno
-            items={tecno}
-            titulo="📱 Celulares destacados"
-            seccion="portada-ticket-alto"
-            id="tecno-hoy"
-          />
-        </div>
-      </div>
+      {/* Los celulares que iban acá (antes que estos banners en el celular) subieron arriba de todo (29/11) */}
+      <DesdeAsistenteIA />
+      <BannerTemporada />
       {/* Compras grandes (el tráfico de asistentes de IA llega con intención de
           ticket alto): las 3 mejores que no estén ya en el top 3. */}
       <TopOfertasHoy
@@ -571,20 +583,7 @@ export default function HoyPage() {
         seccion="ticket_alto_home"
         id="ticket-alto-hoy"
       />
-      <VidrieraTecno
-        items={corregirConcurso(notebooks)}
-        titulo="💻 Notebooks en oferta hoy"
-        seccion="portada-notebooks"
-        id="notebooks-hoy"
-        atajos={[
-          { href: '/mejor/notebook-hasta-800-mil', texto: 'Hasta $800 mil' },
-          { href: '/mejor/notebook-hasta-1-millon', texto: 'Hasta $1 millón' },
-          { href: '/mejor/notebook-hasta-1-5-millones', texto: 'Hasta $1,5 millones' },
-          { href: '/comparador/notebooks', texto: 'Comparar notebooks' },
-        ]}
-        className="max-w-7xl mx-auto px-4 sm:px-6 pt-4 pb-2"
-      />
-      {/* Del Black Friday a Navidad (27/11): link destacado a /regalos-navidad debajo de las notebooks */}
+      {/* Del Black Friday a Navidad (27/11): link destacado a /regalos-navidad */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-4">
         <EnlaceNavidad seccion="navidad_home" />
       </div>

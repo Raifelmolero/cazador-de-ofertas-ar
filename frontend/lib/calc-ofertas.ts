@@ -82,7 +82,7 @@ export function destacadosDeRubros(
   return out
 }
 
-/** «Ver más»: Black Friday hasta el 29/11, regalos de Navidad hasta Reyes, después las ofertas de hoy
+/** «Ver más»: Black Friday hasta el 29/11, después las ofertas de hoy
  *  (lib/navidad-post-bf). Siempre al dominio de ofertas con URL absoluta (desde la calculadora esas
  *  rutas redirigen: así no hay salto de más). */
 function verMas(): CtaDestacado['verMas'] {
@@ -113,11 +113,11 @@ function armar(
 
 /** Destino de cada producto del cuadro de las calculadoras (26/11): páginas internas del sitio de
  *  ofertas, donde la etiqueta `sitio` convierte ~8 %. Según la fecha (rutaDestinoCalculadora): BF hasta
- *  el 29/11; desde el 30/11 /regalos-navidad (notebooks → su categoría); pasados Reyes, /hoy.
+ *  el 29/11; desde el 30/11 notebooks y celulares → su categoría, el resto → /hoy (29/11).
  *  Nunca una publicación de ML con calcml (1.605 clics, 0 ventas). */
 export function destinoCalculadora(p: ProductoBF): string {
-  const esNotebook = /notebook|laptop/i.test(p.nombre)
-  return desdeCalculadora(`${DEALS_URL}${rutaDestinoCalculadora(esNotebook)}`)
+  const rubro = /notebook|laptop|macbook/i.test(p.nombre) ? 'notebook' : /celular|iphone|smartphone|galaxy [asz]\d/i.test(p.nombre) ? 'celular' : null
+  return desdeCalculadora(`${DEALS_URL}${rutaDestinoCalculadora(rubro)}`)
 }
 
 /** Cuadro de las calculadoras de vendedores (comisiones, precio de venta, envío, cuotas, fichas). */

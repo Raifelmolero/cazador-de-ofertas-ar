@@ -31,7 +31,7 @@ MAX_DIAS = 3  # si el archivo es más viejo, no publicamos datos rancios
 
 
 def pagina(source: str) -> str:
-    return f"https://{SITE_DOMAIN}/descuentos-inflados?utm_source={source}&utm_campaign=truchos"
+    return f"https://{SITE_DOMAIN}/descuentos-inflados?utm_source={source}&utm_medium=social&utm_campaign=truchos"
 
 
 def fecha_corta(iso: str | None) -> str:

@@ -60,21 +60,19 @@ export function terminoBF(ahora = new Date()): boolean {
 
 /** Ruta (sin dominio) a la que mandan los cuadros de las calculadoras, según la fecha:
  *  - hasta el domingo 29/11 23:59 ART (BF vivo): notebooks → su comparativa BF; el resto → /black-friday.
- *  - desde el lunes 30/11 00:00 ART hasta Reyes: /regalos-navidad (notebooks → su categoría viva).
- *  - después de Reyes: /hoy.
+ *  - desde el lunes 30/11 00:00 ART: notebooks y celulares → su categoría viva; el resto → /hoy.
+ *    29/11 (Raifel): ahí se vende (sitio 6,9 % en 22-28/11) y /hoy abre con notebooks y celulares
+ *    premium; /regalos-navidad era una página más débil.
  *  Nunca /black-friday ni /mejores/black-friday-* cuando esas páginas ya dicen «terminó». */
-export function rutaDestinoCalculadora(esNotebook: boolean, ahora = new Date()): string {
-  if (!terminoBF(ahora)) return esNotebook ? '/mejores/black-friday-notebooks' : '/black-friday'
-  if (enlaceNavidadVigente(ahora)) {
-    return (esNotebook && categoriaEquivalente('black-friday-notebooks')?.href) || '/regalos-navidad'
-  }
-  return '/hoy'
+export function rutaDestinoCalculadora(rubro: 'notebook' | 'celular' | null, ahora = new Date()): string {
+  if (!terminoBF(ahora)) return rubro === 'notebook' ? '/mejores/black-friday-notebooks' : '/black-friday'
+  const landing = rubro === 'notebook' ? 'black-friday-notebooks' : rubro === 'celular' ? 'black-friday-celulares' : undefined
+  return categoriaEquivalente(landing)?.href ?? '/hoy'
 }
 
 /** «Ver más» de los cuadros de las calculadoras: misma agenda que rutaDestinoCalculadora. */
 export function rutaVerMas(ahora = new Date()): { ruta: string; texto: string } {
   if (!terminoBF(ahora)) return { ruta: '/black-friday', texto: 'Ver todo el Black Friday' }
-  if (enlaceNavidadVigente(ahora)) return { ruta: '/regalos-navidad', texto: 'Ver los regalos de Navidad' }
   return { ruta: '/hoy', texto: 'Ver las ofertas de hoy' }
 }
 

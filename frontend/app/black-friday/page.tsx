@@ -26,6 +26,7 @@ import { ticketAltoPrimero } from '@/lib/ofertashoy'
 import { categoriaPrioritaria, elegirMezcla, esExcluidaDeDestacados } from '@/lib/prioridades'
 import { getComparativa, productosDe } from '@/lib/comparativas'
 import { slugPorId } from '@/lib/seguimiento'
+import { vidrieraTecno } from '@/lib/vidrieratecno'
 import TopConcurso from '@/components/TopConcurso'
 import { corregirConcurso } from '@/lib/topconcurso'
 import CajaQueConviene from '@/components/CajaQueConviene'
@@ -43,12 +44,14 @@ function ofertasRespaldo(): OfertaLight[] {
   const deBF = bf ? productosDe(bf) : []
   const historial = slugPorId()
   const base = ticketAltoPrimero(corregirConcurso(deBF.length >= 4 ? deBF : getOfertas()))
-  // Mezcla de categorías prioritarias primero (aires, heladeras, TV, consolas...);
-  // se completa con el orden de siempre, sin computación de más ni lo que hay que sacar.
-  const mezcla = elegirMezcla(base, MAX_RESPALDO)
-  const ids = new Set(mezcla.map(o => o.id_ml))
+  // 29/11: igual que /hoy, primero notebooks y celulares premium (vidrieraTecno, sin marcas excluidas);
+  // después la mezcla de categorías prioritarias (aires, heladeras, TV, consolas...) y el orden de siempre.
+  const porId = new Map(getOfertas().map(o => [o.id_ml, o]))
+  const premium = vidrieraTecno({ cantidad: 4 }).flatMap(i => porId.get(i.id_ml) ?? [])
+  const mezcla = elegirMezcla(base, MAX_RESPALDO, premium.map(o => o.id_ml))
+  const ids = new Set([...premium, ...mezcla].map(o => o.id_ml))
   const resto = base.filter(o => !ids.has(o.id_ml) && !esExcluidaDeDestacados(o) && categoriaPrioritaria(o.titulo) !== 'computacion')
-  return [...mezcla, ...resto]
+  return [...premium, ...mezcla, ...resto]
     .slice(0, MAX_RESPALDO)
     .map(o => ({
       id_ml: o.id_ml,

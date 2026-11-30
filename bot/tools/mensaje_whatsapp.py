@@ -42,7 +42,7 @@ NOMBRE_ARCHIVO = "whatsapp-canal.md"
 
 MATT_WORD = "whatsapp"
 MATT_TOOL = "37267219"
-SITIO = "https://cazadordeofertas.com.ar/?utm_source=whatsapp"
+SITIO = "https://cazadordeofertas.com.ar/?utm_source=whatsapp&utm_medium=social"
 AR = timezone(timedelta(hours=-3))
 
 VENTANA_DIAS = 60
@@ -110,6 +110,13 @@ def link_whatsapp(url: str) -> str:
               if k not in ("matt_word", "matt_tool")]
     params += [("matt_word", MATT_WORD), ("matt_tool", MATT_TOOL)]
     return urlunsplit((partes.scheme, partes.netloc, partes.path, urlencode(params), ""))
+
+
+def link_sitio(id_ml: str, slug: str | None) -> str:
+    """Link de la oferta al sitio con UTM (29/11: WhatsApp directo a ML, 0 ventas en 22-28/11;
+    el sitio convierte 6,9 %). La ficha /precio/<slug> si la hay; si no, /hoy."""
+    ruta = f"/precio/{slug}" if slug else "/hoy"
+    return f"https://cazadordeofertas.com.ar{ruta}?utm_source=whatsapp&utm_medium=social&utm_content={id_ml}"
 
 
 def fmt_precio(valor: float) -> str:
@@ -189,7 +196,7 @@ def evaluar(item: dict, seg: dict | None, hoy: date, infladas: set[str]) -> dict
         "ganancia": ganancia,
         # Raíz de la ganancia: si no, todo el mensaje serían celulares de $2M.
         "puntaje": math.sqrt(ganancia) * (1 + 5 * real) * (1.15 if en_minimo else 1.0),
-        "link": link_whatsapp(item["url_producto"]),
+        "link": link_sitio(item["id_ml"], seg.get("slug")),
     }
 
 

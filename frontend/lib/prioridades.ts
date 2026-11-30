@@ -46,9 +46,14 @@ export function categoriaPrioritaria(titulo: string): string | null {
 export const esOmen = (titulo: string) => /\bomen\b/.test(normalizar(titulo))
 export const sinOmen = <T extends { titulo: string }>(lista: T[]): T[] => lista.filter(o => !esOmen(o.titulo))
 
-/** Lo que tendencias-hoy.md manda sacar de la home. */
+/** Marcas que nunca van en lo destacado (decisión de Raifel 29/11): HP, OMEN, Victus, Omnibook, BGH, Vivobook, Likon.
+ *  «hp» después de un número es potencia (bomba de pileta 1 hp), no la marca. */
+const MARCAS_EXCLUIDAS = /(?<!\d\s?)\bhp\b|\b(omen|victus|omnibook|bgh|vivobook|likon)\b/
+export const esMarcaExcluida = (titulo: string) => MARCAS_EXCLUIDAS.test(normalizar(titulo))
+
+/** Lo que tendencias-hoy.md manda sacar de la home, más las marcas excluidas. */
 export function esExcluidaDeDestacados(o: { titulo: string; precio_visto?: string }): boolean {
-  if (esOmen(o.titulo)) return true
+  if (esOmen(o.titulo) || esMarcaExcluida(o.titulo)) return true
   const t = normalizar(o.titulo)
   return EXCLUIR.some(e => e.re.test(t) && (!e.hasta || !o.precio_visto || o.precio_visto <= e.hasta))
 }

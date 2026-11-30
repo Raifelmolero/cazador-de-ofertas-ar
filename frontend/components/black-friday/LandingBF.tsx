@@ -218,7 +218,17 @@ export default function LandingBFPage({ l }: { l: LandingBF }) {
 
           {principal ? (
             <section aria-label={DESTACADOS_MODO_BF[modo]} data-seccion={`bf_${l.slug}_destacados`} className="mt-3">
-              <h2 className="mb-1.5 text-sm font-black uppercase tracking-wide">{DESTACADOS_MODO_BF[modo]}</h2>
+              <h2 className="mb-1.5 text-sm font-black uppercase tracking-wide">
+                <a
+                  href={principal.url}
+                  target="_blank"
+                  rel="sponsored nofollow noopener"
+                  data-seccion={`bf_${l.slug}_titulo`}
+                  className="underline decoration-black/40 underline-offset-2"
+                >
+                  {DESTACADOS_MODO_BF[modo]} ↗
+                </a>
+              </h2>
               <div className="rounded-2xl bg-black p-3">
                 <a href={principal.url} target="_blank" rel="sponsored nofollow noopener" className="flex gap-3">
                   <Foto p={principal} tam={84} prioridad />

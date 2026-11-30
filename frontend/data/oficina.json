@@ -1,5 +1,5 @@
 {
-  "generado": "2026-11-29T22:07:45+00:00",
+  "generado": "2026-11-30T05:57:20+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -10,11 +10,11 @@
       "frecuencia": "3 veces por día (12:00, 17:00 y 21:00)",
       "badge": "Automático · 3×/día",
       "ventana_horas": 18,
-      "ultima_actividad": "2026-11-29T22:07:44+00:00",
+      "ultima_actividad": "2026-11-30T05:57:18+00:00",
       "agentes": [
         {
           "nombre": "Cazador (bot)",
-          "tarea": "Revisó 8058 productos en la última corrida"
+          "tarea": "Revisó 7661 productos en la última corrida"
         }
       ],
       "metricas": [
@@ -32,7 +32,7 @@
         }
       ],
       "metricas_titulo": "Publicaciones en las últimas 24 h",
-      "ultimo_trabajo": "Apple iPhone 17 Pro Max (256 GB) - Color plata"
+      "ultimo_trabajo": "Samsung Qn85q7faagczb Smart Tv 85in Qled Q7f 4k Vision Ai"
     },
     {
       "id": "investigacion",

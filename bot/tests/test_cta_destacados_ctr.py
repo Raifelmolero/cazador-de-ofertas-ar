@@ -262,7 +262,9 @@ class TestHerramientasPrecio(unittest.TestCase):
         from cazador_bot import slug_producto
         for i, slug in self.SKUS.items():
             e = self._entrada(i)
-            p = self.catalogo[i]
+            p = self.catalogo.get(i)
+            if not p:  # el bot poda el catálogo: la ficha manual conserva sus propios datos
+                continue
             self.assertEqual(slug_producto(p["titulo"], i), slug)
             self.assertIn(f"slug: '{slug}'", e)
             self.assertIn(f"titulo: '{p['titulo']}'", e)

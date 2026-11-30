@@ -146,7 +146,7 @@ class TestCuadro(unittest.TestCase):
         self.assertIn("cuadroVerano(c.slug)", pagina)
         i_cuadro = pagina.index("<CtaOfertaDestacada cta={cuadro}")
         self.assertLess(pagina.index("<h1"), i_cuadro)
-        self.assertLess(i_cuadro, pagina.index("{c.intro}"))
+        self.assertLess(i_cuadro, pagina.index("{textoModoBF(c.intro"))
         self.assertIn('id="comparativa"', pagina)
 
 

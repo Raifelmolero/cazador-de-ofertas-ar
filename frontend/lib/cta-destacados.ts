@@ -58,7 +58,7 @@ export const CTAS_DESTACADOS: Record<string, CtaDestacadoDef> = {
       { id: 'MLA68413833', nombre: 'Motorola Moto G67 5G', detalle: '256 GB · 8 GB de RAM · dual SIM · IP68', nota: 'Moto G de gama media, con 5G.' },
       // 24/11 (lote 2): la publicación del Edge 70 Fusion con el precio visto más reciente del catálogo.
       // 26/11: MLA74346728 (visto 26/11) en lugar de MLA79114940 (visto 22/11, sin precio desde el 30/11).
-      { id: 'MLA74346728', nombre: 'Motorola Edge 70 Fusion', detalle: '256 GB · 12 GB de RAM · 5G', nota: 'La línea Edge: gama media-alta.' },
+      { id: 'MLA80106770', nombre: 'Motorola Edge 70 Fusion', detalle: '256 GB · Dual SIM', nota: 'La línea Edge: gama media-alta.' },
       { id: 'MLA76204388', nombre: 'Motorola Moto G17', detalle: '128 GB · 4 GB de RAM · azul', nota: 'Moto G de entrada.' },
     ],
     verMas: { href: '/mejores/black-friday-celulares-baratos', texto: 'Celulares baratos para el Black Friday' },
@@ -110,7 +110,7 @@ export const CTAS_DESTACADOS: Record<string, CtaDestacadoDef> = {
       { id: 'MLA56719132', nombre: 'Cocina multigas Philco Essential', detalle: '56 cm · blanca · PHCM56BL', nota: 'Multigas: gas natural o garrafa.' },
       { id: 'MLA18735482', nombre: 'Cocina a gas Longvie 12331X', detalle: '56 cm · acero inoxidable · cajón parrilla', nota: 'A gas, con cajón parrilla.' },
       { id: 'MLA35962100', nombre: 'Cocina eléctrica Kanji KJH-EKB001V', detalle: '50 cm · negra · con grill', nota: 'Eléctrica: para casas sin gas.' },
-      { id: 'MLA76223941', nombre: 'Cocina multigas Siam', detalle: '51,5 cm · negra · 4 hornallas', nota: 'Otra multigas, en negro.' },
+      { id: 'MLA58535423', nombre: 'Cocina multigas Philco PHCN50P', detalle: '50 cm · plata · 4 hornallas', nota: 'Otra multigas, más angosta.' },
     ],
     verMas: { href: '/mejores/mejores-cocinas-y-hornos', texto: 'Comparativa de cocinas y hornos' },
   },

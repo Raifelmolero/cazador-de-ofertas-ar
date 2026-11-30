@@ -445,6 +445,26 @@ export default function HoyPage() {
         seccion="portada-ticket-alto"
         id="tecno-hoy"
       />
+      {/* 29/11: guías /mejores de ticket alto (tecno + Navidad + verano) a la vista, justo después de las
+          vidrieras. Antes el bloque de verano estaba al fondo de la página. Solo links internos. */}
+      <section aria-label="Guías de compra de ticket alto" data-seccion="guias_ticket_alto_home" className="max-w-7xl mx-auto px-4 sm:px-6 pt-4">
+        <p className="mb-2 font-display text-lg font-black leading-tight text-zinc-100">Guías para una compra grande</p>
+        <ul className="flex flex-wrap gap-2">
+          {[
+            ['mejores-notebooks', '💻 Notebooks'],
+            ['mejores-celulares', '📱 Celulares'],
+            ['mejores-smart-tv', '📺 Smart TV'],
+            ['regalos-de-navidad', '🎄 Regalos de Navidad'],
+          ].map(([slug, texto]) => (
+            <li key={slug}>
+              <Link href={`/mejores/${slug}`} className="inline-flex min-h-11 items-center rounded-xl border border-[#FACC15]/50 px-4 text-sm font-bold text-[#FACC15] hover:bg-[#FACC15]/10">
+                {texto}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <EnlacesVerano seccion="verano_home" titulo="Para el verano" className="pt-3" />
+      </section>
 
       <TopConcurso seccion="top_concurso_hoy" id="top-concurso-hoy" />
       {/* Black Friday (27/11): landings de ticket alto, a un toque. Se apaga solo después del evento. */}
@@ -605,8 +625,6 @@ export default function HoyPage() {
           </p>
         </>
       )}
-      {/* Verano ticket alto (27/11): sección liviana, solo links a las 5 comparativas de verano. */}
-      <EnlacesVerano seccion="verano_home" className="max-w-7xl mx-auto px-4 sm:px-6 pt-6" />
       <LoMasSeCompra ofertas={ofertasLight} />
       {tendencias && <TendenciasML datos={tendencias} />}
       <ColchonesDestacados ofertas={colchones} />

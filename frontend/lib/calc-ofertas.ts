@@ -19,6 +19,7 @@ import { excluidoDeCta, MAX_DESTACADOS, type CtaDestacado } from '@/lib/cta-dest
 import { rutaDestinoCalculadora, rutaVerMas } from '@/lib/navidad-post-bf'
 import { desdeCalculadora } from '@/lib/afiliado'
 import { DEALS_URL } from '@/lib/marca'
+import { proEnCalculadoras } from '@/lib/pro'
 
 /** Marcas que no van en el cuadro de las calculadoras (además de MARCAS_PROHIBIDAS y las de CTA). */
 export const MARCAS_EXCLUIDAS_CALC = /\b(bgh|hp|omen|victus|omnibook|vivobook|likon)\b/i
@@ -116,6 +117,7 @@ function armar(
  *  el 29/11; desde el 30/11 notebooks y celulares → su categoría, el resto → /hoy (29/11).
  *  Nunca una publicación de ML con calcml (1.605 clics, 0 ventas). */
 export function destinoCalculadora(p: ProductoBF): string {
+  if (proEnCalculadoras()) return '/pro' // flag apagado por defecto (lib/pro.ts)
   const rubro = /notebook|laptop|macbook/i.test(p.nombre) ? 'notebook' : /celular|iphone|smartphone|galaxy [asz]\d/i.test(p.nombre) ? 'celular' : null
   return desdeCalculadora(`${DEALS_URL}${rutaDestinoCalculadora(rubro)}`)
 }

@@ -52,8 +52,14 @@ const MARCAS_EXCLUIDAS = /(?<!\d\s?)\bhp\b|\b(omen|victus|omnibook|bgh|vivobook|
 export const esMarcaExcluida = (titulo: string) => MARCAS_EXCLUIDAS.test(normalizar(titulo))
 
 /** Lo que tendencias-hoy.md manda sacar de la home, más las marcas excluidas. */
-export function esExcluidaDeDestacados(o: { titulo: string; precio_visto?: string }): boolean {
-  if (esOmen(o.titulo) || esMarcaExcluida(o.titulo)) return true
+const NO_EFECTIVAS = new Set<string>((datos as { no_efectivas_ids?: string[] }).no_efectivas_ids ?? [])
+
+/** Ids de productos con devoluciones/no efectivas en el panel de ML (lista en categorias-prioritarias.json,
+ *  vacía hasta leer el desglose por producto: ver EQUIPO-GROK/no-efectivas-2911.md). */
+export const esNoEfectiva = (id?: string) => !!id && NO_EFECTIVAS.has(id)
+
+export function esExcluidaDeDestacados(o: { titulo: string; precio_visto?: string; id_ml?: string }): boolean {
+  if (esOmen(o.titulo) || esMarcaExcluida(o.titulo) || esNoEfectiva(o.id_ml)) return true
   const t = normalizar(o.titulo)
   return EXCLUIR.some(e => e.re.test(t) && (!e.hasta || !o.precio_visto || o.precio_visto <= e.hasta))
 }

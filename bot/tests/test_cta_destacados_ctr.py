@@ -193,7 +193,9 @@ class TestTitlesYMetas(unittest.TestCase):
         self.assertIn("(p.excluirTodo ?? []).some(x => t.includes(x))", ph)
         pagina = (FRONT / "app" / "precio-hoy" / "[slug]" / "page.tsx").read_text(encoding="utf-8")
         bloque = pagina[pagina.index("  iphone: {"): pagina.index("'smart-tv-32-pulgadas': {")]
-        self.assertIn("Black Friday", bloque)
+        # 30/11: terminó el BF; el título pasa a la pregunta de compra (test_crecimiento_3011).
+        self.assertNotIn("Black Friday", _sin_comentarios(bloque))
+        self.assertIn("Cuánto sale un iPhone", bloque)
         self.assertIn("iPhone nuevo", bloque)
         d = re.search(r"`(Cuánto sale un iPhone nuevo[^`]+)`", bloque).group(1)
         d = d.replace("${desde}", "$2.999.999").replace("${ofertas(n)}", "15 ofertas")

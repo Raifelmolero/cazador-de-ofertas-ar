@@ -4,6 +4,8 @@ export const RUBROS_FILTRO = [
   { slug: 'notebooks', label: '💻 Notebooks' },
   { slug: 'smart-tv', label: '📺 Smart TV' },
   { slug: 'aire-acondicionado', label: '❄️ Aires' },
+  { slug: 'ventiladores', label: '🌀 Ventiladores' },
+  { slug: 'piletas', label: '🏊 Piletas' },
   { slug: 'celulares', label: '📱 Celulares' },
   { slug: 'heladeras', label: '🧊 Heladeras' },
   { slug: 'colchones', label: '🛏️ Colchones' },

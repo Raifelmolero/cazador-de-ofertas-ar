@@ -9,6 +9,7 @@ import { FECHAS_GUIAS_TECNO, GUIAS_TECNO } from './guias-tecno'
 import type { SeleccionEquipos } from './guias-equipos'
 import type { ItemBF } from './black-friday-landings'
 import { FECHAS_GUIAS_BF_2026, GUIAS_BF_2026 } from './guias-bf-2026'
+import { FECHAS_GUIAS_DICIEMBRE_2026, GUIAS_DICIEMBRE_2026 } from './guias-diciembre-2026'
 import { TEXTO_MODIFICADO_ISO } from './sitemap-fechas'
 import { FECHA_REVISION_BF, esGuiaBF } from './bf-guias'
 
@@ -47,6 +48,8 @@ export interface Guia {
 }
 
 export const GUIAS: Guia[] = [
+  // 30/11: diciembre primero (Navidad y verano); el BF ya terminó.
+  ...GUIAS_DICIEMBRE_2026,
   ...GUIAS_BF_2026,
   ...GUIAS_TECNO,
   ...GUIAS_TICKET_ALTO,
@@ -2797,6 +2800,7 @@ export const FECHAS_GUIAS: Record<string, { publicada: string; modificada: strin
   ...FECHAS_GUIAS_TICKET_ALTO,
   ...FECHAS_GUIAS_LONG_TAIL,
   ...FECHAS_GUIAS_BF_2026,
+  ...FECHAS_GUIAS_DICIEMBRE_2026,
   'climatizador-o-ventilador-o-aire': { publicada: '2026-10-03', modificada: '2026-10-03' },
   'que-bicicleta-comprar': { publicada: '2026-10-03', modificada: '2026-10-03' },
   'que-parrilla-comprar': { publicada: '2026-10-03', modificada: '2026-10-03' },

@@ -25,7 +25,8 @@ import RegalosTicketAlto from '@/components/RegalosTicketAlto'
 import { getEstudio } from '@/lib/estudio'
 import { getInfladas } from '@/lib/infladas'
 import { slugPorId } from '@/lib/seguimiento'
-import { MARCAS_PROHIBIDAS } from '@/lib/black-friday-landings'
+import { esMarcaExcluida } from '@/lib/prioridades'
+import { GUIAS_DICIEMBRE_2026 } from '@/lib/guias-diciembre-2026'
 import { gruposDecoracion } from '@/lib/decoracion-navidad'
 
 const DEALS_URL = 'https://cazadordeofertas.com.ar'
@@ -49,6 +50,7 @@ const RANGOS = [
 // 28/11: para él, para ella, tech y verano (ticket-alto.md «Regalos de Navidad»). Las anclas (#para-el…)
 // las usa el buscador de regalos de la home (/hoy); no cambiar los id sin cambiar app/hoy/page.tsx.
 // Chicos sin bicicletas: esa categoría trae e-bikes de adulto (van en «Para él»).
+// 30/11: colchones en «Para la casa» (comisión 15 %); las hidrolavadoras ya entran por herramientas-electricas.
 const DESTINATARIOS: { id: string; titulo: string; emoji: string; categorias: string[] }[] = [
   { id: 'para-el', titulo: 'Para él', emoji: '🧔', categorias: ['herramientas-electricas', 'parrillas', 'bicicletas'] },
   { id: 'para-ella', titulo: 'Para ella', emoji: '💐', categorias: ['perfumes', 'aspiradoras'] },
@@ -56,7 +58,7 @@ const DESTINATARIOS: { id: string; titulo: string; emoji: string; categorias: st
   { id: 'para-tech', titulo: 'Tech', emoji: '💻', categorias: ['notebooks', 'celulares', 'monitores'] },
   { id: 'para-gamers', titulo: 'Para gamers', emoji: '🎮', categorias: ['gamer'] },
   { id: 'para-verano', titulo: 'Para el verano', emoji: '☀️', categorias: ['piletas', 'muebles-de-jardin', 'ventiladores'] },
-  { id: 'para-la-casa', titulo: 'Para la casa', emoji: '🏠', categorias: ['electro-de-cocina', 'freidoras-de-aire'] },
+  { id: 'para-la-casa', titulo: 'Para la casa', emoji: '🏠', categorias: ['colchones', 'electro-de-cocina', 'freidoras-de-aire'] },
 ]
 
 const LINKS_RUBROS = [
@@ -68,10 +70,18 @@ const LINKS_RUBROS = [
   { href: '/hogar', nombre: 'Hogar' },
   { href: '/categoria/perfumes', nombre: 'Perfumes' },
   { href: '/categoria/bicicletas', nombre: 'Bicicletas' },
+  { href: '/categoria/colchones', nombre: 'Colchones' },
+  { href: '/categoria/herramientas-electricas', nombre: 'Herramientas eléctricas' },
 ]
 
 const COMPARATIVAS_REL = [
   'regalos-de-navidad',
+  'mejores-notebooks',
+  'mejores-celulares-gama-alta',
+  'mejores-tv-55-65-pulgadas',
+  'mejores-colchones',
+  'mejores-hidrolavadoras',
+  'mejores-bicicletas',
   'mejores-perfumes',
   'mejores-monitores-gamer',
   'mejores-freidoras-de-aire',
@@ -128,9 +138,9 @@ export default function RegalosNavidadPage() {
     return ofertas
   })
   const vistos = new Set<string>()
-  // Sin BGH, HP/OMEN/Victus, Vivobook ni Likon (regla del sitio para lo que se empuja).
+  // Sin HP/OMEN/Victus/Omnibook, BGH, Vivobook ni Likon (esMarcaExcluida: «1 hp» de una bomba no es la marca).
   const regalos: ProductWithMargins[] = [...(comp ? productosDe(comp) : []), ...porCategoria].filter(p =>
-    vistos.has(p.id_ml) || MARCAS_PROHIBIDAS.test(p.titulo) ? false : (vistos.add(p.id_ml), true),
+    vistos.has(p.id_ml) || esMarcaExcluida(p.titulo) ? false : (vistos.add(p.id_ml), true),
   )
   const light = (o: ProductWithMargins): OfertaLight => ({
     id_ml: o.id_ml,
@@ -261,7 +271,7 @@ export default function RegalosNavidadPage() {
           </h1>
           <p className="text-zinc-400 leading-relaxed [text-wrap:pretty]">
             Notebooks, celulares y TV arriba; después juguetes, consolas, perfumes, herramientas, bicicletas, verano,
-            electro de cocina y decoración (árboles, luces e inflables), separados por presupuesto y por
+            colchones, electro de cocina y decoración (árboles, luces e inflables), separados por presupuesto y por
             destinatario. Cada regalo está comparado contra el precio más bajo que registramos, así sabés si el descuento
             es de verdad.
           </p>
@@ -408,6 +418,17 @@ export default function RegalosNavidadPage() {
       </div>
 
       <article className="max-w-3xl mx-auto px-4 pb-10">
+        <section className="mb-10" data-seccion="navidad_guias_diciembre">
+          <h2 className="font-display text-xl sm:text-2xl font-black mb-3">Guías para elegir el regalo grande</h2>
+          <ul className="space-y-2">
+            {GUIAS_DICIEMBRE_2026.map(g => (
+              <li key={g.slug}>
+                <Link href={`/guias/${g.slug}`} className="font-bold text-yellow-400 hover:underline">📘 {g.titulo} →</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <section className="mb-10">
           <h2 className="font-display text-xl sm:text-2xl font-black mb-3">{bfPasado ? 'Después del Black Friday' : '¿Black Friday o diciembre?'}</h2>
           {bfPasado ? (

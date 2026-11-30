@@ -60,28 +60,22 @@ const SEO_CTR: Record<string, { titulo: (desde: string, cuando: string) => ((n: 
     descripcion: (desde, n) =>
       `Aires acondicionados inverter en oferta hoy en Mercado Libre desde ${desde}. ${ofertas(n)} con descuento real y el historial de precio antes del Black Friday.`,
   },
-  // 24/11: 7.207 impresiones en 28 días, posición 8,4 y 0 clics. El título nombra la compra y el BF
-  // (hasta el 30/11; después, el mes) y lleva el precio del más barato de hoy si lo hay.
+  // 24/11: 7.207 impresiones en 28 días, posición 8,4 y 0 clics. 30/11: 9.599 impresiones y 0,05 % de CTR
+  // con «iPhone: precio hoy…». Terminado el BF, el título responde la pregunta de compra («cuánto sale»,
+  // «más barato») con el precio real del más barato de hoy; sin variantes de Black Friday.
   iphone: {
-    titulo: (desde, cuando) =>
-      avisoBFVigente(getScrapedAt().getTime())
-        ? [
-            () => `iPhone: precio hoy${desde} y ofertas Black Friday`,
-            () => `iPhone: precio hoy${desde} (Black Friday)`,
-            () => 'iPhone: precio hoy y ofertas Black Friday 2026',
-          ]
-        : [
-            () => `iPhone: precio hoy${desde} en Argentina (${mesCorto(cuando)})`,
-            () => `iPhone: precio hoy${desde}`,
-            () => 'iPhone: precio hoy en Argentina',
-          ],
+    titulo: (desde, cuando) => [
+      () => `Cuánto sale un iPhone hoy${desde} (${mesCorto(cuando)})`,
+      () => `iPhone más barato hoy${desde}`,
+      () => 'Cuánto sale un iPhone nuevo hoy en Argentina',
+    ],
     // 24/11 (ctr-cta): «nuevo» porque la lista ya no suma reacondicionados (lib/preciohoy, excluirTodo).
     descripcion: (desde, n) =>
-      `Cuánto sale un iPhone nuevo hoy en Mercado Libre Argentina: desde ${desde}, ${ofertas(n)} y el historial de cada modelo. El que conviene, con link directo.`,
+      `Cuánto sale un iPhone nuevo hoy: desde ${desde} en Mercado Libre, ${ofertas(n)} comparadas con su historial. Mirá cuál conviene antes de Navidad.`,
   },
   // 24/11: «tv / televisor / smart tv 32 pulgadas», ~390 impresiones en posición 10-14.
   // Lote 2 ctr-cta (24/11): 1.083 imp / 28 días, posición 12,4 y 0,28 % de CTR. Hasta el 30/11
-  // el título nombra el Black Friday (como iPhone); la meta pide la compra.
+  // el título nombra el Black Friday; la meta pide la compra.
   'smart-tv-32-pulgadas': {
     titulo: desde =>
       avisoBFVigente(getScrapedAt().getTime())

@@ -1,7 +1,7 @@
 // Expansión verano ticket alto (27/11/2026, del Black Friday a Navidad y el verano).
 //
 // Las ventas que más plata dejan son pocas y caras, y la etiqueta que convierte es `sitio`
-// (7,97 %; calcml: 0 ventas). Estas 5 comparativas /mejores/[slug] YA EXISTEN (lib/comparativas.ts):
+// (7,97 %; calcml: 0 ventas). Estas 6 comparativas /mejores/[slug] YA EXISTEN (lib/comparativas.ts):
 // no hay rutas nuevas ni páginas estáticas de más. Este módulo les suma:
 //   - un cuadro amarillo (#FACC15) arriba de todo, el mismo de /black-friday y las calculadoras
 //     (components/CtaOfertaDestacada), con producto concreto + precio + botón a la ficha
@@ -54,7 +54,7 @@ export interface LandingVerano {
   incluir?: string[]
 }
 
-/** Las 5 de verano, en el orden en que se enlazan. */
+/** Las 6 de verano, en el orden en que se enlazan. */
 export const LANDINGS_VERANO: LandingVerano[] = [
   {
     slug: 'mejores-aires-acondicionados',
@@ -109,6 +109,17 @@ export const LANDINGS_VERANO: LandingVerano[] = [
     // «exterior» trae puertas y calefactores: en el cuadro solo muebles, sombra y guardado de jardín.
     incluir: ['gazebo', 'glorieta', 'pergola', 'sombrilla', 'reposera', 'camastro', 'tumbona', 'hamaca', 'juego de jardin', 'set de jardin', 'sillon', 'silla', 'mesa', 'banco', 'cobertizo', 'galpon', 'deposito de jardin', 'armario exterior'],
     excluir: ['puerta', 'calefactor', 'estufa', 'camara', 'luz', 'lampara', 'reflector'],
+  },
+  {
+    // 30/11: la comparativa ya existía; se suma para que /hoy y /regalos-navidad la enlacen.
+    slug: 'mejores-ventiladores',
+    nombre: 'Ventiladores',
+    emoji: '🌀',
+    titulo: 'El ventilador que elegimos para este verano',
+    seoTitulo: 'Mejores ventiladores 2026: de pie, techo y turbo',
+    seoDescripcion:
+      'Ventiladores de pie, de techo, turbo y de pared para el verano 2026: tamaño, velocidades, ruido y el precio más bajo que registramos en Mercado Libre.',
+    excluir: ['repuesto', 'aspa', 'paleta', 'control remoto', 'soporte', 'cooler', 'notebook', 'usb', 'mano', 'cuello'],
   },
 ]
 

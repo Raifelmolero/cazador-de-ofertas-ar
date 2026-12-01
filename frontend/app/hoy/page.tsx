@@ -86,6 +86,13 @@ export const metadata: Metadata = {
   },
 }
 
+// Comparativas que se compran en diciembre: arriba de la lista (las que existan en COMPARATIVAS).
+const COMPARATIVAS_PRIMERO = [
+  'regalos-de-navidad', 'mejores-aires-acondicionados', 'mejores-aires-inverter', 'mejores-piletas', 'mejores-ventiladores',
+  'mejores-notebooks', 'mejores-celulares', 'mejores-celulares-gama-alta', 'mejores-smart-tv', 'mejores-tv-55-65-pulgadas',
+]
+const esBF = (slug: string) => slug === 'ofertas-black-friday' || slug.startsWith('black-friday-')
+
 export default function HoyPage() {
   const ofertas = conDestacada(corregirConcurso(getOfertas()))
   const scrapedAt = getScrapedAt().toISOString()
@@ -418,6 +425,9 @@ export default function HoyPage() {
                   ☀️ Verano: piletas, aires y ventiladores
                 </a>
               )}
+              <Link href="/verano" data-evento="verano_enlace" className="chip presionable flex min-h-11 items-center rounded-full border border-sky-400/40 bg-sky-500/10 px-4 text-base font-bold text-sky-100 hover:border-sky-300">
+                Todo el verano →
+              </Link>
             </nav>
           )}
           {enlaceNavidadVigente() && (
@@ -826,14 +836,20 @@ export default function HoyPage() {
         <section className="max-w-2xl mx-auto px-4 pb-10">
           <h2 className="font-display text-lg font-black mb-4 text-center">Ofertas más buscadas hoy</h2>
           <ul className="flex flex-wrap justify-center gap-2">
-            <li>
-              <a
-                href="/black-friday"
-                className="block rounded-full border border-yellow-400/40 bg-yellow-400/10 px-4 py-2 text-sm font-bold text-yellow-300 hover:bg-yellow-400/20 transition-colors"
-              >
-                Después del Black Friday: qué sigue en oferta
-              </a>
-            </li>
+            {/* 1/12: arriba Navidad y Verano; el Black Friday (27/11) queda al final, como algo que ya pasó. */}
+            {[
+              ['/regalos-navidad', '🎄 Regalos de Navidad'],
+              ['/verano', '☀️ Ofertas de verano'],
+            ].map(([href, texto]) => (
+              <li key={href}>
+                <a
+                  href={href}
+                  className="block rounded-full border border-yellow-400/40 bg-yellow-400/10 px-4 py-2 text-sm font-bold text-yellow-300 hover:bg-yellow-400/20 transition-colors"
+                >
+                  {texto}
+                </a>
+              </li>
+            ))}
             {/* Sin las landings «X% OFF»: ese % es el tachado de ML */}
             {LANDINGS.filter(indexableLanding).filter(l => !l.slug.includes('cyber-monday') && !l.nombre.includes('%')).map(l => (
               <li key={l.slug}>
@@ -845,6 +861,14 @@ export default function HoyPage() {
                 </a>
               </li>
             ))}
+            <li>
+              <a
+                href="/black-friday"
+                className="block rounded-full border border-zinc-800 bg-zinc-900 px-4 py-2 text-sm font-bold text-zinc-400 hover:border-yellow-400/40 hover:text-yellow-300 transition-colors"
+              >
+                Después del Black Friday: qué sigue en oferta
+              </a>
+            </li>
           </ul>
         </section>
       )}
@@ -854,8 +878,11 @@ export default function HoyPage() {
         <h2 className="font-display text-lg font-black mb-4 text-center">Comparativas antes de comprar</h2>
         <ul className="space-y-2 text-center">
           {[
-            ...COMPARATIVAS.filter(c => c.slug === 'ofertas-black-friday' || c.slug.startsWith('black-friday-')),
-            ...COMPARATIVAS.filter(c => c.slug !== 'ofertas-cyber-monday' && c.slug !== 'ofertas-black-friday' && !c.slug.startsWith('black-friday-')),
+            // 1/12: primero lo que se compra ahora (verano y tecno para Navidad); las del Black Friday,
+            // retituladas a diciembre, van al final.
+            ...COMPARATIVAS_PRIMERO.flatMap(s => COMPARATIVAS.filter(c => c.slug === s)),
+            ...COMPARATIVAS.filter(c => !COMPARATIVAS_PRIMERO.includes(c.slug) && !esBF(c.slug) && c.slug !== 'ofertas-cyber-monday'),
+            ...COMPARATIVAS.filter(c => esBF(c.slug)),
           ].map(c => (
             <li key={c.slug}>
               <a href={`/mejores/${c.slug}`} className="text-sm font-bold text-yellow-400/90 hover:text-yellow-300">

@@ -1465,13 +1465,13 @@ export const GUIAS_TECNO: Guia[] = [
   // ── 9/11: consolas (Analista de Tendencias: Consolas y Videojuegos +98 % en ML) ──
   {
     slug: 'que-consola-comprar-black-friday',
-    titulo: 'Qué consola comprar en el Black Friday 2026: PS5 Slim, Nintendo Switch 2 o Xbox',
+    titulo: 'Qué consola regalar en Navidad 2026: PS5 Slim, Nintendo Switch 2 o Xbox',
     descripcion:
-      'Qué consola comprar en el Black Friday 2026: PS5 Slim Standard o Digital, PS5 Pro, Nintendo Switch 2 o Xbox Series. Para quién conviene cada una, cómo comparar los combos con juegos y cómo saber si el descuento es real.',
-    seoTitulo: 'Qué consola comprar en Black Friday 2026: PS5 o Switch 2',
+      'Qué consola comprar en diciembre 2026, para Navidad: PS5 Slim Standard o Digital, PS5 Pro, Nintendo Switch 2 o Xbox Series. Para quién conviene cada una, cómo comparar los combos con juegos y cómo saber si el descuento es real.',
+    seoTitulo: 'Qué consola regalar en Navidad 2026: PS5 o Switch 2',
     seoDescripcion:
-      'PS5 Slim para fútbol y juego online, Nintendo Switch 2 para jugar en familia y portátil, Xbox Series si usás Game Pass. Black Friday 2026 en Argentina.',
-    pregunta: '¿Qué consola conviene comprar en el Black Friday 2026?',
+      'PS5 Slim para fútbol y juego online, Nintendo Switch 2 para jugar en familia y portátil, Xbox Series si usás Game Pass. Para Navidad 2026 en Argentina.',
+    pregunta: '¿Qué consola conviene regalar en Navidad 2026?',
     respuestaCorta:
       'Para la mayoría, la PlayStation 5 Slim: es la más elegida para fútbol, acción y juego online con amigos, y se vende con lectora o en versión digital. Para jugar en familia y también en modo portátil, la Nintendo Switch 2; la Xbox Series conviene si vas a usar Game Pass. Antes de pagar, fijate que sea la versión que buscás: con lectora o digital, y con o sin juego incluido.',
     tabla: {
@@ -1561,13 +1561,13 @@ export const GUIAS_TECNO: Guia[] = [
   },
   {
     slug: 'mejores-aires-acondicionados-black-friday-2026',
-    titulo: 'Mejores aires acondicionados Black Friday 2026 Argentina',
+    titulo: 'Mejores aires acondicionados para el verano 2026-27 en Argentina',
     descripcion:
-      'Qué aire acondicionado conviene en el Black Friday 2026 en Argentina: frigorías, inverter y cómo detectar un descuento inflado antes del verano.',
-    seoTitulo: 'Mejores aires acondicionados Black Friday 2026 Argentina',
+      'Qué aire acondicionado conviene en diciembre 2026 en Argentina: frigorías, inverter y cómo detectar un descuento inflado antes del verano.',
+    seoTitulo: 'Mejores aires acondicionados diciembre 2026 Argentina',
     seoDescripcion:
-      'Para hasta 20 m², el Samsung split inverter de 2580 frigorías; para unos 30 m², el LG DualCool de 4500. Qué aire comprar en el Black Friday 2026 (27/11).',
-    pregunta: '¿Qué aire acondicionado conviene comprar en el Black Friday 2026 en Argentina?',
+      'Para hasta 20 m², el Samsung split inverter de 2580 frigorías; para unos 30 m², el LG DualCool de 4500. Qué aire comprar en diciembre, antes del calor.',
+    pregunta: '¿Qué aire acondicionado conviene comprar en diciembre 2026 en Argentina?',
     respuestaCorta:
       'Para un ambiente de hasta 20 m², el Samsung split inverter frío/calor de 2580 frigorías: el inverter gasta menos luz y hace menos ruido si lo usás muchas horas. Para unos 30 m², el LG DualCool de 4500 frigorías. La instalación casi nunca viene incluida: sumala al presupuesto y pedí turno antes del calor fuerte de diciembre y enero.',
     tabla: {
@@ -1682,13 +1682,13 @@ export const GUIAS_TECNO: Guia[] = [
   // ── 13/11: lavarropas Black Friday (guía 2 BF) ──
   {
     slug: 'mejores-lavarropas-black-friday-2026',
-    titulo: 'Mejores lavarropas Black Friday 2026 Argentina',
+    titulo: 'Mejores lavarropas en oferta en diciembre 2026 (Argentina)',
     descripcion:
-      'Qué lavarropas o lavasecarropas conviene en el Black Friday 2026 en Argentina: kilos, carga, inverter y cómo verificar el descuento contra el historial.',
-    seoTitulo: 'Mejores lavarropas Black Friday 2026 Argentina',
+      'Qué lavarropas o lavasecarropas conviene en diciembre 2026 en Argentina: kilos, carga, inverter y cómo verificar el descuento contra el historial.',
+    seoTitulo: 'Mejores lavarropas diciembre 2026 Argentina',
     seoDescripcion:
-      'Para una familia, el Samsung Ecobubble de 10,5 kg; para 1 a 3 personas, el Drean de 6 kg; lavasecarropas TCL 10/7 kg. Black Friday 2026 (27/11).',
-    pregunta: '¿Qué lavarropas conviene comprar en el Black Friday 2026 en Argentina?',
+      'Para una familia, el Samsung Ecobubble de 10,5 kg; para 1 a 3 personas, el Drean de 6 kg; lavasecarropas TCL 10/7 kg. Ofertas de diciembre 2026.',
+    pregunta: '¿Qué lavarropas conviene comprar en diciembre 2026 en Argentina?',
     respuestaCorta:
       'Para una familia, el Samsung Ecobubble de 10,5 kg: alcanza para acolchados y lavados grandes. Para 1 a 3 personas, el Drean automático de 6 kg; si no tenés dónde tender, el lavasecarropas TCL inverter de 10/7 kg lava y seca en el mismo equipo. Medí el lugar antes de comprar y confirmá si el envío lo sube al piso.',
     tabla: {

@@ -39,6 +39,14 @@ export const CATEGORIA_POR_LANDING_BF: Record<string, DestinoRubro> = {
   'black-friday-smartwatch': { href: '/tecno', nombre: 'la tecnología' },
 }
 
+/** CTA cruzado extra del cuadro «terminó» (1/12): regalo del rubro en /regalos-navidad y otra página viva. */
+export const CRUCE_POR_LANDING_BF: Record<string, { regalo: DestinoRubro; extra: DestinoRubro }> = {
+  'black-friday-gaming': {
+    regalo: { href: '/regalos-navidad#para-gamers', nombre: 'los regalos gamer de Navidad' },
+    extra: { href: '/mejores/mejores-notebooks', nombre: 'las notebooks en oferta' },
+  },
+}
+
 /** Categoría equivalente de una landing BF; sin landing (o desconocida), undefined. */
 export function categoriaEquivalente(landing?: string): DestinoRubro | undefined {
   return landing ? CATEGORIA_POR_LANDING_BF[landing] : undefined
@@ -94,7 +102,8 @@ export function guiaLlevaNavidad(slug: string): boolean {
  *  Monday 2026 en Argentina: …», «Black Friday 2026: 27/11.») no se pueden pasar a pasado frase por
  *  frase, así que en 'termino' se reemplazan por una armada con el rubro (≤ 158). Antes, sin cambios. */
 export function descripcionConNavidad(descripcion: string, modo: ModoBF, rubro?: string): string {
-  if (modo !== 'termino') return descripcion
+  // 1/12: las que ya se reescribieron para diciembre/Navidad (sin «Black Friday») quedan como están.
+  if (modo !== 'termino' || !descripcion.includes('Black Friday')) return descripcion
   // «Smart TV» → «smart TV» (solo la primera letra: las siglas quedan como están).
   const que = rubro ? `${rubro.charAt(0).toLowerCase()}${rubro.slice(1)} que siguen` : 'ofertas de Mercado Libre que siguen'
   const d = `Ya pasó el Black Friday 2026 (fue el 27/11): ${que} con buen precio, con link a la publicación, y regalos de Navidad por presupuesto.`

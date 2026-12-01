@@ -95,7 +95,9 @@ class TestLandingsBlackFriday(unittest.TestCase):
             desc = re.search(r"descripcion:\s*'([^']+)'", b).group(1)
             self.assertLessEqual(len(titulo), 65, slug)
             self.assertLessEqual(len(desc), 158, slug)
-            self.assertIn("black friday 2026", titulo.lower(), slug)
+            # 1/12: mismas URLs, título a intención de diciembre/Navidad (el BF fue el 27/11).
+            self.assertRegex(titulo.lower(), r"diciembre|navidad", slug)
+            self.assertNotIn("black friday", titulo.lower(), slug)
             self.assertIn("argentina", titulo.lower(), slug)
         kws = re.search(r"keywords: \[([^\]]+)\]", self.bloques["black-friday-notebooks"]).group(1)
         self.assertIn("black friday 2026 notebooks argentina", kws)

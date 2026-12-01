@@ -211,7 +211,7 @@ class TestNavidadEnLasPaginas(unittest.TestCase):
 
     def test_cuadro_termino_con_navidad_y_categoria(self):
         self.assertIn("Black Friday terminó — estas siguen con buen precio", self.termino)
-        self.assertIn('href="/regalos-navidad"', self.termino)
+        self.assertIn("'/regalos-navidad'", self.termino)
         self.assertIn("categoriaEquivalente(landing)", self.termino)
         self.assertIn("<TerminoBF modo={modo} landing={l.slug}", self.landing)
         self.assertIn("<TerminoBF modo={modo} landing={g.bf.landing}", self.guia_bf)

@@ -20,6 +20,12 @@ SLUGS_DICIEMBRE = [
     "regalos-tecnologicos-para-hombre",
     "regalos-tecnologicos-para-mujer",
     "ventilador-o-aire-portatil",
+    "mejor-aire-acondicionado-2026",
+    "mejor-pileta-estructural",
+    "regalos-tecnologicos-para-chicos",
+    "mejores-auriculares-para-regalar",
+    "mejor-smartwatch-calidad-precio",
+    "regalos-de-navidad-hasta-100-mil",
 ]
 EXCLUIDAS = re.compile(r"\b(hp|omen|victus|omnibook|bgh|vivobook|likon)\b", re.I)
 DESDE = " desde $1.234.567"
@@ -39,7 +45,7 @@ class TestGuiasDiciembre(unittest.TestCase):
         cls.mod = _leer("lib/guias-diciembre-2026.ts")
         cls.guias = _leer("lib/guias.ts")
 
-    def test_seis_guias_en_el_modulo_y_en_GUIAS(self):
+    def test_guias_en_el_modulo_y_en_GUIAS(self):
         self.assertEqual(re.findall(r"^    slug: '([a-z0-9-]+)'", self.mod, re.M), SLUGS_DICIEMBRE)
         self.assertIn("import { FECHAS_GUIAS_DICIEMBRE_2026, GUIAS_DICIEMBRE_2026 } from './guias-diciembre-2026'", self.guias)
         self.assertIn("...GUIAS_DICIEMBRE_2026,", self.guias.split("export const GUIAS: Guia[] = [", 1)[1])
@@ -54,8 +60,8 @@ class TestGuiasDiciembre(unittest.TestCase):
     def test_seo_y_contenido_honesto(self):
         titulos = re.findall(r"seoTitulo: '([^']+)'", self.mod)
         descs = re.findall(r"seoDescripcion:\s*'([^']+)'", self.mod)
-        self.assertEqual(len(titulos), 6)
-        self.assertEqual(len(descs), 6)
+        self.assertEqual(len(titulos), 12)
+        self.assertEqual(len(descs), 12)
         for t in titulos:
             self.assertLessEqual(len(t), 60, t)
         for d in descs:

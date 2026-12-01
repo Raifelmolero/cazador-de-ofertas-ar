@@ -385,6 +385,374 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
       { href: '/calculadora-consumo-electrico', texto: 'Calculadora de consumo eléctrico' },
     ],
   },
+  {
+    slug: 'mejor-aire-acondicionado-2026',
+    titulo: 'Mejor aire acondicionado para este verano: frigorías, inverter y consumo',
+    seoTitulo: 'Mejor aire acondicionado para el verano 2026: guía',
+    seoDescripcion:
+      'Cómo elegir el mejor aire acondicionado para el verano 2026: frigorías según el ambiente, inverter, consumo e instalación. Precios de hoy al final.',
+    descripcion:
+      'Qué mirar para elegir el mejor aire acondicionado del verano: frigorías según los metros cuadrados, ventajas del inverter, consumo eléctrico, ruido e instalación.',
+    pregunta: '¿Cuál es el mejor aire acondicionado para este verano?',
+    respuestaCorta:
+      'El mejor es el que tiene las frigorías justas para tu ambiente: si queda corto no enfría y si sobra gasta de más. Un split inverter frío/calor suele ser la mejor compra a mediano plazo porque consume menos y se banca el uso diario del verano. Sumá la instalación al presupuesto y compará el precio de hoy con el historial.',
+    secciones: [
+      {
+        h: 'Frigorías: el primer dato',
+        p: [
+          'Las frigorías tienen que ir con los metros cuadrados, la altura, el sol que recibe el ambiente y la cantidad de gente. Un dormitorio chico y un living con ventanal al oeste piden equipos muy distintos.',
+          'Para no adivinar, usá la calculadora de frigorías del sitio y después fijate en la publicación que el equipo declare esa potencia.',
+        ],
+      },
+      {
+        h: 'Inverter o no inverter',
+        p: [
+          'El inverter regula la velocidad del compresor en vez de prenderse y apagarse. Eso baja el consumo, mantiene la temperatura más estable y suele ser más silencioso.',
+          'Si lo vas a usar muchas horas por día, la diferencia se nota en la factura de luz. Si es de uso muy ocasional, el no inverter puede alcanzar.',
+        ],
+      },
+      {
+        h: 'Consumo, ruido e instalación',
+        p: [
+          'Mirá la etiqueta de eficiencia energética y los watts, y hacé la cuenta con la calculadora de consumo eléctrico.',
+          'La instalación casi nunca viene incluida: pedí presupuesto a un instalador matriculado antes de comprar, porque cambia el costo total.',
+        ],
+      },
+      {
+        h: 'Frío solo o frío/calor',
+        p: [
+          'Un frío/calor te sirve también en invierno y rinde más que muchas estufas. Si ya tenés calefacción resuelta, un solo frío es una opción más económica.',
+        ],
+      },
+    ],
+    categoria: { slug: 'aire-acondicionado', nombre: 'aires acondicionados' },
+    comparativa: 'mejores-aires-acondicionados',
+    cta: { href: '/mejores/mejores-aires-acondicionados', titulo: 'Aires acondicionados en oferta hoy, comparados', boton: 'Ver la comparativa de aires ❄️' },
+    faq: [
+      {
+        q: '¿Cuántas frigorías necesito?',
+        a: 'Depende de los metros cuadrados, la altura, el sol y la cantidad de personas. Usá la calculadora de frigorías del sitio para tener un número de referencia.',
+      },
+      {
+        q: '¿Vale la pena pagar más por un inverter?',
+        a: 'Si lo usás muchas horas por día, sí: consume menos y es más estable y silencioso. Para uso ocasional puede no compensar.',
+      },
+      {
+        q: '¿La instalación está incluida?',
+        a: 'Casi nunca. Pedí presupuesto de instalación antes de comprar y sumalo al costo total.',
+      },
+    ],
+    enlaces: [
+      { href: '/mejores/mejores-aires-acondicionados', texto: 'Aires acondicionados, comparados' },
+      { href: '/precio-hoy/aire-acondicionado-inverter', texto: 'Aire acondicionado inverter: precio hoy' },
+      { href: '/calculadora-frigorias', texto: 'Calculadora de frigorías' },
+      { href: '/calculadora-consumo-electrico', texto: 'Calculadora de consumo eléctrico' },
+      { href: '/guias/que-aire-acondicionado-comprar', texto: 'Qué aire acondicionado comprar' },
+    ],
+  },
+  {
+    slug: 'mejor-pileta-estructural',
+    titulo: 'Cómo elegir una pileta estructural: medidas, lona, bomba y kit',
+    seoTitulo: 'Cómo elegir una pileta estructural: guía de compra',
+    seoDescripcion:
+      'Qué mirar al comprar una pileta estructural: medidas, material de la lona, bomba y filtro, qué trae el kit y cómo preparar el terreno antes del verano.',
+    descripcion:
+      'Guía para elegir una pileta estructural: tamaño según el espacio y la cantidad de gente, material de la lona, bomba y filtro, accesorios del kit y preparación del terreno.',
+    pregunta: '¿Cómo elijo una pileta estructural?',
+    respuestaCorta:
+      'Medí primero el espacio y sumá un margen alrededor. Después elegí el tamaño según cuánta gente la va a usar, mirá que la lona sea gruesa y la estructura resistente, y confirmá que el kit traiga bomba con filtro de tamaño acorde al volumen de agua. El terreno tiene que estar bien nivelado: es lo que más define cuánto dura.',
+    secciones: [
+      {
+        h: 'Medidas y espacio',
+        p: [
+          'Medí el lugar y dejá espacio libre alrededor para circular y para el equipo de filtrado. Una pileta más grande suma agua, tiempo de llenado y mantenimiento.',
+          'Pensá en la profundidad: para chicos conviene una altura que puedan manejar con supervisión.',
+        ],
+      },
+      {
+        h: 'Lona y estructura',
+        p: [
+          'La lona de PVC reforzado es la más resistente; fijate en el espesor y en las costuras. La estructura metálica tiene que tener tratamiento contra la oxidación.',
+          'Una pileta estructural se desarma en invierno y se guarda; una bien armada y seca dura más temporadas.',
+        ],
+      },
+      {
+        h: 'Bomba, filtro y kit',
+        p: [
+          'Revisá qué incluye: bomba con filtro, escalera, cobertor, cartuchos de repuesto. Si el filtro queda chico para el volumen, el agua se ensucia rápido.',
+          'Consultá la potencia de la bomba y su consumo eléctrico antes de decidir.',
+        ],
+      },
+      {
+        h: 'Terreno y armado',
+        p: [
+          'El piso tiene que estar plano, firme y sin piedras. Una base nivelada evita deformaciones y roturas. Poné una base protectora debajo de la lona.',
+        ],
+      },
+    ],
+    categoria: { slug: 'piletas', nombre: 'piletas' },
+    comparativa: 'mejores-piletas',
+    cta: { href: '/mejores/mejores-piletas', titulo: 'Piletas en oferta hoy, comparadas', boton: 'Ver la comparativa de piletas 🏊' },
+    faq: [
+      {
+        q: '¿Qué incluye normalmente el kit?',
+        a: 'Depende de la publicación: suele traer estructura, lona y, según el modelo, bomba con filtro y escalera. Leé el detalle antes de pagar.',
+      },
+      {
+        q: '¿Hace falta una base especial?',
+        a: 'Hace falta un terreno plano y firme. Una base protectora debajo de la lona ayuda a que dure más.',
+      },
+      {
+        q: '¿Estructural o inflable?',
+        a: 'La estructural es más resistente y dura más temporadas; la inflable es más rápida de armar. Mirá la guía que las compara.',
+      },
+    ],
+    enlaces: [
+      { href: '/mejores/mejores-piletas', texto: 'Piletas, comparadas' },
+      { href: '/guias/que-pileta-comprar', texto: 'Qué pileta comprar' },
+      { href: '/guias/pileta-estructural-o-inflable', texto: 'Pileta estructural o inflable' },
+      { href: '/categoria/piletas', texto: 'Ofertas de piletas hoy' },
+    ],
+  },
+  {
+    slug: 'regalos-tecnologicos-para-chicos',
+    titulo: 'Regalos tecnológicos para chicos y adolescentes: qué mirar',
+    seoTitulo: 'Regalos tecnológicos para chicos y adolescentes',
+    seoDescripcion:
+      'Ideas de regalos tecnológicos para chicos y adolescentes: tablet, auriculares, smartwatch y consola. Qué mirar en cada uno según la edad y el uso.',
+    descripcion:
+      'Cómo elegir un regalo tecnológico para chicos y adolescentes: tablet, auriculares, smartwatch o consola, con criterios según la edad, el control parental y la durabilidad.',
+    pregunta: '¿Qué regalo tecnológico conviene para un chico o adolescente?',
+    respuestaCorta:
+      'Depende de la edad y del uso. Para los más chicos, una tablet con control parental y funda resistente. Para adolescentes, auriculares o un smartwatch compatible con su celular, o una consola si juega. En todos los casos, priorizá durabilidad, garantía oficial y que puedas limitar el uso desde un perfil de adulto.',
+    secciones: [
+      {
+        h: 'Tablet',
+        p: [
+          'Para estudiar y mirar contenido alcanza una de gama media. Buscá pantalla cómoda, almacenamiento suficiente y batería que aguante la jornada.',
+          'Para los más chicos, sumá funda reforzada y configurá el control parental desde el primer día.',
+        ],
+      },
+      {
+        h: 'Auriculares',
+        p: [
+          'Los de diadema son más cómodos y resistentes para uso largo; los in-ear son livianos y fáciles de llevar. Para chicos, algunos modelos limitan el volumen máximo.',
+        ],
+      },
+      {
+        h: 'Smartwatch',
+        p: [
+          'Confirmá que sea compatible con el celular del chico: un reloj de una marca puede no funcionar bien con el sistema de otra. Mirá la batería y que resista el agua.',
+        ],
+      },
+      {
+        h: 'Consola y juegos',
+        p: [
+          'Revisá la clasificación por edad de los juegos y los controles parentales de la consola. Pensá también en los juegos y suscripciones, que suman al costo total.',
+        ],
+      },
+    ],
+    cta: { href: '/regalos-navidad', titulo: 'Regalos de Navidad por presupuesto', boton: 'Ver regalos de Navidad 🎁' },
+    faq: [
+      {
+        q: '¿Desde qué edad conviene un smartwatch?',
+        a: 'Depende de cada familia. Si es para un chico, buscá uno con funciones pensadas para eso y revisá la compatibilidad con tu celular.',
+      },
+      {
+        q: '¿Tablet o notebook para estudiar?',
+        a: 'Para tareas simples y lectura alcanza una tablet. Para trabajos más largos, escribir mucho o programar, una notebook es más cómoda.',
+      },
+      {
+        q: '¿Cómo cuido el uso?',
+        a: 'Configurá el control parental del dispositivo, limitá horarios y revisá las compras dentro de las apps.',
+      },
+    ],
+    enlaces: [
+      { href: '/regalos-navidad', texto: 'Regalos de Navidad por presupuesto' },
+      { href: '/guias/que-regalarle-a-un-chico-en-navidad', texto: 'Qué regalarle a un chico en Navidad' },
+      { href: '/mejores/mejores-tablets', texto: 'Tablets, comparadas' },
+      { href: '/mejores/mejores-auriculares', texto: 'Auriculares, comparados' },
+      { href: '/mejores/mejores-smartwatch', texto: 'Smartwatch, comparados' },
+    ],
+  },
+  {
+    slug: 'mejores-auriculares-para-regalar',
+    titulo: 'Auriculares para regalar en Navidad: in-ear, diadema o con cancelación',
+    seoTitulo: 'Mejores auriculares para regalar en Navidad 2026',
+    seoDescripcion:
+      'Qué auriculares regalar en Navidad: in-ear, diadema o con cancelación de ruido. Batería, comodidad, micrófono y compatibilidad, y dónde ver el precio de hoy.',
+    descripcion:
+      'Cómo elegir auriculares para regalar: in-ear o diadema, cancelación de ruido, batería, micrófono, resistencia al agua y compatibilidad con el celular de quien los recibe.',
+    pregunta: '¿Qué auriculares conviene regalar en Navidad?',
+    respuestaCorta:
+      'Elegí según cómo los va a usar: in-ear para el día a día y el deporte, diadema para estudiar, trabajar o escuchar música horas. La cancelación de ruido es un buen extra si viaja en transporte o trabaja en lugares ruidosos. Fijate en la batería, el micrófono y que sean compatibles con su celular, y comprá con garantía oficial.',
+    secciones: [
+      {
+        h: 'In-ear o diadema',
+        p: [
+          'Los in-ear son chicos, livianos y entran en cualquier bolsillo; sirven para caminar, viajar y entrenar. Los de diadema suelen tener mejor sonido y comodidad para sesiones largas.',
+        ],
+      },
+      {
+        h: 'Cancelación de ruido',
+        p: [
+          'La cancelación activa baja el ruido de fondo y se agradece en colectivo, tren u oficina. Si la persona escucha sobre todo en casa, puede no hacer falta y te ahorrás ese costo.',
+        ],
+      },
+      {
+        h: 'Batería, micrófono y resistencia',
+        p: [
+          'Mirá las horas de batería declaradas y si el estuche carga extra. Si los usa para llamadas o clases, el micrófono importa. Para deporte, buscá resistencia al agua o al sudor.',
+        ],
+      },
+      {
+        h: 'Compatibilidad y garantía',
+        p: [
+          'Confirmá que funcionen bien con el celular de quien los recibe. Comprá en tienda oficial y guardá el comprobante por si hay que cambiarlos.',
+        ],
+      },
+    ],
+    cta: { href: '/mejores/mejores-auriculares', titulo: 'Auriculares en oferta hoy, comparados', boton: 'Ver la comparativa de auriculares 🎧' },
+    faq: [
+      {
+        q: '¿Conviene regalar auriculares con cancelación de ruido?',
+        a: 'Si la persona viaja en transporte o trabaja en un lugar ruidoso, sí. Para uso en casa, unos comunes pueden alcanzar.',
+      },
+      {
+        q: '¿Inalámbricos o con cable?',
+        a: 'Los inalámbricos son más cómodos para el día a día; los de cable no dependen de batería. Depende del uso.',
+      },
+      {
+        q: '¿Cómo sé si el precio es bueno?',
+        a: 'Compará contra el historial de precios: en la comparativa y en la página de precio de hoy tenés las ofertas vigentes.',
+      },
+    ],
+    enlaces: [
+      { href: '/mejores/mejores-auriculares', texto: 'Auriculares, comparados' },
+      { href: '/precio-hoy/auriculares-bluetooth', texto: 'Auriculares bluetooth: precio hoy' },
+      { href: '/guias/que-auriculares-comprar', texto: 'Qué auriculares comprar' },
+      { href: '/regalos-navidad', texto: 'Regalos de Navidad por presupuesto' },
+    ],
+  },
+  {
+    slug: 'mejor-smartwatch-calidad-precio',
+    titulo: 'Mejor smartwatch calidad-precio 2026: batería, GPS y compatibilidad',
+    seoTitulo: 'Mejor smartwatch calidad-precio 2026: qué mirar',
+    seoDescripcion:
+      'Cómo elegir un smartwatch con buena relación calidad-precio en 2026: batería, GPS, compatibilidad con iPhone o Android y sensores de salud.',
+    descripcion:
+      'Qué mirar para elegir un smartwatch con buena relación calidad-precio: autonomía de batería, GPS, compatibilidad con iOS o Android, resistencia al agua y sensores de salud.',
+    pregunta: '¿Cuál es el mejor smartwatch en relación calidad-precio?',
+    respuestaCorta:
+      'El mejor es el que cubre lo que vas a usar sin pagar de más. Primero confirmá que sea compatible con tu celular (iPhone o Android), después fijate en la batería, si necesitás GPS propio para salir a correr o andar en bici, y la resistencia al agua. Los sensores de salud son una ayuda, no un diagnóstico médico.',
+    secciones: [
+      {
+        h: 'Compatibilidad: lo primero',
+        p: [
+          'Un reloj de una marca puede funcionar a medias con el celular de otra. Antes de comprar, confirmá que sea compatible con iOS o con Android según tu equipo.',
+        ],
+      },
+      {
+        h: 'Batería',
+        p: [
+          'La autonomía varía de uno o dos días a un par de semanas según el modelo y el uso. Si no querés cargarlo todos los días, priorizá este dato.',
+        ],
+      },
+      {
+        h: 'GPS y deporte',
+        p: [
+          'Con GPS propio podés registrar recorridos sin llevar el celular. Si solo querés notificaciones y contar pasos, no hace falta pagar por eso.',
+          'Para natación o lluvia, mirá la resistencia al agua declarada.',
+        ],
+      },
+      {
+        h: 'Sensores de salud y pantalla',
+        p: [
+          'Frecuencia cardíaca, sueño y oxigenación sirven para seguir tendencias, pero no reemplazan a un médico. Una pantalla brillante se lee mejor al sol.',
+        ],
+      },
+    ],
+    cta: { href: '/mejores/mejores-smartwatch', titulo: 'Smartwatch en oferta hoy, comparados', boton: 'Ver la comparativa de smartwatch ⌚' },
+    faq: [
+      {
+        q: '¿Un smartwatch funciona con cualquier celular?',
+        a: 'No siempre. Confirmá la compatibilidad con iOS o Android en la publicación antes de comprar.',
+      },
+      {
+        q: '¿Necesito GPS propio?',
+        a: 'Solo si querés registrar recorridos sin el celular. Para notificaciones y pasos, no hace falta.',
+      },
+      {
+        q: '¿Cuánto dura la batería?',
+        a: 'Varía mucho según el modelo y el uso. Mirá la autonomía que declara el fabricante.',
+      },
+    ],
+    enlaces: [
+      { href: '/mejores/mejores-smartwatch', texto: 'Smartwatch, comparados' },
+      { href: '/precio-hoy/smartwatch', texto: 'Smartwatch: precio hoy' },
+      { href: '/guias/que-smartwatch-comprar', texto: 'Qué smartwatch comprar' },
+      { href: '/regalos-navidad', texto: 'Regalos de Navidad por presupuesto' },
+    ],
+  },
+  {
+    slug: 'regalos-de-navidad-hasta-100-mil',
+    titulo: 'Regalos de Navidad hasta 100 mil pesos: ideas que sirven',
+    seoTitulo: 'Regalos de Navidad hasta 100 mil pesos: ideas 2026',
+    seoDescripcion:
+      'Ideas de regalos de Navidad hasta 100 mil pesos: tecnología, hogar y cuidado personal. Cómo elegir bien con poco presupuesto y verificar el precio.',
+    descripcion:
+      'Ideas de regalos de Navidad hasta 100 mil pesos: accesorios tecnológicos, pequeños electrodomésticos y cuidado personal, y cómo comparar precios para que rinda el presupuesto.',
+    pregunta: '¿Qué se puede regalar en Navidad con hasta 100 mil pesos?',
+    respuestaCorta:
+      'Con hasta 100 mil pesos rinden los accesorios y los regalos prácticos: auriculares básicos, parlantes bluetooth, pequeños electrodomésticos de cocina, cuidado personal o accesorios para el celular. Lo importante es que sea útil para esa persona. Comparalo contra el historial de precios y elegí una publicación que llegue antes del 24 de diciembre.',
+    secciones: [
+      {
+        h: 'Tecnología accesible',
+        p: [
+          'Auriculares, parlantes bluetooth, cargadores y accesorios para el celular son regalos que se usan todos los días y entran en un presupuesto acotado.',
+        ],
+      },
+      {
+        h: 'Cocina y hogar',
+        p: [
+          'Pequeños electrodomésticos (pava eléctrica, cafetera, licuadora) suelen gustar y se usan seguido. Fijate en la potencia y en que tenga garantía oficial.',
+        ],
+      },
+      {
+        h: 'Cuidado personal',
+        p: [
+          'Afeitadoras, cortadoras de pelo, secadores y planchitas son regalos prácticos. Mirá que incluyan accesorios y que tengan buena reputación de vendedor.',
+        ],
+      },
+      {
+        h: 'Cómo hacer rendir el presupuesto',
+        p: [
+          'No te guíes por el precio tachado: compará contra el precio más bajo que registramos. Revisá el costo de envío y la fecha de entrega antes de pagar.',
+        ],
+      },
+    ],
+    cta: { href: '/regalos-navidad', titulo: 'Regalos de Navidad por presupuesto', boton: 'Ver regalos de Navidad 🎁' },
+    faq: [
+      {
+        q: '¿Qué conviene regalar si tengo poco presupuesto?',
+        a: 'Algo práctico que la persona use seguido: un accesorio tecnológico, un pequeño electrodoméstico o un artículo de cuidado personal.',
+      },
+      {
+        q: '¿Cómo sé si una oferta es real?',
+        a: 'Compará contra el precio más bajo que registramos para ese producto. El precio tachado lo pone quien vende.',
+      },
+      {
+        q: '¿Llega antes de Navidad?',
+        a: 'La fecha de entrega aparece antes de pagar. Elegí una que llegue antes del 24 de diciembre.',
+      },
+    ],
+    enlaces: [
+      { href: '/regalos-navidad', texto: 'Regalos de Navidad por presupuesto' },
+      { href: '/regalos-navidad/hasta-300000', texto: 'Regalos de Navidad en un presupuesto mayor' },
+      { href: '/mejores/mejores-auriculares', texto: 'Auriculares, comparados' },
+      { href: '/precio-hoy/auriculares-bluetooth', texto: 'Auriculares bluetooth: precio hoy' },
+    ],
+  },
 ]
 
 export const FECHAS_GUIAS_DICIEMBRE_2026: Record<string, { publicada: string; modificada: string }> = Object.fromEntries(

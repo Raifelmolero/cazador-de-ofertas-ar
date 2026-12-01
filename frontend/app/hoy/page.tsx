@@ -16,7 +16,9 @@ import Footer from '@/components/Footer'
 import EnlacesVerano from '@/components/EnlacesVerano'
 import BannerTemporada from '@/components/BannerTemporada'
 import EnlaceNavidad from '@/components/EnlaceNavidad'
-import AtajosVerano from '@/components/AtajosVerano'
+import AtajosVerano, { esVerano } from '@/components/AtajosVerano'
+import SeccionTemporada from '@/components/SeccionTemporada'
+import { seccionNavidad, seccionVerano } from '@/lib/secciones-temporada'
 import TopOfertasHoy from '@/components/TopOfertasHoy'
 import TopConcurso from '@/components/TopConcurso'
 import { corregirConcurso } from '@/lib/topconcurso'
@@ -163,6 +165,9 @@ export default function HoyPage() {
   const sacarIds = ofertasLight.filter(esExcluidaDeDestacados).map(o => o.id_ml)
   const usadosMezcla = new Set([...top3Ids, ...mezclaTendencia.map(o => o.id_ml), ...sacarIds, ...premiumIds])
   const comprasGrandes = elegirMezcla(ofertasLight, 3, usadosMezcla)
+  // 1/12: vidrieras de Navidad y Verano (lib/secciones-temporada), precio visto hace 7 días o menos.
+  const navidad = enlaceNavidadVigente() ? seccionNavidad() : []
+  const verano = esVerano(new Date()) ? seccionVerano() : []
   const usadosTodos = [...usadosMezcla, ...comprasGrandes.map(o => o.id_ml)]
   // Panel 11-17/11: herramientas y bicis pagan 15 % de comisión directa y
   // dejaron el 27 % de la ganancia con 3 ventas (una bici $64.500). El título
@@ -401,6 +406,20 @@ export default function HoyPage() {
             <ChipsHero titulo="¿Cuánto querés gastar?" chips={chipsPresupuesto} />
             <ChipsHero titulo="¿Qué buscás?" chips={chipsRubro} />
           </div>
+          {(navidad.length > 0 || verano.length > 0) && (
+            <nav aria-label="Ofertas de temporada" data-seccion="temporada_hero" className="mt-3 flex flex-wrap gap-2">
+              {navidad.length > 0 && (
+                <a href="#navidad-hoy" className="chip presionable flex min-h-11 items-center rounded-full border border-green-400/40 bg-zinc-950/60 px-4 text-base font-bold text-green-100 hover:border-green-300">
+                  🎄 Navidad: árboles y combos
+                </a>
+              )}
+              {verano.length > 0 && (
+                <a href="#verano-hoy" className="chip presionable flex min-h-11 items-center rounded-full border border-sky-400/40 bg-zinc-950/60 px-4 text-base font-bold text-sky-100 hover:border-sky-300">
+                  ☀️ Verano: piletas, aires y ventiladores
+                </a>
+              )}
+            </nav>
+          )}
           {enlaceNavidadVigente() && (
             <nav aria-label="Buscador de regalos de Navidad" data-seccion="navidad_hero" className="mt-4 rounded-2xl border border-green-400/30 bg-green-500/[0.07] p-3 sm:p-4">
               <Link href="/regalos-navidad" data-evento="navidad_enlace" className="flex min-h-11 items-center justify-between gap-2 font-display text-lg font-black text-green-200 hover:text-green-100">
@@ -471,8 +490,27 @@ export default function HoyPage() {
             </li>
           ))}
         </ul>
-        <EnlacesVerano seccion="verano_home" titulo="Para el verano" className="pt-3" />
       </section>
+
+      {/* 1/12: Navidad y Verano con productos (precio de los últimos 7 días), antes de «Las 5 de hoy». */}
+      <SeccionTemporada
+        grupos={navidad}
+        id="navidad-hoy"
+        titulo="🎄 Navidad: árboles, combos y regalos"
+        bajada="Combos y árboles grandes primero. Si lo querés para el 24, mirá la fecha de entrega antes de pagar."
+        seccion="navidad_vidriera_home"
+        verMas={{ href: '/regalos-navidad', texto: 'Ver regalos' }}
+      />
+      <SeccionTemporada
+        grupos={verano}
+        id="verano-hoy"
+        titulo="☀️ Verano: piletas, aires y ventiladores"
+        seccion="verano_vidriera_home"
+        verMas={{ href: '/verano', texto: 'Ver todo el verano' }}
+      >
+        <EnlacesVerano seccion="verano_home" titulo="Comparativas de verano" className="pt-4" />
+      </SeccionTemporada>
+      <AtajosVerano />
 
       <TopConcurso seccion="top_concurso_hoy" id="top-concurso-hoy" />
       {/* Black Friday (27/11): landings de ticket alto, a un toque. Se apaga solo después del evento. */}
@@ -650,7 +688,6 @@ export default function HoyPage() {
           <span className="text-sm font-bold text-orange-300 whitespace-nowrap">Ver →</span>
         </Link>
       </section>
-      <AtajosVerano />
 
       {/* Grid con búsqueda y filtros */}
       <section id="ofertas" className="max-w-7xl mx-auto px-4 sm:px-6 pt-4 pb-6 sm:py-8 scroll-mt-16">

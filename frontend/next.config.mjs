@@ -49,7 +49,7 @@ const nextConfig = {
     const calcHosts = ['calculadoraml.com.ar', 'www.calculadoraml.com.ar']
     const ofertas = [
       'hoy', 'precio', 'precio-hoy', 'mejores', 'mejor', 'vs', 'ofertas', 'categoria',
-      'cyber-monday', 'black-friday', 'cupones-mercado-libre', 'regalos-navidad',
+      'cyber-monday', 'black-friday', 'cupones-mercado-libre', 'regalos-navidad', 'verano',
       'dia-de-la-madre', 'descuentos-inflados', 'tecno', 'hogar', 'gamer', 'gastronomia',
       'bebes-y-jugueteria', 'pequenos-electrodomesticos', 'vehiculos', 'aliexpress',
       'guias', 'comparador', 'familia',

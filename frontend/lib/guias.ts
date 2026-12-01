@@ -684,6 +684,7 @@ export const GUIAS: Guia[] = [
   },
   {
     slug: 'que-taladro-comprar-para-la-casa',
+    comparativa: 'mejores-taladros',
     titulo: 'Qué taladro comprar para la casa: percutor, atornillador o rotomartillo',
     descripcion:
       'Cómo elegir taladro en Argentina: diferencias entre taladro percutor, atornillador a batería y rotomartillo, y qué potencia o voltaje conviene para uso hogareño.',
@@ -711,6 +712,7 @@ export const GUIAS: Guia[] = [
   },
   {
     slug: 'que-amoladora-comprar',
+    comparativa: 'mejores-amoladoras',
     titulo: 'Qué amoladora comprar: 115 o 230 mm, potencia y seguridad',
     descripcion:
       'Cómo elegir amoladora en Argentina: diferencia entre disco de 115 y 230 mm, cuánta potencia hace falta, con cable o a batería y qué seguridad mirar.',
@@ -781,6 +783,7 @@ export const GUIAS: Guia[] = [
   },
   {
     slug: 'que-soldadora-comprar',
+    comparativa: 'mejores-soldadoras',
     titulo: 'Qué soldadora comprar: inverter o transformador, y qué amperaje',
     descripcion:
       'Cómo elegir soldadora en Argentina: diferencia entre soldadora inverter y de transformador, qué amperaje alcanza para uso hogareño y qué mirar antes de comprar.',
@@ -816,6 +819,7 @@ export const GUIAS: Guia[] = [
   },
   {
     slug: 'que-hidrolavadora-comprar',
+    comparativa: 'mejores-hidrolavadoras',
     titulo: 'Qué hidrolavadora comprar: presión, caudal y para qué alcanza cada una',
     descripcion:
       'Cómo elegir hidrolavadora en Argentina: qué significa la presión en bar, el caudal en litros por hora, y qué potencia conviene para lavar auto, patio o pisos.',

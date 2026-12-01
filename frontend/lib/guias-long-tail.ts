@@ -250,6 +250,7 @@ export const GUIAS_LONG_TAIL: Guia[] = [
   },
   {
     slug: 'que-auriculares-comprar',
+    comparativa: 'mejores-auriculares',
     titulo: '¿Qué auriculares comprar? Bluetooth, in-ear u over-ear y cancelación de ruido',
     descripcion:
       'Cómo elegir auriculares: in-ear, on-ear u over-ear, Bluetooth o con cable, cancelación activa de ruido, autonomía y resistencia al agua según tu uso.',

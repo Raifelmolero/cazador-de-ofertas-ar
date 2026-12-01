@@ -209,6 +209,7 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
   },
   {
     slug: 'regalos-tecnologicos-para-hombre',
+    comparativa: 'mejores-celulares',
     titulo: 'Regalos tecnológicos para hombre: ideas por presupuesto y uso',
     seoTitulo: 'Regalos tecnológicos para hombre: ideas para Navidad',
     seoDescripcion:
@@ -264,6 +265,7 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
   },
   {
     slug: 'regalos-tecnologicos-para-mujer',
+    comparativa: 'mejores-smartwatch',
     titulo: 'Regalos tecnológicos para mujer: ideas por presupuesto y uso',
     seoTitulo: 'Regalos tecnológicos para mujer: ideas para Navidad',
     seoDescripcion:
@@ -516,6 +518,7 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
   },
   {
     slug: 'regalos-tecnologicos-para-chicos',
+    comparativa: 'mejores-tablets',
     titulo: 'Regalos tecnológicos para chicos y adolescentes: qué mirar',
     seoTitulo: 'Regalos tecnológicos para chicos y adolescentes',
     seoDescripcion:
@@ -577,6 +580,7 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
   },
   {
     slug: 'mejores-auriculares-para-regalar',
+    comparativa: 'mejores-auriculares',
     titulo: 'Auriculares para regalar en Navidad: in-ear, diadema o con cancelación',
     seoTitulo: 'Mejores auriculares para regalar en Navidad 2026',
     seoDescripcion:
@@ -636,6 +640,7 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
   },
   {
     slug: 'mejor-smartwatch-calidad-precio',
+    comparativa: 'mejores-smartwatch',
     titulo: 'Mejor smartwatch calidad-precio 2026: batería, GPS y compatibilidad',
     seoTitulo: 'Mejor smartwatch calidad-precio 2026: qué mirar',
     seoDescripcion:

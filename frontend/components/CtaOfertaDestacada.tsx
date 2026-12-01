@@ -23,7 +23,8 @@ export default function CtaOfertaDestacada({
   /** Primera tarjeta a lo ancho, con precio y botón a la vista en la primera pantalla. */
   destacarPrimero?: boolean
 }) {
-  if (!cta || cta.productos.length === 0) return null
+  // Sin productos pero con enlaces (calculadoras, 1/12): el bloque queda con «ver más» y los enlaces.
+  if (!cta || (cta.productos.length === 0 && !cta.enlaces?.length)) return null
   return (
     <section
       aria-label={textoCtaPostBF(cta.titulo)}
@@ -33,6 +34,7 @@ export default function CtaOfertaDestacada({
       className={`rounded-2xl border border-[#FACC15]/50 bg-zinc-900 p-2.5 sm:p-4 ${className}`}
     >
       <h2 className="mb-2 font-display text-lg font-black leading-tight text-[#FACC15] [text-wrap:balance]">{textoCtaPostBF(cta.titulo)}</h2>
+      {cta.productos.length > 0 && (
       <ul className={`grid gap-2.5 ${destacarPrimero ? 'grid-cols-1 sm:grid-cols-2' : cta.productos.length > 1 ? 'sm:grid-cols-3' : ''}`}>
         {cta.productos.map((p, i) => (
           <li
@@ -93,6 +95,7 @@ export default function CtaOfertaDestacada({
           </li>
         ))}
       </ul>
+      )}
       <a href={cta.verMas.href} className="mt-2 flex min-h-12 items-center justify-center rounded-xl border-2 border-[#FACC15] px-4 text-center font-black text-[#FACC15] hover:bg-[#FACC15]/10">
         {textoCtaPostBF(cta.verMas.texto)} →
       </a>
@@ -105,11 +108,13 @@ export default function CtaOfertaDestacada({
           ))}
         </nav>
       )}
+      {cta.productos.length > 0 && (
       <p className="mt-2 text-sm leading-relaxed text-zinc-400">
         {cta.destinoInterno
           ? 'El precio puede cambiar: confirmalo en la publicación.'
           : 'Se abre la publicación en Mercado Libre, donde pagás con sus medios de pago. El precio puede cambiar: confirmalo ahí. Link de afiliado: pagás lo mismo.'}
       </p>
+      )}
     </section>
   )
 }

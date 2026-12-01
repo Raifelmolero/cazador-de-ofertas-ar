@@ -16,7 +16,7 @@ import type { Guia } from '@/lib/guias'
 import { equiposDeGuia } from '@/lib/guias-equipos'
 import { ofertasHoyLight } from '@/lib/ofertashoy'
 import { getOfertas } from '@/lib/productos'
-import { candidatasDeCategoria, claveModelo, elegirMezcla, esExcluidaDeDestacados } from '@/lib/prioridades'
+import { candidatasDeCategoria, claveModelo, elegirMezcla, esExcluidaDeDestacados, type OfertaMezclable } from '@/lib/prioridades'
 import { vidrieraTecno } from '@/lib/vidrieratecno'
 
 export interface ItemConviene {
@@ -126,6 +126,35 @@ function deEquipos(g: Guia, n: number): ItemConviene[] {
 /** Lo mismo que destaca la home (mezcla de categorías prioritarias), con precio reciente. */
 function destacadosDelDia(n: number): ItemConviene[] {
   return elegirMezcla(ofertasHoyLight().filter(o => precioReciente(o.precio_visto)), n).map(o => desdeOferta(o))
+}
+
+/** Categoría del sitio (lib/categorias) → categoría prioritaria (data/categorias-prioritarias.json). */
+const PRIORITARIA: Record<string, string> = {
+  'aire-acondicionado': 'climatizacion',
+  ventiladores: 'climatizacion',
+  heladeras: 'refrigeracion',
+  freezers: 'refrigeracion',
+  'smart-tv': 'tv_audio',
+  lavarropas: 'lavado',
+  celulares: 'celulares',
+  piletas: 'piletas',
+  gamer: 'consolas',
+}
+
+/**
+ * Reserva de las guías sin comparativa (1/12): ofertas con precio reciente de la categoría de la
+ * guía (las de ticket alto de lib/prioridades primero; si no hay, cualquiera de la categoría).
+ * Sin categoría o sin ofertas: [] y la guía no muestra tira ni barra fija. Antes era la lista global
+ * de mínimos históricos: un colchón y tres notebooks en la guía de auriculares o de soldadoras.
+ */
+export function ofertasDeCategoriaGuia<T extends OfertaMezclable>(g: Pick<Guia, 'categoria'>, ofertas: T[]): T[] {
+  const cat = g.categoria && getCategoria(g.categoria.slug)
+  if (!cat) return []
+  const recientes = ofertas.filter(o => precioReciente(o.precio_visto) && !esExcluidaDeDestacados(o))
+  const deCat = (l: T[]) => l.filter(o => enCategoria(cat, o.titulo))
+  const prio = PRIORITARIA[cat.slug] ? deCat(candidatasDeCategoria(recientes, PRIORITARIA[cat.slug])) : []
+  // «gamer» junta PC armadas, sillas y placas: sus guías son de consolas, sin reserva de toda la categoría.
+  return (prio.length || cat.slug === 'gamer' ? prio : deCat(recientes)).slice(0, 4)
 }
 
 const PS5 = /\bps5\b|playstation 5/

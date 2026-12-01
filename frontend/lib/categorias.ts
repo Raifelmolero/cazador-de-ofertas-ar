@@ -55,6 +55,8 @@ export const CATEGORIAS: Categoria[] = [
       // "Edifier R1100 Parlante Activo Monitor…", "Monitor de estudio Behringer…":
       // parlantes de audio, no pantallas
       'parlante activo', 'de estudio',
+      // 1/12: PC armadas «+ Monitor» y smartwatch «Monitor de presión»: no son pantallas sueltas
+      'pc gamer', 'pc armada', 'pc cpu', 'pc intel', 'pc amd', 'pc ryzen', 'pc computadora', 'computadora', 'smartwatch',
     ],
     guia: [
       {
@@ -229,6 +231,8 @@ export const CATEGORIAS: Categoria[] = [
     excluir: [
       'repuesto', 'aspa', 'helice', 'capacitor', 'motor para', 'control remoto para',
       'notebook', 'gabinete', 'cpu', 'pc gamer', 'celular',
+      // 1/12: aire portátil «…Ventila…», coolers de PC y soldadoras con ventilador
+      'aire acondicionado', 'cooler', 'soldadora',
     ],
     guia: [
       {
@@ -274,6 +278,8 @@ export const CATEGORIAS: Categoria[] = [
     excluir: [
       'funda', 'soporte', 'control remoto', 'filtro', 'repuesto', 'cargador',
       'ventilador', 'portatil', 'camping',
+      // 1/12: «Limpiadora a vapor para aire acondicionado»
+      'limpiadora', 'limpiador',
     ],
     guia: [
       {

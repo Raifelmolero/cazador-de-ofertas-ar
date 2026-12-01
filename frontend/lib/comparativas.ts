@@ -1219,7 +1219,7 @@ const TODAS: Comparativa[] = [
     intro:
       'Los auriculares en oferta hoy, comparados por precio, descuento y el precio más bajo que registramos para cada uno. Solo equipos nuevos: los reacondicionados quedan afuera de la tabla.',
     keywords: ['auriculares', 'auricular', 'earbuds', 'headphones', 'airpods', 'galaxy buds', 'redmi buds', 'linkbuds'],
-    excluir: ['smartphone', 'celular', 'telefono', 'parlante', 'reacondicionado', 'tablet', 'reloj', 'walkie', 'radio', 'gafas', 'kit ', 'zte', 'combo', 'para iphone'],
+    excluir: ['smartphone', 'celular', 'telefono', 'parlante', 'reacondicionado', 'tablet', 'reloj', 'walkie', 'radio', 'gafas', 'kit ', 'zte', 'combo', 'para iphone', 'galaxy a', 'lenovo tab'],
     criterios: [
       'Formato según el uso: in-ear para salir y entrenar, vincha (over-ear) para viajar y trabajar muchas horas, open ear si necesitás escuchar lo que pasa alrededor.',
       'Cancelación activa de ruido (ANC) si viajás en colectivo, subte o avión: es lo que más cambia la experiencia y lo que más sube el precio.',
@@ -1372,7 +1372,7 @@ const TODAS: Comparativa[] = [
     intro:
       'Piletas y equipamiento para la pileta en oferta hoy, comparados por precio, descuento y el precio más bajo que registramos. Se actualiza a medida que cargamos ofertas nuevas.',
     keywords: ['pileta', 'piscina', 'pelopincho'],
-    excluir: ['termometro', 'cloro', 'pastilla', 'barrefondo', 'saca hojas'],
+    excluir: ['termometro', 'cloro', 'pastilla', 'barrefondo', 'saca hojas', 'boya', 'ionizador', 'cubre pileta', 'cobertor', 'colchon', 'cooler'],
     criterios: [
       'Capacidad en litros según el espacio disponible: está en la ficha de cada modelo.',
       'Estructural (caños de acero) dura más temporadas que la inflable.',

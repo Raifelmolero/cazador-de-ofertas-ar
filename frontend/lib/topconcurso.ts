@@ -1,7 +1,12 @@
 import type { OfertaLight } from '@/components/OfertaCard'
 import datos from '@/data/top-concurso.json'
+import { MARCAS_EXCLUIDAS_CTA } from '@/lib/cta-destacados'
+import { getOfertas } from '@/lib/productos'
+import { claveModelo, esExcluidaDeDestacados } from '@/lib/prioridades'
+import { DIAS_PRECIO_RECIENTE, diasDesde } from '@/lib/frescura'
 
-// El JSON público guarda `matt_word=repo`; el sitio usa `web` (igual que lib/productos).
+// El JSON (concurso 21-23/11) ya no es fuente del bloque: solo corrige el tachado de esos ids.
+// El sitio usa `matt_word=web` (igual que lib/productos).
 const TOP: OfertaLight[] = (datos.items as OfertaLight[]).map(o => ({
   ...o,
   url_producto: o.url_producto.replace('matt_word=repo', 'matt_word=web'),
@@ -9,9 +14,29 @@ const TOP: OfertaLight[] = (datos.items as OfertaLight[]).map(o => ({
 const POR_ID = new Map(TOP.map(o => [o.id_ml, o]))
 const RETIRADOS = new Set<string>(datos.retirados)
 
-/** Top del concurso 21-23/11: precios releídos a mano (data/top-concurso.json). */
-export function topConcurso(): OfertaLight[] {
-  return TOP
+export const MIN_TOP = 3
+export const MAX_TOP = 6
+
+/**
+ * «Top de la semana» (1/12; antes, el top congelado del concurso 21-23/11): ofertas del catálogo con
+ * precio visto hace DIAS_PRECIO_RECIENTE días o menos, en el orden de prioridad de getOfertas, sin
+ * marcas excluidas y un modelo por tarjeta. Sin % (el del catálogo es el tachado de ML). Si no hay
+ * MIN_TOP frescas, [] y el bloque no se muestra.
+ */
+export function topConcurso(ofertas: OfertaLight[] = getOfertas()): OfertaLight[] {
+  const modelos = new Set<string>()
+  const top: OfertaLight[] = []
+  for (const o of ofertas) {
+    if (top.length >= MAX_TOP) break
+    const dias = diasDesde(o.precio_visto)
+    if (dias === null || dias > DIAS_PRECIO_RECIENTE || RETIRADOS.has(o.id_ml) || esExcluidaDeDestacados(o) || MARCAS_EXCLUIDAS_CTA.test(o.titulo)) continue
+    const m = claveModelo(o.titulo)
+    if (modelos.has(m)) continue
+    modelos.add(m)
+    const { id_ml, titulo, precio_actual, url_producto, url_imagen, precio_visto } = o
+    top.push({ id_ml, titulo, precio_actual, url_producto, url_imagen, precio_visto })
+  }
+  return top.length >= MIN_TOP ? corregirConcurso(top) : []
 }
 
 interface Corregible {

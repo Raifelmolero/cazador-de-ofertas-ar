@@ -6,14 +6,14 @@ import { topConcurso } from '@/lib/topconcurso'
 const precio = (n: number) => `$${Math.round(n).toLocaleString('es-AR')}`
 const diaMes = (iso: string) => iso.slice(5).split('-').reverse().join('/')
 
-/** Top del concurso en /hoy y /black-friday: precio y fecha de lectura. El % sale solo si es real. */
+/** «Top de la semana» en /hoy y /black-friday (lib/topconcurso): precio y fecha de lectura. El % sale solo si es real. */
 export default function TopConcurso({ seccion, id }: { seccion: string; id: string }) {
   const top = topConcurso()
   if (top.length === 0) return null
   return (
     <section aria-labelledby={id} data-seccion={seccion} className="max-w-7xl mx-auto px-4 sm:px-6 pt-4">
       <h2 id={id} className="font-display text-lg sm:text-xl font-black mb-2">
-        🏆 Top del finde
+        🏆 Top de la semana
       </h2>
       <ul className="grid gap-2.5 md:grid-cols-3">
         {top.map((o, i) => (

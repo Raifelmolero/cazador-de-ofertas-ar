@@ -311,12 +311,24 @@ export default async function ComparativaPage({ params }: { params: Promise<{ sl
             Los precios de abajo son los de hoy.
           </p>
         )}
+        {/* Tabla flaca (menos de 4): botón grande a la búsqueda en ML arriba (1/12: ventiladores mostraba 0) */}
+        {productos.length < 4 && (
+          <a
+            href={busquedaML(cat?.keywords[0] ?? c.keywords?.[0] ?? c.nombre)}
+            target="_blank"
+            rel="noopener noreferrer sponsored"
+            data-seccion={`busqueda_ml_${c.slug}`}
+            className="mb-6 flex min-h-12 items-center justify-center rounded-xl bg-[#FACC15] px-4 text-center text-base font-extrabold text-black hover:brightness-110"
+          >
+            Ver {c.nombre} en Mercado Libre ↗
+          </a>
+        )}
         {/* Verano: el cuadro reemplaza al destacado de arriba (el destacado sigue en la barra fija del celular). */}
         {cuadro ? <CtaOfertaDestacada cta={cuadro} className="mb-6" /> : destacado && <DestacadoML producto={destacado} lista={productos} />}
         {/* El texto va después del primer producto */}
         <p className="text-base text-zinc-400 leading-relaxed mb-3 [text-wrap:pretty]">{c.intro}</p>
         <p className="text-base sm:text-xs text-zinc-400 mb-6">
-          <LastUpdated scrapedAt={scrapedAt} /> · {productos.length} en la comparativa
+          <LastUpdated scrapedAt={scrapedAt} />{productos.length > 0 && ` · ${productos.length} en la comparativa`}
         </p>
         {/* Del Black Friday a Navidad (27/11): link destacado a /regalos-navidad, debajo del primer producto */}
         <EnlaceNavidad seccion={`navidad_mejores_${c.slug}`} className="mb-6" />

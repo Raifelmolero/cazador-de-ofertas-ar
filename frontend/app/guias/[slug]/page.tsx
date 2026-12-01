@@ -63,7 +63,7 @@ import { etiquetaEdad } from '@/lib/frescura'
 import { duelosConPrecio } from '@/lib/vs'
 import { presupuestosConEquipos } from '@/lib/presupuesto'
 import CajaQueConviene from '@/components/CajaQueConviene'
-import { cajaDeGuia } from '@/lib/queconviene'
+import { cajaDeGuia, ofertasDeCategoriaGuia } from '@/lib/queconviene'
 import CtaOfertaDestacada from '@/components/CtaOfertaDestacada'
 import EnlacesBF from '@/components/EnlacesBF'
 import { MAX_TITULO_CTA, SEO_CTA, ctaDestacado, desdeCta } from '@/lib/cta-destacados'
@@ -163,8 +163,8 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
   const comp = g.comparativa ? getComparativa(g.comparativa) : undefined
   // Guías de tecnología: los equipos del comparador que cumplen su criterio (precio de hoy y mínimo registrado).
   const equipos = equiposDeGuia(g)
-  // Sin comparativa propia: las ofertas del día en su precio más bajo registrado
-  // (58 de 84 guías no mostraban ningún producto). Guías de vendedores, no.
+  // Sin comparativa propia: ofertas recientes de la categoría de la guía (1/12; antes, los mínimos
+  // históricos de todo el sitio: un colchón en la guía de auriculares). Sin categoría, nada. Vendedores, no.
   const deVendedor = /vend|comisi|tiendanube|factur|monotrib/.test(g.slug)
   const ofertas = equipos.length > 0 || guiaBF
     ? []
@@ -172,7 +172,7 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
     ? productosDe(comp).slice(0, 4)
     : deVendedor
     ? []
-    : getOfertas().filter(p => p.minimo_historico).slice(0, 4)
+    : ofertasDeCategoriaGuia(g, getOfertas())
   // Barra fija de compra en celular: solo si la guía muestra ofertas reales del día.
   const destacado = ofertas.length > 0 ? elegirDestacado(ofertas) : undefined
   const equipoFijo = equipos[0]

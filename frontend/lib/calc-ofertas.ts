@@ -34,13 +34,15 @@ export function excluidoCalc(p: ProductoBF): boolean {
  *  producto vigente). Los de más abajo son el respaldo si un rubro se queda sin precio fresco. */
 // 26/11 (bf-ventas-2611): en el orden de lo que más ganancia dejó en el panel en la semana 19-25/11
 // (notebooks, smart TV, lavarropas) y herramientas antes que celulares: paga más comisión por venta.
+// 1/12: rubros vivos de Navidad y verano. destacadosDeRubros solo acepta slugs de LANDINGS_BF
+// (getLandingBF); esas landings ya están a intención de diciembre (mismas URLs).
 export const RUBROS_CALC = [
   'black-friday-notebooks',
-  'black-friday-smart-tv',
-  'black-friday-lavarropas',
-  'black-friday-herramientas',
   'black-friday-celulares',
-  'black-friday-freidoras-de-aire',
+  'black-friday-smart-tv',
+  'black-friday-aires-acondicionados',
+  'black-friday-heladeras',
+  'black-friday-lavarropas',
 ] as const
 
 /** Calculadora de consumo eléctrico: equipos que gastan menos luz. */
@@ -98,6 +100,7 @@ export const ENLACES_CALCULADORA: { href: string; texto: string }[] = [
   { href: `${DEALS_URL}/mejores`, texto: 'Comparativas: qué comprar' },
   { href: `${DEALS_URL}/hoy`, texto: 'Ofertas de hoy' },
   { href: `${DEALS_URL}/regalos-navidad`, texto: 'Regalos de Navidad' },
+  { href: `${DEALS_URL}/verano`, texto: 'Ofertas de verano' },
 ]
 
 function armar(
@@ -107,7 +110,8 @@ function armar(
   destinoInterno?: CtaDestacado['destinoInterno'],
   enlaces?: CtaDestacado['enlaces'],
 ): CtaDestacado | null {
-  return productos.length
+  // Con enlaces (calculadoras) el bloque nunca desaparece por falta de precios frescos.
+  return productos.length || enlaces?.length
     ? { ...def, items: productos, productos, verMas: link(verMas()), ...(destinoInterno ? { destinoInterno } : {}), ...(enlaces ? { enlaces } : {}) }
     : null
 }

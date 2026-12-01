@@ -261,7 +261,7 @@ export default function BlackFridayPage() {
         </div>
       </header>
 
-      {/* 4.1 Hero (el «Top del finde» va debajo: arriba de todo, el cuadro de destacados sin porcentajes) */}
+      {/* 4.1 Hero (el «Top de la semana» va debajo: arriba de todo, el cuadro de destacados sin porcentajes) */}
       <section
         className="border-b border-zinc-900 px-4 pt-3 pb-6 sm:py-12"
         style={{ background: 'radial-gradient(ellipse 70% 60% at 50% -20%, rgba(250,204,21,0.07) 0%, transparent 70%)' }}

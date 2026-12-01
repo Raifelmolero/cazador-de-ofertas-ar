@@ -254,7 +254,8 @@ class TestHerramientasPrecio(unittest.TestCase):
         return self.src[a: self.src.index("\n  },", a)]
 
     def test_solo_las_dos_confirmadas(self):
-        self.assertEqual(sorted(re.findall(r"id: '(MLA\d+)'", self.src)), sorted(self.SKUS))
+        # el lote rallies del 2/12 suma otras fichas (ver test_rallies_0112): acá solo que estas 2 siguen
+        self.assertLessEqual(set(self.SKUS), set(re.findall(r"id: '(MLA\d+)'", self.src)))
         self.assertNotIn("MLA46509422", self.src)  # el taladro, no
         self.assertNotRegex(self.src, r"(?i)dogo|werkon")
 

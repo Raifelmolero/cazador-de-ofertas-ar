@@ -12,6 +12,7 @@
 // - serie, mínimo y fechas: bot/state/price_history.json (min/min_ts/first_ts/last/last_ts),
 //   bot/state/ofertas_manuales.json (precio de carga y fecha `agregada`) y, para el martillo,
 //   bot/state/precio_testigo_2026.json (99.999 el 03/10).
+// Lote rallies 2/12: Switch 2, Switch OLED, kit L'Oréal y PS5 Slim (fuentes en verano-navidad-0112.json).
 // Se dejan de mostrar a los 60 días de `ultimo_visto`, igual que las del bot.
 import type { Seguido } from '@/lib/seguimiento'
 
@@ -63,6 +64,82 @@ export const SEGUIDOS_MANUALES: SeguidoManual[] = [
     seoTitulo: 'Llave de impacto Pektra 20 V brushless 1/2": precio hoy',
     seoDescripcion:
       'Llave de impacto inalámbrica Pektra 20 V brushless de 1/2": precio de hoy en Mercado Libre e historial.',
+  },
+  {
+    id: 'MLA80242025',
+    slug: 'consola-nintendo-switch-2-juego-descargable-mario-kart-world-mla80242025',
+    titulo: 'Consola Nintendo Switch 2 + Juego Descargable Mario Kart World + Código De 3 Meses De Nintendo Switch Online',
+    url: 'https://www.mercadolibre.com.ar/consola-nintendo-switch-2-juego-descargable-mario-kart-world-codigo-de-3-meses-de-nintendo-switch-online/p/MLA80242025?matt_word=web&matt_tool=37267219',
+    img: 'https://http2.mlstatic.com/D_NQ_NP_2X_860675-MLA118776527077_102026-F.webp',
+    precio_lista: 1859999,
+    ultimo_visto: '2026-12-01',
+    relampago: false,
+    min: 1599999,
+    min_ts: '2026-12-01',
+    desde: '2026-12-01',
+    serie: [
+      ['2026-12-01', 1599999],
+    ],
+    seoTitulo: "Nintendo Switch 2 + Mario Kart World: precio hoy",
+    seoDescripcion:
+      "Nintendo Switch 2 con Mario Kart World y 3 meses de Nintendo Switch Online: precio de hoy en Mercado Libre e historial.",
+  },
+  {
+    id: 'MLA31000132',
+    slug: 'consola-nintendo-switch-oled-juego-descargable-super-mario-bros-mla31000132',
+    titulo: 'Consola Nintendo Switch Oled + Juego Descargable Super Mario Bros. Wonder + Código De 3 Meses De Nintendo Switch Online',
+    url: 'https://www.mercadolibre.com.ar/consola-nintendo-switch-oled-juego-descargable-super-mario-bros-wonder-codigo-de-3-meses-de-nintendo-switch-online/p/MLA31000132?matt_word=web&matt_tool=37267219',
+    img: 'https://http2.mlstatic.com/D_NQ_NP_2X_813812-MLA118587329809_102026-F.webp',
+    precio_lista: 1039999,
+    ultimo_visto: '2026-12-01',
+    relampago: false,
+    min: 799999,
+    min_ts: '2026-12-01',
+    desde: '2026-12-01',
+    serie: [
+      ['2026-12-01', 799999],
+    ],
+    seoTitulo: "Nintendo Switch OLED + Super Mario Bros. Wonder: precio hoy",
+    seoDescripcion:
+      "Nintendo Switch OLED con Super Mario Bros. Wonder y 3 meses de Nintendo Switch Online: precio de hoy en Mercado Libre e historial.",
+  },
+  {
+    id: 'MLA66686778',
+    slug: 'kit-loreal-absolut-repair-molecular-shampoo-mascara-serum-mla66686778',
+    titulo: 'Kit Loreal Absolut Repair Molecular Shampoo Mascara Serum',
+    url: 'https://www.mercadolibre.com.ar/kit-loreal-absolut-repair-molecular-shampoo-mascara-serum/p/MLA66686778?matt_word=web&matt_tool=37267219',
+    img: 'https://http2.mlstatic.com/D_NQ_NP_2X_906409-MLA107996763566_032026-F.webp',
+    precio_lista: 339300,
+    ultimo_visto: '2026-11-11',
+    relampago: false,
+    min: 234117,
+    min_ts: '2026-11-11',
+    desde: '2026-11-11',
+    serie: [
+      ['2026-11-11', 234117],
+    ],
+    seoTitulo: "Kit L'Oréal Professionnel Absolut Repair Molecular: precio hoy",
+    seoDescripcion:
+      "Kit L'Oréal Professionnel Absolut Repair Molecular (shampoo, máscara y sérum): precio de hoy en Mercado Libre e historial.",
+  },
+  {
+    id: 'MLA28616777',
+    slug: 'sony-playstation-5-slim-1tb-standard-color-blanco-mla28616777',
+    titulo: 'Sony PlayStation 5 Slim 1TB Standard color blanco',
+    url: 'https://www.mercadolibre.com.ar/sony-playstation-5-slim-1tb-standard-color-blanco/p/MLA28616777?matt_word=web&matt_tool=37267219',
+    img: 'https://http2.mlstatic.com/D_NQ_NP_2X_870071-MLA99964558223_112025-F.webp',
+    precio_lista: 2120999, // sin precio anterior: el campo es obligatorio, va el mismo precio (no es un descuento)
+    ultimo_visto: '2026-12-01',
+    relampago: false,
+    min: 2120999,
+    min_ts: '2026-12-01',
+    desde: '2026-12-01',
+    serie: [
+      ['2026-12-01', 2120999],
+    ],
+    seoTitulo: "PlayStation 5 Slim 1 TB Standard: precio hoy",
+    seoDescripcion:
+      "Sony PlayStation 5 Slim 1 TB Standard blanca: precio de hoy en Mercado Libre e historial.",
   },
 ]
 

@@ -290,6 +290,33 @@ export default function RegalosNavidadPage() {
             </Link>
             ; el combo de árbol 1,80 m con adornos y 200 LED tiene ficha propia.
           </p>
+          <p className="mt-3 text-sm text-zinc-400 leading-relaxed">
+            Fichas con historial de precio:{' '}
+            {[
+              ['consola-nintendo-switch-2-juego-descargable-mario-kart-world-mla80242025', 'Nintendo Switch 2'],
+              ['consola-nintendo-switch-oled-juego-descargable-super-mario-bros-mla31000132', 'Switch OLED'],
+              ['sony-playstation-5-slim-1tb-standard-color-blanco-mla28616777', 'PS5 Slim'],
+              ['joystick-inalambrico-sony-dualsense-para-playstation-5-color-mla33997846', 'joystick DualSense'],
+              ['auriculares-inalambricos-jbl-live-beam-3-true-color-con-mla39428903', 'JBL Live Beam 3'],
+              ['auriculares-inalambricos-bluetooth-sony-wf-c710n-azul-noise-mla48785783', 'Sony WF-C710N'],
+              ['auriculares-inalambricos-bluetooth-negros-jbl-tune-730bt-mla63948159', 'JBL Tune 730BT'],
+              ['perfume-amaderado-floral-hombre-yves-saint-laurent-myslf-mla45600512', 'perfume YSL MYSLF'],
+              ['giorgio-armani-code-eau-de-toilette-15ml-travel-size-para-mla36428179', 'Armani Code'],
+              ['kit-loreal-absolut-repair-molecular-shampoo-mascara-serum-mla66686778', 'kit L’Oréal Absolut Repair'],
+              ['shampoo-l-oreal-x-1500-serie-expert-absolut-repair-p-secos-mla46498757', 'shampoo L’Oréal Série Expert'],
+              ['crema-redensificante-de-dia-vichy-neovadiol-dia-para-piel-mla21459156', 'Vichy Neovadiol'],
+              ['la-roche-posay-retinol-b3-serum-facial-antiarrugas-profundas-mla73447678', 'La Roche-Posay Retinol B3'],
+              ['crema-hidratante-cerave-rostro-y-cuerpo-piel-seca-454g-mla19309318', 'CeraVe'],
+            ].map(([slug, nombre], i, a) => (
+              <span key={slug}>
+                <Link href={`/precio/${slug}`} className="font-semibold text-yellow-400 hover:underline">
+                  {nombre}
+                </Link>
+                {i < a.length - 1 ? ', ' : '.'}
+              </span>
+            ))}{' '}
+            Los precios pueden haber cambiado: confirmalos en Mercado Libre antes de comprar.
+          </p>
 
           <div className="mt-6 rounded-2xl border border-green-400/30 bg-green-500/[0.07] p-5 sm:p-6">
             <p className="text-xs font-bold uppercase tracking-wider text-green-300">Navidad · {estado}</p>

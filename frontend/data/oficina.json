@@ -1,5 +1,5 @@
 {
-  "generado": "2026-11-30T23:55:53+00:00",
+  "generado": "2026-12-01T05:39:03+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -10,21 +10,21 @@
       "frecuencia": "3 veces por día (12:00, 17:00 y 21:00)",
       "badge": "Automático · 3×/día",
       "ventana_horas": 18,
-      "ultima_actividad": "2026-11-30T05:57:18+00:00",
+      "ultima_actividad": "2026-12-01T05:39:01+00:00",
       "agentes": [
         {
           "nombre": "Cazador (bot)",
-          "tarea": "Revisó 7965 productos en la última corrida"
+          "tarea": "Revisó 7432 productos en la última corrida"
         }
       ],
       "metricas": [
         {
           "label": "Telegram",
-          "valor": 1
+          "valor": 2
         }
       ],
       "metricas_titulo": "Publicaciones en las últimas 24 h",
-      "ultimo_trabajo": "Samsung Qn85q7faagczb Smart Tv 85in Qled Q7f 4k Vision Ai"
+      "ultimo_trabajo": "Heladera Samsung Side By Side Rs27t5561 Family Hub Inverter 685 L Color Black DO"
     },
     {
       "id": "investigacion",

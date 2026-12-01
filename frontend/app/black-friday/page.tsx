@@ -190,7 +190,7 @@ export default function BlackFridayPage() {
     },
     {
       q: '¿El Cyber Monday es el lunes 30 de noviembre?',
-      a: 'No. El Cyber Monday que organiza la CACE en 2026 fue del lunes 2 al miércoles 4 de noviembre, y ya pasó. El lunes 30 es el Cyber Monday del calendario internacional. Si ese día Mercado Libre o alguna tienda publica una vigencia, la vamos a contrastar; no la damos por hecha de antemano.',
+      a: 'No. El Cyber Monday que organiza la CACE en 2026 fue del lunes 2 al miércoles 4 de noviembre, y ya pasó. El lunes 30 de noviembre fue el Cyber Monday del calendario internacional. Si ese día Mercado Libre o alguna tienda publica una vigencia, la vamos a contrastar; no la damos por hecha de antemano.',
     },
     ...(previa ? faqsPrevia.slice(0, 1) : modo === 'termino' ? faqsTermino : faqsDurante),
     {

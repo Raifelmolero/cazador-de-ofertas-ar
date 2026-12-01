@@ -58,7 +58,7 @@ const SEO_CTR: Record<string, { titulo: (desde: string, cuando: string) => ((n: 
       () => 'Aire acondicionado inverter: precio hoy',
     ],
     descripcion: (desde, n) =>
-      `Aires acondicionados inverter en oferta hoy en Mercado Libre desde ${desde}. ${ofertas(n)} con descuento real y el historial de precio antes del Black Friday.`,
+      `Aires acondicionados inverter en oferta hoy en Mercado Libre desde ${desde}. ${ofertas(n)} con descuento real y el historial de precio, para el verano.`,
   },
   // 24/11: 7.207 impresiones en 28 días, posición 8,4 y 0 clics. 30/11: 9.599 impresiones y 0,05 % de CTR
   // con «iPhone: precio hoy…». Terminado el BF, el título responde la pregunta de compra («cuánto sale»,
@@ -117,7 +117,7 @@ const SEO_CTR: Record<string, { titulo: (desde: string, cuando: string) => ((n: 
       () => 'Celulares en oferta hoy en Mercado Libre',
     ],
     descripcion: (desde, n) =>
-      `${n} ${n === 1 ? 'celular' : 'celulares'} en oferta hoy en Mercado Libre Argentina, con descuento real verificado. Desde ${desde}. Compará antes del Black Friday.`,
+      `${n} ${n === 1 ? 'celular' : 'celulares'} en oferta hoy en Mercado Libre Argentina, con descuento real verificado. Desde ${desde}. Compará antes de Navidad.`,
   },
 }
 
@@ -145,7 +145,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const description = descripcionSeo(especial
     ? especial.descripcion(precio(precios[0]), precios.length)
     : precios.length
-    ? `Desde ${precio(precios[0])}: ${art(p, true)} ${p.nombre} más barat${p.fem ? 'a' : 'o'} hoy en Mercado Libre (${precios.length} ofertas con descuento real, ${cuando}). Rango, mediana e historial para llegar al Black Friday sin pagar de más.`
+    ? `Desde ${precio(precios[0])}: ${art(p, true)} ${p.nombre} más barat${p.fem ? 'a' : 'o'} hoy en Mercado Libre (${precios.length} ofertas con descuento real, ${cuando}). Rango, mediana e historial para comprar sin pagar de más.`
     : `Cuánto sale ${art(p, false)} ${p.nombre} hoy en Mercado Libre Argentina: precio más bajo, rango y mediana de ofertas con descuento real e historial de precios.`)
   return {
     title: t,

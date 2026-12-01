@@ -76,6 +76,13 @@ export function rutaVerMas(ahora = new Date()): { ruta: string; texto: string } 
   return { ruta: '/hoy', texto: 'Ver las ofertas de hoy' }
 }
 
+/** Títulos y botones de los cuadros de destacados (lib/cta-destacados.ts) escritos para el BF:
+ *  desde el 30/11 hablan de Navidad / quedan sin evento. El destino (landing BF) no cambia. */
+export function textoCtaPostBF(texto: string, ahora = new Date()): string {
+  if (!terminoBF(ahora)) return texto
+  return texto.replace(/ del Black Friday$/, '').replace(/\bpara el Black Friday\b/, 'para Navidad')
+}
+
 /** Guías (/guias/<slug>) de rubros que se regalan caros: llevan el link a /regalos-navidad. */
 const GUIA_REGALABLE = /notebook|laptop|macbook|celular|iphone|samsung-galaxy|smart-tv|televisor|(^|-)tv(-|$)|regalo|navidad|juguete|consola|playstation|nintendo|gamer|tablet|ipad|auricular|smartwatch/
 

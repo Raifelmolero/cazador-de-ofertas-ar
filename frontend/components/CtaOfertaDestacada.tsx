@@ -9,6 +9,7 @@
 import { miniaturaML } from '@/lib/imagenml'
 import type { CtaDestacado } from '@/lib/cta-destacados'
 import { BOTON_ML, UltVerificacion } from '@/components/PartesTarjeta'
+import { textoCtaPostBF } from '@/lib/navidad-post-bf'
 
 const pesos = (n: number) => `$${Math.round(n).toLocaleString('es-AR')}`
 
@@ -25,13 +26,13 @@ export default function CtaOfertaDestacada({
   if (!cta || cta.productos.length === 0) return null
   return (
     <section
-      aria-label={cta.titulo}
+      aria-label={textoCtaPostBF(cta.titulo)}
       data-seccion={cta.seccion}
       data-cta-destacado=""
       data-destacar-primero={destacarPrimero ? '' : undefined}
       className={`rounded-2xl border border-[#FACC15]/50 bg-zinc-900 p-2.5 sm:p-4 ${className}`}
     >
-      <h2 className="mb-2 font-display text-lg font-black leading-tight text-[#FACC15] [text-wrap:balance]">{cta.titulo}</h2>
+      <h2 className="mb-2 font-display text-lg font-black leading-tight text-[#FACC15] [text-wrap:balance]">{textoCtaPostBF(cta.titulo)}</h2>
       <ul className={`grid gap-2.5 ${destacarPrimero ? 'grid-cols-1 sm:grid-cols-2' : cta.productos.length > 1 ? 'sm:grid-cols-3' : ''}`}>
         {cta.productos.map((p, i) => (
           <li
@@ -93,7 +94,7 @@ export default function CtaOfertaDestacada({
         ))}
       </ul>
       <a href={cta.verMas.href} className="mt-2 flex min-h-12 items-center justify-center rounded-xl border-2 border-[#FACC15] px-4 text-center font-black text-[#FACC15] hover:bg-[#FACC15]/10">
-        {cta.verMas.texto} →
+        {textoCtaPostBF(cta.verMas.texto)} →
       </a>
       {cta.enlaces && cta.enlaces.length > 0 && (
         <nav aria-label="Seguí mirando" className="mt-2 flex flex-wrap gap-2">

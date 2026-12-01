@@ -794,7 +794,7 @@ export default function HoyPage() {
                 href="/black-friday"
                 className="block rounded-full border border-yellow-400/40 bg-yellow-400/10 px-4 py-2 text-sm font-bold text-yellow-300 hover:bg-yellow-400/20 transition-colors"
               >
-                Previa del Black Friday (27/11)
+                Después del Black Friday: qué sigue en oferta
               </a>
             </li>
             {/* Sin las landings «X% OFF»: ese % es el tachado de ML */}

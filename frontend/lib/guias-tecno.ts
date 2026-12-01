@@ -1242,7 +1242,7 @@ export const GUIAS_TECNO: Guia[] = [
     slug: 'conviene-esperar-al-cyber-monday-para-comprar-tecnologia',
     titulo: 'Cyber Monday 2026: ¿esperar o comprar tecnología ahora?',
     descripcion:
-      '¿Esperar al Black Friday (27/11) y Cyber Monday (30/11) o comprar ya celular, notebook o TV? Cuotas, descuentos inflados y qué está hoy en su mínimo.',
+      '¿Esperar a la próxima fecha de ofertas o comprar ya celular, notebook o TV? Cuotas, descuentos inflados y qué está hoy en su mínimo.',
     pregunta: '¿Conviene esperar al Cyber Monday para comprar tecnología?',
     respuestaCorta:
       'Conviene esperar si lo que querés no está hoy en su precio más bajo registrado y no lo necesitás ya: en el Cyber Monday 2026 (del 2 al 4 de noviembre) suelen sumarse cuotas sin interés y cupones que bajan el costo final de celulares, notebooks y TV. Si el equipo ya está en su mínimo, comprarlo ahora no te hace perder nada y evitás el riesgo de que se agote o de un "descuento" inflado. Antes de pagar, compará el precio contra el historial, no contra el "antes".',
@@ -1267,7 +1267,7 @@ export const GUIAS_TECNO: Guia[] = [
         p: [
           'Mirá el historial del producto: si estuvo igual o más barato hace unas semanas, el "40 % OFF" no es real. En cada equipo de la lista ves el precio más bajo que registramos.',
           'Compará a igual memoria y procesador: muchas "ofertas" son la versión con menos memoria al precio de la otra.',
-          'Calculá el costo final con cuotas y envío. Después del Cyber Monday viene el Black Friday (27 de noviembre): si no encontrás lo que buscás, hay otra oportunidad.',
+          'Calculá el costo final con cuotas y envío. El Black Friday ya pasó (fue el 27 de noviembre): si no encontrás lo que buscás, ahora las ofertas siguen todos los días y en Navidad y verano se suman más.',
         ],
       },
     ],

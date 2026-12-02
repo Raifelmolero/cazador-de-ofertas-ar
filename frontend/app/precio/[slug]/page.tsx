@@ -24,6 +24,7 @@ import { BOTON_ML, UltVerificacion } from '@/components/PartesTarjeta'
 import NavInferior from '@/components/NavInferior'
 import AvisoSeguir from '@/components/AvisoSeguir'
 import { leerPrecio, minimoDe, type Lectura } from '@/lib/lectura-precio'
+import { diasDesde, edadVieja } from '@/lib/frescura'
 import { enlaceNavidadVigente } from '@/lib/navidad-post-bf'
 import {
   categoriaDeSeguido,
@@ -162,6 +163,9 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
   // La fecha sale del catálogo y solo si es de este mismo precio: `ultimo_visto` se renueva
   // cada día aunque el precio no se haya releído (tendencias 22/11).
   const verificado = ficha && ficha.precio_actual === hoy ? ficha.precio_visto : undefined
+  // Viejo solo si la última fecha que tenemos (catálogo o ficha) pasa los 7 días. Sin fecha, también.
+  const diasPrecio = diasDesde(verificado ?? s.ultimo_visto)
+  const precioViejo = diasPrecio === null || edadVieja(diasPrecio)
   const relacionados = sinOmen(hermanos(s, cat ? seguidosDeCategoria(cat.slug) : getSeguidosPrincipales()))
   const nombre = nombreCorto(s)
   // Ficha de notebook: «Completá tu compra» con funda, mochila y mouse vigentes (30/11)
@@ -278,16 +282,6 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
           )}{' '}
           <span aria-hidden="true">/</span> <span className="text-zinc-300">{nombre}</span>
         </nav>
-        {enlaceNavidadVigente() && (
-          <p className="hidden sm:block text-sm text-zinc-400 mb-3">
-            ¿Lo pensás para Navidad? Mirá las{' '}
-            <Link href="/regalos-navidad" className="font-semibold text-yellow-400 hover:underline">
-              ofertas de regalos por presupuesto
-            </Link>
-            .
-          </p>
-        )}
-
         {/* Móvil: foto chica al costado + precio y botón de compra visibles sin scroll */}
         <div className="flex flex-row gap-3 sm:gap-5 mb-3">
           {s.img && (
@@ -333,16 +327,27 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
             {!verificado && <p className="text-base leading-snug text-zinc-300">último precio registrado</p>}
           </div>
         </div>
-        <MomentoDeCompra lectura={lectura} enOferta={enOferta} min={piso.min} />
+        {precioViejo && (
+          <p className="mb-2 text-sm font-semibold text-amber-300">Confirmá el precio en Mercado Libre: puede haber cambiado.</p>
+        )}
         <a
           href={s.url}
           data-seccion="precio_cta"
           target="_blank"
           rel="sponsored nofollow noopener"
-          className={`${BOTON_ML} min-h-[52px] text-lg mb-5 sm:max-w-sm`}
+          className={`${BOTON_ML} min-h-[52px] text-lg mb-3 sm:max-w-sm`}
         >
           Ver en Mercado Libre
         </a>
+        {enlaceNavidadVigente() && (
+          <p className="mb-4 text-sm text-zinc-400">
+            ¿Para Navidad?{' '}
+            <Link href="/regalos-navidad" className="font-semibold text-yellow-400 hover:underline">
+              Regalos por presupuesto
+            </Link>
+          </p>
+        )}
+        <MomentoDeCompra lectura={lectura} enOferta={enOferta} min={piso.min} />
 
         <section
           className={`rounded-2xl border p-5 mb-6 ${
@@ -497,7 +502,7 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
       <Footer brand="ofertas" />
 
       {/* Celular: barra inferior con el botón de compra integrado (no se apilan dos barras fijas) */}
-      <NavInferior pagina="precio" cta={{ url: s.url, precio: precio(hoy), seccion: 'precio_barra_fija' }} />
+      <NavInferior pagina="precio" cta={{ url: s.url, precio: precio(hoy), texto: precioViejo ? 'Confirmar en Mercado Libre' : 'Ver en Mercado Libre', seccion: 'precio_barra_fija' }} />
       <AvisoSeguir />
     </main>
   )

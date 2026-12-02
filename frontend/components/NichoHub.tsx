@@ -1,6 +1,7 @@
 // Hub de un nicho (ver lib/nichos.ts). Lo usan /herramientas, /hogar, etc.
 
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { descripcionSeo, tituloSeo } from '@/lib/seo'
 import Footer from '@/components/Footer'
 import OfertaCard, { type OfertaLight } from '@/components/OfertaCard'
@@ -14,6 +15,7 @@ import { COMPARATIVAS } from '@/lib/comparativas'
 import { PRECIOS_HOY, art } from '@/lib/preciohoy'
 import { seguidosDeCategoria, slugPorId } from '@/lib/seguimiento'
 import { busquedaML } from '@/lib/afiliado'
+import { NICHOS_REGALO } from '@/lib/puentes-navidad'
 import type { Nicho } from '@/lib/nichos'
 
 const DEALS_URL = 'https://cazadordeofertas.com.ar'
@@ -131,6 +133,13 @@ export default function NichoHub({ nicho: n, extra }: { nicho: Nicho; extra?: Re
             >
               Ver {n.busquedas[0]} en Mercado Libre ↗
             </a>
+          )}
+          {NICHOS_REGALO.has(n.slug) && (
+            <p className="mt-3 text-sm">
+              <Link href="/regalos-navidad" data-evento="navidad_enlace" className="font-bold text-green-300 hover:underline">
+                Regalos de Navidad 2026 por presupuesto →
+              </Link>
+            </p>
           )}
         </div>
       </section>

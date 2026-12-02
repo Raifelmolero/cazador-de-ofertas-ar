@@ -2394,6 +2394,9 @@ export const GUIAS_LONG_TAIL: Guia[] = [
   {
     slug: 'que-regalar-en-navidad-segun-presupuesto',
     titulo: '¿Qué regalar en Navidad? Ideas según presupuesto y para quién',
+    seoTitulo: 'Qué regalar en Navidad 2026 según presupuesto',
+    seoDescripcion:
+      'Ideas de regalos de Navidad 2026 por presupuesto: tech, chicos, casa y perfumes. Precio de hoy en Mercado Libre y cómo llegar a tiempo.',
     descripcion:
       'Ideas de regalos de Navidad ordenadas por presupuesto y por tipo de persona: tecnología, cocina, cuidado personal, perfumes, juguetes y herramientas. Qué mirar para que llegue a tiempo.',
     pregunta: '¿Qué regalar en Navidad?',
@@ -2415,7 +2418,7 @@ export const GUIAS_LONG_TAIL: Guia[] = [
       {
         h: 'Regalos grandes (o entre varios)',
         p: [
-          'Celulares, tablets, notebooks, smart TV o una bicicleta. Si se juntan varios para un regalo grande, conviene aprovechar el Black Friday para pagar menos.',
+          'Celulares, tablets, notebooks, smart TV o una bicicleta. Si se juntan varios, comparen el precio de hoy contra el historial y dejen margen de envío para que llegue antes del 24 de diciembre.',
         ],
       },
       {
@@ -2427,11 +2430,11 @@ export const GUIAS_LONG_TAIL: Guia[] = [
       },
     ],
     comparativa: 'regalos-de-navidad',
-    cta: { href: '/mejores/regalos-de-navidad', titulo: 'Regalos de Navidad en oferta hoy', boton: 'Ver regalos de Navidad' },
+    cta: { href: '/regalos-navidad', titulo: 'Regalos de Navidad por presupuesto', boton: 'Ver regalos por presupuesto' },
     faq: [
       {
         q: '¿Cuándo conviene comprar los regalos de Navidad?',
-        a: 'Con tiempo: el Black Friday de fin de noviembre suele tener buenos precios y deja margen para el envío.',
+        a: 'Con margen de envío: en diciembre los envíos se cargan. Mirá la fecha de entrega en la publicación y el precio de hoy contra el historial.',
       },
       {
         q: '¿Qué regalar si no sé qué le gusta?',
@@ -2439,7 +2442,14 @@ export const GUIAS_LONG_TAIL: Guia[] = [
       },
     ],
     enlaces: [
-      { href: '/mejores/regalos-de-navidad', texto: 'Regalos de Navidad' },
+      { href: '/regalos-navidad', texto: 'Regalos de Navidad por presupuesto' },
+      { href: '/regalos-navidad/hasta-300000', texto: 'Regalos hasta $300 mil' },
+      { href: '/guias/mejores-regalos-tech-para-navidad-2026', texto: 'Mejores regalos tech para Navidad' },
+      { href: '/guias/regalos-tecnologicos-para-hombre', texto: 'Regalos tecnológicos para hombre' },
+      { href: '/guias/regalos-tecnologicos-para-mujer', texto: 'Regalos tecnológicos para mujer' },
+      { href: '/guias/regalos-tecnologicos-para-chicos', texto: 'Regalos tecnológicos para chicos' },
+      { href: '/mejores/regalos-de-navidad', texto: 'Comparativa de regalos de Navidad' },
+      { href: '/categoria/celulares', texto: 'Celulares en oferta' },
       { href: '/guias/que-parlante-bluetooth-comprar', texto: 'Qué parlante bluetooth comprar' },
       { href: '/guias/que-smartwatch-comprar', texto: 'Qué smartwatch comprar' },
       { href: '/guias/que-freidora-de-aire-comprar', texto: 'Qué freidora de aire comprar' },
@@ -2610,6 +2620,9 @@ export const GUIAS_LONG_TAIL: Guia[] = [
   {
     slug: 'que-regalarle-a-un-chico-en-navidad',
     titulo: '¿Qué regalarle a un chico en Navidad? Ideas por edad',
+    seoTitulo: 'Qué regalarle a un chico en Navidad 2026',
+    seoDescripcion:
+      'Regalos de Navidad 2026 para chicos por edad: bebés, escolares y preadolescentes. Qué mirar de seguridad y para que llegue antes del 24.',
     descripcion:
       'Ideas de regalos de Navidad para chicos según la edad: bebés, primera infancia, edad escolar y preadolescentes. Qué revisar de seguridad y para que llegue a tiempo.',
     pregunta: '¿Qué le regalo a un chico en Navidad?',
@@ -2645,7 +2658,7 @@ export const GUIAS_LONG_TAIL: Guia[] = [
     ],
     categoria: { slug: 'bebes-y-jugueteria', nombre: 'bebés y juguetería' },
     comparativa: 'black-friday-juguetes',
-    cta: { href: '/mejores/regalos-de-navidad', titulo: 'Regalos de Navidad en oferta hoy', boton: 'Ver regalos de Navidad' },
+    cta: { href: '/regalos-navidad#para-chicos', titulo: 'Regalos para chicos en oferta hoy', boton: 'Ver regalos para chicos' },
     faq: [
       {
         q: '¿Qué regalar a un bebé de un año?',
@@ -2657,8 +2670,12 @@ export const GUIAS_LONG_TAIL: Guia[] = [
       },
     ],
     enlaces: [
-      { href: '/mejores/regalos-de-navidad', texto: 'Regalos de Navidad' },
-      { href: '/categoria/bebes-y-jugueteria', texto: 'Bebés y juguetería en oferta' },
+      { href: '/regalos-navidad#para-chicos', texto: 'Regalos para chicos' },
+      { href: '/regalos-navidad', texto: 'Regalos de Navidad por presupuesto' },
+      { href: '/guias/regalos-tecnologicos-para-chicos', texto: 'Regalos tecnológicos para chicos' },
+      { href: '/bebes-y-jugueteria', texto: 'Bebés y juguetería' },
+      { href: '/categoria/bebes-y-jugueteria', texto: 'Juguetes en oferta' },
+      { href: '/mejores/regalos-de-navidad', texto: 'Comparativa de regalos de Navidad' },
       { href: '/guias/que-regalar-en-navidad-segun-presupuesto', texto: 'Qué regalar en Navidad' },
       { href: '/guias/que-bicicleta-comprar', texto: 'Qué bicicleta comprar' },
     ],

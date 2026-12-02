@@ -25,6 +25,8 @@ const CATEGORIAS = [...(datos.categorias as CategoriaPrio[])]
   .map(c => ({ ...c, re: re(c.patrones) }))
 const COMPUTACION = re(datos.computacion.patrones)
 const ACCESORIOS = re(datos.accesorios_no_destacar)
+/** Accesorio (funda, cable, soporte…): no va en la tira de una guía ni como ancla. */
+export const esAccesorioNoDestacar = (titulo: string) => ACCESORIOS.test(normalizar(titulo))
 const EXCLUIR = (datos.excluir_destacados as { patron: string; visto_hasta?: string }[]).map(e => ({
   re: new RegExp(e.patron),
   hasta: e.visto_hasta,

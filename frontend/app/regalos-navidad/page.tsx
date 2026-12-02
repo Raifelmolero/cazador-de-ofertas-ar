@@ -24,12 +24,18 @@ import { bloquesTicketAlto } from '@/lib/regalos-ticket-alto'
 import RegalosTicketAlto from '@/components/RegalosTicketAlto'
 import { getEstudio } from '@/lib/estudio'
 import { getInfladas } from '@/lib/infladas'
-import { slugPorId } from '@/lib/seguimiento'
+import { slugPorId, slugsSeguidos } from '@/lib/seguimiento'
 import { esMarcaExcluida } from '@/lib/prioridades'
 import { GUIAS_DICIEMBRE_2026 } from '@/lib/guias-diciembre-2026'
 import { gruposDecoracion } from '@/lib/decoracion-navidad'
-import { ralliesNoTerminados, ralliesVigentes, ventanaRally } from '@/lib/rallies-navidad'
+import { fichasPublicables, MIN_FICHAS_RALLY, ralliesNoTerminados, ralliesVigentes, ventanaRally } from '@/lib/rallies-navidad'
 import VentanaRally from '@/components/VentanaRally'
+import CtaAncla from '@/components/CtaAncla'
+import CtaFijoML from '@/components/CtaFijoML'
+import PuentesNavidad from '@/components/PuentesNavidad'
+import { elegirAncla } from '@/lib/ancla-oferta'
+import { busquedaML } from '@/lib/afiliado'
+import { BOTON_ML } from '@/components/PartesTarjeta'
 
 const DEALS_URL = 'https://cazadordeofertas.com.ar'
 const URL = `${DEALS_URL}/regalos-navidad`
@@ -93,8 +99,8 @@ const COMPARATIVAS_REL = [
   'monopatines-electricos',
 ]
 
-const TITULO = `Regalos de Navidad ${AÑO} en oferta, por presupuesto`
-const DESCRIPCION = `Regalos de Navidad y Reyes ${AÑO} en Argentina, por presupuesto: él, ella, chicos, árboles y combos. Descuento verificado contra el más bajo que registramos.`
+const TITULO = `Regalos de Navidad ${AÑO} por presupuesto`
+const DESCRIPCION = `Ideas de regalos de Navidad ${AÑO} en Mercado Libre: por presupuesto, para él, ella y chicos. Precio de hoy contra el más bajo que registramos.`
 
 export const metadata: Metadata = {
   title: tituloSeo(TITULO, [t => `${t} — Cazador de Ofertas AR`, t => t]),
@@ -165,6 +171,7 @@ export default function RegalosNavidadPage() {
     const todos = regalos.filter(p => d.categorias.includes(deCategoria.get(p.id_ml) ?? ''))
     return { ...d, total: todos.length, productos: todos.slice(0, POR_DESTINATARIO) }
   })
+  const slugsPrecio = slugsSeguidos()
   const decoracion = gruposDecoracion(4)
   const hayDecoracion = decoracion.some(g => g.productos.length > 0)
   const mostrados = rangos.flatMap(r => r.productos)
@@ -172,6 +179,10 @@ export default function RegalosNavidadPage() {
   const pct = estudio.pctInfladas.toLocaleString('es-AR')
   // Regalos caros arriba (pedido del 27/11): notebooks, celulares y TV de mayor precio que hay hoy en los datos.
   const ticketAlto = bloquesTicketAlto(4)
+  const ancla = elegirAncla(
+    ticketAlto.flatMap(b => b.productos).map(light),
+    rangos.flatMap(r => r.productos).map(light),
+  )
   // Antes del Black Friday se lo menciona como evento que viene; después, como algo que ya pasó.
   const bfPasado = modoBF() === 'ultimas' || modoBF() === 'termino'
 
@@ -205,6 +216,14 @@ export default function RegalosNavidadPage() {
     {
       q: '¿Los precios de esta página son los de diciembre?',
       a: 'No. Son las ofertas de hoy, actualizadas a medida que cargamos ofertas. Los precios cambian y una oferta de hoy puede no estar en diciembre: usá la página para ver qué hay en cada presupuesto y comparar, y verificá el precio el día que compres.',
+    },
+    {
+      q: `¿Qué regalar en Navidad ${AÑO} con poco presupuesto?`,
+      a: 'El rango hasta $50.000 junta las ofertas de hoy más baratas. Para ideas por tipo de regalo, la guía de qué regalar según presupuesto separa regalos chicos, medianos y grandes.',
+    },
+    {
+      q: '¿Dónde veo el precio de hoy de un regalo?',
+      a: 'El botón de cada tarjeta abre la publicación en Mercado Libre, que es donde se paga. Si el producto tiene historial en este sitio, el enlace «Ver historial» muestra el precio más bajo que registramos.',
     },
   ]
 
@@ -271,95 +290,48 @@ export default function RegalosNavidadPage() {
           <h1 className="font-display text-3xl sm:text-5xl font-black leading-[1.05] tracking-tight mb-4 [text-wrap:balance]">
             {TITULO}
           </h1>
-          <p className="text-zinc-400 leading-relaxed [text-wrap:pretty]">
-            Notebooks, celulares y TV arriba; después juguetes, consolas, perfumes, herramientas, bicicletas, verano,
-            colchones, electro de cocina y decoración (árboles, luces e inflables), separados por presupuesto y por
-            destinatario. Cada regalo está comparado contra el precio más bajo que registramos, así sabés si el descuento
-            es de verdad.
+          <p className="text-sm font-bold text-green-300">Navidad · {estado} · viernes 25/12{diasReyes > 0 ? ` · Reyes en ${diasReyes} días` : ''}</p>
+          <p className="mt-2 text-zinc-400 leading-relaxed [text-wrap:pretty]">
+            Por presupuesto y para quién. El precio de cada tarjeta es el de hoy: confirmalo en Mercado Libre antes de pagar,
+            y si lo querés para el 24 mirá la fecha de entrega.
           </p>
-          <p className="mt-3 text-sm text-zinc-400 leading-relaxed">
-            Si todavía no sabés qué elegir, leé{' '}
-            <Link href="/guias/que-regalar-en-navidad-segun-presupuesto" className="font-semibold text-yellow-400 hover:underline">
-              qué regalar en Navidad según el presupuesto
-            </Link>
-            {' '}o la guía{' '}
-            <Link href="/guias/que-regalarle-a-un-chico-en-navidad" className="font-semibold text-yellow-400 hover:underline">
-              qué regalarle a un chico
-            </Link>
-            . El historial de cada ficha está en{' '}
-            <Link href="/precio" className="font-semibold text-yellow-400 hover:underline">
-              /precio
-            </Link>
-            ; el combo de árbol 1,80 m con adornos y 200 LED tiene ficha propia.
-          </p>
-          <p className="mt-3 text-sm text-zinc-400 leading-relaxed">
-            Fichas con historial de precio:{' '}
-            {[
-              ['consola-nintendo-switch-2-juego-descargable-mario-kart-world-mla80242025', 'Nintendo Switch 2'],
-              ['consola-nintendo-switch-oled-juego-descargable-super-mario-bros-mla31000132', 'Switch OLED'],
-              ['sony-playstation-5-slim-1tb-standard-color-blanco-mla28616777', 'PS5 Slim'],
-              ['joystick-inalambrico-sony-dualsense-para-playstation-5-color-mla33997846', 'joystick DualSense'],
-              ['auriculares-inalambricos-jbl-live-beam-3-true-color-con-mla39428903', 'JBL Live Beam 3'],
-              ['auriculares-inalambricos-bluetooth-sony-wf-c710n-azul-noise-mla48785783', 'Sony WF-C710N'],
-              ['auriculares-inalambricos-bluetooth-negros-jbl-tune-730bt-mla63948159', 'JBL Tune 730BT'],
-              ['perfume-amaderado-floral-hombre-yves-saint-laurent-myslf-mla45600512', 'perfume YSL MYSLF'],
-              ['giorgio-armani-code-eau-de-toilette-15ml-travel-size-para-mla36428179', 'Armani Code'],
-              ['kit-loreal-absolut-repair-molecular-shampoo-mascara-serum-mla66686778', 'kit L’Oréal Absolut Repair'],
-              ['shampoo-l-oreal-x-1500-serie-expert-absolut-repair-p-secos-mla46498757', 'shampoo L’Oréal Série Expert'],
-              ['crema-redensificante-de-dia-vichy-neovadiol-dia-para-piel-mla21459156', 'Vichy Neovadiol'],
-              ['la-roche-posay-retinol-b3-serum-facial-antiarrugas-profundas-mla73447678', 'La Roche-Posay Retinol B3'],
-              ['crema-hidratante-cerave-rostro-y-cuerpo-piel-seca-454g-mla19309318', 'CeraVe'],
-            ].map(([slug, nombre], i, a) => (
-              <span key={slug}>
-                <Link href={`/precio/${slug}`} className="font-semibold text-yellow-400 hover:underline">
-                  {nombre}
-                </Link>
-                {i < a.length - 1 ? ', ' : '.'}
-              </span>
-            ))}{' '}
-            Los precios pueden haber cambiado: confirmalos en Mercado Libre antes de comprar.
-          </p>
-
-          <div className="mt-6 rounded-2xl border border-green-400/30 bg-green-500/[0.07] p-5 sm:p-6">
-            <p className="text-xs font-bold uppercase tracking-wider text-green-300">Navidad · {estado}</p>
-            <p className="mt-2 font-display text-2xl sm:text-3xl font-black text-zinc-50 [text-wrap:balance]">
-              Viernes 25 de diciembre de {AÑO}
-            </p>
-            <p className="mt-1 text-sm text-zinc-300">
-              Reyes: miércoles 6 de enero de {AÑO + 1}
-              {diasReyes > 0 ? ` (faltan ${diasReyes} días)` : ''}.
-            </p>
-            <p className="mt-2 text-sm text-zinc-400 leading-relaxed">
-              <strong className="text-zinc-200">Ojo:</strong> estos son los precios de hoy, no los de diciembre. Usalos para
-              ver qué hay en cada presupuesto y comparar; el día que compres, verificá el precio otra vez.
-            </p>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {ticketAlto.some(b => b.productos.length > 0) && (
-                <a href="#ticket-alto" className="text-xs font-bold rounded-full border border-yellow-400/50 px-3 py-1 text-yellow-200 hover:border-yellow-400">
-                  💻📱📺 Notebooks, celulares y TV
-                </a>
-              )}
-              {rangos.map(r => (
-                <a key={r.id} href={`#${r.id}`} className="text-xs font-bold rounded-full border border-green-400/30 px-3 py-1 text-green-200 hover:border-green-400/60">
-                  {r.titulo} ({r.total})
-                </a>
-              ))}
-              {destinatarios.map(d => (
-                <a key={d.id} href={`#${d.id}`} className="text-xs font-bold rounded-full border border-zinc-700 px-3 py-1 text-zinc-300 hover:border-green-400/60">
-                  {d.titulo} ({d.total})
-                </a>
-              ))}
-              {hayDecoracion && (
-                <a href="#decoracion-navidad" className="text-xs font-bold rounded-full border border-red-400/40 px-3 py-1 text-red-200 hover:border-red-400">
-                  🎄 Decoración: árboles y luces
-                </a>
-              )}
-            </div>
+          {ancla ? (
+            <CtaAncla producto={ancla} seccion="navidad_ancla" titulo="Un regalo para ver ahora" />
+          ) : (
+            <a href={busquedaML('regalos navidad')} target="_blank" rel="sponsored nofollow noopener" className={`${BOTON_ML} mt-4`}>
+              Ver regalos en Mercado Libre
+            </a>
+          )}
+          <div className="mt-4 flex flex-wrap gap-2">
+            {ticketAlto.some(b => b.productos.length > 0) && (
+              <a href="#ticket-alto" className="inline-flex min-h-11 items-center rounded-full border border-yellow-400/50 px-3 text-sm font-bold text-yellow-200">
+                Notebooks, celulares y TV
+              </a>
+            )}
+            {rangos.filter(r => r.total > 0).map(r => (
+              <a key={r.id} href={`#${r.id}`} className="inline-flex min-h-11 items-center rounded-full border border-green-400/30 px-3 text-sm font-bold text-green-200">
+                {r.titulo}
+              </a>
+            ))}
+            {destinatarios.filter(d => d.total > 0).map(d => (
+              <a key={d.id} href={`#${d.id}`} className="inline-flex min-h-11 items-center rounded-full border border-zinc-700 px-3 text-sm font-bold text-zinc-300">
+                {d.emoji} {d.titulo}
+              </a>
+            ))}
+            {hayDecoracion && (
+              <a href="#decoracion-navidad" className="inline-flex min-h-11 items-center rounded-full border border-red-400/40 px-3 text-sm font-bold text-red-200">
+                Decoración
+              </a>
+            )}
           </div>
+          <PuentesNavidad seccion="navidad_puentes" ocultar="/regalos-navidad" />
         </div>
       </section>
 
-      {ralliesNoTerminados().map(r => (
+      {ralliesNoTerminados().map(r => {
+        const fichas = fichasPublicables(r, slugsPrecio)
+        if (fichas.length < MIN_FICHAS_RALLY) return null
+        return (
         <VentanaRally key={r.id} {...ventanaRally(r)} visibleAlBuild={ralliesVigentes().some(v => v.id === r.id)}>
         <section id={r.id} data-seccion={`navidad_${r.id}`} className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 scroll-mt-20">
           <div className="max-w-3xl mb-4">
@@ -367,7 +339,7 @@ export default function RegalosNavidadPage() {
             <p className="mt-1 text-sm text-zinc-400">{r.intro}</p>
           </div>
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-            {r.fichas.map(f => (
+            {fichas.map(f => (
               <li key={f.slug}>
                 <Link
                   href={`/precio/${f.slug}`}
@@ -387,11 +359,12 @@ export default function RegalosNavidadPage() {
           </p>
         </section>
         </VentanaRally>
-      ))}
+        )
+      })}
 
       <RegalosTicketAlto bloques={ticketAlto} seccion="navidad_ticket_alto" />
 
-      {rangos.map(r => (
+      {rangos.filter(r => r.productos.length > 0).map(r => (
         <section key={r.id} id={r.id} className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 scroll-mt-20">
           <div className="max-w-3xl mb-4">
             <h2 className="font-display text-xl sm:text-2xl font-black">🎄 Regalos {r.titulo.toLowerCase()}</h2>
@@ -420,7 +393,7 @@ export default function RegalosNavidadPage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-10">
         <h2 className="font-display text-xl sm:text-2xl font-black mb-1">Regalos según para quién es</h2>
         <p className="text-sm text-zinc-400">Agrupados por la categoría del producto: las mejores ofertas de hoy de cada grupo.</p>
-        {destinatarios.map(d => (
+        {destinatarios.filter(d => d.productos.length > 0).map(d => (
           <div key={d.id} id={d.id} className="pt-6 scroll-mt-20">
             <h3 className="font-display text-lg font-black mb-3">
               {d.emoji} {d.titulo} <span className="text-sm font-semibold text-zinc-500">({d.total} hoy)</span>
@@ -477,6 +450,33 @@ export default function RegalosNavidadPage() {
       </div>
 
       <article className="max-w-3xl mx-auto px-4 pb-10">
+        <nav className="mb-10 text-sm" aria-label="Fichas de regalos">
+          <h2 className="font-display text-xl sm:text-2xl font-black mb-3">Fichas con historial de precio</h2>
+          <ul className="flex flex-wrap gap-2">
+            {[
+              ['consola-nintendo-switch-2-juego-descargable-mario-kart-world-mla80242025', 'Nintendo Switch 2'],
+              ['consola-nintendo-switch-oled-juego-descargable-super-mario-bros-mla31000132', 'Switch OLED'],
+              ['sony-playstation-5-slim-1tb-standard-color-blanco-mla28616777', 'PS5 Slim'],
+              ['joystick-inalambrico-sony-dualsense-para-playstation-5-color-mla33997846', 'joystick DualSense'],
+              ['auriculares-inalambricos-jbl-live-beam-3-true-color-con-mla39428903', 'JBL Live Beam 3'],
+              ['auriculares-inalambricos-bluetooth-sony-wf-c710n-azul-noise-mla48785783', 'Sony WF-C710N'],
+              ['auriculares-inalambricos-bluetooth-negros-jbl-tune-730bt-mla63948159', 'JBL Tune 730BT'],
+              ['perfume-amaderado-floral-hombre-yves-saint-laurent-myslf-mla45600512', 'perfume YSL MYSLF'],
+              ['giorgio-armani-code-eau-de-toilette-15ml-travel-size-para-mla36428179', 'Armani Code'],
+              ['kit-loreal-absolut-repair-molecular-shampoo-mascara-serum-mla66686778', 'kit L’Oréal Absolut Repair'],
+              ['shampoo-l-oreal-x-1500-serie-expert-absolut-repair-p-secos-mla46498757', 'shampoo L’Oréal Série Expert'],
+              ['crema-redensificante-de-dia-vichy-neovadiol-dia-para-piel-mla21459156', 'Vichy Neovadiol'],
+              ['la-roche-posay-retinol-b3-serum-facial-antiarrugas-profundas-mla73447678', 'La Roche-Posay Retinol B3'],
+              ['crema-hidratante-cerave-rostro-y-cuerpo-piel-seca-454g-mla19309318', 'CeraVe'],
+            ].map(([slug, nombre]) => (
+              <li key={slug}>
+                <Link href={`/precio/${slug}`} className="inline-flex min-h-11 items-center rounded-full border border-zinc-700 px-3 text-sm font-bold text-zinc-200 hover:border-yellow-400/50 hover:text-yellow-300">
+                  {nombre}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <section className="mb-10" data-seccion="navidad_guias_diciembre">
           <h2 className="font-display text-xl sm:text-2xl font-black mb-3">Guías para elegir el regalo grande</h2>
           <ul className="space-y-2">
@@ -629,6 +629,15 @@ export default function RegalosNavidadPage() {
       </article>
 
       <Footer brand="ofertas" />
+      {ancla && (
+        <CtaFijoML
+          titulo={ancla.titulo}
+          precio={pesos(ancla.precio_actual)}
+          url={ancla.url_producto}
+          desde={420}
+          seccion="navidad_barra_fija"
+        />
+      )}
     </main>
   )
 }

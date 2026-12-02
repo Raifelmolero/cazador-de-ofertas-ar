@@ -96,3 +96,47 @@ export function ventanaRally(r: Pick<Rally, 'desde' | 'hasta'>): { inicio: numbe
 export function rallyDeFicha(slug: string): Rally | undefined {
   return RALLIES.find(r => r.fichas.some(f => f.slug === slug))
 }
+
+/** Con menos fichas que esto, la guía del rally queda noindex (página flaca, igual que las comparativas). */
+export const MIN_FICHAS_RALLY = 3
+
+/**
+ * El deploy agrupado sale cada 3 días. Si el build cae la noche anterior al inicio, la guía igual
+ * se indexa: si no, el rally arranca y Google no la ve hasta el deploy siguiente.
+ */
+export const MARGEN_INDEX_RALLY_MS = 3 * 24 * 60 * 60 * 1000
+
+export type EstadoRally = 'ok' | 'pronto' | 'termino' | 'poco'
+
+/** Fichas del rally que existen en el sitio. Sin `slugs`, cuenta las declaradas. */
+export function fichasPublicables(r: Rally, slugs?: ReadonlySet<string>): Rally['fichas'] {
+  return slugs ? r.fichas.filter(f => slugs.has(f.slug)) : r.fichas
+}
+
+export function rallyPorGuia(slug: string): Rally | undefined {
+  return RALLIES.find(r => r.guia.slug === slug)
+}
+
+/** Estado de la guía de un rally. `null` si el slug no es de un rally. */
+export function estadoRallyGuia(slug: string, ahora = new Date(), slugs?: ReadonlySet<string>): EstadoRally | null {
+  const r = rallyPorGuia(slug)
+  if (!r) return null
+  if (fichasPublicables(r, slugs).length < MIN_FICHAS_RALLY) return 'poco'
+  const t = ahora.getTime()
+  const { inicio, fin } = ventanaRally(r)
+  if (t > fin) return 'termino'
+  if (t < inicio) return 'pronto'
+  return 'ok'
+}
+
+/**
+ * La guía se indexa dentro de la ventana y hasta 3 días antes (margen del deploy).
+ * Fuera de eso, o con menos de MIN_FICHAS_RALLY fichas vivas, noindex.
+ */
+export function guiaRallyIndexable(slug: string, ahora = new Date(), slugs?: ReadonlySet<string>): boolean {
+  const estado = estadoRallyGuia(slug, ahora, slugs)
+  if (estado === null || estado === 'ok') return true
+  if (estado === 'poco' || estado === 'termino') return false
+  const r = rallyPorGuia(slug)!
+  return ahora.getTime() >= ventanaRally(r).inicio - MARGEN_INDEX_RALLY_MS
+}

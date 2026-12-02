@@ -48,7 +48,7 @@ export default function NavInferior({
 }: {
   /** en la home los atajos son anclas de la misma página */
   pagina: 'hoy' | 'precio'
-  cta?: { url: string; precio: string; seccion: string }
+  cta?: { url: string; precio?: string; texto?: string; seccion: string }
 }) {
   const base = pagina === 'hoy' ? '' : DEALS_URL
   const items: Item[] = [
@@ -88,8 +88,8 @@ export default function NavInferior({
               rel="sponsored nofollow noopener"
               className="presionable flex h-full w-full flex-col items-center justify-center rounded-xl bg-[#FACC15] px-2 text-center font-black leading-none text-black"
             >
-              <span className="text-[15px]">Ver en Mercado Libre</span>
-              <span className="mt-0.5 font-display text-[13px] tabular-nums text-black/75">{cta.precio}</span>
+              <span className="text-[15px]">{cta.texto ?? 'Ver en Mercado Libre'}</span>
+              {cta.precio && <span className="mt-0.5 font-display text-[13px] tabular-nums text-black/75">{cta.precio}</span>}
             </a>
           </div>
         )}

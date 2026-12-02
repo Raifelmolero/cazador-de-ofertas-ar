@@ -7,7 +7,7 @@ import { COMPARATIVAS, indexable } from '@/lib/comparativas'
 import { LANDINGS, indexableLanding } from '@/lib/landings'
 import { NICHOS } from '@/lib/nichos'
 import { preciosHoyVisibles } from '@/lib/preciohoy'
-import { getSeguidosPrincipales } from '@/lib/seguimiento'
+import { getSeguidosPrincipales, getSeguidosSinPrecio } from '@/lib/seguimiento'
 import { duelosConPrecio } from '@/lib/vs'
 import { presupuestosConEquipos } from '@/lib/presupuesto'
 import { guiaIndexable } from '@/lib/guias-equipos'
@@ -82,7 +82,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${DEALS_URL}/precio`, lastModified, changeFrequency: 'daily' as const, priority: 0.8 },
     { url: `${DEALS_URL}/privacidad`, changeFrequency: 'yearly' as const, priority: 0.1 },
     { url: `${DEALS_URL}/terminos`, changeFrequency: 'yearly' as const, priority: 0.1 },
-    ...getSeguidosPrincipales().map(s => ({
+    ...[...getSeguidosPrincipales(), ...getSeguidosSinPrecio()].map(s => ({
       url: `${DEALS_URL}/precio/${s.slug}`,
       lastModified: new Date(s.ultimo_visto),
       changeFrequency: 'daily' as const,

@@ -1552,6 +1552,8 @@ export const GUIAS_TECNO: Guia[] = [
       { href: '/guias/ps5-digital-standard-o-pro', texto: 'PS5 Digital, Standard o Pro: cuál conviene' },
       { href: '/precio/consola-nintendo-switch-2-juego-descargable-mario-kart-world-mla80242025', texto: 'Nintendo Switch 2 + Mario Kart World: precio hoy' },
       { href: '/precio/consola-nintendo-switch-oled-juego-descargable-super-mario-bros-mla31000132', texto: 'Nintendo Switch OLED + Mario Wonder: precio hoy' },
+      { href: '/precio/nintendo-switch-lite-32gb-azul-mla17974763', texto: 'Nintendo Switch Lite 32 GB azul: ver precio en Mercado Libre' },
+      { href: '/precio/mario-kart-world-nintendo-switch-2-fisico-mla51929491', texto: 'Mario Kart World para Switch 2: ver precio en Mercado Libre' },
       { href: '/precio/sony-playstation-5-slim-1tb-standard-color-blanco-mla28616777', texto: 'PlayStation 5 Slim 1 TB Standard: precio hoy' },
       { href: '/precio/joystick-inalambrico-sony-dualsense-para-playstation-5-color-mla33997846', texto: 'Joystick DualSense para PS5: precio hoy' },
       { href: '/mejores/black-friday-gaming', texto: 'PC y monitores gamer para el Black Friday 2026' },

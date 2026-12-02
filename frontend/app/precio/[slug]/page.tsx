@@ -28,6 +28,7 @@ import { enlaceNavidadVigente } from '@/lib/navidad-post-bf'
 import {
   categoriaDeSeguido,
   getSeguido,
+  getSeguidosSinPrecio,
   getSeguidosPrincipales,
   principalDe,
   slugPorId,
@@ -57,7 +58,7 @@ function busquedaDesdeSlug(slug: string): string {
 // Se prerenderizan solo las páginas principales (las demás redirigen a ellas)
 // y hasta 500; el resto se arma en la primera visita y queda cacheado.
 export function generateStaticParams() {
-  return getSeguidosPrincipales().slice(0, 500).map(s => ({ slug: s.slug }))
+  return [...getSeguidosPrincipales().slice(0, 500), ...getSeguidosSinPrecio()].map(s => ({ slug: s.slug }))
 }
 
 function nombreCorto(s: Seguido) {
@@ -85,6 +86,18 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const s = getSeguido((await params).slug)
   if (!s) return {}
   const url = `${DEALS_URL}/precio/${principalDe(s).slug}`
+  if (s.sinPrecioRegistrado) {
+    const m = seoManual(s.id)
+    const titulo = m?.seoTitulo ?? tituloSeo(s.titulo, [n => `${n}: ver precio en Mercado Libre`])
+    const descripcion = recortar(m?.seoDescripcion ?? `${s.titulo}: ver precio en Mercado Libre.`, MAX_DESCRIPCION)
+    return {
+      title: titulo,
+      description: descripcion,
+      metadataBase: new globalThis.URL(DEALS_URL),
+      alternates: { canonical: url },
+      openGraph: { title: titulo, description: descripcion, url, locale: 'es_AR', siteName: 'Cazador de Ofertas AR' },
+    }
+  }
   const dif = diferenciaDe(s)
   // Fichas confirmadas a mano (lib/seguidos-manuales.ts): title y description propios.
   const manual = seoManual(s.id)
@@ -122,6 +135,8 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
   // Ficha que salió del seguimiento (links viejos de Google/ChatGPT): en vez de
   // un 404, la home con la búsqueda de ese producto ya cargada.
   if (!s) redirect(`/?q=${encodeURIComponent(busquedaDesdeSlug(slug))}#ofertas`)
+
+  if (s.sinPrecioRegistrado) return <FichaSinPrecio s={s} />
 
   const url = `${DEALS_URL}/precio/${s.slug}`
   const hoy = precioActual(s)
@@ -477,6 +492,67 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
       {/* Celular: barra inferior con el botón de compra integrado (no se apilan dos barras fijas) */}
       <NavInferior pagina="precio" cta={{ url: s.url, precio: precio(hoy), seccion: 'precio_barra_fija' }} />
       <AvisoSeguir />
+    </main>
+  )
+}
+
+/** Ficha manual sin precio leído: ni monto, ni mínimo, ni %; solo manda a ver el precio en Mercado Libre. */
+function FichaSinPrecio({ s }: { s: Seguido }) {
+  const url = `${DEALS_URL}/precio/${s.slug}`
+  const cat = categoriaDeSeguido(s)
+  const jsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Ofertas de hoy', item: DEALS_URL },
+        { '@type': 'ListItem', position: 2, name: 'Historial de precios', item: `${DEALS_URL}/precio` },
+        { '@type': 'ListItem', position: 3, name: nombreCorto(s), item: url },
+      ],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: s.titulo,
+      sku: s.id,
+      url,
+      // Sin `price`: no hay lectura propia y no se inventa.
+      offers: { '@type': 'Offer', url: conEtiqueta(s.url, ETIQUETA_JSONLD), priceCurrency: 'ARS' },
+    },
+  ]
+  return (
+    <main className="lectura-movil min-h-screen pb-28 sm:pb-0">
+      {jsonLd.map((j, i) => (
+        <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(j) }} />
+      ))}
+      <article className="max-w-3xl mx-auto px-4 pt-6 pb-8 sm:py-12">
+        <p className="text-xs text-zinc-500 mb-3">
+          <a href={DEALS_URL} className="hover:text-yellow-400">Ofertas de hoy</a> /{' '}
+          <Link href="/precio" className="hover:text-yellow-400">Historial de precios</Link>
+          {cat && <> / <a href={`/categoria/${cat.slug}`} className="hover:text-yellow-400">{cat.nombre}</a></>}
+        </p>
+        <h1 className="font-display text-2xl sm:text-4xl font-black leading-tight tracking-tight mb-4 [text-wrap:balance]">{s.titulo}</h1>
+        <p className="mb-4 text-zinc-300 leading-relaxed">
+          Todavía no tenemos un precio registrado de este producto. El precio vigente está en la publicación de Mercado Libre.
+        </p>
+        <a
+          href={s.url}
+          data-seccion="precio_cta"
+          target="_blank"
+          rel="sponsored nofollow noopener"
+          className={`${BOTON_ML} mb-5 sm:max-w-sm`}
+        >
+          Ver precio en Mercado Libre
+        </a>
+        <p className="text-xs text-zinc-500">Link de afiliado: el precio para vos es el mismo.</p>
+        {mostrarMasElegidosEnFicha(s.slug) && (
+          <div className="-mx-4 sm:-mx-6 mt-8">
+            <MasElegidosParaRegalar exceptoSlug={s.slug} seccion="mas_elegidos_ficha" />
+          </div>
+        )}
+      </article>
+      <Footer brand="ofertas" />
+      <NavInferior pagina="precio" cta={{ url: s.url, texto: 'Ver precio en Mercado Libre', seccion: 'precio_barra_fija' }} />
     </main>
   )
 }

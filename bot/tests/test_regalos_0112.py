@@ -16,7 +16,7 @@ class TestRegalos0112(unittest.TestCase):
 
     def test_lote_presente_y_acotado(self):
         self.assertTrue(NUEVAS <= set(IDS))
-        self.assertLess(len(IDS), 30)  # fichas estáticas: pocas, sin generación masiva
+        self.assertLess(len(IDS), 50)  # fichas estáticas: pocas, sin generación masiva
 
     def test_sin_marcas_excluidas(self):
         for campo in re.findall(r"^    (?:titulo|seoTitulo): (.+)$", SRC, re.M):

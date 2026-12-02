@@ -18,7 +18,7 @@ class TestMasElegidos0112(unittest.TestCase):
         lib = _leer("lib", "mas-elegidos-regalar.ts")
         slugs = re.findall(r"slug: '([^']+)'", lib)
         self.assertGreaterEqual(len(slugs), 6)
-        self.assertLessEqual(len(slugs), 12)
+        self.assertLessEqual(len(slugs), 25)  # 9 base + 9 juegos/Lite (lote Radar 2/12)
         manual = _leer("lib", "seguidos-manuales.ts")
         seg = json.loads(_leer("data", "seguimiento.json"))
         seg_slugs = {v["slug"] for v in seg["items"].values() if isinstance(v, dict) and "slug" in v}
@@ -43,8 +43,9 @@ class TestMasElegidos0112(unittest.TestCase):
 
     def test_sin_juegos_sueltos_inventados(self):
         manual = _leer("lib", "seguidos-manuales.ts")
-        # No agregar fichas de juegos Switch sin MLA en el repo.
-        self.assertNotRegex(manual, r"slug: '[^']*(zelda|pokemon|pokémon|animal-crossing|joy-con|switch-lite)[^']*'")
+        # Juegos Switch solo con MLA de catálogo (lote Radar 2/12): el slug termina en -mla<id>.
+        for s in re.findall(r"slug: '([^']*(?:zelda|pokemon|pokémon|animal-crossing|joy-con|switch-lite)[^']*)'", manual):
+            self.assertRegex(s, r"-mla\d+$")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,7 @@
 // Bloque «Más elegidos para regalar» (deploy 2/12): solo enlaces internos a
 // fichas /precio/ que ya existen. Sin precios escritos a mano, sin %, sin
 // «mínimo histórico». No se agregan páginas nuevas.
+// Juegos de Switch y Switch Lite: fichas sin precio registrado (lote Radar 2/12).
 // Nintendo (rally 5–19/12): en el repo no hay MLA de juegos sueltos de Switch
 // (Mario Kart / Zelda / Pokémon, etc.). Entran los dos bundles que sí tienen
 // ficha: Switch 2 + Mario Kart World y Switch OLED + Super Mario Bros. Wonder.
@@ -47,6 +48,42 @@ export const MAS_ELEGIDOS_REGALAR: ElegidoRegalo[] = [
   {
     slug: 'auriculares-inalambricos-jbl-live-beam-3-true-color-con-mla39428903',
     etiqueta: 'Auriculares JBL Live Beam 3',
+  },
+  {
+    slug: 'mario-kart-world-nintendo-switch-2-fisico-mla51929491',
+    etiqueta: 'Mario Kart World (Switch 2)',
+  },
+  {
+    slug: 'mario-kart-8-deluxe-nintendo-switch-fisico-mla6407334',
+    etiqueta: 'Mario Kart 8 Deluxe (Switch)',
+  },
+  {
+    slug: 'zelda-tears-of-the-kingdom-switch-2-edition-fisico-mla49823187',
+    etiqueta: 'Zelda Tears of the Kingdom (Switch 2)',
+  },
+  {
+    slug: 'pokemon-legends-z-a-nintendo-switch-mla53220256',
+    etiqueta: 'Pokémon Legends Z-A (Switch)',
+  },
+  {
+    slug: 'pokemon-pokopia-nintendo-switch-2-mla63980306',
+    etiqueta: 'Pokémon Pokopia (Switch 2)',
+  },
+  {
+    slug: 'super-mario-party-jamboree-switch-2-fisico-mla51967025',
+    etiqueta: 'Super Mario Party Jamboree (Switch 2)',
+  },
+  {
+    slug: 'super-mario-party-jamboree-nintendo-switch-mla47224089',
+    etiqueta: 'Super Mario Party Jamboree (Switch)',
+  },
+  {
+    slug: 'mario-tennis-fever-nintendo-switch-2-mla63300779',
+    etiqueta: 'Mario Tennis Fever (Switch 2)',
+  },
+  {
+    slug: 'nintendo-switch-lite-32gb-azul-mla17974763',
+    etiqueta: 'Nintendo Switch Lite 32 GB azul',
   },
 ]
 

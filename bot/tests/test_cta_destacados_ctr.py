@@ -296,10 +296,12 @@ class TestHerramientasPrecio(unittest.TestCase):
                 self.assertIn(punto, vistos, (i, punto))
 
     def test_seo_limpio(self):
-        for t in re.findall(r"seoTitulo: '([^']+)'", self.src):
+        # Las fichas sin precio registrado (lote Radar) tienen su propio test: no suman «Último precio visto».
+        src = "".join(b for b in re.split(r"(?m)^  \{\n", self.src) if "sinPrecioRegistrado: true" not in b)
+        for t in re.findall(r"seoTitulo: '([^']+)'", src):
             self.assertLessEqual(len(t), 60, t)
             self.assertIn("precio hoy", t)
-        for d in re.findall(r"seoDescripcion:\s*'([^']+)'", self.src):
+        for d in re.findall(r"seoDescripcion:\s*'([^']+)'", src):
             # la página le suma « Último precio visto: $XXX.XXX el dd/mm/aaaa.» (45)
             self.assertLessEqual(len(d) + 45, 158, d)
             self.assertNotRegex(d, r"m[ií]nimo|\d+\s*%|cup[oó]n")

@@ -126,11 +126,11 @@ class TestRallies(unittest.TestCase):
             for f in r["fichas"]:
                 total += 1
                 self.assertIn(f["slug"], existentes, f["slug"])
-        self.assertEqual(total, 24)
+        self.assertEqual(total, 25)  # +Switch 2 sola (deploy 5/12)
 
     def test_nintendo_sin_inventos(self):
         nint = {f["slug"] for r in self.out["rallies"] if r["id"] == "rally-nintendo" for f in r["fichas"]}
-        self.assertEqual(len(nint), 11)
+        self.assertEqual(len(nint), 12)
         self.assertIn("consola-nintendo-switch-2-juego-descargable-mario-kart-world-mla80242025", nint)
         self.assertFalse([s for s in nint if "ocarina" in s or "joy-con" in s])
 
@@ -144,7 +144,7 @@ class TestRallies(unittest.TestCase):
 class TestRegalosNavidadPagina(unittest.TestCase):
     def test_seccion_rallies_sin_prohibidos(self):
         pag = leer("app/regalos-navidad/page.tsx")
-        bloque = pag[pag.index("ralliesVigentes().map"):pag.index("<RegalosTicketAlto")]
+        bloque = pag[pag.index("ralliesNoTerminados().map"):pag.index("<RegalosTicketAlto")]
         for texto in (leer("components/EnlaceNavidad.tsx"), bloque):
             hallado = PROHIBIDO.search(sin_comentarios(texto))
             self.assertIsNone(hallado, hallado)

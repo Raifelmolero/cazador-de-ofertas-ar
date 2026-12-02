@@ -28,7 +28,8 @@ import { slugPorId } from '@/lib/seguimiento'
 import { esMarcaExcluida } from '@/lib/prioridades'
 import { GUIAS_DICIEMBRE_2026 } from '@/lib/guias-diciembre-2026'
 import { gruposDecoracion } from '@/lib/decoracion-navidad'
-import { ralliesVigentes } from '@/lib/rallies-navidad'
+import { ralliesNoTerminados, ralliesVigentes, ventanaRally } from '@/lib/rallies-navidad'
+import VentanaRally from '@/components/VentanaRally'
 
 const DEALS_URL = 'https://cazadordeofertas.com.ar'
 const URL = `${DEALS_URL}/regalos-navidad`
@@ -358,8 +359,9 @@ export default function RegalosNavidadPage() {
         </div>
       </section>
 
-      {ralliesVigentes().map(r => (
-        <section key={r.id} id={r.id} data-seccion={`navidad_${r.id}`} className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 scroll-mt-20">
+      {ralliesNoTerminados().map(r => (
+        <VentanaRally key={r.id} {...ventanaRally(r)} visibleAlBuild={ralliesVigentes().some(v => v.id === r.id)}>
+        <section id={r.id} data-seccion={`navidad_${r.id}`} className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 scroll-mt-20">
           <div className="max-w-3xl mb-4">
             <h2 className="font-display text-xl sm:text-2xl font-black">🎁 {r.titulo}</h2>
             <p className="mt-1 text-sm text-zinc-400">{r.intro}</p>
@@ -378,7 +380,13 @@ export default function RegalosNavidadPage() {
               </li>
             ))}
           </ul>
+          <p className="mt-3 text-sm">
+            <Link href={`/guias/${r.guia.slug}`} data-evento="navidad_rally_guia" className="font-bold text-yellow-400 hover:underline">
+              📘 {r.guia.texto} →
+            </Link>
+          </p>
         </section>
+        </VentanaRally>
       ))}
 
       <RegalosTicketAlto bloques={ticketAlto} seccion="navidad_ticket_alto" />

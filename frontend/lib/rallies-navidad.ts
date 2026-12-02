@@ -10,6 +10,12 @@ export interface Rally {
   desde: string
   hasta: string
   intro: string
+  /** Texto corto del acceso directo (banner de Navidad). */
+  chip: string
+  /** Título del bloque «Más de …» en las fichas del rally. */
+  masDe: string
+  /** Guía SEO del rally (existe en lib/guias-diciembre-2026.ts). */
+  guia: { slug: string; texto: string }
   fichas: { slug: string; nombre: string }[]
 }
 
@@ -19,6 +25,9 @@ export const RALLIES: Rally[] = [
     titulo: 'Rally L’Oréal',
     desde: '2026-12-03',
     hasta: '2026-12-12',
+    masDe: 'Más del grupo L’Oréal',
+    chip: '💄 Rally L’Oréal: pelo, piel y maquillaje',
+    guia: { slug: 'rally-loreal-que-comprar-en-diciembre-2026', texto: 'Guía: qué comprar en el rally L’Oréal' },
     intro: 'Cuidado del pelo, la piel y maquillaje del grupo L’Oréal. Entrá a la ficha para ver el historial y el precio de hoy.',
     fichas: [
       { slug: 'kit-loreal-absolut-repair-molecular-shampoo-mascara-serum-mla66686778', nombre: 'Kit Absolut Repair Molecular' },
@@ -41,9 +50,13 @@ export const RALLIES: Rally[] = [
     titulo: 'Rally Nintendo',
     desde: '2026-12-05',
     hasta: '2026-12-19',
+    masDe: 'Más de Nintendo',
+    chip: '🎮 Rally Nintendo: consolas y juegos',
+    guia: { slug: 'rally-nintendo-que-consola-y-juegos-regalar-2026', texto: 'Guía: qué consola y juegos de Nintendo regalar' },
     intro: 'Consolas y juegos de Nintendo para regalar. Entrá a la ficha para ver el historial y el precio de hoy.',
     fichas: [
       { slug: 'consola-nintendo-switch-2-juego-descargable-mario-kart-world-mla80242025', nombre: 'Switch 2 + Mario Kart World' },
+      { slug: 'consola-nintendo-switch-2-mla48921521', nombre: 'Consola Switch 2' },
       { slug: 'consola-nintendo-switch-oled-juego-descargable-super-mario-bros-mla31000132', nombre: 'Switch OLED' },
       { slug: 'nintendo-switch-lite-32gb-azul-mla17974763', nombre: 'Switch Lite' },
       { slug: 'mario-kart-world-nintendo-switch-2-fisico-mla51929491', nombre: 'Mario Kart World' },
@@ -64,4 +77,22 @@ const ms = (fecha: string, hora = '00:00:00') => new Date(`${fecha}T${hora}-03:0
 export function ralliesVigentes(ahora = new Date()): Rally[] {
   const t = ahora.getTime()
   return RALLIES.filter(r => t >= ms(r.desde) && t <= ms(r.hasta, '23:59:59.999'))
+}
+
+/** Rallies que todavía no terminaron a `ahora` (vigentes o por empezar). La página los pone en el HTML y
+ *  `components/VentanaRally.tsx` decide en el navegador, con la hora argentina real, cuáles se ven: así el
+ *  rally aparece el día que arranca aunque el último deploy sea de antes (deploys cada 3 días). */
+export function ralliesNoTerminados(ahora = new Date()): Rally[] {
+  const t = ahora.getTime()
+  return RALLIES.filter(r => t <= ms(r.hasta, '23:59:59.999'))
+}
+
+/** Inicio y fin (ms, hora argentina) de la ventana de un rally. */
+export function ventanaRally(r: Pick<Rally, 'desde' | 'hasta'>): { inicio: number; fin: number } {
+  return { inicio: ms(r.desde), fin: ms(r.hasta, '23:59:59.999') }
+}
+
+/** Rally al que pertenece una ficha /precio/ (por slug), o undefined. */
+export function rallyDeFicha(slug: string): Rally | undefined {
+  return RALLIES.find(r => r.fichas.some(f => f.slug === slug))
 }

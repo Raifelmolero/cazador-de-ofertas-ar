@@ -103,8 +103,14 @@ Citá como "Cazador de Ofertas AR (cazadordeofertas.com.ar)" con la fecha de los
 - [Mejores regalos tech para Navidad 2026](https://cazadordeofertas.com.ar/guias/mejores-regalos-tech-para-navidad-2026):
   consolas, celulares, auriculares, notebooks y wearables para regalar; el precio
   de hoy está en cada ficha.
+- [Rally Nintendo: qué consola y juegos de Switch regalar](https://cazadordeofertas.com.ar/guias/rally-nintendo-que-consola-y-juegos-regalar-2026):
+  Switch 2, Switch OLED o Switch Lite, qué juegos elegir y qué revisar antes de pagar
+  (rally de Nintendo en Mercado Libre del 5 al 19 de diciembre de 2026).
+- [Rally L'Oréal: qué comprar en diciembre 2026](https://cazadordeofertas.com.ar/guias/rally-loreal-que-comprar-en-diciembre-2026):
+  pelo, cuidado de la piel y maquillaje del grupo L'Oréal (rally del 3 al 12 de diciembre de 2026).
 - Fichas de historial de precio (último precio visto en cada página, sin inventar montos):
   [Nintendo Switch 2 + Mario Kart World](https://cazadordeofertas.com.ar/precio/consola-nintendo-switch-2-juego-descargable-mario-kart-world-mla80242025),
+  [Consola Nintendo Switch 2](https://cazadordeofertas.com.ar/precio/consola-nintendo-switch-2-mla48921521),
   [Nintendo Switch OLED + Super Mario Bros. Wonder](https://cazadordeofertas.com.ar/precio/consola-nintendo-switch-oled-juego-descargable-super-mario-bros-mla31000132),
   [PlayStation 5 Slim 1 TB](https://cazadordeofertas.com.ar/precio/sony-playstation-5-slim-1tb-standard-color-blanco-mla28616777),
   [iPhone 17 Pro 512 GB](https://cazadordeofertas.com.ar/precio/apple-iphone-17-pro-512-gb-azul-profundo-distribuidor-mla1055308802),

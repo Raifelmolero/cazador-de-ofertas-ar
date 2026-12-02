@@ -45,6 +45,10 @@ export default function MasElegidosParaRegalar({
         <Link href="/guias/mejores-regalos-tech-para-navidad-2026" className="font-bold text-yellow-400 hover:underline">
           Guía de regalos tech 2026 →
         </Link>
+        {' · '}
+        <Link href="/guias/rally-nintendo-que-consola-y-juegos-regalar-2026" className="font-bold text-yellow-400 hover:underline">
+          Qué consola Nintendo regalar →
+        </Link>
       </p>
     </nav>
   )

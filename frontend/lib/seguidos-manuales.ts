@@ -643,6 +643,27 @@ export const SEGUIDOS_MANUALES: SeguidoManual[] = [
     seoDescripcion:
       'Kit L\'Oréal Elvive Reparación Total 5 de 400 ml, shampoo y acondicionador: ver precio en Mercado Libre.',
   },
+  // Lote 5/12 (2/12): Switch 2 sola. Dos MLA de catálogo llevan el mismo nombre (MLA48921521 y MLA49200061);
+  // se usa MLA48921521 porque el bot ya lo siguió como «Nintendo Switch 2 consola» (precio_testigo_2026.json).
+  // Sin precio registrado: la ficha no muestra montos y manda a ML. Reconfirmar en ML vivo antes de publicar.
+  {
+    id: 'MLA48921521',
+    slug: 'consola-nintendo-switch-2-mla48921521',
+    titulo: 'Consola Nintendo Switch 2',
+    url: 'https://www.mercadolibre.com.ar/p/MLA48921521?matt_word=web&matt_tool=37267219',
+    img: null,
+    precio_lista: 0,
+    ultimo_visto: '2026-12-02',
+    relampago: false,
+    min: 0,
+    min_ts: '2026-12-02',
+    desde: '2026-12-02',
+    serie: [],
+    sinPrecioRegistrado: true,
+    seoTitulo: 'Consola Nintendo Switch 2: ver precio en Mercado Libre',
+    seoDescripcion:
+      'Consola Nintendo Switch 2: ver precio en Mercado Libre y entrar a la publicación. Fijate la edición y la tienda oficial.',
+  },
 ]
 
 /** Días que una ficha sigue viva sin volver a verse (SEGUIMIENTO_MAX_DIAS del bot). */

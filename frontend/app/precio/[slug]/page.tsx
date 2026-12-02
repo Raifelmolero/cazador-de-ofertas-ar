@@ -40,6 +40,7 @@ import {
 
 import CompletaTuCompra from '@/components/CompletaTuCompra'
 import MasElegidosParaRegalar from '@/components/MasElegidosParaRegalar'
+import MasDelRally from '@/components/MasDelRally'
 import { mostrarMasElegidosEnFicha } from '@/lib/mas-elegidos-regalar'
 import { accesoriosNotebook } from '@/lib/bundles-notebook'
 
@@ -464,6 +465,7 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
           </p>
         )}
 
+        <MasDelRally slug={s.slug} />
         {mostrarMasElegidosEnFicha(s.slug) && (
           <div className="-mx-4 sm:-mx-6">
             <MasElegidosParaRegalar exceptoSlug={s.slug} seccion="mas_elegidos_ficha" />
@@ -550,6 +552,9 @@ function FichaSinPrecio({ s }: { s: Seguido }) {
           Ver precio en Mercado Libre
         </a>
         <p className="text-xs text-zinc-500">Link de afiliado: el precio para vos es el mismo.</p>
+        <div className="mt-8">
+          <MasDelRally slug={s.slug} />
+        </div>
         {mostrarMasElegidosEnFicha(s.slug) && (
           <div className="-mx-4 sm:-mx-6 mt-8">
             <MasElegidosParaRegalar exceptoSlug={s.slug} seccion="mas_elegidos_ficha" />

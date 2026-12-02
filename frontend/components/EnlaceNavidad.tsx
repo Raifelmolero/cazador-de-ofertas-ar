@@ -4,6 +4,8 @@
 // fuera de esa ventana no va al HTML. Enlaza a /regalos-navidad y a las dos guías de diciembre.
 import Link from 'next/link'
 import { enlaceNavidadVigente } from '@/lib/navidad-post-bf'
+import { ralliesNoTerminados, ralliesVigentes, ventanaRally } from '@/lib/rallies-navidad'
+import VentanaRally from '@/components/VentanaRally'
 
 export const GUIAS_BANNER_NAVIDAD = [
   { href: '/guias/regalos-de-navidad-por-presupuesto', texto: 'Regalos por presupuesto' },
@@ -35,6 +37,17 @@ export default function EnlaceNavidad({ seccion, className = '' }: { seccion: st
           >
             📘 {g.texto}
           </Link>
+        ))}
+        {ralliesNoTerminados().map(r => (
+          <VentanaRally key={r.id} {...ventanaRally(r)} visibleAlBuild={ralliesVigentes().some(v => v.id === r.id)}>
+            <Link
+              href={`/regalos-navidad#${r.id}`}
+              data-evento="navidad_enlace_rally"
+              className="inline-block rounded-full border border-yellow-400/50 bg-yellow-400/10 px-3 py-1.5 text-xs font-bold text-yellow-200 hover:border-yellow-300 sm:text-sm"
+            >
+              {r.chip}
+            </Link>
+          </VentanaRally>
         ))}
         <Link
           href="/ofertas-de-la-semana"

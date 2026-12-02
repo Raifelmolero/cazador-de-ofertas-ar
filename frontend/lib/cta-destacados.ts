@@ -68,7 +68,7 @@ export const CTAS_DESTACADOS: Record<string, CtaDestacadoDef> = {
     seccion: 'cta_guia_xiaomi',
     evento: 'cta_guia_xiaomi',
     items: [
-      { id: 'MLA45605578', nombre: 'Xiaomi Redmi 14C', detalle: '256 GB · 8 GB de RAM (4 + 4 virtuales) · dual SIM', nota: 'El Redmi más barato de la lista.' },
+      { id: 'MLA61418385', nombre: 'Xiaomi Redmi 15C', detalle: '256 GB · 8 GB de RAM · negro', nota: 'El Redmi más barato de la lista.' },
       { id: 'MLA64361840', nombre: 'Xiaomi Redmi Note 15', detalle: '4G · 256 GB · 8 GB de RAM · azul', nota: 'La línea Note: mejor pantalla y cámara.' },
       { id: 'MLA64362084', nombre: 'Xiaomi Redmi Note 15 Pro 5G', detalle: '256 GB · 8 GB de RAM · azul', nota: 'El Note con 5G.' },
     ],
@@ -80,7 +80,7 @@ export const CTAS_DESTACADOS: Record<string, CtaDestacadoDef> = {
     evento: 'cta_guia_jugar',
     items: [
       { id: 'MLA69983500', nombre: 'Samsung Galaxy A57 5G', detalle: '256 GB · 8 GB de RAM', nota: 'Gama media alta de Samsung.' },
-      { id: 'MLA66618502', nombre: 'Motorola Edge 70 Fusion', detalle: '256 GB · 8 GB de RAM · azul celeste', nota: 'El Edge Fusion que nombra la guía.' },
+      { id: 'MLA80106770', nombre: 'Motorola Edge 70 Fusion', detalle: '256 GB · Dual SIM', nota: 'El Edge Fusion que nombra la guía.' },
       { id: 'MLA66045214', nombre: 'Xiaomi Redmi Note 15 Pro+ 5G', detalle: '256 GB · 8 GB de RAM · negro', nota: 'La opción de Xiaomi.' },
     ],
     verMas: { href: '/mejores/black-friday-gaming', texto: 'PC gamer y monitores para el Black Friday' },
@@ -108,7 +108,7 @@ export const CTAS_DESTACADOS: Record<string, CtaDestacadoDef> = {
     evento: 'cta_guia_cocina',
     items: [
       { id: 'MLA56719132', nombre: 'Cocina multigas Philco Essential', detalle: '56 cm · blanca · PHCM56BL', nota: 'Multigas: gas natural o garrafa.' },
-      { id: 'MLA18735482', nombre: 'Cocina a gas Longvie 12331X', detalle: '56 cm · acero inoxidable · cajón parrilla', nota: 'A gas, con cajón parrilla.' },
+      { id: 'MLA24240981', nombre: 'Cocina a gas Escorial Candor S2', detalle: '4 hornallas · negra · visor y parrilla', nota: 'A gas natural, con visor y parrilla.' },
       { id: 'MLA35962100', nombre: 'Cocina eléctrica Kanji KJH-EKB001V', detalle: '50 cm · negra · con grill', nota: 'Eléctrica: para casas sin gas.' },
       { id: 'MLA58535423', nombre: 'Cocina multigas Philco PHCN50P', detalle: '50 cm · plata · 4 hornallas', nota: 'Otra multigas, más angosta.' },
     ],
@@ -134,7 +134,7 @@ export const CTAS_DESTACADOS: Record<string, CtaDestacadoDef> = {
       { id: 'MLA49197371', nombre: 'Smart TV TCL 32" 32S5K', detalle: 'QLED · Full HD', nota: 'Full HD en 32": más definición que los HD.' },
       { id: 'MLA74447718', nombre: 'Smart TV LG 32" 32LR650', detalle: 'HD · AI', nota: 'La opción de LG.' },
       { id: 'MLA66055266', nombre: 'Smart TV Noblex 32" DB32X3010', detalle: 'Roku TV · HD', nota: 'Roku: el sistema más simple.' },
-      { id: 'MLA45170216', nombre: 'Smart TV Quint 32" QT3-32GTV2024', detalle: 'Google TV · 32 pulgadas', nota: 'Con Google TV.' },
+      { id: 'MLA79593367', nombre: 'Smart TV Enova 32"', detalle: 'LED HD · Vidaa', nota: 'Con sistema Vidaa.' },
     ],
     verMas: { href: '/mejores/black-friday-smart-tv', texto: 'Más smart TV para el Black Friday' },
   },
@@ -145,8 +145,8 @@ export const CTAS_DESTACADOS: Record<string, CtaDestacadoDef> = {
     items: [
       { id: 'MLA78803238', nombre: 'Samsung Galaxy S26 FE', detalle: '256 GB · Graphite', nota: 'Galaxy S a un precio más bajo.' },
       { id: 'MLA65503984', nombre: 'Samsung Galaxy S26 Ultra', detalle: '256 GB', nota: 'El tope de la línea S.' },
-      { id: 'MLA65560106', nombre: 'Samsung Galaxy S26', detalle: '256 GB · 12 GB de RAM', nota: 'El Galaxy S base de este año.' },
-      { id: 'MLA66706811', nombre: 'Samsung Galaxy S25 FE', detalle: '128 GB · 8 GB de RAM · negro', nota: 'El Galaxy S de la generación anterior.' },
+      { id: 'MLA65560109', nombre: 'Samsung Galaxy S26', detalle: '256 GB · 12 GB de RAM', nota: 'El Galaxy S base de este año.' },
+      { id: 'MLA66224096', nombre: 'Samsung Galaxy S25 FE', detalle: '256 GB · negro', nota: 'El Galaxy S de la generación anterior.' },
     ],
     verMas: { href: '/mejores/black-friday-celulares', texto: 'Galaxy y iPhone para el Black Friday' },
   },
@@ -214,7 +214,7 @@ export const SEO_CTA: Record<string, SeoCta> = {
       () => 'Qué Xiaomi comprar en 2026: Redmi, Redmi Note o Poco',
     ],
     descripcion: desde =>
-      `Redmi 14C, Redmi Note 15 o Note 15 Pro 5G: qué cambia, cuánta memoria conviene y cuál comprar.${hoyEnML(desde)}`,
+      `Redmi 15C, Redmi Note 15 o Note 15 Pro 5G: qué cambia, cuánta memoria conviene y cuál comprar.${hoyEnML(desde)}`,
   },
   // 3.024 imp / 28 días, 0,13 por ciento de CTR. El title del PR #85 había perdido «mejor celular para jugar».
   '/guias/mejor-celular-para-jugar': {

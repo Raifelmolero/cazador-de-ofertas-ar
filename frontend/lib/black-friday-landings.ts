@@ -327,9 +327,9 @@ export const LANDINGS_BF: LandingBF[] = [
     intro:
       'Mountain bikes rodado 29 para tierra, ripio y calles rotas, todas de aluminio. Arriba, la que más recomendamos; abajo, otras R29 de varias marcas y talles.',
     respuestaCorta:
-      'Para tierra, ripio y calles rotas, la Overtech Fortis Sport R29 de aluminio con Shimano Altus de 24 velocidades, freno a disco y suspensión. Si querés más cambios para las subidas, una de 21 velocidades con freno a disco, como la Overtech Q6 o la Alpina 3.0. Elegí el talle de cuadro por tu altura con la tabla de cada publicación, antes que por el rodado.',
+      'Para tierra, ripio y calles rotas, la Overtech Q6 R29 de aluminio con Shimano de 21 velocidades, freno a disco y suspensión. Si querés una más completa, la Overtech Fortis con Shimano completo, o la Alpina 3.0 de 21 velocidades con freno a disco. Elegí el talle de cuadro por tu altura con la tabla de cada publicación, antes que por el rodado.',
     items: [
-      { id: 'MLA47246159', nombre: 'Overtech Fortis Sport R29', detalle: 'Aluminio · Shimano Altus 24 velocidades · freno a disco · suspensión', nota: 'La que recomendamos: completa y de marca conocida.' },
+      { id: 'MLA42258450', nombre: 'Overtech Q6 R29', detalle: 'Aluminio · Shimano 21 velocidades · freno a disco · suspensión', nota: 'La que recomendamos: completa y de marca conocida.' },
       { id: 'MLA51766931', nombre: 'SLP MTB 10 Pro R29', detalle: 'Aluminio · Shimano 21 velocidades · cuadro 21', nota: 'Cuadro grande, para gente alta.' },
       { id: 'MLA47640884', nombre: 'Overtech Fortis R29', detalle: 'Aluminio · full Shimano · talle M' },
       { id: 'MLA44916984', nombre: 'Overtech Q6 R29', detalle: 'Aluminio · 21 velocidades · freno a disco · talle S', nota: 'Cuadro chico.' },
@@ -343,7 +343,7 @@ export const LANDINGS_BF: LandingBF[] = [
       'Fijate si llega armada o hay que terminar de armarla (manubrio, pedales, ajuste de frenos).',
     ],
     faq: [
-      { q: '¿Qué bicicleta conviene comprar para Navidad 2026?', a: 'Para andar por tierra, ripio y calles rotas, una mountain bike rodado 29 de aluminio, como la Overtech Fortis Sport R29 de esta página. Si querés más cambios para subidas, una de 21 velocidades con freno a disco, como la Overtech Q6 o la Alpina 3.0.' },
+      { q: '¿Qué bicicleta conviene comprar para Navidad 2026?', a: 'Para andar por tierra, ripio y calles rotas, una mountain bike rodado 29 de aluminio, como la Overtech Q6 R29 de esta página. Si querés una más completa, la Overtech Fortis con Shimano completo, o la Alpina 3.0 de 21 velocidades con freno a disco.' },
       { q: '¿Qué talle de cuadro necesito?', a: 'Depende de tu altura: cada publicación trae la tabla de talles del fabricante (S, M, L, XL o en pulgadas). Elegí por esa tabla antes que por el rodado.' },
       { q: '¿El precio es el mismo que en Mercado Libre?', a: 'Sí. Los botones llevan a la publicación de Mercado Libre con nuestro link de afiliado: pagás lo mismo que entrando directo. El precio puede cambiar, confirmalo ahí antes de comprar.' },
     ],
@@ -419,7 +419,7 @@ export const LANDINGS_BF: LandingBF[] = [
       { id: 'MLA62751899', nombre: 'Samsung Galaxy A17', detalle: '128 GB · 4 GB de RAM · negro', nota: 'El Samsung más nuevo de la lista.' },
       { id: 'MLA66345012', nombre: 'Samsung Galaxy A16', detalle: '128 GB · 4 GB de RAM · gris', nota: 'Otro Samsung, un modelo anterior.' },
       { id: 'MLA76204388', nombre: 'Motorola Moto G17', detalle: '128 GB · 4 GB de RAM · azul' },
-      { id: 'MLA45605578', nombre: 'Xiaomi Redmi 14C', detalle: '256 GB · 8 GB de RAM (4 + 4 virtuales) · dual SIM', nota: 'La opción de Xiaomi, con 256 GB.' },
+      { id: 'MLA61418385', nombre: 'Xiaomi Redmi 15C', detalle: '256 GB · 8 GB de RAM · negro', nota: 'La opción de Xiaomi, con 256 GB.' },
       { id: 'MLA75083957', nombre: 'ZTE Blade V80 Max', detalle: '256 GB · pantalla de 6,9" · NFC', nota: 'Pantalla grande y NFC para pagar con el celular.' },
     ],
     criterios: [
@@ -456,10 +456,10 @@ export const LANDINGS_BF: LandingBF[] = [
     intro:
       'Para armar el puesto de juego: PC gamer armadas, monitores de 144 a 240 Hz y una notebook gamer. Arriba, la PC que más recomendamos para empezar.',
     respuestaCorta:
-      'Para empezar a jugar en serio sin gastar de más, la PC Gamer Compufan con Ryzen 7 5700G, 16 GB de RAM y placa de video RX 580 de 8 GB: la placa dedicada mueve juegos que los gráficos integrados no aguantan. Para acompañarla, un monitor de 144 Hz o más, como el LG UltraGear de 24" a 180 Hz. Si necesitás llevarla a todos lados, la notebook Lenovo LOQ con RTX 4050.',
+      'Para empezar a jugar en serio sin gastar de más, la PC Gamer Compufan con Ryzen 7 5700G, 16 GB de RAM y placa de video RX 580 de 8 GB: la placa dedicada mueve juegos que los gráficos integrados no aguantan. Para acompañarla, un monitor de 144 Hz o más, como el Samsung Odyssey G5 de 27" 2K a 144 Hz. Si necesitás llevarla a todos lados, la notebook Lenovo LOQ con RTX 4050.',
     items: [
       { id: 'MLA65739116', nombre: 'PC Gamer Compufan Ryzen 7', detalle: 'Ryzen 7 5700G · 16 GB de RAM · RX 580 8 GB · SSD 480 GB', nota: 'La que recomendamos: placa de video dedicada.' },
-      { id: 'MLA43957281', nombre: 'Monitor LG UltraGear 24GS60F', detalle: '24" · Full HD · 180 Hz', nota: 'El monitor que recomendamos para la mayoría.' },
+      { id: 'MLA21012297', nombre: 'Monitor Samsung Odyssey G5', detalle: '27" · curvo · 2K QHD · 144 Hz', nota: 'El monitor que recomendamos para la mayoría.' },
       { id: 'MLA80767524', nombre: 'Monitor Xiaomi G25i', detalle: '25" · IPS · Full HD · 240 Hz · FreeSync Premium', nota: 'Para juegos competitivos.' },
       { id: 'MLA80311332', nombre: 'Monitor KTC 27DQ721', detalle: '27" · 2K QHD · 144 Hz · FreeSync Premium', nota: 'Más grande y con más resolución.' },
       { id: 'MLA73027866', nombre: 'PC Gamer Gaming City Ryzen 7 8700G', detalle: 'Ryzen 7 8700G · AM5 · 16 GB DDR5 · SSD 960 GB', nota: 'Plataforma nueva (AM5), lista para sumarle placa de video después.' },
@@ -473,7 +473,7 @@ export const LANDINGS_BF: LandingBF[] = [
     ],
     faq: [
       { q: '¿Qué PC gamer conviene comprar para Navidad 2026?', a: 'Para empezar, una con placa de video dedicada y 16 GB de RAM, como la PC Gamer Compufan con Ryzen 7 5700G y RX 580 de esta página. Sin placa dedicada, solo vas a poder jugar títulos livianos.' },
-      { q: '¿Qué monitor gamer conviene?', a: 'Para la mayoría, uno de 24" Full HD de 144 Hz o más, como el LG UltraGear de 180 Hz. Para juegos competitivos, 240 Hz como el Xiaomi G25i; si querés más pantalla, uno de 27" 2K como el KTC.' },
+      { q: '¿Qué monitor gamer conviene?', a: 'Para la mayoría, uno de 144 Hz o más, como el Samsung Odyssey G5 de 27" 2K a 144 Hz. Para juegos competitivos, 240 Hz como el Xiaomi G25i; si querés más pantalla, uno de 27" 2K como el KTC.' },
       { q: '¿PC de escritorio o notebook gamer?', a: 'La de escritorio da más potencia por la misma plata y se puede mejorar de a partes. La notebook gamer, como la Lenovo LOQ, conviene si la necesitás llevar a la facu, al trabajo o de viaje.' },
       { q: '¿Hay consolas en esta página?', a: 'Hoy no: esta lista es de PC, monitores y notebook gamer. Para elegir consola, mirá la guía de qué consola comprar para Navidad.' },
       { q: '¿Cuándo fue el Black Friday 2026 y qué conviene ahora?', a: 'Fue el viernes 27 de noviembre de 2026. Ahora, de cara a Navidad, conviene mirar el historial de precios de cada producto antes de comprar: si está en el precio más bajo que registramos, esperar no aporta.' },
@@ -597,7 +597,7 @@ export const LANDINGS_BF: LandingBF[] = [
       { id: 'MLA61965090', nombre: 'Samsung Galaxy Tab S10 Lite', detalle: '128 GB · 6 GB de RAM · 10,9"', nota: 'La que recomendamos para la mayoría.' },
       { id: 'MLA57493504', nombre: 'Apple iPad 11 (A16)', detalle: '11" · 128 GB · 6 GB de RAM · rosa', nota: 'Si ya usás iPhone.' },
       { id: 'MLA50195168', nombre: 'Xiaomi Redmi Pad 7', detalle: '11,2" · 256 GB · 8 GB de RAM · gris', nota: 'La que más memoria trae de la lista.' },
-      { id: 'MLA61753207', nombre: 'Lenovo Idea Tab 11 2.5K', detalle: '128 GB · 8 GB de RAM · con lápiz y funda', nota: 'Viene con lápiz: para tomar apuntes.' },
+      { id: 'MLA65631784', nombre: 'Lenovo Idea Tab 11 2.5K', detalle: '128 GB · 8 GB de RAM · con lápiz y funda', nota: 'Viene con lápiz: para tomar apuntes.' },
       { id: 'MLA59138771', nombre: 'Samsung Galaxy Tab S10 FE+', detalle: '13,1" · 128 GB · 8 GB de RAM · con lápiz', nota: 'Pantalla grande, para dibujar o trabajar.' },
       { id: 'MLA65189679', nombre: 'Samsung Galaxy Tab A11', detalle: '8,7" · 64 GB · 4 GB de RAM · wifi', nota: 'Chica y barata: para leer o para chicos.' },
     ],
@@ -640,7 +640,7 @@ export const LANDINGS_BF: LandingBF[] = [
       { id: 'MLA54110750', nombre: 'Apple Watch SE 3 44 mm', detalle: 'GPS · caja de aluminio · blanco estelar', nota: 'Para iPhone.' },
       { id: 'MLA75492569', nombre: 'Samsung Galaxy Watch9 44 mm', detalle: 'Bluetooth · resistente al agua 5ATM · grafito', nota: 'Para celulares Samsung.' },
       { id: 'MLA70715360', nombre: 'Garmin Forerunner 170 Music', detalle: 'GPS · pantalla AMOLED · música', nota: 'Para correr.' },
-      { id: 'MLA43283375', nombre: 'Amazfit T-Rex 3', detalle: 'GPS · mapas sin conexión · 10 ATM', nota: 'Resistente, para aire libre.' },
+      { id: 'MLA63739611', nombre: 'Amazfit Active Max', detalle: 'GPS · pantalla AMOLED 1,75" · 5 ATM · llamadas', nota: 'Batería larga, para aire libre.' },
       { id: 'MLA39368735', nombre: 'Huawei Watch GT 5 41 mm', detalle: 'Caja de 41 mm · para correr y bici', nota: 'Más chico, para muñecas finas.' },
     ],
     criterios: [

@@ -118,8 +118,10 @@ class TestMergeEnNode(unittest.TestCase):
         nuevos = {p["id_ml"] for p in _lote()} - base
         self.assertEqual(r["total"], len(base) + len(nuevos))
         # El árbol estaba en el catálogo del bot con precio visto el 22/11: lo pisa el del lote.
-        self.assertEqual(r["porId"]["MLA80722855"], {"precio": 494990, "visto": "2026-12-01"})
-        self.assertEqual(r["porId"]["MLA79555067"], {"precio": 741211, "visto": "2026-12-01"})
+        # El bot puede volver a ver el árbol más tarde (2/12): alcanza con que el visto sea del 1/12 o posterior.
+        for i, precio in (("MLA80722855", 494990), ("MLA79555067", 741211)):
+            self.assertEqual(r["porId"][i]["precio"], precio)
+            self.assertGreaterEqual(r["porId"][i]["visto"], "2026-12-01")
 
     def test_sin_el_lote_el_sitio_sigue_igual(self):
         with tempfile.TemporaryDirectory() as tmp:

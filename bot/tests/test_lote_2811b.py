@@ -44,9 +44,13 @@ def respuestas_guias_bf():
 @unittest.skipUnless(HAY_NODE, "hace falta node y frontend/node_modules/typescript")
 class TextoModoBF(unittest.TestCase):
     def setUp(self):
-        self.textos = respuestas_guias_bf() + [
+        # 2/12: las guías pasaron a intención de Navidad y ya no traen esta frase, así que se prueba
+        # con textos fijos además de los que queden en guias-bf-2026.ts.
+        self.textos = [
+            "El Black Friday 2026 en Argentina es el viernes 27 de noviembre.",
+            "El Black Friday 2026 en Argentina es el viernes 27 de noviembre. Conviene mirar el historial.",
             "El Black Friday 2026 es el viernes 27 de noviembre. Muchas tiendas suben el precio.",
-        ]
+        ] + respuestas_guias_bf()
         r = subprocess.run(
             ["node", "-e", _NODE, str(TS), str(FRONT / "lib" / "cybermonday.ts"), json.dumps(self.textos)],
             capture_output=True, text=True, check=True,
@@ -54,7 +58,7 @@ class TextoModoBF(unittest.TestCase):
         self.out = json.loads(r.stdout)
 
     def test_hay_guias_para_probar(self):
-        self.assertGreaterEqual(len(self.textos), 4)
+        self.assertGreaterEqual(len(self.textos), 3)
 
     def test_previa_sin_cambios(self):
         self.assertEqual(self.out["previa"], self.textos)

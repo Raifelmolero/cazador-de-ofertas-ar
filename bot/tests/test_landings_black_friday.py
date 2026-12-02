@@ -177,7 +177,7 @@ class TestBicicletasBF(unittest.TestCase):
     def test_battle_primera_y_todas_r29(self):
         b = self.bloques["black-friday-bicicletas"]
         ids = re.findall(r"id: '(MLA\d+)'", b)
-        self.assertEqual(ids[0], "MLA47246159")
+        self.assertEqual(ids[0], "MLA42258450")  # Overtech Q6 R29 (la Fortis Sport R29 salió del catálogo el 2/12)
         for i in ids:
             p = self.catalogo.get(i)
             if p:

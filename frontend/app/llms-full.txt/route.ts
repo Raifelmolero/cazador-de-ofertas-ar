@@ -33,6 +33,8 @@ const GUIAS_COMPRA = [
   'que-smart-tv-comprar',
   'cuantas-frigorias-necesito-aire-acondicionado',
   'que-colchon-comprar-firmeza-y-material',
+  'regalos-de-navidad-por-presupuesto',
+  'mejores-regalos-tech-para-navidad-2026',
 ]
 
 const ars = (n: number) => `$${Math.round(n).toLocaleString('es-AR')}`

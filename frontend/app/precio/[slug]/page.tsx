@@ -38,6 +38,8 @@ import {
 } from '@/lib/seguimiento'
 
 import CompletaTuCompra from '@/components/CompletaTuCompra'
+import MasElegidosParaRegalar from '@/components/MasElegidosParaRegalar'
+import { mostrarMasElegidosEnFicha } from '@/lib/mas-elegidos-regalar'
 import { accesoriosNotebook } from '@/lib/bundles-notebook'
 
 const DEALS_URL = 'https://cazadordeofertas.com.ar'
@@ -185,7 +187,7 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
       '@type': 'FAQPage',
       mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
     },
-    ...(enOferta
+    ...(typeof hoy === 'number' && hoy > 0
       ? [
           {
             '@context': 'https://schema.org',
@@ -200,7 +202,7 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
               '@type': 'Offer',
               price: hoy,
               priceCurrency: 'ARS',
-              availability: disponibilidadLD(hoy),
+              ...(enOferta ? { availability: disponibilidadLD(hoy) } : {}),
               url: conEtiqueta(s.url, ETIQUETA_JSONLD),
               validFrom: s.ultimo_visto,
               // el precio lo seguimos a diario: se declara válido 2 días desde la última vez que se vio
@@ -440,6 +442,12 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
               Calculá cuánto te deposita Mercado Libre por cada venta
             </a>
           </p>
+        )}
+
+        {mostrarMasElegidosEnFicha(s.slug) && (
+          <div className="-mx-4 sm:-mx-6">
+            <MasElegidosParaRegalar exceptoSlug={s.slug} seccion="mas_elegidos_ficha" />
+          </div>
         )}
 
         {relacionados.length > 0 && (

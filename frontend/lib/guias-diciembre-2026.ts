@@ -761,7 +761,7 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
   {
     slug: 'regalos-de-navidad-por-presupuesto',
     titulo: 'Regalos de Navidad 2026 por presupuesto: cómo elegir sin equivocarte',
-    seoTitulo: 'Regalos de Navidad 2026 por presupuesto: cómo elegir',
+    seoTitulo: 'Regalos de Navidad 2026 por presupuesto: qué elegir',
     seoDescripcion:
       'Cómo elegir un regalo de Navidad 2026 según tu presupuesto: qué mirar en cada rango, cuándo conviene pagar más y cómo chequear el precio de hoy.',
     descripcion:
@@ -836,7 +836,7 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
   {
     slug: 'mejores-regalos-tech-para-navidad-2026',
     titulo: 'Mejores regalos tech para Navidad 2026: consolas, celulares, auriculares y más',
-    seoTitulo: 'Mejores regalos tech para Navidad 2026: guía',
+    seoTitulo: 'Mejores regalos tech para Navidad 2026: cuáles conviene',
     seoDescripcion:
       'Regalos tecnológicos para Navidad 2026: consolas, celulares, auriculares, notebooks y relojes inteligentes. Qué mirar en cada uno y el precio de hoy.',
     descripcion:

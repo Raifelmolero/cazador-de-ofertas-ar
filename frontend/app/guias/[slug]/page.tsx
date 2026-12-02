@@ -226,7 +226,8 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
           '@type': 'BreadcrumbList',
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: 'Inicio', item: DEALS_URL },
-            { '@type': 'ListItem', position: 2, name: g.titulo, item: url },
+            { '@type': 'ListItem', position: 2, name: 'Guías', item: `${DEALS_URL}/guias` },
+            { '@type': 'ListItem', position: 3, name: g.titulo, item: url },
           ],
         },
     {

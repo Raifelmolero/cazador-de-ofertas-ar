@@ -702,6 +702,26 @@ export const SEGUIDOS_MANUALES: SeguidoManual[] = [
     seoDescripcion:
       'Aire acondicionado Philco de ventana 5130W: ver precio en Mercado Libre y entrar a la publicación.',
   },
+  // Lote 2/12: Noblex portátil 2650W NXP26HC9BN. Precio visto hoy en ML vivo ($549.999 a las 17:40),
+  // pero con un solo punto la ficha mostraría «Más bajo registrado»; va sin precio hasta que haya serie.
+  {
+    id: 'MLA80800299',
+    slug: 'aire-acondicionado-portatil-noblex-2650w-nxp26hc9bn-mla80800299',
+    titulo: 'Aire acondicionado portátil Noblex 2650W frío/calor NXP26HC9BN',
+    url: 'https://www.mercadolibre.com.ar/p/MLA80800299?matt_word=web&matt_tool=37267219',
+    img: null,
+    precio_lista: 0,
+    ultimo_visto: '2026-12-02',
+    relampago: false,
+    min: 0,
+    min_ts: '2026-12-02',
+    desde: '2026-12-02',
+    serie: [],
+    sinPrecioRegistrado: true,
+    seoTitulo: 'Aire portátil Noblex 2650W: ver precio en Mercado Libre',
+    seoDescripcion:
+      'Aire acondicionado portátil Noblex 2650W frío/calor NXP26HC9BN: ver precio en Mercado Libre y entrar a la publicación.',
+  },
 ]
 
 /** Días que una ficha sigue viva sin volver a verse (SEGUIMIENTO_MAX_DIAS del bot). */

@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 SRC = (Path(__file__).resolve().parents[2] / "frontend" / "lib" / "seguidos-manuales.ts").read_text(encoding="utf-8")
-IDS = {"MLA22099002", "MLA15236640"}  # pileta Pelopincho, aire Philco; el portátil Noblex falta (sin id)
+IDS = {"MLA22099002", "MLA15236640", "MLA80800299"}  # pileta Pelopincho, aire Philco, portátil Noblex
 BLOQUES = re.split(r"(?m)^  \{\n", SRC)
 LOTE = {m.group(1): b for b in BLOQUES if (m := re.search(r"^    id: '(MLA\d+)'", b, re.M)) and m.group(1) in IDS}
 

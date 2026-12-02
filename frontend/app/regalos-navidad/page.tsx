@@ -28,6 +28,7 @@ import { slugPorId } from '@/lib/seguimiento'
 import { esMarcaExcluida } from '@/lib/prioridades'
 import { GUIAS_DICIEMBRE_2026 } from '@/lib/guias-diciembre-2026'
 import { gruposDecoracion } from '@/lib/decoracion-navidad'
+import { ralliesVigentes } from '@/lib/rallies-navidad'
 
 const DEALS_URL = 'https://cazadordeofertas.com.ar'
 const URL = `${DEALS_URL}/regalos-navidad`
@@ -356,6 +357,29 @@ export default function RegalosNavidadPage() {
           </div>
         </div>
       </section>
+
+      {ralliesVigentes().map(r => (
+        <section key={r.id} id={r.id} data-seccion={`navidad_${r.id}`} className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 scroll-mt-20">
+          <div className="max-w-3xl mb-4">
+            <h2 className="font-display text-xl sm:text-2xl font-black">🎁 {r.titulo}</h2>
+            <p className="mt-1 text-sm text-zinc-400">{r.intro}</p>
+          </div>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+            {r.fichas.map(f => (
+              <li key={f.slug}>
+                <Link
+                  href={`/precio/${f.slug}`}
+                  data-evento="navidad_rally_ficha"
+                  className="presionable flex min-h-12 items-center justify-between gap-2 rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-2 text-sm font-bold text-zinc-100 hover:border-yellow-400/50"
+                >
+                  <span>{f.nombre}</span>
+                  <span className="shrink-0 text-xs font-bold text-yellow-400">Ver el precio de hoy →</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
 
       <RegalosTicketAlto bloques={ticketAlto} seccion="navidad_ticket_alto" />
 

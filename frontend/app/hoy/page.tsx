@@ -431,6 +431,7 @@ export default function HoyPage() {
               </Link>
             </nav>
           )}
+          <EnlaceNavidad seccion="navidad_hero_banner" className="mt-4" />
           {enlaceNavidadVigente() && (
             <nav aria-label="Buscador de regalos de Navidad" data-seccion="navidad_hero" className="mt-4 rounded-2xl border border-green-400/30 bg-green-500/[0.07] p-3 sm:p-4">
               <Link href="/regalos-navidad" data-evento="navidad_enlace" className="flex min-h-11 items-center justify-between gap-2 font-display text-lg font-black text-green-200 hover:text-green-100">

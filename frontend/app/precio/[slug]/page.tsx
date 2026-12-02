@@ -333,7 +333,7 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
           data-seccion="precio_cta"
           target="_blank"
           rel="sponsored nofollow noopener"
-          className={`${BOTON_ML} mb-5 sm:max-w-sm`}
+          className={`${BOTON_ML} min-h-[52px] text-lg mb-5 sm:max-w-sm`}
         >
           Ver en Mercado Libre
         </a>
@@ -540,7 +540,7 @@ function FichaSinPrecio({ s }: { s: Seguido }) {
           data-seccion="precio_cta"
           target="_blank"
           rel="sponsored nofollow noopener"
-          className={`${BOTON_ML} mb-5 sm:max-w-sm`}
+          className={`${BOTON_ML} min-h-[52px] text-lg mb-5 sm:max-w-sm`}
         >
           Ver precio en Mercado Libre
         </a>

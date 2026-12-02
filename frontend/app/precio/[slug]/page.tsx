@@ -82,6 +82,9 @@ function diferenciaDe(s: Seguido) {
   return difs.get(s.id)
 }
 
+/** Foto de la ficha; sin foto, la imagen que ya genera /hoy (no hay generador por ficha: inflaría el build). */
+const imagenesOg = (img: string | null, alt: string) => [{ url: img || `${DEALS_URL}/hoy/opengraph-image`, alt }]
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const s = getSeguido((await params).slug)
   if (!s) return {}
@@ -95,7 +98,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description: descripcion,
       metadataBase: new globalThis.URL(DEALS_URL),
       alternates: { canonical: url },
-      openGraph: { title: titulo, description: descripcion, url, locale: 'es_AR', siteName: 'Cazador de Ofertas AR' },
+      openGraph: { title: titulo, description: descripcion, url, locale: 'es_AR', siteName: 'Cazador de Ofertas AR', images: imagenesOg(s.img, titulo) },
+      twitter: { card: 'summary_large_image', title: titulo, description: descripcion, images: imagenesOg(s.img, titulo).map(i => i.url) },
     }
   }
   const dif = diferenciaDe(s)
@@ -124,8 +128,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       // (React la sube al <head>). Acá no se declara type para no duplicarla.
       locale: 'es_AR',
       siteName: 'Cazador de Ofertas AR',
-      ...(s.img ? { images: [{ url: s.img }] } : {}),
+      images: imagenesOg(s.img, titulo),
     },
+    twitter: { card: 'summary_large_image', title: titulo, description: descripcion, images: imagenesOg(s.img, titulo).map(i => i.url) },
   }
 }
 

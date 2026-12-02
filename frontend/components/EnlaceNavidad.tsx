@@ -36,6 +36,13 @@ export default function EnlaceNavidad({ seccion, className = '' }: { seccion: st
             📘 {g.texto}
           </Link>
         ))}
+        <Link
+          href="/ofertas-de-la-semana"
+          data-evento="navidad_enlace"
+          className="rounded-full border border-green-400/40 bg-zinc-950/60 px-3 py-1.5 text-xs font-bold text-green-100 hover:border-green-300 sm:text-sm"
+        >
+          🗓️ Ofertas de la semana
+        </Link>
       </div>
     </div>
   )

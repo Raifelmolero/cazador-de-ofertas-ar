@@ -141,7 +141,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       type: 'article',
       locale: 'es_AR',
       siteName: 'Cazador de Ofertas AR',
+      images: [{ url: `${DEALS_URL}/guias/${g.slug}/opengraph-image`, alt: titulo }],
     },
+    twitter: { card: 'summary_large_image', title: titulo, description: descripcion, images: [`${DEALS_URL}/guias/${g.slug}/opengraph-image`] },
   }
 }
 

@@ -47,6 +47,25 @@ function resumen(x: PresupuestoArmado, hoy: string): string {
   return `Hoy (${hoy}), con hasta $${x.p.texto} ${fem ? 'la' : 'el'} ${nombre(x)} que más trae por su precio es ${r.titulo} (${s ? s + ', ' : ''}${pesos(r.precio)}). ${fem ? 'La más barata' : 'El más barato'} que entra es ${x.masBarato.titulo}, a ${pesos(x.masBarato.precio)}.`
 }
 
+/** Misma respuesta que resumen(), con los nombres de los equipos como link a ML
+ * (Clarity 30/11-2/12: /mejor/notebook-hasta-600-mil con 3 clics muertos y scroll 18 %;
+ * los nombres de «Respuesta rápida» eran texto plano). */
+function ResumenConLinks({ x, hoy }: { x: PresupuestoArmado; hoy: string }) {
+  const r = x.recomendado
+  const fem = esFem(x)
+  const s = specsDe(r)
+  const link = (e: Equipo, seccion: string) => (
+    <a href={e.url} target="_blank" rel="noopener noreferrer sponsored" data-seccion={seccion} className="font-semibold text-yellow-300 underline decoration-yellow-400/50 underline-offset-2 hover:text-yellow-200">
+      {e.titulo}
+    </a>
+  )
+  return (
+    <>
+      Hoy ({hoy}), con hasta ${x.p.texto} {fem ? 'la' : 'el'} {nombre(x)} que más trae por su precio es {link(r, 'mejor_resumen_recomendado')} ({s ? s + ', ' : ''}{pesos(r.precio)}). {fem ? 'La más barata' : 'El más barato'} que entra es {link(x.masBarato, 'mejor_resumen_barato')}, a {pesos(x.masBarato.precio)}.
+    </>
+  )
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = getPresupuesto((await params).slug)
   const x = p && armarPresupuesto(p)
@@ -196,7 +215,7 @@ export default async function PresupuestoPage({ params }: { params: Promise<{ sl
       <div className="max-w-5xl mx-auto px-4 py-8">
         <section className="mb-8 rounded-2xl border border-yellow-400/30 bg-yellow-400/5 px-5 py-4">
           <h2 className="font-display text-xl sm:text-2xl font-black mb-2">Respuesta rápida</h2>
-          <p className="text-zinc-200 leading-relaxed [text-wrap:pretty]">{resumen(x, hoy)}</p>
+          <p className="text-zinc-200 leading-relaxed [text-wrap:pretty]"><ResumenConLinks x={x} hoy={hoy} /></p>
           <a
             href={x.recomendado.url}
             target="_blank"
@@ -252,10 +271,11 @@ export default async function PresupuestoPage({ params }: { params: Promise<{ sl
                   {e.titulo}
                   {specsDe(e) && <span className="block text-xs text-zinc-500">{specsDe(e)}</span>}
                 </a>
-                <span className="whitespace-nowrap text-right">
+                {/* El precio también lleva a ML (antes quedaba fuera del link: toque muerto). */}
+                <a href={e.url} target="_blank" rel="noopener noreferrer sponsored" data-seccion="mejor_lista_precio" className="whitespace-nowrap text-right">
                   <strong className="text-yellow-400">{pesos(e.precio)}</strong>
                   {e.dias != null && e.dias >= 2 && <span className="block text-[11px] text-amber-300/90">hace {e.dias} días</span>}
-                </span>
+                </a>
               </li>
             ))}
           </ol>

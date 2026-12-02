@@ -19,18 +19,31 @@ class TestCanalLink(unittest.TestCase):
             self.assertIn("/precio/heladera-x?", url)
             self.assertIn(f"utm_source={src}&utm_medium=social", url)
 
-    def test_sin_ficha_sigue_ml(self):
-        url = bot.canal_link(DEAL, "aff", "facebook", "facebook", {})
-        self.assertEqual(url, bot.affiliate_url(DEAL["url"], "aff", "facebook"))
+    def test_sin_ficha_va_al_sitio_no_a_ml(self):
+        # 29/11: redes → sitio siempre (comparativa del rubro o /hoy), nunca ML directo.
+        for src in ("facebook", "youtube", "whatsapp"):
+            url = bot.canal_link(DEAL, "aff", src, src, {})
+            self.assertTrue(url.startswith(f"https://{bot.SITE_DOMAIN}/mejores/mejores-heladeras?"), url)
+            self.assertIn(f"utm_source={src}&utm_medium=social", url)
+            self.assertNotIn("mercadolibre", url)
+        otro = dict(DEAL, title="Juguete")
+        self.assertTrue(bot.canal_link(otro, "aff", "facebook", "facebook", {}).startswith(f"https://{bot.SITE_DOMAIN}/hoy?"))
 
     def test_wa_kit_usa_web_si_hay_ficha(self):
         txt = bot.wa_kit([DEAL], "aff", "whatsapp", PAG)
         self.assertIn("/precio/heladera-x?utm_source=whatsapp&utm_medium=social", txt)
         self.assertNotIn("mercadolibre.com.ar/p/MLA1", txt)
 
-    def test_wa_kit_sin_paginas_igual_que_antes(self):
+    def test_wa_kit_sin_paginas_va_al_sitio(self):
         txt = bot.wa_kit([DEAL], "aff", "whatsapp")
-        self.assertIn(bot.affiliate_url(DEAL["url"], "aff", "whatsapp"), txt)
+        self.assertIn("utm_source=whatsapp&utm_medium=social", txt)
+        self.assertNotIn("mercadolibre", txt)
+        self.assertNotIn("calculadoraml", txt)
+
+    def test_links_generales_al_sitio_con_utm_social(self):
+        for src in ("instagram", "facebook", "whatsapp", "telegram", "threads", "youtube"):
+            for url in (bot.site_url(src), bot.verificador_url(src)):
+                self.assertTrue(url.startswith(f"https://{bot.SITE_DOMAIN}/?utm_source={src}&utm_medium=social"), url)
 
     def test_main_usa_canal_link_en_fb_y_youtube(self):
         src = Path(bot.__file__).read_text(encoding="utf-8")

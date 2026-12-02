@@ -13,7 +13,7 @@ DEAL = {"id": "MLA1", "title": "Aire acondicionado inverter 3000 frigorías",
 def test_story_kit_trae_web_y_ml():
     msg = cb.story_kit(DEAL, "AFF", "instagram", {"MLA1": "aire-inverter"},
                        "https://raw/story.jpg")
-    assert "/precio/aire-inverter?utm_source=ig_story" in msg
+    assert "/precio/aire-inverter?utm_source=instagram" in msg
     assert "matt_word=instagram" in msg
     assert "https://raw/story.jpg" in msg
 
@@ -21,10 +21,10 @@ def test_story_kit_trae_web_y_ml():
 def test_story_kit_sin_ficha_va_a_su_comparativa():
     # Un aire sin ficha /precio va a la comparativa de aires (no a /hoy)
     msg = cb.story_kit(DEAL, "AFF", "instagram", {}, None)
-    assert "/mejores/mejores-aires-acondicionados?utm_source=ig_story" in msg
+    assert "/mejores/mejores-aires-acondicionados?utm_source=instagram" in msg
 
 
 def test_story_kit_sin_ficha_ni_comparativa_va_a_hoy():
     msg = cb.story_kit({**DEAL, "title": "Freidora de aire Philco"}, "AFF", "instagram", {}, None)
-    assert "/hoy?utm_source=ig_story" in msg
+    assert "/hoy?utm_source=instagram" in msg
     assert "https://x/y.jpg" in msg

@@ -1,15 +1,15 @@
 """Expansión verano ticket alto (27/11/2026).
 
-Las 5 comparativas de verano (/mejores/[slug], lib/verano-ticket-alto.ts) suman un cuadro amarillo
+Las 6 comparativas de verano (ventiladores desde el 30/11) (/mejores/[slug], lib/verano-ticket-alto.ts) suman un cuadro amarillo
 (#FACC15, components/CtaOfertaDestacada) arriba de todo, con producto concreto + precio + botón a la
 ficha /precio/[slug] del sitio. Fija:
-- las 5 landings existen en lib/comparativas.ts y no hay rutas nuevas bajo app/mejores/;
+- las 6 landings existen en lib/comparativas.ts y no hay rutas nuevas bajo app/mejores/;
 - sin BGH (ni las demás marcas de los cuadros) y sin usados;
 - el botón va a /precio/..., nunca a un listado de ML ni a /ofertas;
 - regla de /mejor: menos de 3 vigentes → se completa con «Último precio registrado»; menos de 3 → no se publica;
 - los clics a ML desde el sitio salen con la etiqueta `sitio` (app/clics-ml.tsx); nada de calcml;
 - enlaces internos desde las calculadoras de frigorías y consumo, /regalos-navidad y la home;
-- title ≤ 60 y description sin precios; las 5 en el sitemap (indexables).
+- title ≤ 60 y description sin precios; las 6 en el sitemap (indexables).
 """
 import datetime
 import json
@@ -40,6 +40,7 @@ ESPERADAS = [
     "mejores-colchones",
     "mejores-piletas",
     "mejores-muebles-de-jardin",
+    "mejores-ventiladores",
 ]
 EXCLUIDAS = re.compile(r"\b(bgh|likon|hp|omen|victus|omnibook|vivobook)\b", re.I)
 DIAS_PRECIO_VIEJO = 7
@@ -68,7 +69,7 @@ class TestLandings(unittest.TestCase):
     def setUpClass(cls):
         cls.src = _leer(VERANO)
 
-    def test_cinco_landings_que_ya_existen(self):
+    def test_seis_landings_que_ya_existen(self):
         self.assertEqual(sorted(_slugs_verano(self.src)), sorted(ESPERADAS))
         comparativas = _leer(COMPARATIVAS)
         for slug in ESPERADAS:
@@ -81,8 +82,8 @@ class TestLandings(unittest.TestCase):
     def test_seo_de_temporada(self):
         titulos = re.findall(r"seoTitulo: '([^']+)'", self.src)
         descripciones = re.findall(r"seoDescripcion:\s*'([^']+)'", self.src)
-        self.assertEqual(len(titulos), 5)
-        self.assertEqual(len(descripciones), 5)
+        self.assertEqual(len(titulos), 6)
+        self.assertEqual(len(descripciones), 6)
         for t in titulos:
             self.assertLessEqual(len(t), 60, t)
             self.assertNotRegex(t, r"\$|%")
@@ -146,7 +147,7 @@ class TestCuadro(unittest.TestCase):
         self.assertIn("cuadroVerano(c.slug)", pagina)
         i_cuadro = pagina.index("<CtaOfertaDestacada cta={cuadro}")
         self.assertLess(pagina.index("<h1"), i_cuadro)
-        self.assertLess(i_cuadro, pagina.index("{c.intro}"))
+        self.assertLess(i_cuadro, pagina.index("{textoModoBF(c.intro"))
         self.assertIn('id="comparativa"', pagina)
 
 

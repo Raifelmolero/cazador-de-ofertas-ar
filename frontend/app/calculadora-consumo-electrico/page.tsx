@@ -20,7 +20,7 @@ const URL = `${DEALS_URL}/calculadora-consumo-electrico`
 // («cuánto gasta / consume cada aparato») además de kWh.
 const TITULO = 'Calculadora de consumo eléctrico: cuánto gasta cada aparato'
 const DESCRIPCION =
-  'Calculá gratis cuántos kWh consume cada aparato (aire, heladera, estufa) y cuánto pagás por mes. Y los equipos que gastan menos, para el Black Friday 2026.'
+  'Calculá gratis cuántos kWh consume cada aparato (aire, heladera, estufa) y cuánto pagás por mes. Y los equipos que gastan menos, para este verano.'
 
 export const metadata: Metadata = {
   title: tituloSeo(TITULO, [t => `${t} | Cazador de Ofertas`, t => t]),

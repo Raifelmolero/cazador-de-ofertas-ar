@@ -193,7 +193,9 @@ class TestTitlesYMetas(unittest.TestCase):
         self.assertIn("(p.excluirTodo ?? []).some(x => t.includes(x))", ph)
         pagina = (FRONT / "app" / "precio-hoy" / "[slug]" / "page.tsx").read_text(encoding="utf-8")
         bloque = pagina[pagina.index("  iphone: {"): pagina.index("'smart-tv-32-pulgadas': {")]
-        self.assertIn("Black Friday", bloque)
+        # 30/11: terminó el BF; el título pasa a la pregunta de compra (test_crecimiento_3011).
+        self.assertNotIn("Black Friday", _sin_comentarios(bloque))
+        self.assertIn("Cuánto sale un iPhone", bloque)
         self.assertIn("iPhone nuevo", bloque)
         d = re.search(r"`(Cuánto sale un iPhone nuevo[^`]+)`", bloque).group(1)
         d = d.replace("${desde}", "$2.999.999").replace("${ofertas(n)}", "15 ofertas")
@@ -252,7 +254,8 @@ class TestHerramientasPrecio(unittest.TestCase):
         return self.src[a: self.src.index("\n  },", a)]
 
     def test_solo_las_dos_confirmadas(self):
-        self.assertEqual(sorted(re.findall(r"id: '(MLA\d+)'", self.src)), sorted(self.SKUS))
+        # el lote rallies del 2/12 suma otras fichas (ver test_rallies_0112): acá solo que estas 2 siguen
+        self.assertLessEqual(set(self.SKUS), set(re.findall(r"id: '(MLA\d+)'", self.src)))
         self.assertNotIn("MLA46509422", self.src)  # el taladro, no
         self.assertNotRegex(self.src, r"(?i)dogo|werkon")
 
@@ -262,7 +265,9 @@ class TestHerramientasPrecio(unittest.TestCase):
         from cazador_bot import slug_producto
         for i, slug in self.SKUS.items():
             e = self._entrada(i)
-            p = self.catalogo[i]
+            p = self.catalogo.get(i)
+            if not p:  # el bot poda el catálogo: la ficha manual conserva sus propios datos
+                continue
             self.assertEqual(slug_producto(p["titulo"], i), slug)
             self.assertIn(f"slug: '{slug}'", e)
             self.assertIn(f"titulo: '{p['titulo']}'", e)
@@ -291,10 +296,12 @@ class TestHerramientasPrecio(unittest.TestCase):
                 self.assertIn(punto, vistos, (i, punto))
 
     def test_seo_limpio(self):
-        for t in re.findall(r"seoTitulo: '([^']+)'", self.src):
+        # Las fichas sin precio registrado (lote Radar) tienen su propio test: no suman «Último precio visto».
+        src = "".join(b for b in re.split(r"(?m)^  \{\n", self.src) if "sinPrecioRegistrado: true" not in b)
+        for t in re.findall(r"seoTitulo: '([^']+)'", src):
             self.assertLessEqual(len(t), 60, t)
             self.assertIn("precio hoy", t)
-        for d in re.findall(r"seoDescripcion:\s*'([^']+)'", self.src):
+        for d in re.findall(r"seoDescripcion:\s*'([^']+)'", src):
             # la página le suma « Último precio visto: $XXX.XXX el dd/mm/aaaa.» (45)
             self.assertLessEqual(len(d) + 45, 158, d)
             self.assertNotRegex(d, r"m[ií]nimo|\d+\s*%|cup[oó]n")

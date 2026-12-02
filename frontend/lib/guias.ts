@@ -9,6 +9,8 @@ import { FECHAS_GUIAS_TECNO, GUIAS_TECNO } from './guias-tecno'
 import type { SeleccionEquipos } from './guias-equipos'
 import type { ItemBF } from './black-friday-landings'
 import { FECHAS_GUIAS_BF_2026, GUIAS_BF_2026 } from './guias-bf-2026'
+import { FECHAS_GUIAS_DICIEMBRE_2026, GUIAS_DICIEMBRE_2026 } from './guias-diciembre-2026'
+import { FECHAS_GUIAS_NAVIDAD_TICKET_ALTO, GUIAS_NAVIDAD_TICKET_ALTO } from './guias-navidad-ticket-alto'
 import { TEXTO_MODIFICADO_ISO } from './sitemap-fechas'
 import { FECHA_REVISION_BF, esGuiaBF } from './bf-guias'
 
@@ -47,6 +49,9 @@ export interface Guia {
 }
 
 export const GUIAS: Guia[] = [
+  // 30/11: diciembre primero (Navidad y verano); el BF ya terminó.
+  ...GUIAS_DICIEMBRE_2026,
+  ...GUIAS_NAVIDAD_TICKET_ALTO,
   ...GUIAS_BF_2026,
   ...GUIAS_TECNO,
   ...GUIAS_TICKET_ALTO,
@@ -61,7 +66,7 @@ export const GUIAS: Guia[] = [
       'Un descuento es real si el precio "anterior" que se muestra fue efectivamente el precio de venta en días previos. Si el producto ya se vendía al precio actual (o más barato) la semana pasada, el "40% OFF" es solo un precio de lista inflado. La forma de comprobarlo es mirar el historial de precios del producto.',
     enlaces: [
       { href: '/descuentos-inflados', texto: 'Descuentos inflados de hoy 🔎' },
-      { href: '/black-friday', texto: 'Black Friday: ofertas verificadas 🔥' },
+      { href: '/regalos-navidad', texto: 'Regalos de Navidad con el precio verificado 🎄' },
       { href: '/mejores/mejores-tv-55-65-pulgadas', texto: 'Comparativa de TV 55-65"' },
       { href: '/hoy', texto: 'Ofertas de hoy' },
     ],
@@ -122,8 +127,8 @@ export const GUIAS: Guia[] = [
     ],
     cta: {
       href: '/mejores/ofertas-black-friday',
-      titulo: 'Cyber Monday 2026: qué ofertas bajaron de verdad',
-      boton: 'Ver las ofertas de Cyber Monday 🎯',
+      titulo: 'Ofertas de diciembre: cuáles bajaron de verdad',
+      boton: 'Ver las ofertas de diciembre 🎯',
     },
   },
   {
@@ -367,7 +372,7 @@ export const GUIAS: Guia[] = [
       {
         h: 'Comprar la heladera en el Black Friday 2026',
         p: [
-          'El Black Friday 2026 es el viernes 27 de noviembre y el Cyber Monday, el lunes 30. Es una buena fecha para electrodomésticos grandes por las cuotas y los envíos, pero algunas tiendas suben el precio de lista las semanas previas para mostrar un % OFF más grande.',
+          'El Black Friday 2026 fue el viernes 27 de noviembre y el Cyber Monday de la CACE, del 2 al 4 de noviembre; ahora vienen Navidad y el verano. Los eventos son una buena fecha para electrodomésticos grandes por las cuotas y los envíos, pero algunas tiendas suben el precio de lista las semanas previas para mostrar un % OFF más grande.',
           'Antes de comprar, definí la capacidad y el sistema que querés, y compará el precio del día contra el mínimo registrado en nuestra comparativa de heladeras del Black Friday: si ya estuvo igual de barata en un día común, el descuento es de cartel. Sumá el costo del envío y revisá la garantía del fabricante.',
         ],
       },
@@ -679,6 +684,7 @@ export const GUIAS: Guia[] = [
   },
   {
     slug: 'que-taladro-comprar-para-la-casa',
+    comparativa: 'mejores-taladros',
     titulo: 'Qué taladro comprar para la casa: percutor, atornillador o rotomartillo',
     descripcion:
       'Cómo elegir taladro en Argentina: diferencias entre taladro percutor, atornillador a batería y rotomartillo, y qué potencia o voltaje conviene para uso hogareño.',
@@ -706,6 +712,7 @@ export const GUIAS: Guia[] = [
   },
   {
     slug: 'que-amoladora-comprar',
+    comparativa: 'mejores-amoladoras',
     titulo: 'Qué amoladora comprar: 115 o 230 mm, potencia y seguridad',
     descripcion:
       'Cómo elegir amoladora en Argentina: diferencia entre disco de 115 y 230 mm, cuánta potencia hace falta, con cable o a batería y qué seguridad mirar.',
@@ -776,6 +783,7 @@ export const GUIAS: Guia[] = [
   },
   {
     slug: 'que-soldadora-comprar',
+    comparativa: 'mejores-soldadoras',
     titulo: 'Qué soldadora comprar: inverter o transformador, y qué amperaje',
     descripcion:
       'Cómo elegir soldadora en Argentina: diferencia entre soldadora inverter y de transformador, qué amperaje alcanza para uso hogareño y qué mirar antes de comprar.',
@@ -811,6 +819,7 @@ export const GUIAS: Guia[] = [
   },
   {
     slug: 'que-hidrolavadora-comprar',
+    comparativa: 'mejores-hidrolavadoras',
     titulo: 'Qué hidrolavadora comprar: presión, caudal y para qué alcanza cada una',
     descripcion:
       'Cómo elegir hidrolavadora en Argentina: qué significa la presión en bar, el caudal en litros por hora, y qué potencia conviene para lavar auto, patio o pisos.',
@@ -2797,6 +2806,8 @@ export const FECHAS_GUIAS: Record<string, { publicada: string; modificada: strin
   ...FECHAS_GUIAS_TICKET_ALTO,
   ...FECHAS_GUIAS_LONG_TAIL,
   ...FECHAS_GUIAS_BF_2026,
+  ...FECHAS_GUIAS_DICIEMBRE_2026,
+  ...FECHAS_GUIAS_NAVIDAD_TICKET_ALTO,
   'climatizador-o-ventilador-o-aire': { publicada: '2026-10-03', modificada: '2026-10-03' },
   'que-bicicleta-comprar': { publicada: '2026-10-03', modificada: '2026-10-03' },
   'que-parrilla-comprar': { publicada: '2026-10-03', modificada: '2026-10-03' },

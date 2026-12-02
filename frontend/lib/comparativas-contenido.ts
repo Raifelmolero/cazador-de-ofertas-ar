@@ -1566,7 +1566,7 @@ export const CONTENIDO: Record<string, ContenidoComparativa> = {
     faq: [
       {
         q: '¿Cuál es el mejor momento para comprar un smart TV?',
-        a: 'Cuando el precio actual iguala o se acerca al mínimo registrado del modelo. Los eventos como el Black Friday (27/11) y Cyber Monday (30/11) son una buena ocasión, pero no garantizan el mínimo.',
+        a: 'Cuando el precio actual iguala o se acerca al mínimo registrado del modelo. Los eventos como el Black Friday, el Cyber Monday, Navidad o el Hot Sale son una buena ocasión, pero no garantizan el mínimo.',
       },
       {
         q: '¿Qué tamaño de pantalla me conviene?',
@@ -1846,9 +1846,9 @@ export const CONTENIDO: Record<string, ContenidoComparativa> = {
   'ofertas-black-friday': {
     secciones: [
       {
-        titulo: 'Black Friday en Argentina: qué es y qué no',
+        titulo: 'Después del Black Friday: qué conviene en diciembre',
         parrafos: [
-          'El Black Friday es el viernes 27 de noviembre y, a diferencia del Cyber Monday, no tiene un organizador único en el país: cada tienda decide si participa, cuánto dura y qué descuentos hace. Eso significa que no hay una lista oficial de ofertas y que el nivel de promoción varía mucho de un comercio a otro. Al venir apenas después del Cyber Monday, algunas tiendas simplemente repiten o estiran sus promos, así que conviene comparar entre ambos eventos y no asumir que el viernes siempre es mejor.',
+          'El Black Friday 2026 fue el viernes 27 de noviembre y, a diferencia del Cyber Monday, no tuvo un organizador único en el país: cada tienda decidió si participaba, cuánto duraba y qué descuentos hacía. En diciembre muchas promos siguen o vuelven para Navidad, así que lo que importa no es el cartel del evento sino comparar el precio de hoy con el historial.',
           'Lo importante es la misma regla de siempre: el descuento vale solo si el precio de hoy es bajo respecto del historial.',
         ],
       },
@@ -1867,8 +1867,8 @@ export const CONTENIDO: Record<string, ContenidoComparativa> = {
     ],
     faq: [
       {
-        q: '¿Cuándo es el Black Friday 2026 en Mercado Libre?',
-        a: 'El viernes 27 de noviembre de 2026, el día siguiente al Día de Acción de Gracias de Estados Unidos. En Argentina no hay un organizador oficial: cada tienda define sus promociones.',
+        q: '¿Cuándo fue el Black Friday 2026 y qué conviene ahora?',
+        a: 'Fue el viernes 27 de noviembre de 2026. Ahora, de cara a Navidad, conviene mirar el historial de precios: si el producto está en el precio más bajo que registramos, esperar no aporta; para que llegue antes del 24/12, revisá la fecha de entrega en la publicación.',
       },
       {
         q: '¿Es mejor el Black Friday o el Cyber Monday?',

@@ -48,7 +48,7 @@ export default function NavInferior({
 }: {
   /** en la home los atajos son anclas de la misma página */
   pagina: 'hoy' | 'precio'
-  cta?: { url: string; precio: string; seccion: string }
+  cta?: { url: string; precio?: string; texto?: string; seccion: string }
 }) {
   const base = pagina === 'hoy' ? '' : DEALS_URL
   const items: Item[] = [
@@ -63,7 +63,7 @@ export default function NavInferior({
       className="sm:hidden fixed inset-x-0 bottom-0 z-30 border-t border-zinc-800 bg-zinc-950/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)]"
     >
       <div className="flex h-14 items-stretch">
-        <ul className={`flex ${cta ? 'w-[48%]' : 'w-full'}`}>
+        <ul className={`flex ${cta ? 'w-[40%]' : 'w-full'}`}>
           {items.map(it => (
             <li key={it.texto} className="flex-1">
               <a
@@ -80,16 +80,16 @@ export default function NavInferior({
           ))}
         </ul>
         {cta && (
-          <div className="flex flex-1 items-center py-1.5 pr-3">
+          <div className="flex flex-1 items-center py-1.5 pr-3 pl-1">
             <a
               href={cta.url}
               data-seccion={cta.seccion}
               target="_blank"
               rel="sponsored nofollow noopener"
-              className="presionable flex h-full w-full flex-col items-center justify-center rounded-xl bg-[#FACC15] px-2 text-center font-black leading-none text-black"
+              className="presionable flex h-full w-full flex-col items-center justify-center rounded-xl bg-[#FACC15] px-2 text-center font-black leading-tight text-black shadow-md"
             >
-              <span className="text-[15px]">Ver en Mercado Libre</span>
-              <span className="mt-0.5 font-display text-[13px] tabular-nums text-black/75">{cta.precio}</span>
+              <span className="text-[17px]">{cta.texto ?? 'Ver en Mercado Libre'}</span>
+              {cta.precio && <span className="mt-0.5 font-display text-[13px] tabular-nums text-black/75">{cta.precio}</span>}
             </a>
           </div>
         )}

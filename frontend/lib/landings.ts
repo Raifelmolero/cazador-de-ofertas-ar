@@ -652,10 +652,10 @@ export const LANDINGS: Landing[] = [
     nombre: 'productos en mínimo histórico de más de $100.000',
     titulo: 'Productos en mínimo histórico de más de $100.000 para el Cyber Monday',
     descripcion:
-      'Productos de más de $100.000 que hoy están en su precio más bajo registrado en Mercado Libre Argentina: referencia para saber qué es un descuento real en el Black Friday (27/11) y Cyber Monday (30/11).',
+      'Productos de más de $100.000 que hoy están en su precio más bajo registrado en Mercado Libre Argentina: referencia para saber qué es un descuento real en el próximo evento de ofertas (Navidad, Reyes o Hot Sale).',
     h1: 'Mínimos históricos de más de $100.000: la vara para el Cyber Monday',
     intro:
-      'Antes del Black Friday (27/11) y Cyber Monday (30/11) conviene saber cuánto cuestan hoy las cosas. Estos productos de más de $100.000 están en su precio más bajo registrado desde que los seguimos: si en el Cyber cuestan más que esto, no es una oferta.',
+      'Antes de cualquier evento de ofertas (Navidad, Reyes, Hot Sale) conviene saber cuánto cuestan hoy las cosas. Estos productos de más de $100.000 están en su precio más bajo registrado desde que los seguimos: si en el Cyber cuestan más que esto, no es una oferta.',
     tipo: 'ofertas',
     filtrar: p => !!p.minimo_historico && p.precio_actual >= 100000,
     ordenar: porDescuento,
@@ -719,7 +719,7 @@ export const LANDINGS: Landing[] = [
       'Tablets, consolas, auriculares, monitores y smartwatches en oferta hoy en Mercado Libre Argentina, con mínimo registrado para comparar antes del Cyber Monday (2 al 4/11).',
     h1: 'Tecnología para el Cyber Monday: tablets, consolas, auriculares y monitores',
     intro:
-      'Tablets, consolas, auriculares, monitores, parlantes y smartwatches en oferta hoy en Mercado Libre Argentina. Son de los rubros que más se compran en el Black Friday (27/11) y Cyber Monday (30/11): conocé hoy el precio base para saber si la oferta es real.',
+      'Tablets, consolas, auriculares, monitores, parlantes y smartwatches en oferta hoy en Mercado Libre Argentina. Son de los rubros que más se compran en los eventos de ofertas y en Navidad: conocé hoy el precio base para saber si la oferta es real.',
     tipo: 'ofertas',
     filtrar: p =>
       /(tablet|auricular|smartwatch|reloj inteligente|consola|playstation|xbox|nintendo|monitor|parlante|barra de sonido|joystick|camara)/.test(normalizar(p.titulo)),
@@ -751,7 +751,7 @@ export const LANDINGS: Landing[] = [
       'Lavarropas, secarropas, lavavajillas, cocinas, microondas y freezers en oferta hoy en Mercado Libre Argentina para tener la referencia antes del Cyber Monday (2 al 4/11).',
     h1: 'Electrodomésticos grandes para el Cyber Monday',
     intro:
-      'Lavarropas, secarropas, lavavajillas, cocinas, microondas y freezers en oferta hoy en Mercado Libre Argentina. En compras de este tamaño las cuotas y el envío pesan tanto como el descuento: tomá estos precios como base antes del Black Friday (27/11) y Cyber Monday (30/11).',
+      'Lavarropas, secarropas, lavavajillas, cocinas, microondas y freezers en oferta hoy en Mercado Libre Argentina. En compras de este tamaño las cuotas y el envío pesan tanto como el descuento: tomá estos precios como base antes de los próximos eventos de ofertas.',
     tipo: 'ofertas',
     filtrar: p =>
       /(lavarropas|lavasecarropas|lavavajillas|secarropas|freezer|microondas|cocina a gas|cocina electrica|cocina multigas|cocina industrial|anafe|horno empotrable)/.test(

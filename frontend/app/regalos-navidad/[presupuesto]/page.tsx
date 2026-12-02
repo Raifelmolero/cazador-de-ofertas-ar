@@ -13,6 +13,7 @@ import { getCategoria, ofertasDeCategoria } from '@/lib/categorias'
 import { slugPorId } from '@/lib/seguimiento'
 import { FAQ_ENVIO_NAVIDAD } from '@/lib/navidad-post-bf'
 import { bloquesTicketAlto } from '@/lib/regalos-ticket-alto'
+import { esMarcaExcluida } from '@/lib/prioridades'
 import RegalosTicketAlto from '@/components/RegalosTicketAlto'
 
 const DEALS_URL = 'https://cazadordeofertas.com.ar'
@@ -26,6 +27,7 @@ const RANGOS = [
   { slug: 'mas-de-1500000', nombre: 'de más de $1.500.000', corto: 'de más de $1,5 millones', min: 1500000, max: Infinity },
 ] as const
 
+// Sin marcas excluidas (esMarcaExcluida, 30/11): HP, OMEN, Victus, Omnibook, BGH, Vivobook, Likon.
 const CATEGORIAS_REGALO = [
   'notebooks', 'celulares', 'smart-tv', 'gamer', 'monitores', 'bebes-y-jugueteria', 'bicicletas', 'perfumes',
   'electro-de-cocina', 'freidoras-de-aire', 'heladeras', 'lavarropas', 'aspiradoras', 'colchones',
@@ -44,7 +46,7 @@ function regalos(r: (typeof RANGOS)[number]): ProductWithMargins[] {
     const c = getCategoria(s)
     return c ? ofertasDeCategoria(c) : []
   })
-    .filter(p => p.precio_actual >= r.min && p.precio_actual < r.max && (vistos.has(p.id_ml) ? false : (vistos.add(p.id_ml), true)))
+    .filter(p => p.precio_actual >= r.min && p.precio_actual < r.max && !esMarcaExcluida(p.titulo) && (vistos.has(p.id_ml) ? false : (vistos.add(p.id_ml), true)))
     .sort((a, b) => (b.prioridad ?? 0) - (a.prioridad ?? 0) || (b.descuento_pct ?? 0) - (a.descuento_pct ?? 0))
 }
 

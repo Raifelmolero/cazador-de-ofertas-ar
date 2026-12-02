@@ -910,7 +910,7 @@ SITE_DOMAIN = "cazadordeofertas.com.ar"
 def site_url(source: str) -> str:
     """Link al sitio propio con utm_source, para ver desde qué canal llega la
     gente en Clarity (Telegram no manda referrer desde su app)."""
-    return f"https://{SITE_DOMAIN}/?utm_source={source}"
+    return f"https://{SITE_DOMAIN}/?utm_source={source}&utm_medium=social"
 
 
 def paginas_existentes(path: Path | None = None) -> dict[str, str]:
@@ -977,12 +977,11 @@ def web_deal_url(deal: dict, source: str, paginas: dict[str, str] | None = None)
 def canal_link(deal: dict, affiliate_id: str, word: str, source: str,
                paginas: dict[str, str] | None = None) -> str:
     """Link principal de una oferta para un canal (Facebook, YouTube,
-    WhatsApp...): la ficha /precio/[slug] con utm_source=<source> si está
-    publicada (la web hace el 100% de la ganancia); si no, ML directo con la
-    etiqueta del canal, como antes."""
-    if deal.get("id", "") in (paginas or {}):
-        return web_deal_url(deal, source, paginas)
-    return affiliate_url(deal["url"], affiliate_id, word)
+    WhatsApp...): siempre el sitio con UTM (web_deal_url: la ficha /precio/[slug]
+    si está publicada; si no, su comparativa o /hoy). 29/11: la semana 22-28/11
+    el sitio convirtió 6,9 % y WhatsApp directo a ML, 0 ventas.
+    `affiliate_id` y `word` quedan por compatibilidad con los llamadores."""
+    return web_deal_url(deal, source, paginas)
 
 
 def telegram_links(deal: dict, affiliate_id: str, word: str,
@@ -991,10 +990,10 @@ def telegram_links(deal: dict, affiliate_id: str, word: str,
     Mismo criterio que IG/Threads (web_deal_url): si el producto tiene ficha
     /precio/[slug] publicada, el principal va a la web con UTM (la web hizo el
     100% de la ganancia 22-28/09) y el de ML (matt_word=telegram) queda como
-    secundario. Sin ficha, o si es exclusiva del canal (no sale en la web),
-    el principal sigue siendo ML directo."""
+    secundario. Sin ficha, desde el 29/11 también va a la web (comparativa o
+    /hoy). Solo la exclusiva del canal (no sale en la web) sigue a ML directo."""
     ml = affiliate_url(deal["url"], affiliate_id, word)
-    if deal.get("canal_exclusiva") or deal.get("id", "") not in (paginas or {}):
+    if deal.get("canal_exclusiva"):
         return ml, None
     return web_deal_url(deal, "telegram", paginas), ml
 
@@ -1002,7 +1001,7 @@ def telegram_links(deal: dict, affiliate_id: str, word: str,
 def verificador_url(source: str) -> str:
     """Link directo al verificador de la home (pegás un link de ML y te dice
     si el descuento es real). utm_campaign lo separa del resto en Clarity."""
-    return f"https://{SITE_DOMAIN}/?utm_source={source}&utm_campaign=verificador#verificador"
+    return f"https://{SITE_DOMAIN}/?utm_source={source}&utm_medium=social&utm_campaign=verificador#verificador"
 
 
 # Línea para sumar a los posts: lleva gente al verificador del sitio.
@@ -1206,7 +1205,7 @@ def story_kit(deal: dict, affiliate_id: str, word: str,
     publica stories pero no permite stickers). Trae la placa y los dos links
     a pegar: la ficha de la web (convierte más y se mide con UTM) y el link
     de afiliado de ML directo, con la etiqueta de Instagram."""
-    web = web_deal_url(deal, "ig_story", paginas)
+    web = web_deal_url(deal, "instagram", paginas)
     ml = affiliate_url(deal["url"], affiliate_id, word)
     return "\n".join([
         "📲 <b>KIT STORY CON LINK</b>",
@@ -1221,7 +1220,7 @@ def story_kit(deal: dict, affiliate_id: str, word: str,
         "3️⃣ Segundo sticker → Mercado Libre directo (afiliado):",
         f"<code>{esc(ml)}</code>",
         "",
-        f"🔎 Todas las de hoy: <code>{esc(site_url('ig_story'))}</code>",
+        f"🔎 Todas las de hoy: <code>{esc(site_url('instagram'))}</code>",
     ])
 
 
@@ -1663,7 +1662,7 @@ def landing_temporada(title: str, source: str, hoy: datetime | None = None) -> t
         landing = LANDINGS_TEMPORADA.get(desde)
         if landing and _en_ventana(hoy, desde, hasta) and _menciona(t, keywords):
             texto, slug = landing
-            return texto, f"https://{SITE_DOMAIN}/{slug}?utm_source={source}&utm_campaign={slug}"
+            return texto, f"https://{SITE_DOMAIN}/{slug}?utm_source={source}&utm_medium=social&utm_campaign={slug}"
     return None
 
 

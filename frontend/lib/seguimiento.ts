@@ -20,9 +20,11 @@ export interface Seguido {
   min_ts: string
   desde: string
   serie: [string, number][]
+  /** Ficha manual sin precio leído (serie vacía): no entra en listados ni cálculos, solo en /precio/[slug]. */
+  sinPrecioRegistrado?: boolean
 }
 
-let cache: { items: Seguido[]; actualizado: string } | null = null
+let cache: { items: Seguido[]; sinPrecio: Seguido[]; actualizado: string } | null = null
 
 function leer() {
   if (cache) return cache
@@ -39,13 +41,18 @@ function leer() {
   // Fichas confirmadas a mano que el bot no sigue (lib/seguidos-manuales.ts). Van primero para
   // que entren en las listas recortadas (p. ej. las 30 de «Historial de precios» de /categoria).
   const manuales = seguidosManualesVivos(raw.actualizado ?? '', new Set(delBot.map(s => s.id)))
-  const items = [...manuales, ...delBot]
-  cache = { items, actualizado: raw.actualizado ?? '' }
+  // Las sin precio quedan fuera de `items`: listados, feed, comparadores y relacionados asumen serie con datos.
+  const items = [...manuales.filter(s => !s.sinPrecioRegistrado), ...delBot]
+  const sinPrecio = manuales.filter(s => s.sinPrecioRegistrado)
+  cache = { items, sinPrecio, actualizado: raw.actualizado ?? '' }
   return cache
 }
 
 export const getSeguidos = () => leer().items
-export const getSeguido = (slug: string) => leer().items.find(s => s.slug === slug)
+export const getSeguido = (slug: string) =>
+  leer().items.find(s => s.slug === slug) ?? leer().sinPrecio.find(s => s.slug === slug)
+/** Fichas manuales sin precio registrado (sitemap y prerender). */
+export const getSeguidosSinPrecio = () => leer().sinPrecio
 
 /**
  * Mercado Libre repite el mismo título en publicaciones de distintos vendedores
@@ -79,7 +86,8 @@ export const getSeguidosPrincipales = () => getSeguidos().filter(esPrincipal)
 export const actualizadoSeguimiento = () => leer().actualizado
 
 export function precioActual(s: Seguido) {
-  return s.serie[s.serie.length - 1][1]
+  // Sin serie no hay precio: 0 (nunca se muestra; la ficha mira `sinPrecioRegistrado`).
+  return s.serie[s.serie.length - 1]?.[1] ?? 0
 }
 
 /** ¿Hoy está en oferta? (lo vimos en la última corrida del bot) */

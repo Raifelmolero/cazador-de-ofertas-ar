@@ -39,6 +39,14 @@ export const CATEGORIA_POR_LANDING_BF: Record<string, DestinoRubro> = {
   'black-friday-smartwatch': { href: '/tecno', nombre: 'la tecnología' },
 }
 
+/** CTA cruzado extra del cuadro «terminó» (1/12): regalo del rubro en /regalos-navidad y otra página viva. */
+export const CRUCE_POR_LANDING_BF: Record<string, { regalo: DestinoRubro; extra: DestinoRubro }> = {
+  'black-friday-gaming': {
+    regalo: { href: '/regalos-navidad#para-gamers', nombre: 'los regalos gamer de Navidad' },
+    extra: { href: '/mejores/mejores-notebooks', nombre: 'las notebooks en oferta' },
+  },
+}
+
 /** Categoría equivalente de una landing BF; sin landing (o desconocida), undefined. */
 export function categoriaEquivalente(landing?: string): DestinoRubro | undefined {
   return landing ? CATEGORIA_POR_LANDING_BF[landing] : undefined
@@ -60,22 +68,27 @@ export function terminoBF(ahora = new Date()): boolean {
 
 /** Ruta (sin dominio) a la que mandan los cuadros de las calculadoras, según la fecha:
  *  - hasta el domingo 29/11 23:59 ART (BF vivo): notebooks → su comparativa BF; el resto → /black-friday.
- *  - desde el lunes 30/11 00:00 ART hasta Reyes: /regalos-navidad (notebooks → su categoría viva).
- *  - después de Reyes: /hoy.
+ *  - desde el lunes 30/11 00:00 ART: notebooks y celulares → su categoría viva; el resto → /hoy.
+ *    29/11 (Raifel): ahí se vende (sitio 6,9 % en 22-28/11) y /hoy abre con notebooks y celulares
+ *    premium; /regalos-navidad era una página más débil.
  *  Nunca /black-friday ni /mejores/black-friday-* cuando esas páginas ya dicen «terminó». */
-export function rutaDestinoCalculadora(esNotebook: boolean, ahora = new Date()): string {
-  if (!terminoBF(ahora)) return esNotebook ? '/mejores/black-friday-notebooks' : '/black-friday'
-  if (enlaceNavidadVigente(ahora)) {
-    return (esNotebook && categoriaEquivalente('black-friday-notebooks')?.href) || '/regalos-navidad'
-  }
-  return '/hoy'
+export function rutaDestinoCalculadora(rubro: 'notebook' | 'celular' | null, ahora = new Date()): string {
+  if (!terminoBF(ahora)) return rubro === 'notebook' ? '/mejores/black-friday-notebooks' : '/black-friday'
+  const landing = rubro === 'notebook' ? 'black-friday-notebooks' : rubro === 'celular' ? 'black-friday-celulares' : undefined
+  return categoriaEquivalente(landing)?.href ?? '/hoy'
 }
 
 /** «Ver más» de los cuadros de las calculadoras: misma agenda que rutaDestinoCalculadora. */
 export function rutaVerMas(ahora = new Date()): { ruta: string; texto: string } {
   if (!terminoBF(ahora)) return { ruta: '/black-friday', texto: 'Ver todo el Black Friday' }
-  if (enlaceNavidadVigente(ahora)) return { ruta: '/regalos-navidad', texto: 'Ver los regalos de Navidad' }
   return { ruta: '/hoy', texto: 'Ver las ofertas de hoy' }
+}
+
+/** Títulos y botones de los cuadros de destacados (lib/cta-destacados.ts) escritos para el BF:
+ *  desde el 30/11 hablan de Navidad / quedan sin evento. El destino (landing BF) no cambia. */
+export function textoCtaPostBF(texto: string, ahora = new Date()): string {
+  if (!terminoBF(ahora)) return texto
+  return texto.replace(/ del Black Friday$/, '').replace(/\bpara el Black Friday\b/, 'para Navidad')
 }
 
 /** Guías (/guias/<slug>) de rubros que se regalan caros: llevan el link a /regalos-navidad. */
@@ -89,7 +102,8 @@ export function guiaLlevaNavidad(slug: string): boolean {
  *  Monday 2026 en Argentina: …», «Black Friday 2026: 27/11.») no se pueden pasar a pasado frase por
  *  frase, así que en 'termino' se reemplazan por una armada con el rubro (≤ 158). Antes, sin cambios. */
 export function descripcionConNavidad(descripcion: string, modo: ModoBF, rubro?: string): string {
-  if (modo !== 'termino') return descripcion
+  // 1/12: las que ya se reescribieron para diciembre/Navidad (sin «Black Friday») quedan como están.
+  if (modo !== 'termino' || !descripcion.includes('Black Friday')) return descripcion
   // «Smart TV» → «smart TV» (solo la primera letra: las siglas quedan como están).
   const que = rubro ? `${rubro.charAt(0).toLowerCase()}${rubro.slice(1)} que siguen` : 'ofertas de Mercado Libre que siguen'
   const d = `Ya pasó el Black Friday 2026 (fue el 27/11): ${que} con buen precio, con link a la publicación, y regalos de Navidad por presupuesto.`

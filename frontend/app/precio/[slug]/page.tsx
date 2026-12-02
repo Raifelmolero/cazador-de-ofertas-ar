@@ -7,7 +7,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import Footer from '@/components/Footer'
-import { getProductoById } from '@/lib/productos'
+import { getOfertas, getProductoById } from '@/lib/productos'
 import { disponibilidadLD } from '@/lib/bf-jsonld'
 import { seoManual } from '@/lib/seguidos-manuales'
 import { CALC_URL } from '@/lib/vender'
@@ -28,13 +28,20 @@ import { enlaceNavidadVigente } from '@/lib/navidad-post-bf'
 import {
   categoriaDeSeguido,
   getSeguido,
+  getSeguidosSinPrecio,
   getSeguidosPrincipales,
   principalDe,
+  slugPorId,
   precioActual,
   seguidosDeCategoria,
   vigente,
   type Seguido,
 } from '@/lib/seguimiento'
+
+import CompletaTuCompra from '@/components/CompletaTuCompra'
+import MasElegidosParaRegalar from '@/components/MasElegidosParaRegalar'
+import { mostrarMasElegidosEnFicha } from '@/lib/mas-elegidos-regalar'
+import { accesoriosNotebook } from '@/lib/bundles-notebook'
 
 const DEALS_URL = 'https://cazadordeofertas.com.ar'
 const TELEGRAM_URL = 'https://t.me/cazadordeofertasar'
@@ -51,7 +58,7 @@ function busquedaDesdeSlug(slug: string): string {
 // Se prerenderizan solo las páginas principales (las demás redirigen a ellas)
 // y hasta 500; el resto se arma en la primera visita y queda cacheado.
 export function generateStaticParams() {
-  return getSeguidosPrincipales().slice(0, 500).map(s => ({ slug: s.slug }))
+  return [...getSeguidosPrincipales().slice(0, 500), ...getSeguidosSinPrecio()].map(s => ({ slug: s.slug }))
 }
 
 function nombreCorto(s: Seguido) {
@@ -75,10 +82,26 @@ function diferenciaDe(s: Seguido) {
   return difs.get(s.id)
 }
 
+/** Foto de la ficha; sin foto, la imagen que ya genera /hoy (no hay generador por ficha: inflaría el build). */
+const imagenesOg = (img: string | null, alt: string) => [{ url: img || `${DEALS_URL}/hoy/opengraph-image`, alt }]
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const s = getSeguido((await params).slug)
   if (!s) return {}
   const url = `${DEALS_URL}/precio/${principalDe(s).slug}`
+  if (s.sinPrecioRegistrado) {
+    const m = seoManual(s.id)
+    const titulo = m?.seoTitulo ?? tituloSeo(s.titulo, [n => `${n}: ver precio en Mercado Libre`])
+    const descripcion = recortar(m?.seoDescripcion ?? `${s.titulo}: ver precio en Mercado Libre.`, MAX_DESCRIPCION)
+    return {
+      title: titulo,
+      description: descripcion,
+      metadataBase: new globalThis.URL(DEALS_URL),
+      alternates: { canonical: url },
+      openGraph: { title: titulo, description: descripcion, url, locale: 'es_AR', siteName: 'Cazador de Ofertas AR', images: imagenesOg(s.img, titulo) },
+      twitter: { card: 'summary_large_image', title: titulo, description: descripcion, images: imagenesOg(s.img, titulo).map(i => i.url) },
+    }
+  }
   const dif = diferenciaDe(s)
   // Fichas confirmadas a mano (lib/seguidos-manuales.ts): title y description propios.
   const manual = seoManual(s.id)
@@ -105,8 +128,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       // (React la sube al <head>). Acá no se declara type para no duplicarla.
       locale: 'es_AR',
       siteName: 'Cazador de Ofertas AR',
-      ...(s.img ? { images: [{ url: s.img }] } : {}),
+      images: imagenesOg(s.img, titulo),
     },
+    twitter: { card: 'summary_large_image', title: titulo, description: descripcion, images: imagenesOg(s.img, titulo).map(i => i.url) },
   }
 }
 
@@ -116,6 +140,8 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
   // Ficha que salió del seguimiento (links viejos de Google/ChatGPT): en vez de
   // un 404, la home con la búsqueda de ese producto ya cargada.
   if (!s) redirect(`/?q=${encodeURIComponent(busquedaDesdeSlug(slug))}#ofertas`)
+
+  if (s.sinPrecioRegistrado) return <FichaSinPrecio s={s} />
 
   const url = `${DEALS_URL}/precio/${s.slug}`
   const hoy = precioActual(s)
@@ -137,6 +163,8 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
   const verificado = ficha && ficha.precio_actual === hoy ? ficha.precio_visto : undefined
   const relacionados = sinOmen(hermanos(s, cat ? seguidosDeCategoria(cat.slug) : getSeguidosPrincipales()))
   const nombre = nombreCorto(s)
+  // Ficha de notebook: «Completá tu compra» con funda, mochila y mouse vigentes (30/11)
+  const accesorios = cat?.slug === 'notebooks' ? accesoriosNotebook(getOfertas(), slugPorId()) : []
   const tambien = sinOmen(relacionadosDePrecio(s, 8)).slice(0, 4)
   const tambienExtras = extrasDeCategoria(cat?.slug)
   // Sin campo de marca en los datos: se deduce del título solo si es inequívoca
@@ -179,7 +207,7 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
       '@type': 'FAQPage',
       mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
     },
-    ...(enOferta
+    ...(typeof hoy === 'number' && hoy > 0
       ? [
           {
             '@context': 'https://schema.org',
@@ -194,7 +222,7 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
               '@type': 'Offer',
               price: hoy,
               priceCurrency: 'ARS',
-              availability: disponibilidadLD(hoy),
+              ...(enOferta ? { availability: disponibilidadLD(hoy) } : {}),
               url: conEtiqueta(s.url, ETIQUETA_JSONLD),
               validFrom: s.ultimo_visto,
               // el precio lo seguimos a diario: se declara válido 2 días desde la última vez que se vio
@@ -310,7 +338,7 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
           data-seccion="precio_cta"
           target="_blank"
           rel="sponsored nofollow noopener"
-          className={`${BOTON_ML} mb-5 sm:max-w-sm`}
+          className={`${BOTON_ML} min-h-[52px] text-lg mb-5 sm:max-w-sm`}
         >
           Ver en Mercado Libre
         </a>
@@ -397,6 +425,8 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
           </div>
         </section>
 
+        <CompletaTuCompra items={accesorios} className="mb-8" />
+
         {(cat || nicho || comparativas.length > 0 || preciosHoy.length > 0) && (
           <nav aria-label="Relacionados" className="mb-8 text-sm">
             <p className="font-bold text-zinc-300 mb-2">Relacionados</p>
@@ -434,6 +464,12 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
           </p>
         )}
 
+        {mostrarMasElegidosEnFicha(s.slug) && (
+          <div className="-mx-4 sm:-mx-6">
+            <MasElegidosParaRegalar exceptoSlug={s.slug} seccion="mas_elegidos_ficha" />
+          </div>
+        )}
+
         {relacionados.length > 0 && (
           <nav className="text-sm">
             <p className="font-bold text-zinc-300 mb-2">Historial de precios de productos parecidos</p>
@@ -461,6 +497,67 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
       {/* Celular: barra inferior con el botón de compra integrado (no se apilan dos barras fijas) */}
       <NavInferior pagina="precio" cta={{ url: s.url, precio: precio(hoy), seccion: 'precio_barra_fija' }} />
       <AvisoSeguir />
+    </main>
+  )
+}
+
+/** Ficha manual sin precio leído: ni monto, ni mínimo, ni %; solo manda a ver el precio en Mercado Libre. */
+function FichaSinPrecio({ s }: { s: Seguido }) {
+  const url = `${DEALS_URL}/precio/${s.slug}`
+  const cat = categoriaDeSeguido(s)
+  const jsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Ofertas de hoy', item: DEALS_URL },
+        { '@type': 'ListItem', position: 2, name: 'Historial de precios', item: `${DEALS_URL}/precio` },
+        { '@type': 'ListItem', position: 3, name: nombreCorto(s), item: url },
+      ],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: s.titulo,
+      sku: s.id,
+      url,
+      // Sin `price`: no hay lectura propia y no se inventa.
+      offers: { '@type': 'Offer', url: conEtiqueta(s.url, ETIQUETA_JSONLD), priceCurrency: 'ARS' },
+    },
+  ]
+  return (
+    <main className="lectura-movil min-h-screen pb-28 sm:pb-0">
+      {jsonLd.map((j, i) => (
+        <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(j) }} />
+      ))}
+      <article className="max-w-3xl mx-auto px-4 pt-6 pb-8 sm:py-12">
+        <p className="text-xs text-zinc-500 mb-3">
+          <a href={DEALS_URL} className="hover:text-yellow-400">Ofertas de hoy</a> /{' '}
+          <Link href="/precio" className="hover:text-yellow-400">Historial de precios</Link>
+          {cat && <> / <a href={`/categoria/${cat.slug}`} className="hover:text-yellow-400">{cat.nombre}</a></>}
+        </p>
+        <h1 className="font-display text-2xl sm:text-4xl font-black leading-tight tracking-tight mb-4 [text-wrap:balance]">{s.titulo}</h1>
+        <p className="mb-4 text-zinc-300 leading-relaxed">
+          Todavía no tenemos un precio registrado de este producto. El precio vigente está en la publicación de Mercado Libre.
+        </p>
+        <a
+          href={s.url}
+          data-seccion="precio_cta"
+          target="_blank"
+          rel="sponsored nofollow noopener"
+          className={`${BOTON_ML} min-h-[52px] text-lg mb-5 sm:max-w-sm`}
+        >
+          Ver precio en Mercado Libre
+        </a>
+        <p className="text-xs text-zinc-500">Link de afiliado: el precio para vos es el mismo.</p>
+        {mostrarMasElegidosEnFicha(s.slug) && (
+          <div className="-mx-4 sm:-mx-6 mt-8">
+            <MasElegidosParaRegalar exceptoSlug={s.slug} seccion="mas_elegidos_ficha" />
+          </div>
+        )}
+      </article>
+      <Footer brand="ofertas" />
+      <NavInferior pagina="precio" cta={{ url: s.url, texto: 'Ver precio en Mercado Libre', seccion: 'precio_barra_fija' }} />
     </main>
   )
 }

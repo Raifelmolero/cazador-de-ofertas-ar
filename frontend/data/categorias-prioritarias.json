@@ -20,6 +20,7 @@
     "patrones": ["notebook", "laptop", "macbook", "\\bpc\\b", "computadora", "monitor", "tablet", "impresora"]
   },
   "accesorios_no_destacar": ["funda", "\\bcable\\b", "soporte", "control remoto", "repuesto", "filtro", "joystick", "mando", "cargador", "protector", "carcasa", "pie para", "base para"],
+  "no_efectivas_ids": [],
   "excluir_destacados": [
     { "patron": "\\bomen\\b", "motivo": "HP Omen gamer: precio del 9/11, $8-10 M", "visto_hasta": "2026-11-09" },
     { "patron": "simmons", "motivo": "Colchón Simmons Queen visto el 04/11", "visto_hasta": "2026-11-04" },

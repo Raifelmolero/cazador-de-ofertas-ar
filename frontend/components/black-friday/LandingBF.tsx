@@ -15,6 +15,8 @@ import { CHIP_MODO_BF, DESTACADOS_MODO_BF, ETIQUETA_MODO_BF, modoBF, textoModoBF
 import { destacadosLandingBF, excluidoDeCta } from '@/lib/cta-destacados'
 import TerminoBF from '@/components/black-friday/TerminoBF'
 import EnlaceNavidad from '@/components/EnlaceNavidad'
+import RegaloNavidadPresupuesto, { rubroDeLanding } from '@/components/RegaloNavidadPresupuesto'
+import { enlaceNavidadVigente, FAQ_ENVIO_NAVIDAD } from '@/lib/navidad-post-bf'
 
 const DEALS_URL = 'https://cazadordeofertas.com.ar'
 
@@ -172,6 +174,20 @@ export default function LandingBFPage({ l }: { l: LandingBF }) {
   const url = `${DEALS_URL}/mejores/${l.slug}`
   const otras = LANDINGS_BF.filter(x => x.slug !== l.slug)
   const actualizado = actualizadoBF(productos)
+  const termino = modo === 'termino'
+  // Pasado el BF, intro, respuesta y preguntas hablan en pasado; con Navidad vigente suman la FAQ de envíos.
+  const faq = [
+    ...l.faq.map(f =>
+      termino
+        ? {
+            q: textoModoBF(f.q.replace('¿Cuándo es el Black Friday', '¿Cuándo fue el Black Friday'), modo),
+            a: textoModoBF(f.a.replace(/^El viernes 27 de noviembre de 2026\./, 'Fue el viernes 27 de noviembre de 2026.'), modo),
+          }
+        : f,
+    ),
+    ...(enlaceNavidadVigente() ? FAQ_ENVIO_NAVIDAD : []),
+  ]
+  const rubroNavidad = rubroDeLanding(l.slug)
 
   // JSON-LD (lib/bf-jsonld.ts): Product + Offer solo con precio visto hace 7 días o menos; nada de ratings.
   const jsonLd = [
@@ -182,7 +198,7 @@ export default function LandingBFPage({ l }: { l: LandingBF }) {
     ]),
     ...(productos.length > 0 ? [itemListLD(h1, url, productos)] : []),
     // Las mismas preguntas que se ven en la página (Google pide que coincidan).
-    faqLD(l.faq),
+    faqLD(faq),
   ]
 
   return (
@@ -260,14 +276,15 @@ export default function LandingBFPage({ l }: { l: LandingBF }) {
             Link de afiliado: pagás lo mismo que entrando directo a Mercado Libre. Confirmá el precio ahí antes de comprar.
           </p>
 
-          <RespuestaCorta texto={l.respuestaCorta} actualizado={actualizado} />
+          <RespuestaCorta texto={textoModoBF(l.respuestaCorta, modo)} actualizado={actualizado} />
         </div>
       </section>
 
       <div className="max-w-3xl mx-auto px-4 py-6">
         {/* Del Black Friday a Navidad (27/11): /regalos-navidad, sin cambiar la URL de la landing */}
         <EnlaceNavidad seccion={`navidad_${l.slug}`} className="mb-6" />
-        <p className="text-zinc-300 leading-relaxed [text-wrap:pretty]">{l.intro}</p>
+        {rubroNavidad && <RegaloNavidadPresupuesto rubro={rubroNavidad} seccion={`navidad_presupuesto_${l.slug}`} className="mb-6" />}
+        <p className="text-zinc-300 leading-relaxed [text-wrap:pretty]">{textoModoBF(l.intro, modo)}</p>
 
         {resto.length > 0 && (
           <section className="mt-6">
@@ -301,7 +318,7 @@ export default function LandingBFPage({ l }: { l: LandingBF }) {
         </section>
 
         <nav aria-label="Más Black Friday" className="mt-8" data-seccion={`bf_${l.slug}_rubros`}>
-          <h2 className="font-display text-lg font-black mb-3">Más Black Friday 2026</h2>
+          <h2 className="font-display text-lg font-black mb-3">{termino ? 'Más rubros que siguen con buen precio' : 'Más Black Friday 2026'}</h2>
           <ul className="flex flex-wrap gap-2">
             {otras.map(o => (
               <li key={o.slug}>
@@ -330,7 +347,7 @@ export default function LandingBFPage({ l }: { l: LandingBF }) {
         <section className="mt-8">
           <h2 className="font-display text-lg sm:text-xl font-black mb-3">Preguntas frecuentes</h2>
           <div className="space-y-3">
-            {l.faq.map(f => (
+            {faq.map(f => (
               <details key={f.q} className="group rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-bold text-zinc-100">
                   {f.q}

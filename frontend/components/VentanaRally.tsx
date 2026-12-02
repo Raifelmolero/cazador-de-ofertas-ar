@@ -3,7 +3,10 @@
 // contenido (con `hidden` si a la hora del build todavía no corresponde), y en el navegador se decide
 // con la hora real. Así un rally que arranca entre dos deploys se ve el día que empieza y se oculta
 // el día que termina, sin rebuild ni ISR. Si el JS no corre, queda lo que decidió el servidor.
-import { useEffect, useState, type ReactNode } from 'react'
+import { useSyncExternalStore, type ReactNode } from 'react'
+
+// La «tienda» es el reloj: no hay evento al que suscribirse, la hora se lee al hidratar.
+const sinSuscripcion = () => () => {}
 
 export default function VentanaRally({
   inicio,
@@ -21,11 +24,15 @@ export default function VentanaRally({
   id?: string
   'data-seccion'?: string
 }) {
-  const [visible, setVisible] = useState(visibleAlBuild)
-  useEffect(() => {
-    const t = Date.now()
-    setVisible(t >= inicio && t <= fin)
-  }, [inicio, fin])
+  // En el servidor (y mientras hidrata) vale lo que decidió el build; ya en el navegador, la hora real.
+  const visible = useSyncExternalStore(
+    sinSuscripcion,
+    () => {
+      const t = Date.now()
+      return t >= inicio && t <= fin
+    },
+    () => visibleAlBuild,
+  )
   return (
     <div hidden={!visible} className={className} {...resto}>
       {children}

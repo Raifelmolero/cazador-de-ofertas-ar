@@ -106,6 +106,7 @@ class TestVentanaRally(unittest.TestCase):
         v = leer("components/VentanaRally.tsx")
         self.assertTrue(v.startswith("'use client'"))
         self.assertIn("Date.now()", v)
+        self.assertIn("useSyncExternalStore", v)  # useEffect+setState rompe el lint de React
         self.assertIn("hidden={!visible}", v)
 
     def test_pagina_y_banner_usan_ventana(self):

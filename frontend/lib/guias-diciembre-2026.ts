@@ -1074,15 +1074,97 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
       { href: '/guias/regalos-de-navidad-por-presupuesto', texto: 'Regalos de Navidad por presupuesto' },
     ],
   },
+  {
+    slug: 'que-iphone-regalar-en-navidad',
+    titulo: '¿Qué iPhone regalar en Navidad 2026? Modelo, almacenamiento y dónde comprar',
+    seoTitulo: 'Qué iPhone regalar en Navidad 2026: guía rápida',
+    seoDescripcion:
+      'Qué iPhone regalar en Navidad 2026: modelo, cuánto almacenamiento, nuevo o reacondicionado y dónde comprar con garantía. Mirá el precio de hoy.',
+    descripcion:
+      'Cómo elegir un iPhone para regalar en Navidad 2026: qué modelo, cuánto almacenamiento, nuevo con garantía o reacondicionado, chip físico o eSIM, a quién comprarle y cómo asegurar la entrega antes del 24/12.',
+    pregunta: '¿Qué iPhone conviene regalar en Navidad 2026?',
+    respuestaCorta:
+      'Primero definí el almacenamiento y después el modelo: 128 GB alcanza para un uso común, 256 GB conviene si la persona saca muchas fotos y videos. Nuevo con garantía es lo más seguro para regalar; un reacondicionado sirve si el presupuesto es más ajustado. Comprá a la tienda oficial o a un distribuidor autorizado, pedí factura y elegí una entrega antes del 24/12. El precio de hoy está en nuestra página de iPhone.',
+    secciones: [
+      {
+        h: 'Qué modelo mirar',
+        p: [
+          'En Mercado Libre hay publicaciones de iPhone 15, iPhone 16, iPhone 17, iPhone 17 Pro, iPhone 17 Pro Max y iPhone 18 Pro. Entre modelos cercanos, lo que más cambia el precio es la capacidad.',
+          'Si la persona usa el celular para mensajes, redes y fotos, un modelo de línea común alcanza. Los Pro y Pro Max tienen sentido para quien lo usa mucho y lo piensa tener varios años.',
+        ],
+      },
+      {
+        h: 'Cuánto almacenamiento',
+        p: [
+          '128 GB alcanza si la persona guarda fotos en la nube y no graba mucho video. 256 GB conviene si saca muchas fotos, graba videos o no quiere andar borrando cosas.',
+          'Más que eso tiene sentido solo para quien graba mucho video o guarda todo en el teléfono. Antes de pagar, revisá qué capacidad dice la publicación: el mismo modelo aparece con varias.',
+        ],
+      },
+      {
+        h: 'Nuevo o reacondicionado',
+        p: [
+          'Para regalar, nuevo con garantía es lo más seguro: llega en caja cerrada y, si falla, hay a quién reclamar.',
+          'También hay reacondicionados, por ejemplo iPhone 13, iPhone 14 y iPhone SE de 3ª generación. Pueden servir si el presupuesto es más ajustado: fijate que la publicación diga «reacondicionado», el estado del equipo y qué garantía ofrece el vendedor.',
+        ],
+      },
+      {
+        h: 'Chip físico o eSIM',
+        p: [
+          'Algunas versiones de iPhone funcionan solo con eSIM. Si la persona usa chip físico y no quiere cambiarlo, revisá en la publicación que la versión acepte chip.',
+          'Revisá también que funcione con las bandas de su compañía.',
+        ],
+      },
+      {
+        h: 'Dónde comprar y cuándo',
+        p: [
+          'Comprá a la tienda oficial o a vendedores con la etiqueta «Distribuidor Autorizado», con garantía en Argentina. Pedí factura: la vas a necesitar si hay que usar la garantía.',
+          'Mirá la fecha de entrega antes de pagar y elegí una que llegue antes del 24 de diciembre. El precio de hoy de cada modelo está en nuestra página de iPhone.',
+        ],
+      },
+    ],
+    categoria: { slug: 'celulares', nombre: 'celulares' },
+    comparativa: 'mejores-celulares-gama-alta',
+    cta: { href: '/precio-hoy/iphone', titulo: 'iPhone: el precio de hoy en Mercado Libre', boton: 'Ver el precio de hoy de iPhone 📱' },
+    faq: [
+      {
+        q: '¿Con 128 GB alcanza?',
+        a: 'Sí, si la persona guarda las fotos en la nube y no graba mucho video. Si saca muchas fotos o graba seguido, conviene 256 GB.',
+      },
+      {
+        q: '¿Conviene regalar un iPhone reacondicionado?',
+        a: 'Puede servir si el presupuesto es más ajustado. Fijate el estado del equipo y la garantía que ofrece el vendedor. Para un regalo sin sorpresas, nuevo con garantía es lo más seguro.',
+      },
+      {
+        q: '¿Dónde conviene comprar un iPhone en Mercado Libre?',
+        a: 'En la tienda oficial o a vendedores con la etiqueta «Distribuidor Autorizado», con garantía en Argentina y factura.',
+      },
+      {
+        q: '¿Qué pasa si la persona usa chip físico?',
+        a: 'Revisá en la publicación que esa versión acepte chip físico: algunas funcionan solo con eSIM.',
+      },
+      {
+        q: '¿Llega antes de Navidad?',
+        a: 'Depende de la publicación: mirá la fecha de entrega antes de pagar y elegí una que llegue antes del 24 de diciembre.',
+      },
+    ],
+    enlaces: [
+      { href: '/precio-hoy/iphone', texto: 'iPhone: precio hoy' },
+      { href: '/guias/que-iphone-comprar', texto: 'Qué iPhone comprar' },
+      { href: '/guias/iphone-o-samsung-cual-conviene-argentina', texto: 'iPhone o Samsung: cuál conviene en Argentina' },
+      { href: '/mejores/mejores-celulares-gama-alta', texto: 'Celulares de gama alta, comparados' },
+      { href: '/guias/mejores-regalos-tech-para-navidad-2026', texto: 'Mejores regalos tech para Navidad 2026' },
+      { href: '/regalos-navidad', texto: 'Regalos de Navidad por presupuesto' },
+    ],
+  },
 ]
 
 export const FECHAS_GUIAS_DICIEMBRE_2026: Record<string, { publicada: string; modificada: string }> = Object.fromEntries(
   GUIAS_DICIEMBRE_2026.map(g => [
     g.slug,
-    // Las dos guías del 1/12 (presupuesto y tech) y las dos de los rallies (2/12) salen con fecha propia; el resto, 30/11.
+    // Las dos guías del 1/12 (presupuesto y tech), las de los rallies y la de iPhone (2/12) salen con fecha propia; el resto, 30/11.
     ['regalos-de-navidad-por-presupuesto', 'mejores-regalos-tech-para-navidad-2026'].includes(g.slug)
       ? { publicada: '2026-12-01', modificada: '2026-12-01' }
-      : ['rally-nintendo-que-consola-y-juegos-regalar-2026', 'rally-loreal-que-comprar-en-diciembre-2026'].includes(g.slug)
+      : ['rally-nintendo-que-consola-y-juegos-regalar-2026', 'rally-loreal-que-comprar-en-diciembre-2026', 'que-iphone-regalar-en-navidad'].includes(g.slug)
         ? { publicada: '2026-12-02', modificada: '2026-12-02' }
         : { publicada: '2026-11-30', modificada: '2026-11-30' },
   ]),

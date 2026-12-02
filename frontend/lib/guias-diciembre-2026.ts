@@ -758,8 +758,172 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
       { href: '/precio-hoy/auriculares-bluetooth', texto: 'Auriculares bluetooth: precio hoy' },
     ],
   },
+  {
+    slug: 'regalos-de-navidad-por-presupuesto',
+    titulo: 'Regalos de Navidad 2026 por presupuesto: cómo elegir sin equivocarte',
+    seoTitulo: 'Regalos de Navidad 2026 por presupuesto: cómo elegir',
+    seoDescripcion:
+      'Cómo elegir un regalo de Navidad 2026 según tu presupuesto: qué mirar en cada rango, cuándo conviene pagar más y cómo chequear el precio de hoy.',
+    descripcion:
+      'Criterio de compra para regalar en Navidad 2026 según cuánto querés gastar: qué conviene mirar en un presupuesto bajo, medio y alto, y cómo comprobar que el precio de hoy es bueno.',
+    pregunta: '¿Cómo elegir un regalo de Navidad según el presupuesto?',
+    respuestaCorta:
+      'Fijá primero el tope y después elegí por uso, no por vidriera. Con presupuesto bajo, ganá con algo práctico que la persona use todos los días. Con presupuesto medio, apuntá a un producto de marca conocida con garantía oficial. Con presupuesto alto, priorizá durabilidad y soporte posventa. En cualquier rango, mirá la fecha de entrega y compará el precio de hoy con el historial antes de pagar.',
+    secciones: [
+      {
+        h: 'Primero el tope, después la persona',
+        p: [
+          'Definí cuánto vas a gastar antes de empezar a mirar. Si no, la vidriera te empuja siempre un escalón para arriba.',
+          'Después pensá en la persona: qué usa de verdad todos los días y qué le falta. Un regalo útil dentro del presupuesto le gana a uno impresionante que queda en el cajón.',
+        ],
+      },
+      {
+        h: 'Presupuesto bajo: lo práctico le gana a lo vistoso',
+        p: [
+          'Acá conviene el accesorio que se usa seguido: auriculares, un cargador de calidad, un pequeño electrodoméstico o un producto de cuidado personal de una marca conocida.',
+          'Desconfiá de los combos que parecen una ganga: revisá qué trae realmente el kit y quién lo vende. En este rango el costo de envío pesa más, así que fijate si es gratis.',
+        ],
+      },
+      {
+        h: 'Presupuesto medio: marca conocida y garantía oficial',
+        p: [
+          'Es el rango donde más se nota la diferencia entre comprar bien y comprar rápido. Elegí marcas con servicio técnico en Argentina y tienda oficial.',
+          'Consolas, auriculares inalámbricos buenos, perfumes y electrodomésticos medianos suelen entrar acá. Revisá las opiniones de quienes ya lo compraron y la política de cambio por si no le convence.',
+        ],
+      },
+      {
+        h: 'Presupuesto alto: durabilidad y soporte',
+        p: [
+          'Cuando el regalo es grande, pagá por lo que dura: más años de actualizaciones, repuestos, garantía oficial y buena reputación del vendedor.',
+          'Notebooks, celulares de gama alta y televisores piden comparar varios modelos. Para eso están las comparativas y las páginas de precio con el historial de cada producto.',
+        ],
+      },
+      {
+        h: 'En cualquier presupuesto: entrega y precio real',
+        p: [
+          'Mirá la fecha de entrega antes de pagar y elegí una que llegue antes del 24 de diciembre. Si el regalo es para Reyes, antes del 6 de enero.',
+          'No te guíes por el precio tachado, que lo pone quien vende. Compará contra el historial del producto: en cada ficha de precio ves cómo se movió.',
+        ],
+      },
+    ],
+    cta: { href: '/regalos-navidad', titulo: 'Regalos de Navidad por presupuesto', boton: 'Ver regalos de Navidad por presupuesto 🎁' },
+    faq: [
+      {
+        q: '¿Cuánto conviene gastar en un regalo de Navidad?',
+        a: 'Lo que puedas sostener sin endeudarte. Mejor un regalo útil dentro de tu tope que uno más caro que no se usa.',
+      },
+      {
+        q: '¿Cómo sé si un precio de hoy es bueno?',
+        a: 'Compará contra el historial del producto. En las fichas de precio del sitio ves cómo se movió el valor en las últimas semanas.',
+      },
+      {
+        q: '¿Hay regalos buenos con presupuesto bajo?',
+        a: 'Sí: accesorios de uso diario, pequeños electrodomésticos y cuidado personal de marcas conocidas, siempre revisando qué incluye y el envío.',
+      },
+    ],
+    enlaces: [
+      { href: '/regalos-navidad', texto: 'Regalos de Navidad por presupuesto' },
+      { href: '/guias/que-regalar-en-navidad-segun-presupuesto', texto: 'Qué regalar en Navidad según presupuesto' },
+      { href: '/regalos-navidad/hasta-300000', texto: 'Regalos de Navidad: presupuesto bajo' },
+      { href: '/regalos-navidad/300000-a-700000', texto: 'Regalos de Navidad: presupuesto medio' },
+      { href: '/regalos-navidad/700000-a-1500000', texto: 'Regalos de Navidad: presupuesto medio-alto' },
+      { href: '/regalos-navidad/mas-de-1500000', texto: 'Regalos de Navidad: presupuesto alto' },
+      { href: '/precio/sony-playstation-5-slim-1tb-standard-color-blanco-mla28616777', texto: 'PlayStation 5 Slim 1 TB: ver el precio de hoy' },
+      { href: '/precio/auriculares-inalambricos-bluetooth-sony-wf-c710n-azul-noise-mla48785783', texto: 'Auriculares Sony WF-C710N: ver el precio de hoy' },
+      { href: '/precio-hoy', texto: 'Precios de hoy por categoría' },
+    ],
+  },
+  {
+    slug: 'mejores-regalos-tech-para-navidad-2026',
+    titulo: 'Mejores regalos tech para Navidad 2026: consolas, celulares, auriculares y más',
+    seoTitulo: 'Mejores regalos tech para Navidad 2026: guía',
+    seoDescripcion:
+      'Regalos tecnológicos para Navidad 2026: consolas, celulares, auriculares, notebooks y relojes inteligentes. Qué mirar en cada uno y el precio de hoy.',
+    descripcion:
+      'Visión de conjunto de los regalos tecnológicos para Navidad 2026: consolas, celulares, auriculares, notebooks y wearables, con el criterio para elegir cada uno y enlaces a las guías y precios de hoy.',
+    pregunta: '¿Qué regalo tecnológico conviene para Navidad 2026?',
+    respuestaCorta:
+      'Elegí según lo que la persona ya usa: una consola si juega, auriculares inalámbricos si escucha música o hace llamadas, un celular si el actual le quedó viejo, una notebook para estudio o trabajo y un reloj inteligente si cuida su actividad. En todos los casos comprá en tienda oficial con garantía en Argentina, chequeá la fecha de entrega y compará el precio de hoy con el historial.',
+    secciones: [
+      {
+        h: 'Consolas: para quien juega seguido',
+        p: [
+          'Una consola es un regalo que se usa en familia. Fijate qué juegos incluye el pack, si la edición es la que la persona quiere (portátil o de living) y si hace falta comprar un segundo joystick.',
+          'Entre las que más se buscan para estas fiestas están la Nintendo Switch 2, la Switch OLED y la PlayStation 5 Slim. Mirá el historial de cada una antes de pagar.',
+        ],
+      },
+      {
+        h: 'Celulares: años de actualizaciones y almacenamiento',
+        p: [
+          'En un celular importan el almacenamiento, la batería y cuántos años de actualizaciones promete el fabricante. Con poco espacio se llena enseguida, y sin soporte se queda viejo antes.',
+          'Si es un regalo grande, comparalo contra otros de su rango: la diferencia entre modelos parecidos suele estar en la cámara y el soporte.',
+        ],
+      },
+      {
+        h: 'Auriculares: el regalo seguro',
+        p: [
+          'Los inalámbricos funcionan casi para cualquiera. Mirá si tienen cancelación de ruido, cuánto dura la batería con el estuche y si el calce es cómodo para uso largo.',
+          'Para deporte conviene que resistan agua y sudor; para trabajar o viajar, la cancelación de ruido es lo que más se nota.',
+        ],
+      },
+      {
+        h: 'Notebooks: según quién la va a usar',
+        p: [
+          'Para estudio y oficina alcanza con una gama media, con SSD y suficiente RAM. Para diseño o juegos conviene sumar placa de video dedicada.',
+          'Antes de decidir, mirá nuestra guía de notebooks para regalar y la comparativa del día.',
+        ],
+      },
+      {
+        h: 'Relojes inteligentes y wearables',
+        p: [
+          'Un smartwatch o una pulsera de actividad es un buen regalo para quien camina, corre o entrena. Fijate la compatibilidad con su celular, la autonomía de batería y si tiene GPS propio.',
+        ],
+      },
+      {
+        h: 'Cómo no pagar de más',
+        p: [
+          'El precio tachado lo pone quien vende: no lo uses como referencia. Compará contra el historial del producto en su ficha de precio.',
+          'Comprá en tienda oficial, con garantía en Argentina, y elegí una entrega que llegue antes del 24 de diciembre.',
+        ],
+      },
+    ],
+    cta: { href: '/regalos-navidad', titulo: 'Regalos de Navidad por presupuesto', boton: 'Ver regalos de Navidad 🎁' },
+    faq: [
+      {
+        q: '¿Qué regalo tecnológico es más seguro si no sé qué elegir?',
+        a: 'Unos auriculares inalámbricos: los usa casi cualquiera, hay en todos los rangos y son fáciles de cambiar si no convencen.',
+      },
+      {
+        q: '¿Conviene regalar una consola?',
+        a: 'Si la persona juega, sí. Revisá qué juegos trae el pack y si necesita un segundo joystick para jugar en familia.',
+      },
+      {
+        q: '¿Cómo chequeo que el precio de hoy es bueno?',
+        a: 'Entrá a la ficha de precio del producto y mirá el historial: ahí ves si hoy está más barato o más caro que otros días.',
+      },
+    ],
+    enlaces: [
+      { href: '/regalos-navidad', texto: 'Regalos de Navidad por presupuesto' },
+      { href: '/precio/consola-nintendo-switch-2-juego-descargable-mario-kart-world-mla80242025', texto: 'Nintendo Switch 2 + Mario Kart World: ver el precio de hoy' },
+      { href: '/precio/sony-playstation-5-slim-1tb-standard-color-blanco-mla28616777', texto: 'PlayStation 5 Slim 1 TB: ver el precio de hoy' },
+      { href: '/precio/auriculares-inalambricos-jbl-live-beam-3-true-color-con-mla39428903', texto: 'Auriculares JBL Live Beam 3: ver el precio de hoy' },
+      { href: '/precio/auriculares-inalambricos-bluetooth-sony-wf-c710n-azul-noise-mla48785783', texto: 'Auriculares Sony WF-C710N: ver el precio de hoy' },
+      { href: '/guias/que-notebook-regalar-en-navidad', texto: 'Qué notebook regalar en Navidad' },
+      { href: '/guias/mejor-celular-calidad-precio-2026', texto: 'Mejor celular calidad-precio 2026' },
+      { href: '/guias/mejores-auriculares-para-regalar', texto: 'Mejores auriculares para regalar' },
+      { href: '/guias/regalos-tecnologicos-para-hombre', texto: 'Regalos tecnológicos para hombre' },
+      { href: '/mejores/mejores-smartwatch', texto: 'Relojes inteligentes, comparados' },
+      { href: '/precio-hoy', texto: 'Precios de hoy por categoría' },
+    ],
+  },
 ]
 
 export const FECHAS_GUIAS_DICIEMBRE_2026: Record<string, { publicada: string; modificada: string }> = Object.fromEntries(
-  GUIAS_DICIEMBRE_2026.map(g => [g.slug, { publicada: '2026-11-30', modificada: '2026-11-30' }]),
+  GUIAS_DICIEMBRE_2026.map(g => [
+    g.slug,
+    // Las dos guías del 1/12 (presupuesto y tech) salen con fecha propia; el resto, 30/11.
+    ['regalos-de-navidad-por-presupuesto', 'mejores-regalos-tech-para-navidad-2026'].includes(g.slug)
+      ? { publicada: '2026-12-01', modificada: '2026-12-01' }
+      : { publicada: '2026-11-30', modificada: '2026-11-30' },
+  ]),
 )

@@ -1,0 +1,938 @@
+// Guías de diciembre 2026 (Navidad y verano, pedido del 30/11 para la meta de $10M/mes).
+// Solo criterios de compra: sin precios, reseñas, unidades vendidas ni modelos inventados. Los precios
+// reales están en /precio-hoy, /mejores y /precio, que se enlazan. No se recomiendan las marcas que el
+// sitio no empuja (HP, OMEN, Victus, Omnibook, BGH, Vivobook, Likon).
+import type { Guia } from './guias'
+
+export const GUIAS_DICIEMBRE_2026: Guia[] = [
+  {
+    slug: 'que-notebook-regalar-en-navidad',
+    titulo: '¿Qué notebook regalar en Navidad? Guía según quién la va a usar',
+    seoTitulo: 'Qué notebook regalar en Navidad 2026: guía rápida',
+    seoDescripcion:
+      'Qué notebook regalar en Navidad según el uso: estudio, trabajo, diseño o juegos. RAM, disco, pantalla y batería, y dónde ver el precio de hoy.',
+    descripcion:
+      'Cómo elegir una notebook para regalar en Navidad: según para qué la va a usar, cuánta RAM y disco conviene, pantalla, batería, garantía y cómo saber si el precio de hoy es bueno.',
+    pregunta: '¿Qué notebook conviene regalar en Navidad?',
+    respuestaCorta:
+      'Primero definí para qué la va a usar. Para estudiar y trabajar alcanza con un procesador de gama media, 8 GB de RAM (mejor 16 GB) y un disco SSD de 512 GB. Para diseño, edición o juegos conviene una con placa de video dedicada y 16 GB de RAM. Comprá en tienda oficial, con garantía, y compará el precio de hoy contra el historial antes de pagar.',
+    secciones: [
+      {
+        h: 'Empezá por el uso, no por la marca',
+        p: [
+          'Estudio, oficina y navegación: no hace falta lo más caro. Un procesador de gama media actual, SSD y buena batería rinden de sobra para clases, documentos y videollamadas.',
+          'Diseño, edición de fotos o video: sumá RAM (16 GB o más) y una pantalla con buena reproducción de color.',
+          'Juegos: lo que manda es la placa de video dedicada. Mirá también la refrigeración y que la pantalla tenga una tasa de refresco alta (120 Hz o más).',
+        ],
+      },
+      {
+        h: 'RAM y disco: lo que más se nota',
+        p: [
+          '8 GB de RAM es el mínimo razonable hoy; con 16 GB la notebook aguanta varios programas y pestañas abiertas sin trabarse, y te dura más años.',
+          'El disco tiene que ser SSD. Con 512 GB alcanza para la mayoría; si va a guardar fotos, video o juegos, conviene 1 TB. Fijate si la RAM se puede ampliar después: es una forma barata de estirarle la vida.',
+        ],
+      },
+      {
+        h: 'Pantalla, peso y batería',
+        p: [
+          '14 pulgadas es más liviana para llevar a la facultad o al trabajo; 15,6 pulgadas es más cómoda para usar en casa. Resolución Full HD como mínimo.',
+          'Si la va a llevar todos los días, priorizá el peso y la autonomía de batería que declara el fabricante.',
+        ],
+      },
+      {
+        h: 'Para regalar: garantía, cambio y entrega',
+        p: [
+          'Comprá en tienda oficial o vendedor con buena reputación y garantía oficial en Argentina. Revisá la política de cambio por si no le convence.',
+          'Mirá la fecha de entrega en la publicación antes de pagar y elegí una que llegue antes del 24 de diciembre.',
+        ],
+      },
+      {
+        h: 'Cómo saber si el precio de hoy es bueno',
+        p: [
+          'No te guíes por el precio tachado: lo pone quien vende. Compará contra el precio más bajo que registramos para ese modelo. En la página de precio de notebooks de hoy y en la comparativa tenés las ofertas vigentes con su historial.',
+        ],
+      },
+    ],
+    categoria: { slug: 'notebooks', nombre: 'notebooks' },
+    comparativa: 'mejores-notebooks',
+    cta: { href: '/mejores/mejores-notebooks', titulo: 'Notebooks en oferta hoy, comparadas', boton: 'Ver la comparativa de notebooks 💻' },
+    faq: [
+      {
+        q: '¿Cuánta RAM necesita una notebook para regalar?',
+        a: 'Para estudio y oficina, 8 GB funciona; 16 GB es lo que recomendamos para que dure más años. Para diseño o juegos, 16 GB o más.',
+      },
+      {
+        q: '¿Conviene una notebook gamer como regalo?',
+        a: 'Solo si la persona juega o edita video: tiene placa de video dedicada, pero suele pesar más y tener menos batería. Para estudiar o trabajar, una notebook común rinde igual y es más cómoda de llevar.',
+      },
+      {
+        q: '¿Llega a tiempo para Navidad?',
+        a: 'Depende de la publicación: la fecha de entrega aparece antes de pagar. Elegí una que llegue antes del 24/12 y, si es para Reyes, antes del 6/1.',
+      },
+    ],
+    enlaces: [
+      { href: '/precio-hoy/notebook', texto: 'Precio de notebooks hoy' },
+      { href: '/precio-hoy/notebook-16gb-ram', texto: 'Notebooks con 16 GB de RAM: precio hoy' },
+      { href: '/guias/que-notebook-comprar', texto: 'Qué notebook comprar' },
+      { href: '/regalos-navidad', texto: 'Regalos de Navidad por presupuesto' },
+    ],
+  },
+  {
+    slug: 'mejor-celular-calidad-precio-2026',
+    titulo: 'Mejor celular calidad-precio 2026: qué mirar para no pagar de más',
+    seoTitulo: 'Mejor celular calidad-precio 2026: qué mirar',
+    seoDescripcion:
+      'Cómo elegir el celular con mejor relación calidad-precio en 2026: procesador, memoria, cámara, batería y años de actualizaciones. Precios de hoy al final.',
+    descripcion:
+      'Qué hace que un celular tenga buena relación calidad-precio en 2026: procesador, memoria, almacenamiento, cámara, batería, años de actualizaciones y cuándo vale la pena un gama alta.',
+    pregunta: '¿Cuál es el celular con mejor relación calidad-precio en 2026?',
+    respuestaCorta:
+      'El de mejor calidad-precio es el que cubre tu uso sin pagar por lo que no vas a aprovechar. En gama media, buscá 8 GB de RAM, 256 GB de almacenamiento, buena batería y varios años de actualizaciones prometidas. Un gama alta (iPhone o Galaxy S) vale la pena si usás mucho la cámara o lo pensás tener varios años. Antes de comprar, compará el precio de hoy con el historial.',
+    secciones: [
+      {
+        h: 'Memoria y almacenamiento',
+        p: [
+          'Con 8 GB de RAM un Android de gama media se mueve bien varios años. El almacenamiento es lo que primero se llena: 128 GB queda justo con fotos y WhatsApp; 256 GB es la opción cómoda.',
+        ],
+      },
+      {
+        h: 'Actualizaciones: lo que define cuánto te dura',
+        p: [
+          'Fijate cuántos años de actualizaciones de sistema y de seguridad promete el fabricante. Un celular con más años de soporte sigue seguro y compatible con las apps por más tiempo, y eso también es calidad-precio.',
+        ],
+      },
+      {
+        h: 'Cámara y batería',
+        p: [
+          'Los megapíxeles no dicen todo: importan el sensor, la estabilización y el procesamiento. Si la cámara te importa mucho, ahí es donde un gama alta marca diferencia.',
+          'Una batería de 5000 mAh con carga rápida aguanta un día entero de uso intenso en la mayoría de los modelos.',
+        ],
+      },
+      {
+        h: '¿Gama media o gama alta?',
+        p: [
+          'Gama media: rinde para redes, fotos, mensajes y apps del banco, y es donde más se nota la relación calidad-precio.',
+          'Gama alta (iPhone, Galaxy S): mejor cámara, más potencia y más años de soporte. Conviene si lo vas a usar mucho tiempo; si no, un gama media bien elegido rinde casi igual por bastante menos.',
+          'Comprá nuevo y en tienda oficial, con garantía en Argentina. Si es usado o reacondicionado, revisá estado de batería y garantía antes de pagar.',
+        ],
+      },
+    ],
+    categoria: { slug: 'celulares', nombre: 'celulares' },
+    comparativa: 'mejores-celulares',
+    cta: { href: '/mejores/mejores-celulares', titulo: 'Celulares en oferta hoy, comparados', boton: 'Ver la comparativa de celulares 📱' },
+    faq: [
+      {
+        q: '¿Cuánta RAM necesita un celular en 2026?',
+        a: 'En Android, 8 GB es lo recomendable para que dure; 6 GB funciona para uso básico. En iPhone la RAM se compara distinto, porque el sistema la administra de otra forma.',
+      },
+      {
+        q: '¿Conviene comprar un gama alta del año pasado?',
+        a: 'Muchas veces sí: un gama alta anterior suele mantener buena cámara y varios años de soporte. Mirá cuántos años de actualizaciones le quedan y compará su precio de hoy contra el historial.',
+      },
+      {
+        q: '¿Cómo sé si el precio de un celular es bueno?',
+        a: 'Comparando contra lo que costó antes, no contra el precio tachado. En las páginas de precio de hoy de cada línea tenés las ofertas vigentes con su historial.',
+      },
+    ],
+    enlaces: [
+      { href: '/precio-hoy/celular', texto: 'Celulares en oferta hoy' },
+      { href: '/precio-hoy/iphone', texto: 'Cuánto sale un iPhone hoy' },
+      { href: '/precio-hoy/samsung-galaxy-s', texto: 'Samsung Galaxy S: precio hoy' },
+      { href: '/mejores/mejores-celulares-gama-alta', texto: 'Celulares de gama alta, comparados' },
+      { href: '/guias/que-celular-comprar-segun-presupuesto', texto: 'Qué celular comprar según el presupuesto' },
+    ],
+  },
+  {
+    slug: 'que-smart-tv-regalar-en-navidad',
+    titulo: '¿Qué Smart TV regalar en Navidad? Tamaño, panel y sistema',
+    seoTitulo: 'Qué Smart TV regalar en Navidad 2026: guía rápida',
+    seoDescripcion:
+      'Qué Smart TV regalar en Navidad: pulgadas según la distancia, 4K, tipo de panel y sistema operativo. Dónde ver el precio de hoy con historial.',
+    descripcion:
+      'Cómo elegir un Smart TV para regalar en Navidad: tamaño según la distancia al sillón, resolución, tipo de panel, sistema operativo, sonido y cómo comparar el precio de hoy.',
+    pregunta: '¿Qué Smart TV conviene regalar en Navidad?',
+    respuestaCorta:
+      'Medí la distancia entre el sillón y la pared: a unos 2 metros, un TV de 50 a 55 pulgadas queda bien; a 2,5 metros o más, 65 pulgadas. Desde 43 pulgadas, que sea 4K. Elegí un sistema operativo con las apps que se usan en la casa y comprá en tienda oficial, con garantía. Compará el precio de hoy contra el historial antes de pagar.',
+    secciones: [
+      {
+        h: 'Tamaño según la distancia',
+        p: [
+          'Para un dormitorio o una cocina, 32 a 43 pulgadas. Para un living, con el sillón a unos 2 metros, 50 a 55 pulgadas. Con 2,5 metros o más, 65 pulgadas se disfruta sin que moleste.',
+          'Antes de comprar, medí el mueble o la pared: el ancho del TV es bastante más que las pulgadas de la diagonal.',
+        ],
+      },
+      {
+        h: 'Resolución y panel',
+        p: [
+          'Desde 43 pulgadas, que sea 4K: la mayoría de las plataformas ya transmite en esa resolución.',
+          'LED es lo más común y rinde bien. QLED y similares suman color y brillo; OLED da negros profundos pero cuesta más. Para ver fútbol y series de día, el brillo importa más que el nombre del panel.',
+        ],
+      },
+      {
+        h: 'Sistema operativo y apps',
+        p: [
+          'Google TV, Tizen, webOS o Roku: todos traen las plataformas de streaming más usadas. Elegí el que ya conozca quien lo va a usar, o el que tenga las apps que necesita.',
+          'Si es para alguien grande, un control simple y un menú claro valen más que cualquier función extra.',
+        ],
+      },
+      {
+        h: 'Para regalar: entrega y garantía',
+        p: [
+          'Un TV grande viaja con cuidado: revisá la fecha de entrega antes de pagar y que llegue antes del 24/12. Comprá en tienda oficial, con garantía en Argentina, y revisá la caja al recibirlo.',
+        ],
+      },
+    ],
+    categoria: { slug: 'smart-tv', nombre: 'Smart TV' },
+    comparativa: 'mejores-smart-tv',
+    cta: { href: '/mejores/mejores-smart-tv', titulo: 'Smart TV en oferta hoy, comparados', boton: 'Ver la comparativa de Smart TV 📺' },
+    faq: [
+      {
+        q: '¿Qué tamaño de TV conviene regalar?',
+        a: 'Depende de la distancia al sillón: a unos 2 metros, 50 a 55 pulgadas; a 2,5 metros o más, 65 pulgadas. Para un dormitorio, 32 a 43 pulgadas.',
+      },
+      {
+        q: '¿Hace falta que sea 4K?',
+        a: 'Desde 43 pulgadas, sí: la diferencia se nota y la mayoría del contenido de streaming ya viene en 4K. En 32 pulgadas, HD alcanza.',
+      },
+      {
+        q: '¿Qué sistema operativo conviene?',
+        a: 'Cualquiera de los grandes trae las apps más usadas. Elegí el que ya conozca quien lo recibe o el que tenga las apps que usa.',
+      },
+    ],
+    enlaces: [
+      { href: '/precio-hoy/smart-tv-55-pulgadas', texto: 'Smart TV 55 pulgadas: precio hoy' },
+      { href: '/precio-hoy/smart-tv-65-pulgadas', texto: 'Smart TV 65 pulgadas: precio hoy' },
+      { href: '/mejores/mejores-tv-55-65-pulgadas', texto: 'TV de 55 a 65 pulgadas, comparados' },
+      { href: '/guias/que-smart-tv-comprar', texto: 'Qué Smart TV comprar' },
+      { href: '/regalos-navidad', texto: 'Regalos de Navidad por presupuesto' },
+    ],
+  },
+  {
+    slug: 'regalos-tecnologicos-para-hombre',
+    comparativa: 'mejores-celulares',
+    titulo: 'Regalos tecnológicos para hombre: ideas por presupuesto y uso',
+    seoTitulo: 'Regalos tecnológicos para hombre: ideas para Navidad',
+    seoDescripcion:
+      'Ideas de regalos tecnológicos para hombre en Navidad: celular, notebook, TV, auriculares, smartwatch y herramientas. Qué mirar en cada uno.',
+    descripcion:
+      'Ideas de regalos tecnológicos para hombre según presupuesto y uso: celular, notebook, Smart TV, auriculares, smartwatch, consola y herramientas eléctricas, con qué mirar en cada uno.',
+    pregunta: '¿Qué regalo tecnológico le puedo hacer a un hombre?',
+    respuestaCorta:
+      'Pensá en lo que ya usa todos los días. Si el celular le queda corto, un celular nuevo es el regalo que más se aprovecha. Si mira deportes o series, un Smart TV más grande. Para entrenar o correr, un smartwatch o auriculares inalámbricos. Si arregla cosas en casa, un taladro o atornillador a batería. Compará el precio de hoy contra el historial antes de comprar.',
+    secciones: [
+      {
+        h: 'Regalos grandes',
+        p: [
+          'Celular: el regalo más usado del año. Fijate memoria, batería y años de actualizaciones.',
+          'Notebook: para trabajo o estudio, con SSD y 16 GB de RAM si se puede.',
+          'Smart TV: para el que mira fútbol o series, el tamaño según la distancia al sillón.',
+        ],
+      },
+      {
+        h: 'Regalos medianos',
+        p: [
+          'Smartwatch o pulsera deportiva: mirá compatibilidad con su celular, GPS si corre y autonomía.',
+          'Auriculares inalámbricos: cancelación de ruido si viaja o trabaja en lugares ruidosos.',
+          'Herramientas a batería (taladro, atornillador): una batería que sirva para varias herramientas de la misma línea es un plus.',
+        ],
+      },
+      {
+        h: 'Antes de comprar',
+        p: [
+          'Chequeá compatibilidad (por ejemplo, smartwatch con iPhone o Android), garantía oficial y la fecha de entrega antes del 24/12. Compará el precio contra el historial: el tachado no dice si el descuento es real.',
+        ],
+      },
+    ],
+    cta: { href: '/regalos-navidad#para-el', titulo: 'Regalos para él en oferta hoy', boton: 'Ver regalos para él 🎁' },
+    faq: [
+      {
+        q: '¿Qué regalo tecnológico conviene con presupuesto alto?',
+        a: 'Un celular, una notebook o un Smart TV: son los que más se usan. Elegí según lo que le queda corto hoy.',
+      },
+      {
+        q: '¿Y con presupuesto más chico?',
+        a: 'Auriculares inalámbricos, un smartwatch o una herramienta a batería. Mirá compatibilidad y garantía.',
+      },
+    ],
+    enlaces: [
+      { href: '/mejores/mejores-celulares', texto: 'Celulares, comparados' },
+      { href: '/mejores/mejores-notebooks', texto: 'Notebooks, comparadas' },
+      { href: '/mejores/mejores-smart-tv', texto: 'Smart TV, comparados' },
+      { href: '/mejores/mejores-smartwatch', texto: 'Smartwatch, comparados' },
+      { href: '/mejores/mejores-taladros', texto: 'Taladros, comparados' },
+      { href: '/regalos-navidad', texto: 'Regalos de Navidad por presupuesto' },
+    ],
+  },
+  {
+    slug: 'regalos-tecnologicos-para-mujer',
+    comparativa: 'mejores-smartwatch',
+    titulo: 'Regalos tecnológicos para mujer: ideas por presupuesto y uso',
+    seoTitulo: 'Regalos tecnológicos para mujer: ideas para Navidad',
+    seoDescripcion:
+      'Ideas de regalos tecnológicos para mujer en Navidad: celular, notebook, auriculares, smartwatch, secador o planchita. Qué mirar en cada uno.',
+    descripcion:
+      'Ideas de regalos tecnológicos para mujer según presupuesto y uso: celular, notebook, auriculares, smartwatch, Smart TV y cuidado personal (secador, planchita), con qué mirar en cada uno.',
+    pregunta: '¿Qué regalo tecnológico le puedo hacer a una mujer?',
+    respuestaCorta:
+      'Pensá en lo que usa todos los días. Un celular nuevo con buena cámara es el regalo que más se aprovecha. Para trabajar o estudiar, una notebook liviana con buena batería. Para entrenar, un smartwatch; para viajar, auriculares con cancelación de ruido. En cuidado personal, un secador o una planchita de buena calidad. Compará el precio de hoy contra el historial antes de comprar.',
+    secciones: [
+      {
+        h: 'Regalos grandes',
+        p: [
+          'Celular: si saca muchas fotos, priorizá la cámara y el almacenamiento (256 GB es lo cómodo).',
+          'Notebook: liviana (14 pulgadas) y con buena autonomía si la lleva al trabajo o la facultad.',
+          'Smart TV: para el dormitorio, 32 a 43 pulgadas; para el living, según la distancia al sillón.',
+        ],
+      },
+      {
+        h: 'Regalos medianos',
+        p: [
+          'Smartwatch: compatible con su celular, con medición de actividad y buena autonomía.',
+          'Auriculares inalámbricos: cómodos para usar muchas horas; cancelación de ruido si viaja.',
+          'Secador o planchita: con control de temperatura y recubrimiento que cuide el pelo.',
+        ],
+      },
+      {
+        h: 'Antes de comprar',
+        p: [
+          'Chequeá compatibilidad, garantía oficial y la fecha de entrega antes del 24/12. Compará el precio contra el historial: el tachado no dice si el descuento es real.',
+        ],
+      },
+    ],
+    cta: { href: '/regalos-navidad#para-ella', titulo: 'Regalos para ella en oferta hoy', boton: 'Ver regalos para ella 🎁' },
+    faq: [
+      {
+        q: '¿Qué regalo tecnológico conviene con presupuesto alto?',
+        a: 'Un celular con buena cámara o una notebook liviana: son los que más se usan todos los días.',
+      },
+      {
+        q: '¿Y con presupuesto más chico?',
+        a: 'Auriculares inalámbricos, un smartwatch, o un secador o planchita de buena calidad.',
+      },
+    ],
+    enlaces: [
+      { href: '/mejores/mejores-celulares-gama-alta', texto: 'Celulares de gama alta, comparados' },
+      { href: '/mejores/mejores-notebooks', texto: 'Notebooks, comparadas' },
+      { href: '/mejores/mejores-auriculares', texto: 'Auriculares, comparados' },
+      { href: '/mejores/mejores-smartwatch', texto: 'Smartwatch, comparados' },
+      { href: '/mejores/mejores-planchitas-y-secadores-de-pelo', texto: 'Planchitas y secadores, comparados' },
+      { href: '/regalos-navidad', texto: 'Regalos de Navidad por presupuesto' },
+    ],
+  },
+  {
+    slug: 'ventilador-o-aire-portatil',
+    titulo: '¿Ventilador o aire acondicionado portátil? Cuál conviene este verano',
+    seoTitulo: 'Ventilador o aire portátil: cuál conviene en verano',
+    seoDescripcion:
+      'Ventilador o aire acondicionado portátil: cuál enfría de verdad, cuánto consume cada uno, la manguera por la ventana y cuándo conviene cada uno.',
+    descripcion:
+      'Diferencias entre un ventilador y un aire acondicionado portátil: cuál baja la temperatura, consumo, ruido, instalación (la manguera por la ventana) y cuándo conviene cada uno.',
+    pregunta: '¿Qué conviene: un ventilador o un aire acondicionado portátil?',
+    respuestaCorta:
+      'El ventilador no enfría: mueve el aire y da alivio con poco consumo. El aire portátil sí baja la temperatura y saca humedad, pero consume bastante más y necesita sacar el aire caliente por una ventana con su manguera. Si el calor es fuerte y húmedo y no podés instalar un split, el portátil. Si buscás alivio barato o uso ocasional, un buen ventilador.',
+    secciones: [
+      {
+        h: 'Qué hace cada uno',
+        p: [
+          'El ventilador mueve el aire: la sensación de frescura viene de que ayuda a evaporar la transpiración. No baja la temperatura del ambiente.',
+          'El aire acondicionado portátil enfría y deshumidifica como un aire, pero en un equipo con ruedas. Tiene que sacar el calor afuera por una manguera que va a una ventana.',
+        ],
+      },
+      {
+        h: 'Consumo y ruido',
+        p: [
+          'El ventilador es lo que menos consume. El portátil consume bastante más, del orden de un aire de su misma potencia, y suele ser más ruidoso que un split porque el compresor está dentro del ambiente.',
+          'Para la cuenta exacta, mirá los watts en la etiqueta y usá la calculadora de consumo eléctrico.',
+        ],
+      },
+      {
+        h: 'Cuándo conviene cada uno',
+        p: [
+          'Ventilador: presupuesto ajustado, uso ocasional, o como complemento de un aire para repartir el frío.',
+          'Aire portátil: alquilás y no podés instalar un split, o necesitás enfriar de verdad un ambiente cerrado en un verano húmedo.',
+          'Si podés instalar, un split inverter suele enfriar mejor y gastar menos que un portátil de la misma potencia.',
+        ],
+      },
+      {
+        h: 'Qué mirar antes de comprar',
+        p: [
+          'Ventilador: tipo (de pie, de techo, turbo), tamaño, cantidad de velocidades y ruido si es para dormir.',
+          'Aire portátil: frigorías según los metros cuadrados, que tenga modo frío y deshumidificador, y que la manguera llegue a la ventana.',
+        ],
+      },
+    ],
+    categoria: { slug: 'ventiladores', nombre: 'ventiladores' },
+    comparativa: 'mejores-ventiladores',
+    cta: { href: '/mejores/mejores-ventiladores', titulo: 'Ventiladores en oferta hoy, comparados', boton: 'Ver la comparativa de ventiladores 🌀' },
+    faq: [
+      {
+        q: '¿El aire portátil necesita instalación?',
+        a: 'No necesita instalador, pero sí sacar el aire caliente por una ventana con su manguera. Sin eso, no enfría.',
+      },
+      {
+        q: '¿Qué consume menos?',
+        a: 'El ventilador, por lejos. El aire portátil consume parecido a un aire de su potencia; mirá los watts y hacé la cuenta con la calculadora de consumo.',
+      },
+      {
+        q: '¿Conviene un portátil o un split?',
+        a: 'Si podés instalar, el split inverter suele rendir mejor y gastar menos. El portátil conviene si alquilás o no podés hacer obra.',
+      },
+    ],
+    enlaces: [
+      { href: '/mejores/mejores-aires-acondicionados', texto: 'Aires acondicionados, comparados' },
+      { href: '/precio-hoy/aire-acondicionado-inverter', texto: 'Aire acondicionado inverter: precio hoy' },
+      { href: '/guias/aire-acondicionado-portatil-o-split', texto: 'Aire portátil o split' },
+      { href: '/guias/climatizador-o-ventilador-o-aire', texto: 'Climatizador, ventilador o aire' },
+      { href: '/calculadora-frigorias', texto: 'Calculadora de frigorías' },
+      { href: '/calculadora-consumo-electrico', texto: 'Calculadora de consumo eléctrico' },
+    ],
+  },
+  {
+    slug: 'mejor-aire-acondicionado-2026',
+    titulo: 'Mejor aire acondicionado para este verano: frigorías, inverter y consumo',
+    seoTitulo: 'Mejor aire acondicionado para el verano 2026: guía',
+    seoDescripcion:
+      'Cómo elegir el mejor aire acondicionado para el verano 2026: frigorías según el ambiente, inverter, consumo e instalación. Precios de hoy al final.',
+    descripcion:
+      'Qué mirar para elegir el mejor aire acondicionado del verano: frigorías según los metros cuadrados, ventajas del inverter, consumo eléctrico, ruido e instalación.',
+    pregunta: '¿Cuál es el mejor aire acondicionado para este verano?',
+    respuestaCorta:
+      'El mejor es el que tiene las frigorías justas para tu ambiente: si queda corto no enfría y si sobra gasta de más. Un split inverter frío/calor suele ser la mejor compra a mediano plazo porque consume menos y se banca el uso diario del verano. Sumá la instalación al presupuesto y compará el precio de hoy con el historial.',
+    secciones: [
+      {
+        h: 'Frigorías: el primer dato',
+        p: [
+          'Las frigorías tienen que ir con los metros cuadrados, la altura, el sol que recibe el ambiente y la cantidad de gente. Un dormitorio chico y un living con ventanal al oeste piden equipos muy distintos.',
+          'Para no adivinar, usá la calculadora de frigorías del sitio y después fijate en la publicación que el equipo declare esa potencia.',
+        ],
+      },
+      {
+        h: 'Inverter o no inverter',
+        p: [
+          'El inverter regula la velocidad del compresor en vez de prenderse y apagarse. Eso baja el consumo, mantiene la temperatura más estable y suele ser más silencioso.',
+          'Si lo vas a usar muchas horas por día, la diferencia se nota en la factura de luz. Si es de uso muy ocasional, el no inverter puede alcanzar.',
+        ],
+      },
+      {
+        h: 'Consumo, ruido e instalación',
+        p: [
+          'Mirá la etiqueta de eficiencia energética y los watts, y hacé la cuenta con la calculadora de consumo eléctrico.',
+          'La instalación casi nunca viene incluida: pedí presupuesto a un instalador matriculado antes de comprar, porque cambia el costo total.',
+        ],
+      },
+      {
+        h: 'Frío solo o frío/calor',
+        p: [
+          'Un frío/calor te sirve también en invierno y rinde más que muchas estufas. Si ya tenés calefacción resuelta, un solo frío es una opción más económica.',
+        ],
+      },
+    ],
+    categoria: { slug: 'aire-acondicionado', nombre: 'aires acondicionados' },
+    comparativa: 'mejores-aires-acondicionados',
+    cta: { href: '/mejores/mejores-aires-acondicionados', titulo: 'Aires acondicionados en oferta hoy, comparados', boton: 'Ver la comparativa de aires ❄️' },
+    faq: [
+      {
+        q: '¿Cuántas frigorías necesito?',
+        a: 'Depende de los metros cuadrados, la altura, el sol y la cantidad de personas. Usá la calculadora de frigorías del sitio para tener un número de referencia.',
+      },
+      {
+        q: '¿Vale la pena pagar más por un inverter?',
+        a: 'Si lo usás muchas horas por día, sí: consume menos y es más estable y silencioso. Para uso ocasional puede no compensar.',
+      },
+      {
+        q: '¿La instalación está incluida?',
+        a: 'Casi nunca. Pedí presupuesto de instalación antes de comprar y sumalo al costo total.',
+      },
+    ],
+    enlaces: [
+      { href: '/mejores/mejores-aires-acondicionados', texto: 'Aires acondicionados, comparados' },
+      { href: '/precio-hoy/aire-acondicionado-inverter', texto: 'Aire acondicionado inverter: precio hoy' },
+      { href: '/calculadora-frigorias', texto: 'Calculadora de frigorías' },
+      { href: '/calculadora-consumo-electrico', texto: 'Calculadora de consumo eléctrico' },
+      { href: '/guias/que-aire-acondicionado-comprar', texto: 'Qué aire acondicionado comprar' },
+    ],
+  },
+  {
+    slug: 'mejor-pileta-estructural',
+    titulo: 'Cómo elegir una pileta estructural: medidas, lona, bomba y kit',
+    seoTitulo: 'Cómo elegir una pileta estructural: guía de compra',
+    seoDescripcion:
+      'Qué mirar al comprar una pileta estructural: medidas, material de la lona, bomba y filtro, qué trae el kit y cómo preparar el terreno antes del verano.',
+    descripcion:
+      'Guía para elegir una pileta estructural: tamaño según el espacio y la cantidad de gente, material de la lona, bomba y filtro, accesorios del kit y preparación del terreno.',
+    pregunta: '¿Cómo elijo una pileta estructural?',
+    respuestaCorta:
+      'Medí primero el espacio y sumá un margen alrededor. Después elegí el tamaño según cuánta gente la va a usar, mirá que la lona sea gruesa y la estructura resistente, y confirmá que el kit traiga bomba con filtro de tamaño acorde al volumen de agua. El terreno tiene que estar bien nivelado: es lo que más define cuánto dura.',
+    secciones: [
+      {
+        h: 'Medidas y espacio',
+        p: [
+          'Medí el lugar y dejá espacio libre alrededor para circular y para el equipo de filtrado. Una pileta más grande suma agua, tiempo de llenado y mantenimiento.',
+          'Pensá en la profundidad: para chicos conviene una altura que puedan manejar con supervisión.',
+        ],
+      },
+      {
+        h: 'Lona y estructura',
+        p: [
+          'La lona de PVC reforzado es la más resistente; fijate en el espesor y en las costuras. La estructura metálica tiene que tener tratamiento contra la oxidación.',
+          'Una pileta estructural se desarma en invierno y se guarda; una bien armada y seca dura más temporadas.',
+        ],
+      },
+      {
+        h: 'Bomba, filtro y kit',
+        p: [
+          'Revisá qué incluye: bomba con filtro, escalera, cobertor, cartuchos de repuesto. Si el filtro queda chico para el volumen, el agua se ensucia rápido.',
+          'Consultá la potencia de la bomba y su consumo eléctrico antes de decidir.',
+        ],
+      },
+      {
+        h: 'Terreno y armado',
+        p: [
+          'El piso tiene que estar plano, firme y sin piedras. Una base nivelada evita deformaciones y roturas. Poné una base protectora debajo de la lona.',
+        ],
+      },
+    ],
+    categoria: { slug: 'piletas', nombre: 'piletas' },
+    comparativa: 'mejores-piletas',
+    cta: { href: '/mejores/mejores-piletas', titulo: 'Piletas en oferta hoy, comparadas', boton: 'Ver la comparativa de piletas 🏊' },
+    faq: [
+      {
+        q: '¿Qué incluye normalmente el kit?',
+        a: 'Depende de la publicación: suele traer estructura, lona y, según el modelo, bomba con filtro y escalera. Leé el detalle antes de pagar.',
+      },
+      {
+        q: '¿Hace falta una base especial?',
+        a: 'Hace falta un terreno plano y firme. Una base protectora debajo de la lona ayuda a que dure más.',
+      },
+      {
+        q: '¿Estructural o inflable?',
+        a: 'La estructural es más resistente y dura más temporadas; la inflable es más rápida de armar. Mirá la guía que las compara.',
+      },
+    ],
+    enlaces: [
+      { href: '/mejores/mejores-piletas', texto: 'Piletas, comparadas' },
+      { href: '/guias/que-pileta-comprar', texto: 'Qué pileta comprar' },
+      { href: '/guias/pileta-estructural-o-inflable', texto: 'Pileta estructural o inflable' },
+      { href: '/categoria/piletas', texto: 'Ofertas de piletas hoy' },
+    ],
+  },
+  {
+    slug: 'regalos-tecnologicos-para-chicos',
+    comparativa: 'mejores-tablets',
+    titulo: 'Regalos tecnológicos para chicos y adolescentes: qué mirar',
+    seoTitulo: 'Regalos tecnológicos para chicos y adolescentes',
+    seoDescripcion:
+      'Ideas de regalos tecnológicos para chicos y adolescentes: tablet, auriculares, smartwatch y consola. Qué mirar en cada uno según la edad y el uso.',
+    descripcion:
+      'Cómo elegir un regalo tecnológico para chicos y adolescentes: tablet, auriculares, smartwatch o consola, con criterios según la edad, el control parental y la durabilidad.',
+    pregunta: '¿Qué regalo tecnológico conviene para un chico o adolescente?',
+    respuestaCorta:
+      'Depende de la edad y del uso. Para los más chicos, una tablet con control parental y funda resistente. Para adolescentes, auriculares o un smartwatch compatible con su celular, o una consola si juega. En todos los casos, priorizá durabilidad, garantía oficial y que puedas limitar el uso desde un perfil de adulto.',
+    secciones: [
+      {
+        h: 'Tablet',
+        p: [
+          'Para estudiar y mirar contenido alcanza una de gama media. Buscá pantalla cómoda, almacenamiento suficiente y batería que aguante la jornada.',
+          'Para los más chicos, sumá funda reforzada y configurá el control parental desde el primer día.',
+        ],
+      },
+      {
+        h: 'Auriculares',
+        p: [
+          'Los de diadema son más cómodos y resistentes para uso largo; los in-ear son livianos y fáciles de llevar. Para chicos, algunos modelos limitan el volumen máximo.',
+        ],
+      },
+      {
+        h: 'Smartwatch',
+        p: [
+          'Confirmá que sea compatible con el celular del chico: un reloj de una marca puede no funcionar bien con el sistema de otra. Mirá la batería y que resista el agua.',
+        ],
+      },
+      {
+        h: 'Consola y juegos',
+        p: [
+          'Revisá la clasificación por edad de los juegos y los controles parentales de la consola. Pensá también en los juegos y suscripciones, que suman al costo total.',
+        ],
+      },
+    ],
+    cta: { href: '/regalos-navidad', titulo: 'Regalos de Navidad por presupuesto', boton: 'Ver regalos de Navidad 🎁' },
+    faq: [
+      {
+        q: '¿Desde qué edad conviene un smartwatch?',
+        a: 'Depende de cada familia. Si es para un chico, buscá uno con funciones pensadas para eso y revisá la compatibilidad con tu celular.',
+      },
+      {
+        q: '¿Tablet o notebook para estudiar?',
+        a: 'Para tareas simples y lectura alcanza una tablet. Para trabajos más largos, escribir mucho o programar, una notebook es más cómoda.',
+      },
+      {
+        q: '¿Cómo cuido el uso?',
+        a: 'Configurá el control parental del dispositivo, limitá horarios y revisá las compras dentro de las apps.',
+      },
+    ],
+    enlaces: [
+      { href: '/regalos-navidad', texto: 'Regalos de Navidad por presupuesto' },
+      { href: '/guias/que-regalarle-a-un-chico-en-navidad', texto: 'Qué regalarle a un chico en Navidad' },
+      { href: '/mejores/mejores-tablets', texto: 'Tablets, comparadas' },
+      { href: '/mejores/mejores-auriculares', texto: 'Auriculares, comparados' },
+      { href: '/mejores/mejores-smartwatch', texto: 'Smartwatch, comparados' },
+    ],
+  },
+  {
+    slug: 'mejores-auriculares-para-regalar',
+    comparativa: 'mejores-auriculares',
+    titulo: 'Auriculares para regalar en Navidad: in-ear, diadema o con cancelación',
+    seoTitulo: 'Mejores auriculares para regalar en Navidad 2026',
+    seoDescripcion:
+      'Qué auriculares regalar en Navidad: in-ear, diadema o con cancelación de ruido. Batería, comodidad, micrófono y compatibilidad, y dónde ver el precio de hoy.',
+    descripcion:
+      'Cómo elegir auriculares para regalar: in-ear o diadema, cancelación de ruido, batería, micrófono, resistencia al agua y compatibilidad con el celular de quien los recibe.',
+    pregunta: '¿Qué auriculares conviene regalar en Navidad?',
+    respuestaCorta:
+      'Elegí según cómo los va a usar: in-ear para el día a día y el deporte, diadema para estudiar, trabajar o escuchar música horas. La cancelación de ruido es un buen extra si viaja en transporte o trabaja en lugares ruidosos. Fijate en la batería, el micrófono y que sean compatibles con su celular, y comprá con garantía oficial.',
+    secciones: [
+      {
+        h: 'In-ear o diadema',
+        p: [
+          'Los in-ear son chicos, livianos y entran en cualquier bolsillo; sirven para caminar, viajar y entrenar. Los de diadema suelen tener mejor sonido y comodidad para sesiones largas.',
+        ],
+      },
+      {
+        h: 'Cancelación de ruido',
+        p: [
+          'La cancelación activa baja el ruido de fondo y se agradece en colectivo, tren u oficina. Si la persona escucha sobre todo en casa, puede no hacer falta y te ahorrás ese costo.',
+        ],
+      },
+      {
+        h: 'Batería, micrófono y resistencia',
+        p: [
+          'Mirá las horas de batería declaradas y si el estuche carga extra. Si los usa para llamadas o clases, el micrófono importa. Para deporte, buscá resistencia al agua o al sudor.',
+        ],
+      },
+      {
+        h: 'Compatibilidad y garantía',
+        p: [
+          'Confirmá que funcionen bien con el celular de quien los recibe. Comprá en tienda oficial y guardá el comprobante por si hay que cambiarlos.',
+        ],
+      },
+    ],
+    cta: { href: '/mejores/mejores-auriculares', titulo: 'Auriculares en oferta hoy, comparados', boton: 'Ver la comparativa de auriculares 🎧' },
+    faq: [
+      {
+        q: '¿Conviene regalar auriculares con cancelación de ruido?',
+        a: 'Si la persona viaja en transporte o trabaja en un lugar ruidoso, sí. Para uso en casa, unos comunes pueden alcanzar.',
+      },
+      {
+        q: '¿Inalámbricos o con cable?',
+        a: 'Los inalámbricos son más cómodos para el día a día; los de cable no dependen de batería. Depende del uso.',
+      },
+      {
+        q: '¿Cómo sé si el precio es bueno?',
+        a: 'Compará contra el historial de precios: en la comparativa y en la página de precio de hoy tenés las ofertas vigentes.',
+      },
+    ],
+    enlaces: [
+      { href: '/mejores/mejores-auriculares', texto: 'Auriculares, comparados' },
+      { href: '/precio-hoy/auriculares-bluetooth', texto: 'Auriculares bluetooth: precio hoy' },
+      { href: '/guias/que-auriculares-comprar', texto: 'Qué auriculares comprar' },
+      { href: '/regalos-navidad', texto: 'Regalos de Navidad por presupuesto' },
+    ],
+  },
+  {
+    slug: 'mejor-smartwatch-calidad-precio',
+    comparativa: 'mejores-smartwatch',
+    titulo: 'Mejor smartwatch calidad-precio 2026: batería, GPS y compatibilidad',
+    seoTitulo: 'Mejor smartwatch calidad-precio 2026: qué mirar',
+    seoDescripcion:
+      'Cómo elegir un smartwatch con buena relación calidad-precio en 2026: batería, GPS, compatibilidad con iPhone o Android y sensores de salud.',
+    descripcion:
+      'Qué mirar para elegir un smartwatch con buena relación calidad-precio: autonomía de batería, GPS, compatibilidad con iOS o Android, resistencia al agua y sensores de salud.',
+    pregunta: '¿Cuál es el mejor smartwatch en relación calidad-precio?',
+    respuestaCorta:
+      'El mejor es el que cubre lo que vas a usar sin pagar de más. Primero confirmá que sea compatible con tu celular (iPhone o Android), después fijate en la batería, si necesitás GPS propio para salir a correr o andar en bici, y la resistencia al agua. Los sensores de salud son una ayuda, no un diagnóstico médico.',
+    secciones: [
+      {
+        h: 'Compatibilidad: lo primero',
+        p: [
+          'Un reloj de una marca puede funcionar a medias con el celular de otra. Antes de comprar, confirmá que sea compatible con iOS o con Android según tu equipo.',
+        ],
+      },
+      {
+        h: 'Batería',
+        p: [
+          'La autonomía varía de uno o dos días a un par de semanas según el modelo y el uso. Si no querés cargarlo todos los días, priorizá este dato.',
+        ],
+      },
+      {
+        h: 'GPS y deporte',
+        p: [
+          'Con GPS propio podés registrar recorridos sin llevar el celular. Si solo querés notificaciones y contar pasos, no hace falta pagar por eso.',
+          'Para natación o lluvia, mirá la resistencia al agua declarada.',
+        ],
+      },
+      {
+        h: 'Sensores de salud y pantalla',
+        p: [
+          'Frecuencia cardíaca, sueño y oxigenación sirven para seguir tendencias, pero no reemplazan a un médico. Una pantalla brillante se lee mejor al sol.',
+        ],
+      },
+    ],
+    cta: { href: '/mejores/mejores-smartwatch', titulo: 'Smartwatch en oferta hoy, comparados', boton: 'Ver la comparativa de smartwatch ⌚' },
+    faq: [
+      {
+        q: '¿Un smartwatch funciona con cualquier celular?',
+        a: 'No siempre. Confirmá la compatibilidad con iOS o Android en la publicación antes de comprar.',
+      },
+      {
+        q: '¿Necesito GPS propio?',
+        a: 'Solo si querés registrar recorridos sin el celular. Para notificaciones y pasos, no hace falta.',
+      },
+      {
+        q: '¿Cuánto dura la batería?',
+        a: 'Varía mucho según el modelo y el uso. Mirá la autonomía que declara el fabricante.',
+      },
+    ],
+    enlaces: [
+      { href: '/mejores/mejores-smartwatch', texto: 'Smartwatch, comparados' },
+      { href: '/precio-hoy/smartwatch', texto: 'Smartwatch: precio hoy' },
+      { href: '/guias/que-smartwatch-comprar', texto: 'Qué smartwatch comprar' },
+      { href: '/regalos-navidad', texto: 'Regalos de Navidad por presupuesto' },
+    ],
+  },
+  {
+    slug: 'regalos-de-navidad-hasta-100-mil',
+    titulo: 'Regalos de Navidad hasta 100 mil pesos: ideas que sirven',
+    seoTitulo: 'Regalos de Navidad hasta 100 mil pesos: ideas 2026',
+    seoDescripcion:
+      'Ideas de regalos de Navidad hasta 100 mil pesos: tecnología, hogar y cuidado personal. Cómo elegir bien con poco presupuesto y verificar el precio.',
+    descripcion:
+      'Ideas de regalos de Navidad hasta 100 mil pesos: accesorios tecnológicos, pequeños electrodomésticos y cuidado personal, y cómo comparar precios para que rinda el presupuesto.',
+    pregunta: '¿Qué se puede regalar en Navidad con hasta 100 mil pesos?',
+    respuestaCorta:
+      'Con hasta 100 mil pesos rinden los accesorios y los regalos prácticos: auriculares básicos, parlantes bluetooth, pequeños electrodomésticos de cocina, cuidado personal o accesorios para el celular. Lo importante es que sea útil para esa persona. Comparalo contra el historial de precios y elegí una publicación que llegue antes del 24 de diciembre.',
+    secciones: [
+      {
+        h: 'Tecnología accesible',
+        p: [
+          'Auriculares, parlantes bluetooth, cargadores y accesorios para el celular son regalos que se usan todos los días y entran en un presupuesto acotado.',
+        ],
+      },
+      {
+        h: 'Cocina y hogar',
+        p: [
+          'Pequeños electrodomésticos (pava eléctrica, cafetera, licuadora) suelen gustar y se usan seguido. Fijate en la potencia y en que tenga garantía oficial.',
+        ],
+      },
+      {
+        h: 'Cuidado personal',
+        p: [
+          'Afeitadoras, cortadoras de pelo, secadores y planchitas son regalos prácticos. Mirá que incluyan accesorios y que tengan buena reputación de vendedor.',
+        ],
+      },
+      {
+        h: 'Cómo hacer rendir el presupuesto',
+        p: [
+          'No te guíes por el precio tachado: compará contra el precio más bajo que registramos. Revisá el costo de envío y la fecha de entrega antes de pagar.',
+        ],
+      },
+    ],
+    cta: { href: '/regalos-navidad', titulo: 'Regalos de Navidad por presupuesto', boton: 'Ver regalos de Navidad 🎁' },
+    faq: [
+      {
+        q: '¿Qué conviene regalar si tengo poco presupuesto?',
+        a: 'Algo práctico que la persona use seguido: un accesorio tecnológico, un pequeño electrodoméstico o un artículo de cuidado personal.',
+      },
+      {
+        q: '¿Cómo sé si una oferta es real?',
+        a: 'Compará contra el precio más bajo que registramos para ese producto. El precio tachado lo pone quien vende.',
+      },
+      {
+        q: '¿Llega antes de Navidad?',
+        a: 'La fecha de entrega aparece antes de pagar. Elegí una que llegue antes del 24 de diciembre.',
+      },
+    ],
+    enlaces: [
+      { href: '/regalos-navidad', texto: 'Regalos de Navidad por presupuesto' },
+      { href: '/regalos-navidad/hasta-300000', texto: 'Regalos de Navidad en un presupuesto mayor' },
+      { href: '/mejores/mejores-auriculares', texto: 'Auriculares, comparados' },
+      { href: '/precio-hoy/auriculares-bluetooth', texto: 'Auriculares bluetooth: precio hoy' },
+    ],
+  },
+  {
+    slug: 'regalos-de-navidad-por-presupuesto',
+    titulo: 'Regalos de Navidad 2026 por presupuesto: cómo elegir sin equivocarte',
+    seoTitulo: 'Regalos de Navidad 2026 por presupuesto: qué elegir',
+    seoDescripcion:
+      'Cómo elegir un regalo de Navidad 2026 según tu presupuesto: qué mirar en cada rango, cuándo conviene pagar más y cómo chequear el precio de hoy.',
+    descripcion:
+      'Criterio de compra para regalar en Navidad 2026 según cuánto querés gastar: qué conviene mirar en un presupuesto bajo, medio y alto, y cómo comprobar que el precio de hoy es bueno.',
+    pregunta: '¿Cómo elegir un regalo de Navidad según el presupuesto?',
+    respuestaCorta:
+      'Fijá primero el tope y después elegí por uso, no por vidriera. Con presupuesto bajo, ganá con algo práctico que la persona use todos los días. Con presupuesto medio, apuntá a un producto de marca conocida con garantía oficial. Con presupuesto alto, priorizá durabilidad y soporte posventa. En cualquier rango, mirá la fecha de entrega y compará el precio de hoy con el historial antes de pagar.',
+    secciones: [
+      {
+        h: 'Primero el tope, después la persona',
+        p: [
+          'Definí cuánto vas a gastar antes de empezar a mirar. Si no, la vidriera te empuja siempre un escalón para arriba.',
+          'Después pensá en la persona: qué usa de verdad todos los días y qué le falta. Un regalo útil dentro del presupuesto le gana a uno impresionante que queda en el cajón.',
+        ],
+      },
+      {
+        h: 'Presupuesto bajo: lo práctico le gana a lo vistoso',
+        p: [
+          'Acá conviene el accesorio que se usa seguido: auriculares, un cargador de calidad, un pequeño electrodoméstico o un producto de cuidado personal de una marca conocida.',
+          'Desconfiá de los combos que parecen una ganga: revisá qué trae realmente el kit y quién lo vende. En este rango el costo de envío pesa más, así que fijate si es gratis.',
+        ],
+      },
+      {
+        h: 'Presupuesto medio: marca conocida y garantía oficial',
+        p: [
+          'Es el rango donde más se nota la diferencia entre comprar bien y comprar rápido. Elegí marcas con servicio técnico en Argentina y tienda oficial.',
+          'Consolas, auriculares inalámbricos buenos, perfumes y electrodomésticos medianos suelen entrar acá. Revisá las opiniones de quienes ya lo compraron y la política de cambio por si no le convence.',
+        ],
+      },
+      {
+        h: 'Presupuesto alto: durabilidad y soporte',
+        p: [
+          'Cuando el regalo es grande, pagá por lo que dura: más años de actualizaciones, repuestos, garantía oficial y buena reputación del vendedor.',
+          'Notebooks, celulares de gama alta y televisores piden comparar varios modelos. Para eso están las comparativas y las páginas de precio con el historial de cada producto.',
+        ],
+      },
+      {
+        h: 'En cualquier presupuesto: entrega y precio real',
+        p: [
+          'Mirá la fecha de entrega antes de pagar y elegí una que llegue antes del 24 de diciembre. Si el regalo es para Reyes, antes del 6 de enero.',
+          'No te guíes por el precio tachado, que lo pone quien vende. Compará contra el historial del producto: en cada ficha de precio ves cómo se movió.',
+        ],
+      },
+    ],
+    cta: { href: '/regalos-navidad', titulo: 'Regalos de Navidad por presupuesto', boton: 'Ver regalos de Navidad por presupuesto 🎁' },
+    faq: [
+      {
+        q: '¿Cuánto conviene gastar en un regalo de Navidad?',
+        a: 'Lo que puedas sostener sin endeudarte. Mejor un regalo útil dentro de tu tope que uno más caro que no se usa.',
+      },
+      {
+        q: '¿Cómo sé si un precio de hoy es bueno?',
+        a: 'Compará contra el historial del producto. En las fichas de precio del sitio ves cómo se movió el valor en las últimas semanas.',
+      },
+      {
+        q: '¿Hay regalos buenos con presupuesto bajo?',
+        a: 'Sí: accesorios de uso diario, pequeños electrodomésticos y cuidado personal de marcas conocidas, siempre revisando qué incluye y el envío.',
+      },
+    ],
+    enlaces: [
+      { href: '/regalos-navidad', texto: 'Regalos de Navidad por presupuesto' },
+      { href: '/guias/que-regalar-en-navidad-segun-presupuesto', texto: 'Qué regalar en Navidad según presupuesto' },
+      { href: '/regalos-navidad/hasta-300000', texto: 'Regalos de Navidad: presupuesto bajo' },
+      { href: '/regalos-navidad/300000-a-700000', texto: 'Regalos de Navidad: presupuesto medio' },
+      { href: '/regalos-navidad/700000-a-1500000', texto: 'Regalos de Navidad: presupuesto medio-alto' },
+      { href: '/regalos-navidad/mas-de-1500000', texto: 'Regalos de Navidad: presupuesto alto' },
+      { href: '/precio/sony-playstation-5-slim-1tb-standard-color-blanco-mla28616777', texto: 'PlayStation 5 Slim 1 TB: ver el precio de hoy' },
+      { href: '/precio/auriculares-inalambricos-bluetooth-sony-wf-c710n-azul-noise-mla48785783', texto: 'Auriculares Sony WF-C710N: ver el precio de hoy' },
+      { href: '/precio/mario-kart-world-nintendo-switch-2-fisico-mla51929491', texto: 'Mario Kart World para Switch 2: ver precio en Mercado Libre' },
+      { href: '/precio/nintendo-switch-lite-32gb-azul-mla17974763', texto: 'Nintendo Switch Lite 32 GB azul: ver precio en Mercado Libre' },
+      { href: '/precio/kerastase-aceite-antifrizz-elixir-ultime-75ml-mla73089380', texto: 'Kérastase Elixir Ultime aceite antifrizz: ver precio en Mercado Libre' },
+      { href: '/precio/kit-descubrimiento-kerastase-genesis-anti-caida-mla43767552', texto: 'Kit Kérastase Génesis anti-caída: ver precio en Mercado Libre' },
+      { href: '/precio/maybelline-mascara-lash-sensational-sky-high-very-black-mla50186822', texto: 'Maybelline Sky High máscara de pestañas: ver precio en Mercado Libre' },
+      { href: '/precio/kit-elvive-dream-liso-mla53514934', texto: 'Kit Elvive Dream Liso: ver precio en Mercado Libre' },
+      { href: '/precio-hoy', texto: 'Precios de hoy por categoría' },
+    ],
+  },
+  {
+    slug: 'mejores-regalos-tech-para-navidad-2026',
+    titulo: 'Mejores regalos tech para Navidad 2026: consolas, celulares, auriculares y más',
+    seoTitulo: 'Mejores regalos tech para Navidad 2026: cuáles conviene',
+    seoDescripcion:
+      'Regalos tecnológicos para Navidad 2026: consolas, celulares, auriculares, notebooks y relojes inteligentes. Qué mirar en cada uno y el precio de hoy.',
+    descripcion:
+      'Visión de conjunto de los regalos tecnológicos para Navidad 2026: consolas, celulares, auriculares, notebooks y wearables, con el criterio para elegir cada uno y enlaces a las guías y precios de hoy.',
+    pregunta: '¿Qué regalo tecnológico conviene para Navidad 2026?',
+    respuestaCorta:
+      'Elegí según lo que la persona ya usa: una consola si juega, auriculares inalámbricos si escucha música o hace llamadas, un celular si el actual le quedó viejo, una notebook para estudio o trabajo y un reloj inteligente si cuida su actividad. En todos los casos comprá en tienda oficial con garantía en Argentina, chequeá la fecha de entrega y compará el precio de hoy con el historial.',
+    secciones: [
+      {
+        h: 'Consolas: para quien juega seguido',
+        p: [
+          'Una consola es un regalo que se usa en familia. Fijate qué juegos incluye el pack, si la edición es la que la persona quiere (portátil o de living) y si hace falta comprar un segundo joystick.',
+          'Entre las que más se buscan para estas fiestas están la Nintendo Switch 2, la Switch OLED y la PlayStation 5 Slim. Mirá el historial de cada una antes de pagar.',
+        ],
+      },
+      {
+        h: 'Celulares: años de actualizaciones y almacenamiento',
+        p: [
+          'En un celular importan el almacenamiento, la batería y cuántos años de actualizaciones promete el fabricante. Con poco espacio se llena enseguida, y sin soporte se queda viejo antes.',
+          'Si es un regalo grande, comparalo contra otros de su rango: la diferencia entre modelos parecidos suele estar en la cámara y el soporte.',
+        ],
+      },
+      {
+        h: 'Auriculares: el regalo seguro',
+        p: [
+          'Los inalámbricos funcionan casi para cualquiera. Mirá si tienen cancelación de ruido, cuánto dura la batería con el estuche y si el calce es cómodo para uso largo.',
+          'Para deporte conviene que resistan agua y sudor; para trabajar o viajar, la cancelación de ruido es lo que más se nota.',
+        ],
+      },
+      {
+        h: 'Notebooks: según quién la va a usar',
+        p: [
+          'Para estudio y oficina alcanza con una gama media, con SSD y suficiente RAM. Para diseño o juegos conviene sumar placa de video dedicada.',
+          'Antes de decidir, mirá nuestra guía de notebooks para regalar y la comparativa del día.',
+        ],
+      },
+      {
+        h: 'Relojes inteligentes y wearables',
+        p: [
+          'Un smartwatch o una pulsera de actividad es un buen regalo para quien camina, corre o entrena. Fijate la compatibilidad con su celular, la autonomía de batería y si tiene GPS propio.',
+        ],
+      },
+      {
+        h: 'Cómo no pagar de más',
+        p: [
+          'El precio tachado lo pone quien vende: no lo uses como referencia. Compará contra el historial del producto en su ficha de precio.',
+          'Comprá en tienda oficial, con garantía en Argentina, y elegí una entrega que llegue antes del 24 de diciembre.',
+        ],
+      },
+    ],
+    cta: { href: '/regalos-navidad', titulo: 'Regalos de Navidad por presupuesto', boton: 'Ver regalos de Navidad 🎁' },
+    faq: [
+      {
+        q: '¿Qué regalo tecnológico es más seguro si no sé qué elegir?',
+        a: 'Unos auriculares inalámbricos: los usa casi cualquiera, hay en todos los rangos y son fáciles de cambiar si no convencen.',
+      },
+      {
+        q: '¿Conviene regalar una consola?',
+        a: 'Si la persona juega, sí. Revisá qué juegos trae el pack y si necesita un segundo joystick para jugar en familia.',
+      },
+      {
+        q: '¿Cómo chequeo que el precio de hoy es bueno?',
+        a: 'Entrá a la ficha de precio del producto y mirá el historial: ahí ves si hoy está más barato o más caro que otros días.',
+      },
+    ],
+    enlaces: [
+      { href: '/regalos-navidad', texto: 'Regalos de Navidad por presupuesto' },
+      { href: '/precio/consola-nintendo-switch-2-juego-descargable-mario-kart-world-mla80242025', texto: 'Nintendo Switch 2 + Mario Kart World: ver el precio de hoy' },
+      { href: '/precio/sony-playstation-5-slim-1tb-standard-color-blanco-mla28616777', texto: 'PlayStation 5 Slim 1 TB: ver el precio de hoy' },
+      { href: '/precio/auriculares-inalambricos-jbl-live-beam-3-true-color-con-mla39428903', texto: 'Auriculares JBL Live Beam 3: ver el precio de hoy' },
+      { href: '/precio/auriculares-inalambricos-bluetooth-sony-wf-c710n-azul-noise-mla48785783', texto: 'Auriculares Sony WF-C710N: ver el precio de hoy' },
+      { href: '/precio/mario-kart-world-nintendo-switch-2-fisico-mla51929491', texto: 'Mario Kart World para Switch 2: ver precio en Mercado Libre' },
+      { href: '/precio/zelda-tears-of-the-kingdom-switch-2-edition-fisico-mla49823187', texto: 'Zelda Tears of the Kingdom para Switch 2: ver precio en Mercado Libre' },
+      { href: '/precio/nintendo-switch-lite-32gb-azul-mla17974763', texto: 'Nintendo Switch Lite 32 GB azul: ver precio en Mercado Libre' },
+      { href: '/guias/que-notebook-regalar-en-navidad', texto: 'Qué notebook regalar en Navidad' },
+      { href: '/guias/mejor-celular-calidad-precio-2026', texto: 'Mejor celular calidad-precio 2026' },
+      { href: '/guias/mejores-auriculares-para-regalar', texto: 'Mejores auriculares para regalar' },
+      { href: '/guias/regalos-tecnologicos-para-hombre', texto: 'Regalos tecnológicos para hombre' },
+      { href: '/mejores/mejores-smartwatch', texto: 'Relojes inteligentes, comparados' },
+      { href: '/precio-hoy', texto: 'Precios de hoy por categoría' },
+    ],
+  },
+]
+
+export const FECHAS_GUIAS_DICIEMBRE_2026: Record<string, { publicada: string; modificada: string }> = Object.fromEntries(
+  GUIAS_DICIEMBRE_2026.map(g => [
+    g.slug,
+    // Las dos guías del 1/12 (presupuesto y tech) salen con fecha propia; el resto, 30/11.
+    ['regalos-de-navidad-por-presupuesto', 'mejores-regalos-tech-para-navidad-2026'].includes(g.slug)
+      ? { publicada: '2026-12-01', modificada: '2026-12-01' }
+      : { publicada: '2026-11-30', modificada: '2026-11-30' },
+  ]),
+)

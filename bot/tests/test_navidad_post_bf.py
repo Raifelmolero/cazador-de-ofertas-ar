@@ -56,8 +56,9 @@ out.desc = {
   rubros: Object.fromEntries(datos.rubros.map(r => [r, N.descripcionConNavidad(datos.descripcion, 'termino', r)])),
 };
 out.destino = Object.fromEntries(datos.instantes.map(i => [i, {
-  nb: N.rutaDestinoCalculadora(true, new Date(i)),
-  otro: N.rutaDestinoCalculadora(false, new Date(i)),
+  nb: N.rutaDestinoCalculadora('notebook', new Date(i)),
+  celu: N.rutaDestinoCalculadora('celular', new Date(i)),
+  otro: N.rutaDestinoCalculadora(null, new Date(i)),
   mas: N.rutaVerMas(new Date(i)).ruta,
 }]));
 out.faq = N.FAQ_ENVIO_NAVIDAD;
@@ -126,10 +127,11 @@ class TestNavidadPostBFEnNode(unittest.TestCase):
             self.assertEqual(self.r["enlace"][i], enlace, i)
 
     def test_destino_de_las_calculadoras_por_fecha(self):
-        # (notebook, otro rubro, «ver más»): BF hasta el 29/11 23:59 ART; después Navidad; tras Reyes, /hoy.
-        bf = ("/mejores/black-friday-notebooks", "/black-friday", "/black-friday")
-        navidad = ("/categoria/notebooks", "/regalos-navidad", "/regalos-navidad")
-        hoy = ("/hoy", "/hoy", "/hoy")
+        # (notebook, celular, otro rubro, «ver más»): BF hasta el 29/11 23:59 ART; después (29/11)
+        # notebooks y celulares a su categoría y el resto a /hoy, que abre con notebooks y celulares premium.
+        bf = ("/mejores/black-friday-notebooks", "/black-friday", "/black-friday", "/black-friday")
+        navidad = ("/categoria/notebooks", "/categoria/celulares", "/hoy", "/hoy")
+        hoy = navidad
         esperado = {
             "2026-11-26T23:59:59-03:00": bf,
             "2026-11-29T23:59:59-03:00": bf,
@@ -140,10 +142,10 @@ class TestNavidadPostBFEnNode(unittest.TestCase):
             "2027-01-06T23:59:59-03:00": navidad,
             "2027-01-07T00:00:00-03:00": hoy,
         }
-        for i, (nb, otro, mas) in esperado.items():
+        for i, tupla in esperado.items():
             d = self.r["destino"][i]
-            self.assertEqual((d["nb"], d["otro"], d["mas"]), (nb, otro, mas), i)
-            if (d["nb"], d["otro"], d["mas"]) != bf:
+            self.assertEqual((d["nb"], d["celu"], d["otro"], d["mas"]), tupla, i)
+            if tupla != bf:
                 for v in d.values():
                     self.assertNotIn("black-friday", v, i)
 
@@ -209,7 +211,7 @@ class TestNavidadEnLasPaginas(unittest.TestCase):
 
     def test_cuadro_termino_con_navidad_y_categoria(self):
         self.assertIn("Black Friday terminó — estas siguen con buen precio", self.termino)
-        self.assertIn('href="/regalos-navidad"', self.termino)
+        self.assertIn("'/regalos-navidad'", self.termino)
         self.assertIn("categoriaEquivalente(landing)", self.termino)
         self.assertIn("<TerminoBF modo={modo} landing={l.slug}", self.landing)
         self.assertIn("<TerminoBF modo={modo} landing={g.bf.landing}", self.guia_bf)

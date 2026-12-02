@@ -95,7 +95,9 @@ class TestLandingsBlackFriday(unittest.TestCase):
             desc = re.search(r"descripcion:\s*'([^']+)'", b).group(1)
             self.assertLessEqual(len(titulo), 65, slug)
             self.assertLessEqual(len(desc), 158, slug)
-            self.assertIn("black friday 2026", titulo.lower(), slug)
+            # 1/12: mismas URLs, título a intención de diciembre/Navidad (el BF fue el 27/11).
+            self.assertRegex(titulo.lower(), r"diciembre|navidad", slug)
+            self.assertNotIn("black friday", titulo.lower(), slug)
             self.assertIn("argentina", titulo.lower(), slug)
         kws = re.search(r"keywords: \[([^\]]+)\]", self.bloques["black-friday-notebooks"]).group(1)
         self.assertIn("black friday 2026 notebooks argentina", kws)
@@ -175,7 +177,7 @@ class TestBicicletasBF(unittest.TestCase):
     def test_battle_primera_y_todas_r29(self):
         b = self.bloques["black-friday-bicicletas"]
         ids = re.findall(r"id: '(MLA\d+)'", b)
-        self.assertEqual(ids[0], "MLA64662385")
+        self.assertEqual(ids[0], "MLA47246159")
         for i in ids:
             p = self.catalogo.get(i)
             if p:
@@ -314,7 +316,7 @@ class TestLoteBFConv2411(unittest.TestCase):
 
     SLUGS = {
         "black-friday-freidoras-de-aire": r"(?i)freidora",
-        "black-friday-auriculares": r"(?i)auricular|airpods",
+        "black-friday-auriculares": r"(?i)auricular|aud[ií]fono|airpods",
         "black-friday-tablets": r"(?i)tablet|ipad|galaxy tab",
         "black-friday-smartwatch": r"(?i)smartwatch|reloj|watch",
         "black-friday-colchones": r"(?i)colch[oó]n",

@@ -26,6 +26,7 @@ import { ticketAltoPrimero } from '@/lib/ofertashoy'
 import { categoriaPrioritaria, elegirMezcla, esExcluidaDeDestacados } from '@/lib/prioridades'
 import { getComparativa, productosDe } from '@/lib/comparativas'
 import { slugPorId } from '@/lib/seguimiento'
+import { vidrieraTecno } from '@/lib/vidrieratecno'
 import TopConcurso from '@/components/TopConcurso'
 import { corregirConcurso } from '@/lib/topconcurso'
 import CajaQueConviene from '@/components/CajaQueConviene'
@@ -43,12 +44,14 @@ function ofertasRespaldo(): OfertaLight[] {
   const deBF = bf ? productosDe(bf) : []
   const historial = slugPorId()
   const base = ticketAltoPrimero(corregirConcurso(deBF.length >= 4 ? deBF : getOfertas()))
-  // Mezcla de categorías prioritarias primero (aires, heladeras, TV, consolas...);
-  // se completa con el orden de siempre, sin computación de más ni lo que hay que sacar.
-  const mezcla = elegirMezcla(base, MAX_RESPALDO)
-  const ids = new Set(mezcla.map(o => o.id_ml))
+  // 29/11: igual que /hoy, primero notebooks y celulares premium (vidrieraTecno, sin marcas excluidas);
+  // después la mezcla de categorías prioritarias (aires, heladeras, TV, consolas...) y el orden de siempre.
+  const porId = new Map(getOfertas().map(o => [o.id_ml, o]))
+  const premium = vidrieraTecno({ cantidad: 4 }).flatMap(i => porId.get(i.id_ml) ?? [])
+  const mezcla = elegirMezcla(base, MAX_RESPALDO, premium.map(o => o.id_ml))
+  const ids = new Set([...premium, ...mezcla].map(o => o.id_ml))
   const resto = base.filter(o => !ids.has(o.id_ml) && !esExcluidaDeDestacados(o) && categoriaPrioritaria(o.titulo) !== 'computacion')
-  return [...mezcla, ...resto]
+  return [...premium, ...mezcla, ...resto]
     .slice(0, MAX_RESPALDO)
     .map(o => ({
       id_ml: o.id_ml,
@@ -187,7 +190,7 @@ export default function BlackFridayPage() {
     },
     {
       q: '¿El Cyber Monday es el lunes 30 de noviembre?',
-      a: 'No. El Cyber Monday que organiza la CACE en 2026 fue del lunes 2 al miércoles 4 de noviembre, y ya pasó. El lunes 30 es el Cyber Monday del calendario internacional. Si ese día Mercado Libre o alguna tienda publica una vigencia, la vamos a contrastar; no la damos por hecha de antemano.',
+      a: 'No. El Cyber Monday que organiza la CACE en 2026 fue del lunes 2 al miércoles 4 de noviembre, y ya pasó. El lunes 30 de noviembre fue el Cyber Monday del calendario internacional. Si ese día Mercado Libre o alguna tienda publica una vigencia, la vamos a contrastar; no la damos por hecha de antemano.',
     },
     ...(previa ? faqsPrevia.slice(0, 1) : modo === 'termino' ? faqsTermino : faqsDurante),
     {
@@ -258,7 +261,7 @@ export default function BlackFridayPage() {
         </div>
       </header>
 
-      {/* 4.1 Hero (el «Top del finde» va debajo: arriba de todo, el cuadro de destacados sin porcentajes) */}
+      {/* 4.1 Hero (el «Top de la semana» va debajo: arriba de todo, el cuadro de destacados sin porcentajes) */}
       <section
         className="border-b border-zinc-900 px-4 pt-3 pb-6 sm:py-12"
         style={{ background: 'radial-gradient(ellipse 70% 60% at 50% -20%, rgba(250,204,21,0.07) 0%, transparent 70%)' }}

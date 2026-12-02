@@ -250,6 +250,7 @@ export const GUIAS_LONG_TAIL: Guia[] = [
   },
   {
     slug: 'que-auriculares-comprar',
+    comparativa: 'mejores-auriculares',
     titulo: '¿Qué auriculares comprar? Bluetooth, in-ear u over-ear y cancelación de ruido',
     descripcion:
       'Cómo elegir auriculares: in-ear, on-ear u over-ear, Bluetooth o con cable, cancelación activa de ruido, autonomía y resistencia al agua según tu uso.',
@@ -2327,13 +2328,13 @@ export const GUIAS_LONG_TAIL: Guia[] = [
   },
   {
     slug: 'black-friday-argentina-que-conviene-comprar',
-    titulo: 'Black Friday en Argentina: qué conviene comprar y cómo no caer en falsos descuentos',
+    titulo: 'Después del Black Friday: qué conviene comprar en diciembre y cómo no caer en falsos descuentos',
     descripcion:
-      'Cómo aprovechar el Black Friday en Mercado Libre Argentina: qué productos suelen bajar, cómo comparar con el precio de las semanas anteriores, cuotas sin interés y qué revisar antes de pagar.',
-    seoTitulo: 'Black Friday 2026 Argentina: qué conviene comprar',
+      'Qué conviene comprar en diciembre en Mercado Libre Argentina, después del Black Friday: qué productos suelen bajar, cómo comparar con el precio de las semanas anteriores, cuotas sin interés y qué revisar antes de pagar.',
+    seoTitulo: 'Qué conviene comprar en diciembre 2026 (Argentina)',
     seoDescripcion:
-      'Notebooks como la Lenovo IdeaPad Slim 3, iPhone 16, Galaxy A56 5G y smart TV Samsung 55" QLED: qué conviene comprar en el Black Friday 2026 (27/11).',
-    pregunta: '¿Qué conviene comprar en el Black Friday de Argentina?',
+      'Notebooks como la Lenovo IdeaPad Slim 3, iPhone 16, Galaxy A56 5G y smart TV Samsung 55" QLED: qué conviene comprar en diciembre, para Navidad.',
+    pregunta: '¿Qué conviene comprar en diciembre, después del Black Friday?',
     respuestaCorta:
       'En el Black Friday 2026 (viernes 27/11) conviene apuntar a lo que igual ibas a comprar y sale caro: notebooks como la Lenovo IdeaPad Slim 3, celulares como el iPhone 16 o el Samsung Galaxy A56 5G y smart TV como la Samsung 55" QLED Serie D. Ahí es donde una baja real se nota en pesos. Compará el precio final con el de las semanas anteriores y fijate si las cuotas son realmente sin interés.',
     secciones: [
@@ -2664,13 +2665,13 @@ export const GUIAS_LONG_TAIL: Guia[] = [
   },
   {
     slug: 'que-celular-comprar-black-friday',
-    titulo: '¿Qué celular comprar en el Black Friday? Qué mirar para no pagar de más',
+    titulo: '¿Qué celular comprar en diciembre? Qué mirar para no pagar de más',
     descripcion:
-      'Cómo elegir un celular en el Black Friday de Mercado Libre Argentina: gama según presupuesto, memoria, batería, cámara, actualizaciones y cómo comparar el precio con el de las semanas anteriores.',
-    seoTitulo: 'Qué celular comprar en el Black Friday 2026: iPhone o Galaxy',
+      'Cómo elegir un celular en diciembre en Mercado Libre Argentina: gama según presupuesto, memoria, batería, cámara, actualizaciones y cómo comparar el precio con el de las semanas anteriores.',
+    seoTitulo: 'Qué celular regalar en Navidad 2026: iPhone o Galaxy',
     seoDescripcion:
-      'iPhone 16 si querés iPhone; Samsung Galaxy A56 5G o S26 FE si preferís Android. Qué mirar antes de comprar en el Black Friday 2026 (27/11) en Argentina.',
-    pregunta: '¿Qué celular conviene comprar en el Black Friday?',
+      'iPhone 16 si querés iPhone; Samsung Galaxy A56 5G o S26 FE si preferís Android. Qué mirar antes de comprar en diciembre en Argentina.',
+    pregunta: '¿Qué celular conviene comprar en diciembre?',
     respuestaCorta:
       'Si querés iPhone, el iPhone 16 de 128 GB es el equilibrio entre precio y años de actualizaciones. En Samsung, el Galaxy A56 5G de 256 GB es la gama media que más rinde, y el Galaxy S26 FE suma prestaciones de gama alta sin llegar al S26 Ultra. Comprá a la tienda oficial o a un distribuidor autorizado, con factura y garantía en Argentina.',
     secciones: [
@@ -2721,13 +2722,13 @@ export const GUIAS_LONG_TAIL: Guia[] = [
   },
   {
     slug: 'que-notebook-comprar-black-friday',
-    titulo: '¿Qué notebook comprar en el Black Friday? Procesador, RAM y SSD',
+    titulo: '¿Qué notebook comprar en diciembre? Procesador, RAM y SSD',
     descripcion:
-      'Guía para elegir una notebook en el Black Friday: procesador según el uso, cuánta RAM, disco SSD, pantalla y cómo comparar el precio con el de las semanas anteriores.',
-    seoTitulo: 'Qué notebook comprar en el Black Friday: RAM, SSD y CPU',
+      'Guía para elegir una notebook en diciembre: procesador según el uso, cuánta RAM, disco SSD, pantalla y cómo comparar el precio con el de las semanas anteriores.',
+    seoTitulo: 'Qué notebook comprar en diciembre 2026: RAM, SSD y CPU',
     seoDescripcion:
-      'Para estudio y oficina, la Lenovo IdeaPad Slim 3 con Ryzen 5, 16 GB y 512 GB SSD; para jugar, una con RTX como la Lenovo LOQ. Black Friday 2026: 27/11.',
-    pregunta: '¿Qué notebook conviene comprar en el Black Friday?',
+      'Para estudio y oficina, la Lenovo IdeaPad Slim 3 con Ryzen 5, 16 GB y 512 GB SSD; para jugar, una con RTX como la Lenovo LOQ. Diciembre 2026.',
+    pregunta: '¿Qué notebook conviene comprar en diciembre?',
     respuestaCorta:
       'Para estudio y oficina, la Lenovo IdeaPad Slim 3 con Ryzen 5, 16 GB de RAM y 512 GB de SSD: es la combinación que no se queda corta en un par de años. Para jugar o editar video hace falta placa de video dedicada, como la RTX 3050 de la Lenovo LOQ. Antes de pagar, mirá en la publicación si trae Windows o viene sin sistema operativo.',
     secciones: [
@@ -2776,13 +2777,13 @@ export const GUIAS_LONG_TAIL: Guia[] = [
   },
   {
     slug: 'que-bicicleta-comprar-black-friday',
-    titulo: '¿Qué bicicleta comprar en el Black Friday? Tipo, rodado, frenos y precio',
+    titulo: '¿Qué bicicleta regalar en Navidad? Tipo, rodado, frenos y precio',
     descripcion:
-      'Guía para comprar bicicleta en el Black Friday: qué tipo según por dónde andás, rodado y talle de cuadro, frenos a disco o V-brake, cambios y cómo comparar el precio con el de las semanas anteriores.',
-    seoTitulo: 'Qué bicicleta comprar en el Black Friday 2026: R29 y talles',
+      'Guía para comprar bicicleta en diciembre: qué tipo según por dónde andás, rodado y talle de cuadro, frenos a disco o V-brake, cambios y cómo comparar el precio con el de las semanas anteriores.',
+    seoTitulo: 'Qué bicicleta regalar en Navidad 2026: R29 y talles',
     seoDescripcion:
-      'Mountain bike rodado 29 como la Battle R29 monoplato, o de 21 velocidades con disco como la Overtech Q6. Talle, frenos y rodado para el Black Friday 2026.',
-    pregunta: '¿Qué bicicleta conviene comprar en el Black Friday?',
+      'Mountain bike rodado 29 como la Battle R29 monoplato, o de 21 velocidades con disco como la Overtech Q6. Talle, frenos y rodado para Navidad 2026.',
+    pregunta: '¿Qué bicicleta conviene comprar en diciembre?',
     respuestaCorta:
       'Para tierra, ripio y calles rotas, una mountain bike rodado 29 de aluminio como la Battle R29 con monoplato Shimano: es simple de usar y de mantener. Si querés más cambios para las subidas, una de 21 velocidades con freno a disco, como la Overtech Q6 o la Alpina 3.0. Elegí el talle de cuadro por tu altura con la tabla de cada publicación, antes que por el rodado.',
     secciones: [
@@ -2832,13 +2833,13 @@ export const GUIAS_LONG_TAIL: Guia[] = [
   },
   {
     slug: 'que-smart-tv-comprar-black-friday',
-    titulo: '¿Qué smart TV comprar en el Black Friday? Pulgadas, panel y sistema',
+    titulo: '¿Qué smart TV comprar en diciembre? Pulgadas, panel y sistema',
     descripcion:
-      'Cómo elegir un smart TV en el Black Friday: tamaño según la distancia, LED, QLED u OLED, 4K, sistema operativo y cómo comparar el precio con el de las semanas anteriores.',
-    seoTitulo: 'Qué smart TV comprar en el Black Friday 2026 (Argentina)',
+      'Cómo elegir un smart TV en diciembre: tamaño según la distancia, LED, QLED u OLED, 4K, sistema operativo y cómo comparar el precio con el de las semanas anteriores.',
+    seoTitulo: 'Qué smart TV comprar en diciembre 2026 (Argentina)',
     seoDescripcion:
-      'Para un living común, la Samsung 55" QLED Serie D; para consola, la Hisense 55U6QV con modo juego. Pulgadas, panel y sistema para el Black Friday 2026.',
-    pregunta: '¿Qué smart TV conviene comprar en el Black Friday?',
+      'Para un living común, la Samsung 55" QLED Serie D; para consola, la Hisense 55U6QV con modo juego. Pulgadas, panel y sistema para Navidad 2026.',
+    pregunta: '¿Qué smart TV conviene comprar en diciembre?',
     respuestaCorta:
       'Para un living común, la Samsung 55" QLED Serie D: es 4K, a unos 2 metros del sillón 55 pulgadas es el tamaño justo y el QLED da más brillo y color que un LED común. Para consola, la Hisense 55" Mini LED 55U6QV, que tiene modo juego. Antes de comprar, confirmá que el sistema de la tele (Tizen, Google TV o webOS) tenga las apps que usás.',
     secciones: [

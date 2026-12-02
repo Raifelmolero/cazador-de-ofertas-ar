@@ -181,12 +181,12 @@ class TestModoBFEnNode(unittest.TestCase):
             for modo in ("hoy", "ultimas", "termino"):
                 t, h = r[modo]["titulo"], r[modo]["h1"]
                 self.assertLessEqual(len(t), 65, f"{l['slug']} {modo}: {t}")
-                self.assertIn("Black Friday", t, l["slug"])
                 self.assertNotRegex(h, FUTURO, f"{l['slug']} {modo}: {h}")
                 self.assertNotIn("(viernes 27/11)", r[modo]["descripcion"], l["slug"])
-            self.assertIn("de hoy", r["hoy"]["h1"], l["slug"])
-            self.assertIn("últimas horas", r["ultimas"]["h1"], l["slug"])
-            self.assertIn("después del Black Friday 2026", r["termino"]["h1"], l["slug"])
+            # 1/12: retituladas a diciembre/Navidad (mismas URLs); el BF ya no es el evento del título.
+            for k in ("titulo", "h1"):
+                self.assertRegex(r["termino"][k], r"(?i)diciembre|navidad", l["slug"])
+                self.assertNotIn("Black Friday", r["termino"][k], l["slug"])
 
     def test_titulos_de_guias_bf_entran(self):
         for r in self.r["guiasBF"]:

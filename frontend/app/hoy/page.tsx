@@ -16,7 +16,9 @@ import Footer from '@/components/Footer'
 import EnlacesVerano from '@/components/EnlacesVerano'
 import BannerTemporada from '@/components/BannerTemporada'
 import EnlaceNavidad from '@/components/EnlaceNavidad'
-import AtajosVerano from '@/components/AtajosVerano'
+import AtajosVerano, { esVerano } from '@/components/AtajosVerano'
+import SeccionTemporada from '@/components/SeccionTemporada'
+import { seccionNavidad, seccionVerano } from '@/lib/secciones-temporada'
 import TopOfertasHoy from '@/components/TopOfertasHoy'
 import TopConcurso from '@/components/TopConcurso'
 import { corregirConcurso } from '@/lib/topconcurso'
@@ -34,6 +36,9 @@ import LoMasSeCompra from '@/components/LoMasSeCompra'
 import TendenciasML from '@/components/TendenciasML'
 import { TICKET_ALTO_DESDE } from '@/lib/ticketalto'
 import VidrieraTecno from '@/components/VidrieraTecno'
+import CompletaTuCompra from '@/components/CompletaTuCompra'
+import { accesoriosNotebook } from '@/lib/bundles-notebook'
+import { slugPorId } from '@/lib/seguimiento'
 import { vidrieraTecno } from '@/lib/vidrieratecno'
 import { getTendencias } from '@/lib/tendencias'
 import ColchonesDestacados from '@/components/ColchonesDestacados'
@@ -50,6 +55,7 @@ import { diaMes, getInfladas, pesos } from '@/lib/infladas'
 import { conEtiqueta, ETIQUETA_JSONLD } from '@/lib/afiliado'
 import { sinOmen } from '@/lib/prioridades'
 import { DEALS_URL, MARCA, ORG_ID, SAME_AS, TELEGRAM_URL, WEBSITE_ID } from '@/lib/marca'
+import MasElegidosParaRegalar from '@/components/MasElegidosParaRegalar'
 
 // DEALS_URL: dominio propio de la marca de ofertas; su raíz sirve esta página
 // (rewrite en next.config.mjs), así que el canonical consolida todo ahí.
@@ -80,6 +86,13 @@ export const metadata: Metadata = {
     type: 'website',
   },
 }
+
+// Comparativas que se compran en diciembre: arriba de la lista (las que existan en COMPARATIVAS).
+const COMPARATIVAS_PRIMERO = [
+  'regalos-de-navidad', 'mejores-aires-acondicionados', 'mejores-aires-inverter', 'mejores-piletas', 'mejores-ventiladores',
+  'mejores-notebooks', 'mejores-celulares', 'mejores-celulares-gama-alta', 'mejores-smart-tv', 'mejores-tv-55-65-pulgadas',
+]
+const esBF = (slug: string) => slug === 'ofertas-black-friday' || slug.startsWith('black-friday-')
 
 export default function HoyPage() {
   const ofertas = conDestacada(corregirConcurso(getOfertas()))
@@ -137,23 +150,33 @@ export default function HoyPage() {
   // Esos ids no se repiten en «Las 5 de hoy» ni en la vidriera de notebooks.
   const verificadas = ofertasVerificadasHome(ofertasLight)
   const verificadasIds = verificadas.map(v => v.id)
-  const top5 = elegirMezcla(ofertasLight, 5, verificadasIds)
-  const top3Ids = new Set(top5.map(o => o.id_ml))
-  const mezclaTendencia = elegirMezcla(ofertasLight, 6, top3Ids)
-  const sacarIds = ofertasLight.filter(esExcluidaDeDestacados).map(o => o.id_ml)
-  const usadosMezcla = new Set([...top3Ids, ...mezclaTendencia.map(o => o.id_ml), ...sacarIds])
-  const comprasGrandes = elegirMezcla(ofertasLight, 3, usadosMezcla)
-  const usadosTodos = [...usadosMezcla, ...comprasGrandes.map(o => o.id_ml), ...verificadasIds]
-  // Notebooks: solo lo que entra en el tope de computación sobre el total de destacados.
-  const totalDestacados = top5.length + mezclaTendencia.length + 6 + comprasGrandes.length
+  // 29/11 (semana 22-28/11: el sitio convierte 6,9 %; notebooks y celulares son lo que se vende):
+  // las vidrieras de notebooks y celulares premium van arriba de todo, apenas pasa el hero,
+  // y se eligen primero; la mezcla de categorías (aires, heladeras...) se arma con lo que queda.
+  // Notebooks: solo lo que entra en el tope de computación sobre el total de destacados
+  // (5 de hoy + 6 que más sube + 6 celulares + 3 compras grandes).
   const notebooks = vidrieraTecno({
-    cantidad: Math.max(1, cupoComputacion(totalDestacados)),
-    excluir: usadosTodos,
+    // 30/11: franja dedicada de 8 (el tope del 20 % sigue para las mezclas). `hasta` $2 M ordena
+    // primero el rango que más se vende; TUF A15 y Gigabyte Aero (>$2 M) entran igual, al final.
+    cantidad: Math.max(8, cupoComputacion(5 + 6 + 6 + 3)),
+    excluir: verificadasIds,
     solo: 'notebook',
     hasta: 2_000_000,
   })
-  const tecno = vidrieraTecno({ cantidad: 6, excluir: [...usadosTodos, ...notebooks.map(o => o.id_ml)], solo: 'celular' })
+  const accesorios = accesoriosNotebook(getOfertas(), slugPorId())
+  const tecno = vidrieraTecno({ cantidad: 6, excluir: [...verificadasIds, ...notebooks.map(o => o.id_ml)], solo: 'celular' })
   const tecnoIds = new Set(tecno.map(o => o.id_ml))
+  const premiumIds = [...verificadasIds, ...notebooks.map(o => o.id_ml), ...tecnoIds]
+  const top5 = elegirMezcla(ofertasLight, 5, premiumIds)
+  const top3Ids = new Set(top5.map(o => o.id_ml))
+  const mezclaTendencia = elegirMezcla(ofertasLight, 6, [...top3Ids, ...premiumIds])
+  const sacarIds = ofertasLight.filter(esExcluidaDeDestacados).map(o => o.id_ml)
+  const usadosMezcla = new Set([...top3Ids, ...mezclaTendencia.map(o => o.id_ml), ...sacarIds, ...premiumIds])
+  const comprasGrandes = elegirMezcla(ofertasLight, 3, usadosMezcla)
+  // 1/12: vidrieras de Navidad y Verano (lib/secciones-temporada), precio visto hace 7 días o menos.
+  const navidad = enlaceNavidadVigente() ? seccionNavidad() : []
+  const verano = esVerano(new Date()) ? seccionVerano() : []
+  const usadosTodos = [...usadosMezcla, ...comprasGrandes.map(o => o.id_ml)]
   // Panel 11-17/11: herramientas y bicis pagan 15 % de comisión directa y
   // dejaron el 27 % de la ganancia con 3 ventas (una bici $64.500). El título
   // tiene que EMPEZAR con el producto: así quedan afuera mechas, baterías, cascos.
@@ -391,6 +414,24 @@ export default function HoyPage() {
             <ChipsHero titulo="¿Cuánto querés gastar?" chips={chipsPresupuesto} />
             <ChipsHero titulo="¿Qué buscás?" chips={chipsRubro} />
           </div>
+          {(navidad.length > 0 || verano.length > 0) && (
+            <nav aria-label="Ofertas de temporada" data-seccion="temporada_hero" className="mt-3 flex flex-wrap gap-2">
+              {navidad.length > 0 && (
+                <a href="#navidad-hoy" className="chip presionable flex min-h-11 items-center rounded-full border border-green-400/40 bg-zinc-950/60 px-4 text-base font-bold text-green-100 hover:border-green-300">
+                  🎄 Navidad: árboles y combos
+                </a>
+              )}
+              {verano.length > 0 && (
+                <a href="#verano-hoy" className="chip presionable flex min-h-11 items-center rounded-full border border-sky-400/40 bg-zinc-950/60 px-4 text-base font-bold text-sky-100 hover:border-sky-300">
+                  ☀️ Verano: piletas, aires y ventiladores
+                </a>
+              )}
+              <Link href="/verano" data-evento="verano_enlace" className="chip presionable flex min-h-11 items-center rounded-full border border-sky-400/40 bg-sky-500/10 px-4 text-base font-bold text-sky-100 hover:border-sky-300">
+                Todo el verano →
+              </Link>
+            </nav>
+          )}
+          <EnlaceNavidad seccion="navidad_hero_banner" className="mt-4" />
           {enlaceNavidadVigente() && (
             <nav aria-label="Buscador de regalos de Navidad" data-seccion="navidad_hero" className="mt-4 rounded-2xl border border-green-400/30 bg-green-500/[0.07] p-3 sm:p-4">
               <Link href="/regalos-navidad" data-evento="navidad_enlace" className="flex min-h-11 items-center justify-between gap-2 font-display text-lg font-black text-green-200 hover:text-green-100">
@@ -419,6 +460,70 @@ export default function HoyPage() {
           )}
         </div>
       </section>
+
+      {/* 29/11: notebooks y celulares premium apenas pasa el hero, antes que «Las 5 de hoy»,
+          aires y heladeras (semana 22-28/11: es lo que se vende desde el sitio). */}
+      <VidrieraTecno
+        items={corregirConcurso(notebooks)}
+        titulo="💻 Notebooks en oferta hoy"
+        seccion="portada-notebooks"
+        id="notebooks-hoy"
+        atajos={[
+          { href: '/mejor/notebook-hasta-800-mil', texto: 'Hasta $800 mil' },
+          { href: '/mejor/notebook-hasta-1-millon', texto: 'Hasta $1 millón' },
+          { href: '/mejor/notebook-hasta-1-5-millones', texto: 'Hasta $1,5 millones' },
+          { href: '/comparador/notebooks', texto: 'Comparar notebooks' },
+        ]}
+        className="max-w-7xl mx-auto px-4 sm:px-6 pt-4 pb-2"
+      />
+      {/* 30/11: bundle de prueba para subir el ticket de la notebook (lib/bundles-notebook). */}
+      <CompletaTuCompra items={accesorios} />
+      <VidrieraTecno
+        items={tecno}
+        titulo="📱 Celulares destacados"
+        seccion="portada-ticket-alto"
+        id="tecno-hoy"
+      />
+      {/* 29/11: guías /mejores de ticket alto (tecno + Navidad + verano) a la vista, justo después de las
+          vidrieras. Antes el bloque de verano estaba al fondo de la página. Solo links internos. */}
+      <section aria-label="Guías de compra de ticket alto" data-seccion="guias_ticket_alto_home" className="max-w-7xl mx-auto px-4 sm:px-6 pt-4">
+        <p className="mb-2 font-display text-lg font-black leading-tight text-zinc-100">Guías para una compra grande</p>
+        <ul className="flex flex-wrap gap-2">
+          {[
+            ['mejores-notebooks', '💻 Notebooks'],
+            ['mejores-celulares', '📱 Celulares'],
+            ['mejores-smart-tv', '📺 Smart TV'],
+            ['regalos-de-navidad', '🎄 Regalos de Navidad'],
+          ].map(([slug, texto]) => (
+            <li key={slug}>
+              <Link href={`/mejores/${slug}`} className="inline-flex min-h-11 items-center rounded-xl border border-[#FACC15]/50 px-4 text-sm font-bold text-[#FACC15] hover:bg-[#FACC15]/10">
+                {texto}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* 1/12: Navidad y Verano con productos (precio de los últimos 7 días), antes de «Las 5 de hoy». */}
+      <SeccionTemporada
+        grupos={navidad}
+        id="navidad-hoy"
+        titulo="🎄 Navidad: árboles, combos y regalos"
+        bajada="Combos y árboles grandes primero. Si lo querés para el 24, mirá la fecha de entrega antes de pagar."
+        seccion="navidad_vidriera_home"
+        verMas={{ href: '/regalos-navidad', texto: 'Ver regalos' }}
+      />
+      <MasElegidosParaRegalar seccion="mas_elegidos_home" />
+      <SeccionTemporada
+        grupos={verano}
+        id="verano-hoy"
+        titulo="☀️ Verano: piletas, aires y ventiladores"
+        seccion="verano_vidriera_home"
+        verMas={{ href: '/verano', texto: 'Ver todo el verano' }}
+      >
+        <EnlacesVerano seccion="verano_home" titulo="Comparativas de verano" className="pt-4" />
+      </SeccionTemporada>
+      <AtajosVerano />
 
       <TopConcurso seccion="top_concurso_hoy" id="top-concurso-hoy" />
       {/* Black Friday (27/11): landings de ticket alto, a un toque. Se apaga solo después del evento. */}
@@ -545,23 +650,9 @@ export default function HoyPage() {
       </section>
 
       {/* Fecha comercial vigente: una sola fuente en lib/temporada.ts (se evalúa en cada rebuild, 3×/día) */}
-      {/* Celular: las 3 ofertas con botón a ML van primero (order) y los banners
-          debajo; en escritorio se respeta el orden del DOM. Clarity 16-18/10:
-          scroll medio 28% en celular y 0 clics a ML en la home. */}
-      <div className="flex flex-col">
-        <div className="order-2 sm:order-none">
-          <DesdeAsistenteIA />
-          <BannerTemporada />
-        </div>
-        <div className="order-1 sm:order-none">
-          <VidrieraTecno
-            items={tecno}
-            titulo="📱 Celulares destacados"
-            seccion="portada-ticket-alto"
-            id="tecno-hoy"
-          />
-        </div>
-      </div>
+      {/* Los celulares que iban acá (antes que estos banners en el celular) subieron arriba de todo (29/11) */}
+      <DesdeAsistenteIA />
+      <BannerTemporada />
       {/* Compras grandes (el tráfico de asistentes de IA llega con intención de
           ticket alto): las 3 mejores que no estén ya en el top 3. */}
       <TopOfertasHoy
@@ -571,20 +662,7 @@ export default function HoyPage() {
         seccion="ticket_alto_home"
         id="ticket-alto-hoy"
       />
-      <VidrieraTecno
-        items={corregirConcurso(notebooks)}
-        titulo="💻 Notebooks en oferta hoy"
-        seccion="portada-notebooks"
-        id="notebooks-hoy"
-        atajos={[
-          { href: '/mejor/notebook-hasta-800-mil', texto: 'Hasta $800 mil' },
-          { href: '/mejor/notebook-hasta-1-millon', texto: 'Hasta $1 millón' },
-          { href: '/mejor/notebook-hasta-1-5-millones', texto: 'Hasta $1,5 millones' },
-          { href: '/comparador/notebooks', texto: 'Comparar notebooks' },
-        ]}
-        className="max-w-7xl mx-auto px-4 sm:px-6 pt-4 pb-2"
-      />
-      {/* Del Black Friday a Navidad (27/11): link destacado a /regalos-navidad debajo de las notebooks */}
+      {/* Del Black Friday a Navidad (27/11): link destacado a /regalos-navidad */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-4">
         <EnlaceNavidad seccion="navidad_home" />
       </div>
@@ -606,8 +684,6 @@ export default function HoyPage() {
           </p>
         </>
       )}
-      {/* Verano ticket alto (27/11): sección liviana, solo links a las 5 comparativas de verano. */}
-      <EnlacesVerano seccion="verano_home" className="max-w-7xl mx-auto px-4 sm:px-6 pt-6" />
       <LoMasSeCompra ofertas={ofertasLight} />
       {tendencias && <TendenciasML datos={tendencias} />}
       <ColchonesDestacados ofertas={colchones} />
@@ -625,7 +701,6 @@ export default function HoyPage() {
           <span className="text-sm font-bold text-orange-300 whitespace-nowrap">Ver →</span>
         </Link>
       </section>
-      <AtajosVerano />
 
       {/* Grid con búsqueda y filtros */}
       <section id="ofertas" className="max-w-7xl mx-auto px-4 sm:px-6 pt-4 pb-6 sm:py-8 scroll-mt-16">
@@ -764,14 +839,20 @@ export default function HoyPage() {
         <section className="max-w-2xl mx-auto px-4 pb-10">
           <h2 className="font-display text-lg font-black mb-4 text-center">Ofertas más buscadas hoy</h2>
           <ul className="flex flex-wrap justify-center gap-2">
-            <li>
-              <a
-                href="/black-friday"
-                className="block rounded-full border border-yellow-400/40 bg-yellow-400/10 px-4 py-2 text-sm font-bold text-yellow-300 hover:bg-yellow-400/20 transition-colors"
-              >
-                Previa del Black Friday (27/11)
-              </a>
-            </li>
+            {/* 1/12: arriba Navidad y Verano; el Black Friday (27/11) queda al final, como algo que ya pasó. */}
+            {[
+              ['/regalos-navidad', '🎄 Regalos de Navidad'],
+              ['/verano', '☀️ Ofertas de verano'],
+            ].map(([href, texto]) => (
+              <li key={href}>
+                <a
+                  href={href}
+                  className="block rounded-full border border-yellow-400/40 bg-yellow-400/10 px-4 py-2 text-sm font-bold text-yellow-300 hover:bg-yellow-400/20 transition-colors"
+                >
+                  {texto}
+                </a>
+              </li>
+            ))}
             {/* Sin las landings «X% OFF»: ese % es el tachado de ML */}
             {LANDINGS.filter(indexableLanding).filter(l => !l.slug.includes('cyber-monday') && !l.nombre.includes('%')).map(l => (
               <li key={l.slug}>
@@ -783,6 +864,14 @@ export default function HoyPage() {
                 </a>
               </li>
             ))}
+            <li>
+              <a
+                href="/black-friday"
+                className="block rounded-full border border-zinc-800 bg-zinc-900 px-4 py-2 text-sm font-bold text-zinc-400 hover:border-yellow-400/40 hover:text-yellow-300 transition-colors"
+              >
+                Después del Black Friday: qué sigue en oferta
+              </a>
+            </li>
           </ul>
         </section>
       )}
@@ -792,8 +881,11 @@ export default function HoyPage() {
         <h2 className="font-display text-lg font-black mb-4 text-center">Comparativas antes de comprar</h2>
         <ul className="space-y-2 text-center">
           {[
-            ...COMPARATIVAS.filter(c => c.slug === 'ofertas-black-friday' || c.slug.startsWith('black-friday-')),
-            ...COMPARATIVAS.filter(c => c.slug !== 'ofertas-cyber-monday' && c.slug !== 'ofertas-black-friday' && !c.slug.startsWith('black-friday-')),
+            // 1/12: primero lo que se compra ahora (verano y tecno para Navidad); las del Black Friday,
+            // retituladas a diciembre, van al final.
+            ...COMPARATIVAS_PRIMERO.flatMap(s => COMPARATIVAS.filter(c => c.slug === s)),
+            ...COMPARATIVAS.filter(c => !COMPARATIVAS_PRIMERO.includes(c.slug) && !esBF(c.slug) && c.slug !== 'ofertas-cyber-monday'),
+            ...COMPARATIVAS.filter(c => esBF(c.slug)),
           ].map(c => (
             <li key={c.slug}>
               <a href={`/mejores/${c.slug}`} className="text-sm font-bold text-yellow-400/90 hover:text-yellow-300">

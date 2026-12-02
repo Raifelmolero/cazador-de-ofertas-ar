@@ -6,10 +6,10 @@
 //
 // Sale de los mismos equipos que el comparador (lib/comparador: sin accesorios,
 // fundas ni tablets) y solo de las ofertas de hoy, que traen el link de afiliado.
-import { COMPARADORES, USADOS, equiposDe, type Equipo } from '@/lib/comparador'
-import { normalizar } from '@/lib/categorias'
+import { COMPARADORES, USADOS, equiposDe, marcaNotebook, type Equipo } from '@/lib/comparador'
+import { getCategoria, normalizar, ofertasDeCategoria } from '@/lib/categorias'
 import { getOfertas } from '@/lib/productos'
-import { esOmen } from '@/lib/prioridades'
+import { esMarcaExcluida, esOmen } from '@/lib/prioridades'
 import { TICKET_ALTO_DESDE } from '@/lib/ticketalto'
 
 export interface ItemTecno {
@@ -36,7 +36,9 @@ const MAX_POR_MARCA = 2
 // alta para arriba; sin gama de entrada aunque supere el umbral de precio.
 const CELU_OK = /\biphone\b|\bgalaxy (s|z ?(fold|flip))\s?\d|\bgalaxy a[5-9]\d\b|\b(moto(rola)?\s)?(edge|razr)\b|\b(xiaomi|redmi note|poco [fx]\d)/
 // Acer, MSI y Samsung sumadas 28/10: el panel 22-28/10 mostró notebooks como más de la mitad de la ganancia.
-const NB_MARCAS = new Set(['Apple', 'Lenovo', 'HP', 'Asus', 'Dell', 'Acer', 'MSI', 'Samsung'])
+// HP sacada 29/11 (marca excluida de lo destacado, igual que Omen/Victus/Vivobook: ver esMarcaExcluida).
+// Gigabyte sumada 30/11: el Aero X16 fue la notebook que más ganancia dejó en noviembre.
+const NB_MARCAS = new Set(['Apple', 'Lenovo', 'Asus', 'Dell', 'Acer', 'MSI', 'Samsung', 'Gigabyte'])
 
 /** Mismo modelo en otro color o con el título escrito distinto: uno solo. */
 function modelo(titulo: string): string {
@@ -47,9 +49,9 @@ function modelo(titulo: string): string {
   return palabras.slice(0, 3).join(' ')
 }
 
-function califica(e: Equipo, tipo: ItemTecno['tipo']): boolean {
+function califica(e: Pick<Equipo, 'titulo' | 'marca'>, tipo: ItemTecno['tipo']): boolean {
   const t = normalizar(e.titulo)
-  if (USADOS.test(t) || esOmen(t)) return false
+  if (USADOS.test(t) || esOmen(t) || esMarcaExcluida(e.titulo) || esMarcaExcluida(e.marca)) return false
   return tipo === 'celular' ? CELU_OK.test(t) : NB_MARCAS.has(e.marca)
 }
 
@@ -69,7 +71,17 @@ export function vidrieraTecno({ cantidad = 6, minimo = 0, excluir = [], solo, ha
     if (!c) return []
     const vistos = new Set<string>()
     const out: ItemTecno[] = []
-    for (const e of equiposDe(c)) {
+    const equipos: Pick<Equipo, 'id' | 'titulo' | 'marca' | 'enOferta'>[] = equiposDe(c)
+    if (tipo === 'notebook') {
+      // Notebooks vigentes de la categoría que el comparador no toma (título que no arranca con
+      // «Notebook», p. ej. «Lenovo IdeaPad… Notebook»). Mismos filtros de marca, piso y descuento abajo.
+      const ya = new Set(equipos.map(e => e.id))
+      const cat = getCategoria('notebooks')
+      for (const o of cat ? ofertasDeCategoria(cat) : []) {
+        if (!ya.has(o.id_ml)) equipos.push({ id: o.id_ml, titulo: o.titulo, marca: marcaNotebook(o.titulo), enOferta: true })
+      }
+    }
+    for (const e of equipos) {
       const o = ofertas.get(e.id)
       if (!e.enOferta || !o || fuera.has(o.id_ml) || o.precio_actual < piso || !califica(e, tipo)) continue
       if (!o.minimo_historico && (o.descuento_pct ?? 0) < DESCUENTO_MIN) continue

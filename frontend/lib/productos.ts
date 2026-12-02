@@ -32,10 +32,29 @@ export interface ProductWithMargins {
   margen_neto_premium_ars: number
 }
 
-function readJson() {
-  const filePath = path.join(process.cwd(), 'data', 'productos_rentables.json')
+function leerData(nombre: string) {
   // El bot escribe `matt_word=repo` en el JSON público; el sitio usa `web`.
-  return JSON.parse(fs.readFileSync(filePath, 'utf8').replaceAll('matt_word=repo', 'matt_word=web'))
+  return JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', nombre), 'utf8').replaceAll('matt_word=repo', 'matt_word=web'))
+}
+
+/** Lote de catálogo cargado aparte (verano/Navidad, 1/12): se mezcla con el del bot sin reescribirlo. */
+const LOTES_EXTRA = ['verano-navidad-0112.json']
+
+function readJson() {
+  const base = leerData('productos_rentables.json')
+  const lotes = LOTES_EXTRA.filter(n => fs.existsSync(path.join(process.cwd(), 'data', n)))
+  if (!lotes.length) return base
+  const items: ProductWithMargins[] = [...base.items]
+  const pos = new Map(items.map((p, i) => [p.id_ml, i]))
+  for (const n of lotes) {
+    for (const p of leerData(n).items as ProductWithMargins[]) {
+      const i = pos.get(p.id_ml)
+      // Mismo id en los dos: gana el precio visto más nuevo (empate: el lote, que es el reconfirmado).
+      if (i === undefined) pos.set(p.id_ml, items.push(p) - 1)
+      else if ((p.precio_visto ?? '') >= (items[i].precio_visto ?? '')) items[i] = p
+    }
+  }
+  return { ...base, items }
 }
 
 // Los márgenes se recalculan acá con los costos oficiales de ML (lib/costosml)

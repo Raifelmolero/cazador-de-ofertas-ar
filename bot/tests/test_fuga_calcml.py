@@ -141,7 +141,7 @@ class TestReglasDelCuadro(unittest.TestCase):
         self.assertNotIn("p.url", lib)
         # 27/11: el destino sale de la agenda por fecha (lib/navidad-post-bf), no queda fijo en BF:
         # lo que pasa en cada fecha lo prueba test_navidad_post_bf.py en node.
-        self.assertIn("rutaDestinoCalculadora(esNotebook)", lib)
+        self.assertIn("rutaDestinoCalculadora(rubro)", lib)
         self.assertIn("rutaVerMas()", lib)
         self.assertNotIn("/black-friday'", lib)
         self.assertNotIn("/mejores/black-friday-notebooks", lib)

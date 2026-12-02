@@ -19,6 +19,7 @@ import { excluidoDeCta, MAX_DESTACADOS, type CtaDestacado } from '@/lib/cta-dest
 import { rutaDestinoCalculadora, rutaVerMas } from '@/lib/navidad-post-bf'
 import { desdeCalculadora } from '@/lib/afiliado'
 import { DEALS_URL } from '@/lib/marca'
+import { proEnCalculadoras } from '@/lib/pro'
 
 /** Marcas que no van en el cuadro de las calculadoras (además de MARCAS_PROHIBIDAS y las de CTA). */
 export const MARCAS_EXCLUIDAS_CALC = /\b(bgh|hp|omen|victus|omnibook|vivobook|likon)\b/i
@@ -33,13 +34,15 @@ export function excluidoCalc(p: ProductoBF): boolean {
  *  producto vigente). Los de más abajo son el respaldo si un rubro se queda sin precio fresco. */
 // 26/11 (bf-ventas-2611): en el orden de lo que más ganancia dejó en el panel en la semana 19-25/11
 // (notebooks, smart TV, lavarropas) y herramientas antes que celulares: paga más comisión por venta.
+// 1/12: rubros vivos de Navidad y verano. destacadosDeRubros solo acepta slugs de LANDINGS_BF
+// (getLandingBF); esas landings ya están a intención de diciembre (mismas URLs).
 export const RUBROS_CALC = [
   'black-friday-notebooks',
-  'black-friday-smart-tv',
-  'black-friday-lavarropas',
-  'black-friday-herramientas',
   'black-friday-celulares',
-  'black-friday-freidoras-de-aire',
+  'black-friday-smart-tv',
+  'black-friday-aires-acondicionados',
+  'black-friday-heladeras',
+  'black-friday-lavarropas',
 ] as const
 
 /** Calculadora de consumo eléctrico: equipos que gastan menos luz. */
@@ -82,7 +85,7 @@ export function destacadosDeRubros(
   return out
 }
 
-/** «Ver más»: Black Friday hasta el 29/11, regalos de Navidad hasta Reyes, después las ofertas de hoy
+/** «Ver más»: Black Friday hasta el 29/11, después las ofertas de hoy
  *  (lib/navidad-post-bf). Siempre al dominio de ofertas con URL absoluta (desde la calculadora esas
  *  rutas redirigen: así no hay salto de más). */
 function verMas(): CtaDestacado['verMas'] {
@@ -97,6 +100,7 @@ export const ENLACES_CALCULADORA: { href: string; texto: string }[] = [
   { href: `${DEALS_URL}/mejores`, texto: 'Comparativas: qué comprar' },
   { href: `${DEALS_URL}/hoy`, texto: 'Ofertas de hoy' },
   { href: `${DEALS_URL}/regalos-navidad`, texto: 'Regalos de Navidad' },
+  { href: `${DEALS_URL}/verano`, texto: 'Ofertas de verano' },
 ]
 
 function armar(
@@ -106,18 +110,20 @@ function armar(
   destinoInterno?: CtaDestacado['destinoInterno'],
   enlaces?: CtaDestacado['enlaces'],
 ): CtaDestacado | null {
-  return productos.length
+  // Con enlaces (calculadoras) el bloque nunca desaparece por falta de precios frescos.
+  return productos.length || enlaces?.length
     ? { ...def, items: productos, productos, verMas: link(verMas()), ...(destinoInterno ? { destinoInterno } : {}), ...(enlaces ? { enlaces } : {}) }
     : null
 }
 
 /** Destino de cada producto del cuadro de las calculadoras (26/11): páginas internas del sitio de
  *  ofertas, donde la etiqueta `sitio` convierte ~8 %. Según la fecha (rutaDestinoCalculadora): BF hasta
- *  el 29/11; desde el 30/11 /regalos-navidad (notebooks → su categoría); pasados Reyes, /hoy.
+ *  el 29/11; desde el 30/11 notebooks y celulares → su categoría, el resto → /hoy (29/11).
  *  Nunca una publicación de ML con calcml (1.605 clics, 0 ventas). */
 export function destinoCalculadora(p: ProductoBF): string {
-  const esNotebook = /notebook|laptop/i.test(p.nombre)
-  return desdeCalculadora(`${DEALS_URL}${rutaDestinoCalculadora(esNotebook)}`)
+  if (proEnCalculadoras()) return '/pro' // flag apagado por defecto (lib/pro.ts)
+  const rubro = /notebook|laptop|macbook/i.test(p.nombre) ? 'notebook' : /celular|iphone|smartphone|galaxy [asz]\d/i.test(p.nombre) ? 'celular' : null
+  return desdeCalculadora(`${DEALS_URL}${rutaDestinoCalculadora(rubro)}`)
 }
 
 /** Cuadro de las calculadoras de vendedores (comisiones, precio de venta, envío, cuotas, fichas). */

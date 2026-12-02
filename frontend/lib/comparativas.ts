@@ -44,7 +44,7 @@ const PERENNES = new Set([
   'mejores-notebooks', 'mejores-celulares', 'mejores-celulares-gama-alta',
   'mejores-colchones', 'mejores-colchones-2-plazas', 'mejores-sommiers',
   'mejores-aires-acondicionados', 'mejores-smart-tv', 'mejores-heladeras', 'mejores-lavarropas',
-  // Black Friday (27/11): tienen que estar indexadas semanas antes del evento.
+  // Ex Black Friday (27/11): desde el 1/12 retituladas a diciembre/Navidad, mismas URLs (ya indexadas).
   'black-friday-celulares', 'black-friday-notebooks', 'black-friday-smart-tv', 'black-friday-heladeras',
   'black-friday-aires-acondicionados', 'black-friday-bicicletas',
   'black-friday-lavarropas', 'black-friday-cafeteras',
@@ -489,12 +489,12 @@ const TODAS: Comparativa[] = [
   },
   {
     slug: 'ofertas-black-friday',
-    nombre: 'ofertas de Black Friday',
-    titulo: `Black Friday ${AÑO} en Mercado Libre: ofertas con descuento verificado`,
+    nombre: 'ofertas de diciembre',
+    titulo: `Ofertas de diciembre ${AÑO} en Mercado Libre: cuáles bajaron`,
     descripcion:
-      'Ofertas de Black Friday 2026 en Mercado Libre Argentina (viernes 27 de noviembre): smart TV, notebooks, celulares, consolas y electrodomésticos, con el descuento comparado contra el historial de precios.',
+      'Ofertas de diciembre 2026 en Mercado Libre Argentina, después del Black Friday (27/11): smart TV, notebooks, celulares, consolas y electro, con el precio comparado contra el historial.',
     intro:
-      'El Black Friday 2026 es el viernes 27 de noviembre. Muchas tiendas suben los precios las semanas previas para anunciar descuentos más grandes: por eso acá cada oferta se compara contra el precio más bajo que registramos. La tabla se actualiza a medida que cargamos ofertas nuevas, también antes del evento.',
+      'El Black Friday 2026 fue el viernes 27 de noviembre. Ahora, de cara a Navidad, lo que importa es el historial: cada oferta se compara contra el precio más bajo que registramos, para que no pagues un descuento inflado. La tabla se actualiza con cada carga de ofertas.',
     keywords: [
       'smart tv', 'notebook', 'celular', 'consola', 'playstation', 'nintendo',
       'lavarropas', 'heladera', 'monitor', 'tablet', 'aire acondicionado',
@@ -503,7 +503,7 @@ const TODAS: Comparativa[] = [
     presupuestos: [150000, 500000],
     criterios: [
       'Mirá el precio de hoy contra el mínimo registrado: si el "antes" está inflado, el descuento es de mentira.',
-      'Si lo que querés ya está en su precio mínimo, no hace falta esperar al viernes: los mejores precios a veces aparecen antes.',
+      'Si lo que querés ya está en su precio mínimo, no hace falta esperar: para que llegue antes del 24/12, mirá la fecha de entrega.',
       'Compará cuotas sin interés y el costo de envío: a igual precio, eso define cuál conviene.',
       'En productos caros, preferí tiendas oficiales o vendedores con reputación verde y garantía oficial.',
     ],
@@ -511,18 +511,18 @@ const TODAS: Comparativa[] = [
   },
   {
     slug: 'black-friday-celulares',
-    nombre: 'celulares en el Black Friday',
+    nombre: 'celulares en oferta para Navidad',
     // La página la arma la landing curada (lib/black-friday-landings.ts); esto queda para listados y la imagen OG.
-    titulo: `Black Friday ${AÑO} celulares Argentina: iPhone y Samsung Galaxy`,
+    titulo: `Celulares diciembre ${AÑO} Argentina: iPhone y Galaxy`,
     descripcion:
-      'Black Friday 2026 en Argentina (viernes 27/11): iPhone y Samsung Galaxy elegidos, con link directo a la publicación de Mercado Libre.',
+      'Diciembre 2026 en Argentina, para Navidad: iPhone y Samsung Galaxy elegidos, con link directo a la publicación de Mercado Libre.',
     intro:
-      'El Black Friday 2026 es el viernes 27 de noviembre. Muchas tiendas suben el precio de lista las semanas previas para anunciar un % OFF más grande: por eso acá cada celular se compara contra el precio más bajo que registramos. La tabla se actualiza con cada carga de ofertas, también antes del evento.',
+      'El Black Friday fue el viernes 27/11; ahora, de cara a Navidad, conviene mirar el historial: cada celular se compara contra el precio más bajo que registramos. La tabla se actualiza con cada carga de ofertas.',
     categoria: 'celulares',
     keywords: ['celular', 'smartphone', 'iphone', 'samsung galaxy', 'motorola moto', 'moto g'],
     excluir: ['vidrio templado', 'protector', 'cargador', 'soporte', 'reloj', 'smartwatch', 'auricular inalambrico', ...NO_CELULAR],
     criterios: [
-      'Compará el precio del Black Friday contra el mínimo registrado de la tabla: si el "antes" subió en noviembre, el % OFF es de cartel.',
+      'Compará el precio de hoy contra el mínimo registrado de la tabla: si el "antes" subió en noviembre, el % OFF es de cartel.',
       'Mirá la memoria: 128 GB de almacenamiento y 6 GB de RAM alcanzan para la mayoría.',
       'Preferí equipos liberados con garantía oficial; evitá los "importados" sin garantía local.',
     ],
@@ -530,18 +530,18 @@ const TODAS: Comparativa[] = [
   },
   {
     slug: 'black-friday-notebooks',
-    nombre: 'notebooks en el Black Friday',
+    nombre: 'notebooks en oferta para Navidad',
     // La página la arma la landing curada (lib/black-friday-landings.ts); esto queda para listados y la imagen OG.
-    titulo: `Black Friday ${AÑO} notebooks Argentina: cuál comprar`,
+    titulo: `Notebooks en oferta diciembre ${AÑO} Argentina: cuál comprar`,
     descripcion:
-      'Black Friday 2026 en Argentina (viernes 27/11): notebooks elegidas para estudiar, trabajar y jugar, con link directo a Mercado Libre.',
+      'Diciembre 2026 en Argentina, para Navidad: notebooks elegidas para estudiar, trabajar y jugar, con link directo a Mercado Libre.',
     intro:
-      'El Black Friday 2026 es el viernes 27 de noviembre. Muchas tiendas suben el precio de lista las semanas previas para anunciar un % OFF más grande: por eso acá cada notebook se compara contra el precio más bajo que registramos. La tabla se actualiza con cada carga de ofertas, también antes del evento.',
+      'El Black Friday fue el viernes 27/11; ahora, de cara a Navidad, conviene mirar el historial: cada notebook se compara contra el precio más bajo que registramos. La tabla se actualiza con cada carga de ofertas.',
     categoria: 'notebooks',
     keywords: ['notebook', 'laptop', 'macbook'],
     excluir: ['monitor', 'mochila', 'cargador', 'funda', 'soporte', 'base para'],
     criterios: [
-      'Compará el precio del Black Friday contra el mínimo registrado de la tabla: si el "antes" subió en noviembre, el % OFF es de cartel.',
+      'Compará el precio de hoy contra el mínimo registrado de la tabla: si el "antes" subió en noviembre, el % OFF es de cartel.',
       'Para uso general: 8 GB de RAM como mínimo (mejor 16 GB) y disco SSD.',
       'Mirá el procesador completo (Ryzen 5 / Core i5 o superior para trabajar cómodo) y si trae Windows.',
     ],
@@ -549,17 +549,17 @@ const TODAS: Comparativa[] = [
   },
   {
     slug: 'black-friday-smart-tv',
-    nombre: 'smart TV en el Black Friday',
+    nombre: 'smart TV en oferta para Navidad',
     excluir: ['proyector', 'barra de sonido', 'barra sonido', 'convertidor', 'fire tv stick', 'tv box'],
     // La página la arma la landing curada (lib/black-friday-landings.ts); esto queda para listados y la imagen OG.
-    titulo: `Black Friday ${AÑO} smart TV Argentina: 50, 55 y 65 pulgadas`,
+    titulo: `Smart TV en oferta diciembre ${AÑO} Argentina: cuál comprar`,
     descripcion:
-      'Black Friday 2026 en Argentina (viernes 27/11): smart TV 4K de 50 a 65 pulgadas elegidas, con link directo a Mercado Libre.',
+      'Diciembre 2026 en Argentina, para Navidad: smart TV 4K de 50 a 65 pulgadas elegidas, con link directo a Mercado Libre.',
     intro:
-      'El Black Friday 2026 es el viernes 27 de noviembre. Muchas tiendas suben el precio de lista las semanas previas para anunciar un % OFF más grande: por eso acá cada smart TV se compara contra el precio más bajo que registramos. La tabla se actualiza con cada carga de ofertas, también antes del evento.',
+      'El Black Friday fue el viernes 27/11; ahora, de cara a Navidad, conviene mirar el historial: cada smart TV se compara contra el precio más bajo que registramos. La tabla se actualiza con cada carga de ofertas.',
     categoria: 'smart-tv',
     criterios: [
-      'Compará el precio del Black Friday contra el mínimo registrado de la tabla: si el "antes" subió en noviembre, el % OFF es de cartel.',
+      'Compará el precio de hoy contra el mínimo registrado de la tabla: si el "antes" subió en noviembre, el % OFF es de cartel.',
       'Pulgadas según la distancia: 50" a unos 2 m, 55"-65" para livings grandes.',
       '4K y sistema operativo (Google TV, webOS, Tizen) con las apps que usás.',
     ],
@@ -567,18 +567,18 @@ const TODAS: Comparativa[] = [
   },
   {
     slug: 'black-friday-heladeras',
-    nombre: 'heladeras en el Black Friday',
+    nombre: 'heladeras en oferta para Navidad',
     excluir: ['estabilizador', 'protector', 'taper', 'frasco', 'organizador', 'zapatilla', 'carro de traslado'],
     // La página la arma la landing curada (lib/black-friday-landings.ts); esto queda para listados y la imagen OG.
-    titulo: `Black Friday ${AÑO} heladeras Argentina: no frost e inverter`,
+    titulo: `Heladeras diciembre ${AÑO} Argentina: no frost e inverter`,
     descripcion:
-      'Black Friday 2026 en Argentina (viernes 27/11): heladeras no frost e inverter elegidas, con link directo a Mercado Libre.',
+      'Diciembre 2026 en Argentina, para Navidad: heladeras no frost e inverter elegidas, con link directo a Mercado Libre.',
     intro:
-      'El Black Friday 2026 es el viernes 27 de noviembre. Muchas tiendas suben el precio de lista las semanas previas para anunciar un % OFF más grande: por eso acá cada heladera se compara contra el precio más bajo que registramos. La tabla se actualiza con cada carga de ofertas, también antes del evento.',
+      'El Black Friday fue el viernes 27/11; ahora, de cara a Navidad, conviene mirar el historial: cada heladera se compara contra el precio más bajo que registramos. La tabla se actualiza con cada carga de ofertas.',
     categoria: 'heladeras',
     keywords: ['heladera'],
     criterios: [
-      'Compará el precio del Black Friday contra el mínimo registrado de la tabla: si el "antes" subió en noviembre, el % OFF es de cartel.',
+      'Compará el precio de hoy contra el mínimo registrado de la tabla: si el "antes" subió en noviembre, el % OFF es de cartel.',
       'No frost: no junta hielo; cíclica: más barata y gasta menos.',
       'Medí el hueco y la apertura de la puerta, y confirmá si el envío llega hasta tu casa.',
     ],
@@ -587,10 +587,10 @@ const TODAS: Comparativa[] = [
   {
     // La página la arma la landing curada (lib/black-friday-landings.ts); esto queda para listados y la imagen OG.
     slug: 'black-friday-aires-acondicionados',
-    nombre: 'aires acondicionados en el Black Friday',
-    titulo: `Black Friday ${AÑO} aires acondicionados Argentina: split inverter`,
+    nombre: 'aires acondicionados en oferta para Navidad',
+    titulo: `Aires acondicionados en oferta diciembre ${AÑO} Argentina`,
     descripcion:
-      'Black Friday 2026 en Argentina (viernes 27/11): aires split inverter frío/calor elegidos para el verano, con link directo a Mercado Libre.',
+      'Diciembre 2026 en Argentina, para Navidad: aires split inverter frío/calor elegidos para el verano, con link directo a Mercado Libre.',
     intro:
       'Aires split inverter frío/calor elegidos para el verano, de 2.500 a 4.500 frigorías.',
     categoria: 'aire-acondicionado',
@@ -603,12 +603,12 @@ const TODAS: Comparativa[] = [
   },
   {
     slug: 'black-friday-lavarropas',
-    nombre: 'lavarropas en el Black Friday',
+    nombre: 'lavarropas en oferta para Navidad',
     // La página la arma la landing curada (lib/black-friday-landings.ts); esto queda para listados y la imagen OG.
-    titulo: `Black Friday ${AÑO} lavarropas Argentina: cuál comprar`,
+    titulo: `Lavarropas en oferta diciembre ${AÑO} Argentina: cuál comprar`,
     descripcion:
-      'Black Friday 2026 en Argentina (viernes 27/11): lavarropas y lavasecarropas elegidos, con link directo a Mercado Libre.',
-    intro: 'Lavarropas automáticos de 6 a 11 kg y un lavasecarropas, elegidos para el Black Friday.',
+      'Diciembre 2026 en Argentina, para Navidad: lavarropas y lavasecarropas elegidos, con link directo a Mercado Libre.',
+    intro: 'Lavarropas automáticos de 6 a 11 kg y un lavasecarropas, elegidos para Navidad.',
     categoria: 'lavarropas',
     keywords: ['lavarropas'],
     criterios: [
@@ -620,12 +620,12 @@ const TODAS: Comparativa[] = [
   },
   {
     slug: 'black-friday-cafeteras',
-    nombre: 'cafeteras en el Black Friday',
+    nombre: 'cafeteras en oferta para Navidad',
     // La página la arma la landing curada (lib/black-friday-landings.ts); esto queda para listados y la imagen OG.
-    titulo: `Black Friday ${AÑO} cafeteras Argentina: espresso y cápsulas`,
+    titulo: `Cafeteras diciembre ${AÑO} Argentina: espresso y cápsulas`,
     descripcion:
-      'Black Friday 2026 en Argentina (viernes 27/11): cafeteras espresso, de cápsulas y de filtro elegidas, con link directo a Mercado Libre.',
-    intro: 'Cafeteras espresso, de cápsulas y de filtro elegidas para el Black Friday.',
+      'Diciembre 2026 en Argentina, para Navidad: cafeteras espresso, de cápsulas y de filtro elegidas, con link directo a Mercado Libre.',
+    intro: 'Cafeteras espresso, de cápsulas y de filtro elegidas para Navidad.',
     categoria: 'electro-de-cocina',
     keywords: ['cafetera'],
     criterios: [
@@ -637,11 +637,11 @@ const TODAS: Comparativa[] = [
   },
   {
     slug: 'black-friday-bicicletas',
-    nombre: 'bicicletas en el Black Friday',
+    nombre: 'bicicletas en oferta para Navidad',
     // La página la arma la landing curada (lib/black-friday-landings.ts); esto queda para listados y la imagen OG.
-    titulo: `Black Friday ${AÑO} bicicletas R29 Argentina: cuál`,
+    titulo: `Bicicletas R29 en oferta diciembre ${AÑO} Argentina`,
     descripcion:
-      'Black Friday 2026 en Argentina (viernes 27/11): mountain bikes rodado 29 elegidas, con link directo a Mercado Libre.',
+      'Diciembre 2026 en Argentina, para Navidad: mountain bikes rodado 29 elegidas, con link directo a Mercado Libre.',
     intro: 'Mountain bikes rodado 29 de aluminio elegidas para tierra, ripio y calles rotas.',
     categoria: 'bicicletas',
     criterios: [
@@ -653,12 +653,12 @@ const TODAS: Comparativa[] = [
   },
   {
     slug: 'black-friday-celulares-baratos',
-    nombre: 'celulares baratos en el Black Friday',
+    nombre: 'celulares baratos en oferta para Navidad',
     // La página la arma la landing curada (lib/black-friday-landings.ts); esto queda para listados y la imagen OG.
-    titulo: `Black Friday ${AÑO}: celulares hasta $400.000 en Argentina`,
+    titulo: `Celulares baratos diciembre ${AÑO} Argentina: cuál comprar`,
     descripcion:
-      'Black Friday 2026 en Argentina (viernes 27/11): celulares Motorola, Samsung, Xiaomi y ZTE de hasta $400.000 elegidos, con link directo a Mercado Libre.',
-    intro: 'Celulares de gama de entrada de marcas conocidas, de hasta $400.000, elegidos para el Black Friday.',
+      'Diciembre 2026 en Argentina, para Navidad: celulares Motorola, Samsung, Xiaomi y ZTE de hasta $400.000 elegidos, con link directo a Mercado Libre.',
+    intro: 'Celulares de gama de entrada de marcas conocidas, de hasta $400.000, elegidos para Navidad.',
     categoria: 'celulares',
     criterios: [
       '128 GB de memoria o más; 256 GB si sacás muchas fotos.',
@@ -669,12 +669,12 @@ const TODAS: Comparativa[] = [
   },
   {
     slug: 'black-friday-gaming',
-    nombre: 'PC y monitores gamer en el Black Friday',
+    nombre: 'PC y monitores gamer en oferta para Navidad',
     // La página la arma la landing curada (lib/black-friday-landings.ts); esto queda para listados y la imagen OG.
-    titulo: `Black Friday ${AÑO} gaming Argentina: PC gamer y monitores`,
+    titulo: `Regalos gamer diciembre ${AÑO} Argentina: PC y monitores`,
     descripcion:
-      'Black Friday 2026 en Argentina (viernes 27/11): PC gamer, monitores de 144 a 240 Hz y una notebook gamer elegidos, con link directo a Mercado Libre.',
-    intro: 'PC gamer armadas, monitores gamer y una notebook gamer elegidos para el Black Friday.',
+      'Diciembre 2026 en Argentina, para Navidad: PC gamer, monitores de 144 a 240 Hz y una notebook gamer elegidos, con link directo a Mercado Libre.',
+    intro: 'PC gamer armadas, monitores gamer y una notebook gamer elegidos para Navidad.',
     categoria: 'gamer',
     criterios: [
       'Placa de video dedicada para jugar títulos nuevos; los gráficos integrados alcanzan para juegos livianos.',
@@ -687,11 +687,11 @@ const TODAS: Comparativa[] = [
   // (lib/black-friday-landings.ts); esto queda para generateStaticParams, sitemap e imagen OG.
   {
     slug: 'black-friday-freidoras-de-aire',
-    nombre: 'freidoras de aire en el Black Friday',
-    titulo: `Black Friday ${AÑO} freidoras de aire Argentina: cuál comprar`,
+    nombre: 'freidoras de aire en oferta para Navidad',
+    titulo: `Freidoras de aire diciembre ${AÑO} Argentina: cuál comprar`,
     descripcion:
-      'Black Friday 2026 en Argentina (viernes 27/11): freidoras de aire de 4,5 a 12 litros elegidas, con link directo a Mercado Libre.',
-    intro: 'Freidoras de aire de marcas conocidas, de 4,5 a 12 litros, elegidas para el Black Friday.',
+      'Diciembre 2026 en Argentina, para Navidad: freidoras de aire de 4,5 a 12 litros elegidas, con link directo a Mercado Libre.',
+    intro: 'Freidoras de aire de marcas conocidas, de 4,5 a 12 litros, elegidas para Navidad.',
     categoria: 'freidoras-de-aire',
     criterios: [
       'Litros según la casa: 3 a 4,5 para 1 o 2 personas; 6 a 7 para una familia.',
@@ -702,11 +702,11 @@ const TODAS: Comparativa[] = [
   },
   {
     slug: 'black-friday-auriculares',
-    nombre: 'auriculares en el Black Friday',
-    titulo: `Black Friday ${AÑO} auriculares Argentina: cuáles comprar`,
+    nombre: 'auriculares en oferta para Navidad',
+    titulo: `Auriculares diciembre ${AÑO} Argentina: cuáles comprar`,
     descripcion:
-      'Black Friday 2026 en Argentina (viernes 27/11): auriculares in-ear y de vincha, con y sin cancelación de ruido, elegidos con link directo a Mercado Libre.',
-    intro: 'Auriculares inalámbricos in-ear y de vincha elegidos para el Black Friday.',
+      'Diciembre 2026 en Argentina, para Navidad: auriculares in-ear y de vincha, con y sin cancelación de ruido, elegidos con link directo a Mercado Libre.',
+    intro: 'Auriculares inalámbricos in-ear y de vincha elegidos para Navidad.',
     keywords: ['auriculares', 'airpods', 'galaxy buds', 'redmi buds'],
     criterios: [
       'In-ear para salir y entrenar; de vincha para viajar y trabajar muchas horas.',
@@ -717,11 +717,11 @@ const TODAS: Comparativa[] = [
   },
   {
     slug: 'black-friday-tablets',
-    nombre: 'tablets en el Black Friday',
-    titulo: `Black Friday ${AÑO} tablets Argentina: Samsung, iPad y Xiaomi`,
+    nombre: 'tablets en oferta para Navidad',
+    titulo: `Tablets diciembre ${AÑO} Argentina: Samsung, iPad y Xiaomi`,
     descripcion:
-      'Black Friday 2026 en Argentina (viernes 27/11): tablets Samsung, iPad, Xiaomi y Lenovo elegidas, con link directo a Mercado Libre.',
-    intro: 'Tablets de 8,7 a 13 pulgadas elegidas para el Black Friday.',
+      'Diciembre 2026 en Argentina, para Navidad: tablets Samsung, iPad, Xiaomi y Lenovo elegidas, con link directo a Mercado Libre.',
+    intro: 'Tablets de 8,7 a 13 pulgadas elegidas para Navidad.',
     keywords: ['tablet', 'ipad'],
     criterios: [
       'Pantalla de 10 u 11 pulgadas para series y estudio.',
@@ -732,11 +732,11 @@ const TODAS: Comparativa[] = [
   },
   {
     slug: 'black-friday-smartwatch',
-    nombre: 'smartwatch en el Black Friday',
-    titulo: `Black Friday ${AÑO} smartwatch Argentina: cuál comprar`,
+    nombre: 'smartwatch en oferta para Navidad',
+    titulo: `Smartwatch diciembre ${AÑO} Argentina: cuál regalar`,
     descripcion:
-      'Black Friday 2026 en Argentina (viernes 27/11): smartwatch Huawei, Apple Watch, Galaxy Watch, Garmin y Amazfit elegidos, con link directo a Mercado Libre.',
-    intro: 'Relojes inteligentes para Android y para iPhone elegidos para el Black Friday.',
+      'Diciembre 2026 en Argentina, para Navidad: smartwatch Huawei, Apple Watch, Galaxy Watch, Garmin y Amazfit elegidos, con link directo a Mercado Libre.',
+    intro: 'Relojes inteligentes para Android y para iPhone elegidos para Navidad.',
     keywords: ['smartwatch', 'reloj inteligente', 'apple watch', 'galaxy watch'],
     criterios: [
       'Compatibilidad: el Apple Watch solo funciona con iPhone.',
@@ -747,11 +747,11 @@ const TODAS: Comparativa[] = [
   },
   {
     slug: 'black-friday-colchones',
-    nombre: 'colchones en el Black Friday',
-    titulo: `Black Friday ${AÑO} colchones Argentina: espuma o resortes`,
+    nombre: 'colchones en oferta para Navidad',
+    titulo: `Colchones diciembre ${AÑO} Argentina: espuma o resortes`,
     descripcion:
-      'Black Friday 2026 en Argentina (viernes 27/11): colchones de espuma y de resortes elegidos, de 1 ½ plaza a queen, con link directo a Mercado Libre.',
-    intro: 'Colchones de espuma y de resortes de marcas conocidas, elegidos para el Black Friday.',
+      'Diciembre 2026 en Argentina, para Navidad: colchones de espuma y de resortes elegidos, de 1 ½ plaza a queen, con link directo a Mercado Libre.',
+    intro: 'Colchones de espuma y de resortes de marcas conocidas, elegidos para Navidad.',
     categoria: 'colchones',
     criterios: [
       'Medí la cama: 2 plazas es 140 × 190; queen, 160 × 200.',
@@ -762,11 +762,11 @@ const TODAS: Comparativa[] = [
   },
   {
     slug: 'black-friday-herramientas',
-    nombre: 'herramientas en el Black Friday',
-    titulo: `Black Friday ${AÑO} herramientas Argentina: taladros y más`,
+    nombre: 'herramientas en oferta para Navidad',
+    titulo: `Herramientas diciembre ${AÑO} Argentina: taladros y más`,
     descripcion:
-      'Black Friday 2026 en Argentina (viernes 27/11): taladros, rotomartillos, amoladoras, sierras e hidrolavadoras elegidos, con link directo a Mercado Libre.',
-    intro: 'Herramientas eléctricas para la casa y para obra, elegidas para el Black Friday.',
+      'Diciembre 2026 en Argentina, para Navidad: taladros, rotomartillos, amoladoras, sierras e hidrolavadoras elegidos, con link directo a Mercado Libre.',
+    intro: 'Herramientas eléctricas para la casa y para obra, elegidas para Navidad.',
     categoria: 'herramientas-electricas',
     criterios: [
       'Inalámbrico para arreglos sueltos; con cable para trabajos largos.',
@@ -777,10 +777,10 @@ const TODAS: Comparativa[] = [
   },
   {
     slug: 'black-friday-juguetes',
-    nombre: 'juguetes en el Black Friday',
-    titulo: `Black Friday ${AÑO} juguetes Argentina: regalos de Navidad`,
+    nombre: 'juguetes en oferta para Navidad',
+    titulo: `Juguetes para Navidad ${AÑO} Argentina: regalos en oferta`,
     descripcion:
-      'Black Friday 2026 en Argentina (viernes 27/11): Lego, bloques magnéticos y muñecas para adelantar los regalos de Navidad, con link directo a Mercado Libre.',
+      'Diciembre 2026 en Argentina, para Navidad: Lego, bloques magnéticos y muñecas para adelantar los regalos de Navidad, con link directo a Mercado Libre.',
     intro: 'Juguetes de marcas conocidas para adelantar los regalos de Navidad.',
     categoria: 'bebes-y-jugueteria',
     criterios: [
@@ -1219,7 +1219,7 @@ const TODAS: Comparativa[] = [
     intro:
       'Los auriculares en oferta hoy, comparados por precio, descuento y el precio más bajo que registramos para cada uno. Solo equipos nuevos: los reacondicionados quedan afuera de la tabla.',
     keywords: ['auriculares', 'auricular', 'earbuds', 'headphones', 'airpods', 'galaxy buds', 'redmi buds', 'linkbuds'],
-    excluir: ['smartphone', 'celular', 'telefono', 'parlante', 'reacondicionado', 'tablet', 'reloj', 'walkie', 'radio', 'gafas', 'kit ', 'zte', 'combo', 'para iphone'],
+    excluir: ['smartphone', 'celular', 'telefono', 'parlante', 'reacondicionado', 'tablet', 'reloj', 'walkie', 'radio', 'gafas', 'kit ', 'zte', 'combo', 'para iphone', 'galaxy a', 'lenovo tab'],
     criterios: [
       'Formato según el uso: in-ear para salir y entrenar, vincha (over-ear) para viajar y trabajar muchas horas, open ear si necesitás escuchar lo que pasa alrededor.',
       'Cancelación activa de ruido (ANC) si viajás en colectivo, subte o avión: es lo que más cambia la experiencia y lo que más sube el precio.',
@@ -1372,7 +1372,7 @@ const TODAS: Comparativa[] = [
     intro:
       'Piletas y equipamiento para la pileta en oferta hoy, comparados por precio, descuento y el precio más bajo que registramos. Se actualiza a medida que cargamos ofertas nuevas.',
     keywords: ['pileta', 'piscina', 'pelopincho'],
-    excluir: ['termometro', 'cloro', 'pastilla', 'barrefondo', 'saca hojas'],
+    excluir: ['termometro', 'cloro', 'pastilla', 'barrefondo', 'saca hojas', 'boya', 'ionizador', 'cubre pileta', 'cobertor', 'colchon', 'cooler'],
     criterios: [
       'Capacidad en litros según el espacio disponible: está en la ficha de cada modelo.',
       'Estructural (caños de acero) dura más temporadas que la inflable.',

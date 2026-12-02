@@ -7,7 +7,7 @@ import { corregirConcurso } from '@/lib/topconcurso'
 import { seguidoPorId, slugPorId } from '@/lib/seguimiento'
 import { BAJO_PROMEDIO_PCT, leerPrecio, muestrear } from '@/lib/lectura-precio'
 import { enCategoria, getCategoria } from '@/lib/categorias'
-import { esExcluidaDeDestacados, sinOmen } from '@/lib/prioridades'
+import { esExcluidaDeDestacados } from '@/lib/prioridades'
 import { RUBROS_FILTRO } from '@/lib/rubros-filtro'
 
 /** slug del filtro rápido de /hoy al que pertenece el título (misma regla que /categoria). */
@@ -50,12 +50,12 @@ export function ticketAltoPrimero<T extends { titulo: string; precio_actual: num
 
 export function ofertasHoyLight(): OfertaLight[] {
   const historial = slugPorId()
-  // Lo que tendencias-hoy.md manda sacar (data/categorias-prioritarias.json)
-  // baja al final de la grilla en vez de encabezarla.
+  // Lo que tendencias-hoy.md manda sacar (data/categorias-prioritarias.json) y las marcas excluidas
+  // (OMEN incluida, 30/11) bajan al final de la grilla: fuera de lo destacado, pero el buscador (?q=) las encuentra.
   const ordenadas = ticketAltoPrimero(corregirConcurso(getOfertas()))
   const sacar = ordenadas.filter(esExcluidaDeDestacados)
   const lista = sacar.length ? [...ordenadas.filter(o => !esExcluidaDeDestacados(o)), ...sacar] : ordenadas
-  return conDestacada(sinOmen(lista)).map(o => ({
+  return conDestacada(lista).map(o => ({
     id_ml: o.id_ml,
     titulo: o.titulo,
     precio_actual: o.precio_actual,

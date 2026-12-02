@@ -220,6 +220,8 @@ class TestAvailabilityJsonLd(unittest.TestCase):
             self.assertTrue(ofertas, rel)
             for i in ofertas:
                 bloque = src[i: src.index("}", i)]
+                if not re.search(r"\bprice:", bloque):
+                    continue  # ficha sin precio registrado: Offer sin price ni availability a propósito
                 self.assertIn("availability: disponibilidadLD(", bloque, rel)
                 self.assertIn("priceCurrency: 'ARS'", bloque, rel)
             # nada de InStock escrito a mano fuera del helper

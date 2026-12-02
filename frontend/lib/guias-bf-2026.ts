@@ -18,22 +18,22 @@ const FAQ_PRECIO = {
 }
 
 const FAQ_FECHA = {
-  q: '¿Cuándo es el Black Friday 2026 en Argentina?',
-  a: 'El viernes 27 de noviembre de 2026. No tiene organizador oficial: cada tienda decide si se suma y por cuántos días.',
+  q: '¿Cuándo fue el Black Friday 2026 y qué conviene ahora?',
+  a: 'Fue el viernes 27 de noviembre de 2026. Ahora, de cara a Navidad, conviene mirar el historial de precios antes de comprar: si el producto está en el precio más bajo que registramos, esperar no aporta.',
 }
 
 export const GUIAS_BF_2026: Guia[] = [
   {
     slug: 'que-notebook-comprar-black-friday-2026',
-    titulo: 'Qué notebook comprar en Black Friday 2026',
+    titulo: 'Qué notebook comprar en diciembre 2026 (Navidad)',
     descripcion:
-      'Qué notebook comprar en el Black Friday 2026 en Argentina: la Lenovo IdeaPad Slim 3 con Ryzen 5, 16 GB y 512 GB SSD para la mayoría, y cuál elegir para jugar o llevar.',
-    seoTitulo: 'Qué notebook comprar en Black Friday 2026 (Argentina)',
+      'Qué notebook comprar en diciembre 2026 en Argentina, para Navidad: la Lenovo IdeaPad Slim 3 con Ryzen 5, 16 GB y 512 GB SSD para la mayoría, y cuál elegir para jugar o llevar.',
+    seoTitulo: 'Qué notebook comprar en diciembre 2026 (Argentina)',
     seoDescripcion:
-      'Para la mayoría, la Lenovo IdeaPad Slim 3 con Ryzen 5, 16 GB de RAM y 512 GB SSD. Cuál conviene para estudiar, trabajar o jugar en el Black Friday del 27/11.',
-    pregunta: '¿Qué notebook conviene comprar en el Black Friday 2026?',
+      'Para la mayoría, la Lenovo IdeaPad Slim 3 con Ryzen 5, 16 GB de RAM y 512 GB SSD. Cuál conviene para estudiar, trabajar o jugar, en diciembre.',
+    pregunta: '¿Qué notebook conviene comprar en diciembre 2026?',
     respuestaCorta:
-      'Para la mayoría, la Lenovo IdeaPad Slim 3 con Ryzen 5, 16 GB de RAM y 512 GB de SSD: rinde de sobra para estudiar, trabajar y el uso diario durante años. Si preferís Intel, la Lenovo V15 Gen 5 con Core i5 y la misma memoria; para jugar o editar video, la Lenovo LOQ o la Asus TUF Gaming A15, que traen placa de video dedicada. El Black Friday 2026 en Argentina es el viernes 27 de noviembre.',
+      'Para la mayoría, la Lenovo IdeaPad Slim 3 con Ryzen 5, 16 GB de RAM y 512 GB de SSD: rinde de sobra para estudiar, trabajar y el uso diario durante años. Si preferís Intel, la Lenovo V15 Gen 5 con Core i5 y la misma memoria; para jugar o editar video, la Lenovo LOQ o la Asus TUF Gaming A15, que traen placa de video dedicada. El Black Friday fue el 27/11: ahora conviene mirar el historial de precios antes de comprar.',
     bf: {
       landing: 'black-friday-notebooks',
       items: [
@@ -78,7 +78,7 @@ export const GUIAS_BF_2026: Guia[] = [
         ],
       },
       {
-        h: 'Antes de pagar en el Black Friday',
+        h: 'Antes de pagar',
         p: [
           'Confirmá en la publicación el modelo exacto (procesador, RAM y disco), si trae Windows y si el vendedor da factura y garantía en Argentina.',
           'El precio puede cambiar de un día para el otro: miralo en Mercado Libre el mismo día que comprás.',
@@ -91,26 +91,26 @@ export const GUIAS_BF_2026: Guia[] = [
       { q: '¿Qué notebook conviene para la facultad?', a: 'Una liviana con Ryzen 5 o Core i5, 16 GB de RAM y SSD, como la Lenovo IdeaPad Slim 3. Si la llevás todos los días, la Asus Zenbook 14 OLED pesa menos.' },
       FAQ_PRECIO,
     ],
-    cta: { href: '/mejores/black-friday-notebooks', titulo: 'Las notebooks que elegimos para el Black Friday', boton: 'Ver las notebooks del Black Friday' },
+    cta: { href: '/mejores/black-friday-notebooks', titulo: 'Las notebooks que elegimos para Navidad', boton: 'Ver las notebooks elegidas' },
     enlaces: [
-      { href: '/mejores/black-friday-notebooks', texto: 'Notebooks del Black Friday 2026' },
-      { href: '/mejores/black-friday-smart-tv', texto: 'Smart TV del Black Friday 2026' },
-      { href: '/black-friday', texto: 'Todo el Black Friday 2026' },
+      { href: '/mejores/black-friday-notebooks', texto: 'Notebooks en oferta para Navidad' },
+      { href: '/mejores/black-friday-smart-tv', texto: 'Smart TV en oferta para Navidad' },
+      { href: '/black-friday', texto: 'Después del Black Friday: qué sigue en oferta' },
       { href: '/guias/cuanta-ram-necesita-una-notebook', texto: 'Cuánta RAM necesita una notebook' },
       { href: '/guias/intel-core-i5-o-ryzen-5-cual-conviene', texto: 'Intel Core i5 o Ryzen 5' },
     ],
   },
   {
     slug: 'que-tv-50-pulgadas-comprar-black-friday-2026',
-    titulo: 'Qué TV de 50 pulgadas comprar en Black Friday 2026',
+    titulo: 'Qué TV de 50 pulgadas comprar en diciembre 2026 (Navidad)',
     descripcion:
-      'Qué smart TV de 50 pulgadas comprar en el Black Friday 2026 en Argentina: la Noblex 50" DV50X8580 4K con Google TV para la mayoría, y cuál elegir para mejor imagen.',
-    seoTitulo: 'Qué TV de 50 pulgadas comprar en Black Friday 2026',
+      'Qué smart TV de 50 pulgadas comprar en diciembre 2026 en Argentina, para Navidad: la Noblex 50" DV50X8580 4K con Google TV para la mayoría, y cuál elegir para mejor imagen.',
+    seoTitulo: 'Qué TV de 50 pulgadas comprar en diciembre 2026',
     seoDescripcion:
-      'Para la mayoría, la Noblex 50" DV50X8580: 4K y Google TV. Cuándo conviene Samsung Mini LED, Hisense QLED o Philips en el Black Friday del 27/11 en Argentina.',
-    pregunta: '¿Qué TV de 50 pulgadas conviene comprar en el Black Friday 2026?',
+      'Para la mayoría, la Noblex 50" DV50X8580: 4K y Google TV. Cuándo conviene Samsung Mini LED, Hisense QLED o Philips en diciembre, en Argentina.',
+    pregunta: '¿Qué TV de 50 pulgadas conviene comprar en diciembre 2026?',
     respuestaCorta:
-      'Para la mayoría, la Noblex 50" DV50X8580: 4K y Google TV, con las apps de siempre sin sumar otro aparato. Si querés mejor imagen, la Samsung 50" Mini LED M60H o la Hisense 50" QLED 50Q6; antes de comprar, confirmá que diga 4K (UHD), porque hay teles de 50" que son Full HD. El Black Friday 2026 en Argentina es el viernes 27 de noviembre.',
+      'Para la mayoría, la Noblex 50" DV50X8580: 4K y Google TV, con las apps de siempre sin sumar otro aparato. Si querés mejor imagen, la Samsung 50" Mini LED M60H o la Hisense 50" QLED 50Q6; antes de comprar, confirmá que diga 4K (UHD), porque hay teles de 50" que son Full HD. El Black Friday fue el 27/11: ahora conviene mirar el historial de precios antes de comprar.',
     bf: {
       landing: 'black-friday-smart-tv',
       items: [
@@ -163,7 +163,7 @@ export const GUIAS_BF_2026: Guia[] = [
         ],
       },
       {
-        h: 'Antes de pagar en el Black Friday',
+        h: 'Antes de pagar',
         p: [
           'Confirmá el modelo exacto en la publicación (por ejemplo, DV50X8580), que sea 4K, la garantía oficial y el costo de envío. Si la vas a colgar, sumá un soporte de pared para 50".',
           'El precio puede cambiar de un día para el otro: miralo en Mercado Libre el mismo día que comprás.',
@@ -176,26 +176,26 @@ export const GUIAS_BF_2026: Guia[] = [
       { q: '¿Conviene Google TV o el sistema de la marca?', a: 'Los dos traen las apps más usadas. Google TV suma la búsqueda por voz de Google y Chromecast incorporado; si ya usás Android, te va a resultar conocido.' },
       FAQ_PRECIO,
     ],
-    cta: { href: '/mejores/black-friday-smart-tv', titulo: 'Los smart TV que elegimos para el Black Friday', boton: 'Ver los smart TV del Black Friday' },
+    cta: { href: '/mejores/black-friday-smart-tv', titulo: 'Los smart TV que elegimos para Navidad', boton: 'Ver los smart TV elegidos' },
     enlaces: [
-      { href: '/mejores/black-friday-smart-tv', texto: 'Smart TV del Black Friday 2026' },
-      { href: '/mejores/black-friday-notebooks', texto: 'Notebooks del Black Friday 2026' },
-      { href: '/black-friday', texto: 'Todo el Black Friday 2026' },
+      { href: '/mejores/black-friday-smart-tv', texto: 'Smart TV en oferta para Navidad' },
+      { href: '/mejores/black-friday-notebooks', texto: 'Notebooks en oferta para Navidad' },
+      { href: '/black-friday', texto: 'Después del Black Friday: qué sigue en oferta' },
       { href: '/guias/que-smart-tv-comprar', texto: 'Qué smart TV comprar' },
     ],
   },
   // ── Lote del 24/11/2026 (bf-conv-2411) ─────────────────────────────────────────────
   {
     slug: 'que-freidora-de-aire-comprar-black-friday-2026',
-    titulo: 'Qué freidora de aire comprar en Black Friday 2026',
+    titulo: 'Qué freidora de aire comprar en diciembre 2026 (Navidad)',
     descripcion:
-      'Qué freidora de aire comprar en el Black Friday 2026 en Argentina: la Philips XL Series de 6,2 litros para una familia, y cuál elegir si son más o si vivís solo.',
-    seoTitulo: 'Qué freidora de aire comprar en Black Friday 2026',
+      'Qué freidora de aire comprar en diciembre 2026 en Argentina, para Navidad: la Philips XL Series de 6,2 litros para una familia, y cuál elegir si son más o si vivís solo.',
+    seoTitulo: 'Qué freidora de aire comprar en diciembre 2026',
     seoDescripcion:
-      'Para una familia de 3 o 4, la Philips XL Series de 6,2 litros. Cuántos litros conviene y cuándo una de doble canasto, para el Black Friday del 27/11.',
-    pregunta: '¿Qué freidora de aire conviene comprar en el Black Friday 2026?',
+      'Para una familia de 3 o 4, la Philips XL Series de 6,2 litros. Cuántos litros conviene y cuándo una de doble canasto, en diciembre.',
+    pregunta: '¿Qué freidora de aire conviene comprar en diciembre 2026?',
     respuestaCorta:
-      'Para una familia de 3 o 4 personas, la Philips XL Series de 6,2 litros: alcanza para cocinar para todos de una vez. Si son más o querés hacer dos cosas al mismo tiempo, la Novohome de doble canasto (6 + 6 litros); para 1 o 2 personas alcanza una de 4,5 litros, como la Daewoo DAF1857. El Black Friday 2026 en Argentina es el viernes 27 de noviembre.',
+      'Para una familia de 3 o 4 personas, la Philips XL Series de 6,2 litros: alcanza para cocinar para todos de una vez. Si son más o querés hacer dos cosas al mismo tiempo, la Novohome de doble canasto (6 + 6 litros); para 1 o 2 personas alcanza una de 4,5 litros, como la Daewoo DAF1857. El Black Friday fue el 27/11: ahora conviene mirar el historial de precios antes de comprar.',
     bf: {
       landing: 'black-friday-freidoras-de-aire',
       items: [
@@ -232,7 +232,7 @@ export const GUIAS_BF_2026: Guia[] = [
         ],
       },
       {
-        h: 'Antes de pagar en el Black Friday',
+        h: 'Antes de pagar',
         p: [
           'Medí la mesada: las de 10 litros o más son altas y anchas. Confirmá en la publicación los litros reales del canasto y si es apto lavavajillas.',
           'El precio puede cambiar de un día para el otro: miralo en Mercado Libre el mismo día que comprás.',
@@ -245,25 +245,25 @@ export const GUIAS_BF_2026: Guia[] = [
       { q: '¿Gasta mucha luz una freidora de aire?', a: 'Consume entre 1400 y 2200 W mientras calienta, pero cocina en pocos minutos. Para porciones chicas suele gastar menos que prender el horno eléctrico.' },
       FAQ_PRECIO,
     ],
-    cta: { href: '/mejores/black-friday-freidoras-de-aire', titulo: 'Las freidoras de aire que elegimos para el Black Friday', boton: 'Ver las freidoras del Black Friday' },
+    cta: { href: '/mejores/black-friday-freidoras-de-aire', titulo: 'Las freidoras de aire que elegimos para Navidad', boton: 'Ver las freidoras elegidas' },
     enlaces: [
-      { href: '/mejores/black-friday-freidoras-de-aire', texto: 'Freidoras de aire del Black Friday 2026' },
-      { href: '/mejores/black-friday-cafeteras', texto: 'Cafeteras del Black Friday 2026' },
-      { href: '/black-friday', texto: 'Todo el Black Friday 2026' },
+      { href: '/mejores/black-friday-freidoras-de-aire', texto: 'Freidoras de aire en oferta para Navidad' },
+      { href: '/mejores/black-friday-cafeteras', texto: 'Cafeteras en oferta para Navidad' },
+      { href: '/black-friday', texto: 'Después del Black Friday: qué sigue en oferta' },
       { href: '/guias/freidora-de-aire-cuantos-litros-conviene', texto: 'Cuántos litros de freidora conviene' },
     ],
   },
   {
     slug: 'que-tablet-comprar-black-friday-2026',
-    titulo: 'Qué tablet comprar en Black Friday 2026',
+    titulo: 'Qué tablet comprar en diciembre 2026 (Navidad)',
     descripcion:
-      'Qué tablet comprar en el Black Friday 2026 en Argentina: la Samsung Galaxy Tab S10 Lite para la mayoría, el iPad 11 si usás iPhone y la Redmi Pad 7 si querés más memoria.',
-    seoTitulo: 'Qué tablet comprar en Black Friday 2026 (Argentina)',
+      'Qué tablet comprar en diciembre 2026 en Argentina, para Navidad: la Samsung Galaxy Tab S10 Lite para la mayoría, el iPad 11 si usás iPhone y la Redmi Pad 7 si querés más memoria.',
+    seoTitulo: 'Qué tablet comprar en diciembre 2026 (Argentina)',
     seoDescripcion:
-      'Para la mayoría, la Samsung Galaxy Tab S10 Lite. Cuándo conviene el iPad 11, la Xiaomi Redmi Pad 7 o una Lenovo con lápiz en el Black Friday del 27/11.',
-    pregunta: '¿Qué tablet conviene comprar en el Black Friday 2026?',
+      'Para la mayoría, la Samsung Galaxy Tab S10 Lite. Cuándo conviene el iPad 11, la Xiaomi Redmi Pad 7 o una Lenovo con lápiz, en diciembre.',
+    pregunta: '¿Qué tablet conviene comprar en diciembre 2026?',
     respuestaCorta:
-      'Para la mayoría, la Samsung Galaxy Tab S10 Lite de 128 GB y 6 GB de RAM: pantalla de 10,9 pulgadas para series, estudio y videollamadas. Si usás iPhone, el iPad 11 (A16) de 128 GB; si querés más memoria por menos, la Xiaomi Redmi Pad 7 de 256 GB. El Black Friday 2026 en Argentina es el viernes 27 de noviembre.',
+      'Para la mayoría, la Samsung Galaxy Tab S10 Lite de 128 GB y 6 GB de RAM: pantalla de 10,9 pulgadas para series, estudio y videollamadas. Si usás iPhone, el iPad 11 (A16) de 128 GB; si querés más memoria por menos, la Xiaomi Redmi Pad 7 de 256 GB. El Black Friday fue el 27/11: ahora conviene mirar el historial de precios antes de comprar.',
     bf: {
       landing: 'black-friday-tablets',
       items: [
@@ -301,7 +301,7 @@ export const GUIAS_BF_2026: Guia[] = [
         ],
       },
       {
-        h: 'Antes de pagar en el Black Friday',
+        h: 'Antes de pagar',
         p: [
           'Confirmá en la publicación la memoria (64, 128 o 256 GB), si es la versión wifi o con chip y si trae lápiz o funda.',
           'El precio puede cambiar de un día para el otro: miralo en Mercado Libre el mismo día que comprás.',
@@ -314,25 +314,25 @@ export const GUIAS_BF_2026: Guia[] = [
       { q: '¿Tablet o notebook para estudiar?', a: 'La tablet es mejor para leer, mirar clases y tomar apuntes con lápiz. Si vas a escribir trabajos largos o usar programas de la facultad, conviene una notebook.' },
       FAQ_PRECIO,
     ],
-    cta: { href: '/mejores/black-friday-tablets', titulo: 'Las tablets que elegimos para el Black Friday', boton: 'Ver las tablets del Black Friday' },
+    cta: { href: '/mejores/black-friday-tablets', titulo: 'Las tablets que elegimos para Navidad', boton: 'Ver las tablets elegidas' },
     enlaces: [
-      { href: '/mejores/black-friday-tablets', texto: 'Tablets del Black Friday 2026' },
-      { href: '/mejores/black-friday-notebooks', texto: 'Notebooks del Black Friday 2026' },
-      { href: '/black-friday', texto: 'Todo el Black Friday 2026' },
+      { href: '/mejores/black-friday-tablets', texto: 'Tablets en oferta para Navidad' },
+      { href: '/mejores/black-friday-notebooks', texto: 'Notebooks en oferta para Navidad' },
+      { href: '/black-friday', texto: 'Después del Black Friday: qué sigue en oferta' },
       { href: '/guias/tablet-o-notebook-cual-conviene', texto: 'Tablet o notebook, cuál conviene' },
     ],
   },
   {
     slug: 'que-smartwatch-comprar-black-friday-2026',
-    titulo: 'Qué smartwatch comprar en Black Friday 2026',
+    titulo: 'Qué smartwatch comprar en diciembre 2026 (Navidad)',
     descripcion:
-      'Qué smartwatch comprar en el Black Friday 2026 en Argentina: el Huawei Watch GT 7 si querés que ande con Android y iPhone, el Apple Watch SE 3 con iPhone y el Galaxy Watch9 con Samsung.',
-    seoTitulo: 'Qué smartwatch comprar en Black Friday 2026',
+      'Qué smartwatch comprar en diciembre 2026 en Argentina, para Navidad: el Huawei Watch GT 7 si querés que ande con Android y iPhone, el Apple Watch SE 3 con iPhone y el Galaxy Watch9 con Samsung.',
+    seoTitulo: 'Qué smartwatch comprar en diciembre 2026',
     seoDescripcion:
-      'Huawei Watch GT 7, Apple Watch SE 3, Galaxy Watch9 o Garmin: cuál conviene según tu celular y para qué lo usás, para el Black Friday del 27/11.',
-    pregunta: '¿Qué smartwatch conviene comprar en el Black Friday 2026?',
+      'Huawei Watch GT 7, Apple Watch SE 3, Galaxy Watch9 o Garmin: cuál conviene según tu celular y para qué lo usás, en diciembre.',
+    pregunta: '¿Qué smartwatch conviene comprar en diciembre 2026?',
     respuestaCorta:
-      'Si querés uno que funcione con Android y con iPhone y que la batería dure varios días, el Huawei Watch GT 7 de 46 mm, con GPS y NFC. Con iPhone, el Apple Watch SE 3 es el que mejor se integra; con un celular Samsung, el Galaxy Watch9, y para correr, el Garmin Forerunner 170 Music. El Black Friday 2026 en Argentina es el viernes 27 de noviembre.',
+      'Si querés uno que funcione con Android y con iPhone y que la batería dure varios días, el Huawei Watch GT 7 de 46 mm, con GPS y NFC. Con iPhone, el Apple Watch SE 3 es el que mejor se integra; con un celular Samsung, el Galaxy Watch9, y para correr, el Garmin Forerunner 170 Music. El Black Friday fue el 27/11: ahora conviene mirar el historial de precios antes de comprar.',
     bf: {
       landing: 'black-friday-smartwatch',
       items: [
@@ -370,7 +370,7 @@ export const GUIAS_BF_2026: Guia[] = [
         ],
       },
       {
-        h: 'Antes de pagar en el Black Friday',
+        h: 'Antes de pagar',
         p: [
           'Confirmá el tamaño de la caja (40 a 42 mm para muñecas finas, 44 a 46 mm para el resto) y si es la versión con GPS o con LTE.',
           'El precio puede cambiar de un día para el otro: miralo en Mercado Libre el mismo día que comprás.',
@@ -383,11 +383,11 @@ export const GUIAS_BF_2026: Guia[] = [
       { q: '¿Cuánto dura la batería de un smartwatch?', a: 'Depende del modelo: el Apple Watch y el Galaxy Watch suelen pedir carga casi diaria; los Huawei, Garmin y Amazfit duran varios días.' },
       FAQ_PRECIO,
     ],
-    cta: { href: '/mejores/black-friday-smartwatch', titulo: 'Los smartwatch que elegimos para el Black Friday', boton: 'Ver los smartwatch del Black Friday' },
+    cta: { href: '/mejores/black-friday-smartwatch', titulo: 'Los smartwatch que elegimos para Navidad', boton: 'Ver los smartwatch elegidos' },
     enlaces: [
-      { href: '/mejores/black-friday-smartwatch', texto: 'Smartwatch del Black Friday 2026' },
-      { href: '/mejores/black-friday-auriculares', texto: 'Auriculares del Black Friday 2026' },
-      { href: '/black-friday', texto: 'Todo el Black Friday 2026' },
+      { href: '/mejores/black-friday-smartwatch', texto: 'Smartwatch en oferta para Navidad' },
+      { href: '/mejores/black-friday-auriculares', texto: 'Auriculares en oferta para Navidad' },
+      { href: '/black-friday', texto: 'Después del Black Friday: qué sigue en oferta' },
       { href: '/guias/que-smartwatch-comprar', texto: 'Qué smartwatch comprar' },
     ],
   },
@@ -396,15 +396,15 @@ export const GUIAS_BF_2026: Guia[] = [
   // Black Friday (herramientas). Productos con precio visto el 25 y el 26/11 en los datos del repo.
   {
     slug: 'que-heladera-comprar-black-friday-2026',
-    titulo: 'Qué heladera comprar en Black Friday 2026',
+    titulo: 'Qué heladera comprar en diciembre 2026 (Navidad)',
     descripcion:
-      'Qué heladera comprar en el Black Friday 2026 en Argentina: la Midea no frost inverter de 412 litros para una familia, y cuál elegir si son menos o si querés dispenser.',
-    seoTitulo: 'Qué heladera comprar en Black Friday 2026 (Argentina)',
+      'Qué heladera comprar en diciembre 2026 en Argentina, para Navidad: la Midea no frost inverter de 412 litros para una familia, y cuál elegir si son menos o si querés dispenser.',
+    seoTitulo: 'Qué heladera comprar en diciembre 2026 (Argentina)',
     seoDescripcion:
-      'Para una familia de 3 o 4, la Midea no frost inverter de 412 litros. Cuántos litros y qué tipo conviene según la casa, para el Black Friday del 27/11.',
-    pregunta: '¿Qué heladera conviene comprar en el Black Friday 2026?',
+      'Para una familia de 3 o 4, la Midea no frost inverter de 412 litros. Cuántos litros y qué tipo conviene según la casa, en diciembre.',
+    pregunta: '¿Qué heladera conviene comprar en diciembre 2026?',
     respuestaCorta:
-      'Para una familia de 3 o 4 personas, la Midea no frost inverter de 412 litros con freezer arriba: no junta hielo y el motor inverter gasta menos luz. Si querés dispenser de agua, la Samsung RT42CG6720S9 de 407 litros; para 1 o 2 personas alcanza una de 250 a 300 litros, como la Samsung RT29K577J de 299 litros o la Philco de 244 litros. El Black Friday 2026 en Argentina es el viernes 27 de noviembre.',
+      'Para una familia de 3 o 4 personas, la Midea no frost inverter de 412 litros con freezer arriba: no junta hielo y el motor inverter gasta menos luz. Si querés dispenser de agua, la Samsung RT42CG6720S9 de 407 litros; para 1 o 2 personas alcanza una de 250 a 300 litros, como la Samsung RT29K577J de 299 litros o la Philco de 244 litros. El Black Friday fue el 27/11: ahora conviene mirar el historial de precios antes de comprar.',
     bf: {
       landing: 'black-friday-heladeras',
       items: [
@@ -442,7 +442,7 @@ export const GUIAS_BF_2026: Guia[] = [
         ],
       },
       {
-        h: 'Antes de pagar en el Black Friday',
+        h: 'Antes de pagar',
         p: [
           'Medí el hueco (alto, ancho y profundidad) y dejá unos centímetros atrás y arriba para que ventile. Fijate para qué lado abre la puerta y si se puede cambiar.',
           'Confirmá en la publicación si el envío la sube al piso y la garantía oficial. El precio puede cambiar de un día para el otro: miralo en Mercado Libre el mismo día que comprás.',
@@ -455,26 +455,26 @@ export const GUIAS_BF_2026: Guia[] = [
       { q: '¿Conviene una heladera no frost?', a: 'Si la usás mucho, sí: no junta hielo, conserva parejo y no hay que descongelarla. Una cíclica es más simple, pero cada tanto hay que vaciarla para sacar el hielo.' },
       FAQ_PRECIO,
     ],
-    cta: { href: '/mejores/black-friday-heladeras', titulo: 'Las heladeras que elegimos para el Black Friday', boton: 'Ver las heladeras del Black Friday' },
+    cta: { href: '/mejores/black-friday-heladeras', titulo: 'Las heladeras que elegimos para Navidad', boton: 'Ver las heladeras elegidas' },
     enlaces: [
-      { href: '/mejores/black-friday-heladeras', texto: 'Heladeras del Black Friday 2026' },
-      { href: '/mejores/black-friday-lavarropas', texto: 'Lavarropas del Black Friday 2026' },
-      { href: '/black-friday', texto: 'Todo el Black Friday 2026' },
+      { href: '/mejores/black-friday-heladeras', texto: 'Heladeras en oferta para Navidad' },
+      { href: '/mejores/black-friday-lavarropas', texto: 'Lavarropas en oferta para Navidad' },
+      { href: '/black-friday', texto: 'Después del Black Friday: qué sigue en oferta' },
       { href: '/guias/heladera-cuantos-litros-necesito', texto: 'Cuántos litros de heladera necesito' },
       { href: '/guias/heladera-no-frost-o-con-freezer', texto: 'Heladera no frost o con freezer' },
     ],
   },
   {
     slug: 'que-colchon-comprar-black-friday-2026',
-    titulo: 'Qué colchón comprar en Black Friday 2026',
+    titulo: 'Qué colchón comprar en diciembre 2026 (Navidad)',
     descripcion:
-      'Qué colchón comprar en el Black Friday 2026 en Argentina: el Viggo Cuarzo de resortes pocket para 2 plazas, uno en caja si hay escaleras y cuál para cama queen.',
-    seoTitulo: 'Qué colchón comprar en Black Friday 2026 (Argentina)',
+      'Qué colchón comprar en diciembre 2026 en Argentina, para Navidad: el Viggo Cuarzo de resortes pocket para 2 plazas, uno en caja si hay escaleras y cuál para cama queen.',
+    seoTitulo: 'Qué colchón comprar en diciembre 2026 (Argentina)',
     seoDescripcion:
-      'Para 2 plazas, el Viggo Cuarzo de resortes pocket. Cuándo conviene uno de espuma en caja y cuál para cama queen, para el Black Friday del 27/11.',
-    pregunta: '¿Qué colchón conviene comprar en el Black Friday 2026?',
+      'Para 2 plazas, el Viggo Cuarzo de resortes pocket. Cuándo conviene uno de espuma en caja y cuál para cama queen, en diciembre.',
+    pregunta: '¿Qué colchón conviene comprar en diciembre 2026?',
     respuestaCorta:
-      'Para una cama de 2 plazas, el Viggo Cuarzo de resortes pocket de 140 × 190: cada resorte trabaja por separado, así que se siente menos el movimiento del otro. Si preferís espuma o el colchón tiene que subir por una escalera angosta, el Piero de espuma de alta densidad, que llega enrollado en caja; para cama queen con sommier incluido, el conjunto Simmons Hotel Bilt de 160 × 200. El Black Friday 2026 en Argentina es el viernes 27 de noviembre.',
+      'Para una cama de 2 plazas, el Viggo Cuarzo de resortes pocket de 140 × 190: cada resorte trabaja por separado, así que se siente menos el movimiento del otro. Si preferís espuma o el colchón tiene que subir por una escalera angosta, el Piero de espuma de alta densidad, que llega enrollado en caja; para cama queen con sommier incluido, el conjunto Simmons Hotel Bilt de 160 × 200. El Black Friday fue el 27/11: ahora conviene mirar el historial de precios antes de comprar.',
     bf: {
       landing: 'black-friday-colchones',
       items: [
@@ -511,7 +511,7 @@ export const GUIAS_BF_2026: Guia[] = [
         ],
       },
       {
-        h: 'Antes de pagar en el Black Friday',
+        h: 'Antes de pagar',
         p: [
           'Medí la cama: 2 plazas es 140 × 190; queen, 160 × 200. Confirmá en la publicación la altura del colchón, si viene en caja y si el envío lo sube al piso.',
           'El precio puede cambiar de un día para el otro: miralo en Mercado Libre el mismo día que comprás.',
@@ -524,11 +524,11 @@ export const GUIAS_BF_2026: Guia[] = [
       { q: '¿Conviene un colchón en caja?', a: 'Sí, si tiene que pasar por una escalera angosta o un ascensor chico: llega enrollado y se abre en casa. Dejalo unas horas para que tome su forma antes de dormir encima.' },
       FAQ_PRECIO,
     ],
-    cta: { href: '/mejores/black-friday-colchones', titulo: 'Los colchones que elegimos para el Black Friday', boton: 'Ver los colchones del Black Friday' },
+    cta: { href: '/mejores/black-friday-colchones', titulo: 'Los colchones que elegimos para Navidad', boton: 'Ver los colchones elegidos' },
     enlaces: [
-      { href: '/mejores/black-friday-colchones', texto: 'Colchones del Black Friday 2026' },
-      { href: '/mejores/black-friday-heladeras', texto: 'Heladeras del Black Friday 2026' },
-      { href: '/black-friday', texto: 'Todo el Black Friday 2026' },
+      { href: '/mejores/black-friday-colchones', texto: 'Colchones en oferta para Navidad' },
+      { href: '/mejores/black-friday-heladeras', texto: 'Heladeras en oferta para Navidad' },
+      { href: '/black-friday', texto: 'Después del Black Friday: qué sigue en oferta' },
       { href: '/guias/colchon-de-resortes-o-de-espuma', texto: 'Colchón de resortes o de espuma' },
       { href: '/guias/medidas-de-colchon-y-sommier', texto: 'Medidas de colchón y sommier' },
     ],
@@ -537,13 +537,13 @@ export const GUIAS_BF_2026: Guia[] = [
     slug: 'que-regalarle-a-un-hombre-en-navidad',
     titulo: 'Qué regalarle a un hombre en Navidad 2026',
     descripcion:
-      'Qué regalarle a un hombre en Navidad 2026: herramientas Stanley, termo para el mate, smartwatch, auriculares y una afeitadora, para comprar en el Black Friday y tenerlo a tiempo.',
+      'Qué regalarle a un hombre en Navidad 2026: herramientas Stanley, termo para el mate, smartwatch, auriculares y una afeitadora, para comprar con tiempo y que llegue antes del 24/12.',
     seoTitulo: 'Qué regalarle a un hombre en Navidad 2026: 7 ideas',
     seoDescripcion:
-      'Taladro Stanley, termo para el mate, smartwatch Huawei, auriculares Sony y más: regalos de Navidad para él, para comprar en el Black Friday del 27/11.',
+      'Taladro Stanley, termo para el mate, smartwatch Huawei, auriculares Sony y más: regalos de Navidad para él, para comprar con tiempo.',
     pregunta: '¿Qué regalarle a un hombre en Navidad?',
     respuestaCorta:
-      'Si le gusta arreglar cosas en casa, el combo de taladro percutor inalámbrico Stanley de 20 V, que viene con baterías, cargador y caja: sirve todo el año. Para el que no larga el mate, el termo Stanley Mate System de 1,2 litros; para el que entrena o sale a correr, el smartwatch Huawei Watch GT 7, que anda con Android y con iPhone. Si lo comprás en el Black Friday del viernes 27 de noviembre, tenés casi un mes de margen hasta Navidad.',
+      'Si le gusta arreglar cosas en casa, el combo de taladro percutor inalámbrico Stanley de 20 V, que viene con baterías, cargador y caja: sirve todo el año. Para el que no larga el mate, el termo Stanley Mate System de 1,2 litros; para el que entrena o sale a correr, el smartwatch Huawei Watch GT 7, que anda con Android y con iPhone. Si lo comprás a principios de diciembre, tenés margen para que llegue antes del 24/12.',
     bf: {
       landing: 'black-friday-herramientas',
       items: [
@@ -583,7 +583,7 @@ export const GUIAS_BF_2026: Guia[] = [
         ],
       },
       {
-        h: 'Antes de pagar en el Black Friday',
+        h: 'Antes de pagar',
         p: [
           'Confirmá en la publicación qué incluye (baterías, cargador, accesorios) y la fecha de entrega. Si es un regalo, fijate si el vendedor permite cambio de talle o de color.',
           'El precio puede cambiar de un día para el otro: miralo en Mercado Libre el mismo día que comprás.',
@@ -592,15 +592,15 @@ export const GUIAS_BF_2026: Guia[] = [
     ],
     faq: [
       FAQ_FECHA,
-      { q: '¿Conviene comprar los regalos de Navidad en el Black Friday?', a: 'Si encontrás lo que buscás a buen precio, sí: tenés casi un mes de margen para que llegue y, si hace falta, para cambiarlo. Compará con lo que costaba los días anteriores antes de comprar.' },
+      { q: '¿Conviene comprar los regalos de Navidad ya?', a: 'Si encontrás lo que buscás a buen precio, sí: tenés margen para que llegue antes del 24/12 y, si hace falta, para cambiarlo. Compará con lo que costaba los días anteriores antes de comprar.' },
       { q: '¿Qué le regalo a un hombre que tiene de todo?', a: 'Algo que use todos los días y se gaste o se renueve: un termo para el mate, auriculares nuevos o una recortadora para la barba suelen andar bien.' },
       FAQ_PRECIO,
     ],
-    cta: { href: '/mejores/black-friday-herramientas', titulo: 'Las herramientas que elegimos para el Black Friday', boton: 'Ver las herramientas del Black Friday' },
+    cta: { href: '/mejores/black-friday-herramientas', titulo: 'Las herramientas que elegimos para Navidad', boton: 'Ver las herramientas elegidas' },
     enlaces: [
-      { href: '/mejores/black-friday-herramientas', texto: 'Herramientas del Black Friday 2026' },
-      { href: '/mejores/black-friday-smartwatch', texto: 'Smartwatch del Black Friday 2026' },
-      { href: '/black-friday', texto: 'Todo el Black Friday 2026' },
+      { href: '/mejores/black-friday-herramientas', texto: 'Herramientas en oferta para Navidad' },
+      { href: '/mejores/black-friday-smartwatch', texto: 'Smartwatch en oferta para Navidad' },
+      { href: '/black-friday', texto: 'Después del Black Friday: qué sigue en oferta' },
       { href: '/guias/que-regalar-en-navidad-segun-presupuesto', texto: 'Qué regalar en Navidad según el presupuesto' },
       { href: '/guias/que-regalarle-a-un-chico-en-navidad', texto: 'Qué regalarle a un chico en Navidad' },
     ],

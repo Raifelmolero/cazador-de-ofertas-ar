@@ -2,30 +2,21 @@
   "_nota": "Cupones del día que Mercado Libre manda al canal oficial de Afiliados (grupo «Ofertas MELI», para difundir). Solo códigos de ahí; nunca inventados. Se esconden solos al vencer.",
   "cupones": [
     {
-      "codigo": "AFILIDESCU10",
-      "descuento": 10000,
+      "codigo": "MELIBLACK15K",
+      "descuento": 15000,
       "minimo": 150000,
-      "hasta": "2026-11-20T23:59:00-03:00",
-      "condiciones": "Compra mínima $150.000. Cupón exclusivo para afiliados publicado en el canal oficial de Afiliados («Ofertas MELI») el 20/11 a las 08:56 («Cupones de hoy viernes»); válido hoy hasta las 23:59.",
-      "campania": "Semana del 16/11",
+      "hasta": "2026-12-02T23:59:00-03:00",
+      "condiciones": "Compra mínima $150.000. Cupón exclusivo para afiliados publicado en el canal oficial de Afiliados («Ofertas MELI») el 02/12 a las 09:00; válido hoy de 9:00 a 23:59.",
+      "campania": "Black Friday / diciembre",
       "link": "https://www.mercadolibre.com.ar/ofertas"
     },
     {
-      "codigo": "MELIAHORRA20",
-      "descuento": 20000,
+      "codigo": "AFFBLACK25K",
+      "descuento": 25000,
       "minimo": 250000,
-      "hasta": "2026-11-20T23:59:00-03:00",
-      "condiciones": "Compra mínima $250.000. Cupón exclusivo para afiliados publicado en el canal oficial de Afiliados («Ofertas MELI») el 20/11 a las 08:56 («Cupones de hoy viernes»); válido hoy hasta las 23:59.",
-      "campania": "Semana del 16/11",
-      "link": "https://www.mercadolibre.com.ar/ofertas"
-    },
-    {
-      "codigo": "AFILIMELI45",
-      "descuento": 45000,
-      "minimo": 500000,
-      "hasta": "2026-11-20T23:59:00-03:00",
-      "condiciones": "Compra mínima $500.000. Cupón exclusivo para afiliados publicado en el canal oficial de Afiliados («Ofertas MELI») el 20/11 a las 08:56 («Cupones de hoy viernes»); válido hoy hasta las 23:59.",
-      "campania": "Semana del 16/11",
+      "hasta": "2026-12-02T23:59:00-03:00",
+      "condiciones": "Compra mínima $250.000. Cupón exclusivo para afiliados publicado en el canal oficial de Afiliados («Ofertas MELI») el 02/12 a las 09:00; válido hoy de 9:00 a 23:59.",
+      "campania": "Black Friday / diciembre",
       "link": "https://www.mercadolibre.com.ar/ofertas"
     }
   ]

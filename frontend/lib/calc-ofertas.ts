@@ -34,15 +34,16 @@ export function excluidoCalc(p: ProductoBF): boolean {
  *  producto vigente). Los de más abajo son el respaldo si un rubro se queda sin precio fresco. */
 // 26/11 (bf-ventas-2611): en el orden de lo que más ganancia dejó en el panel en la semana 19-25/11
 // (notebooks, smart TV, lavarropas) y herramientas antes que celulares: paga más comisión por venta.
-// 1/12: rubros vivos de Navidad y verano. destacadosDeRubros solo acepta slugs de LANDINGS_BF
-// (getLandingBF); esas landings ya están a intención de diciembre (mismas URLs).
+// 2/12: regalos de diciembre (notebooks, celulares, TV, juguetes, auriculares) y aires.
+// destacadosDeRubros solo acepta slugs de LANDINGS_BF (getLandingBF). Ventiladores y piletas
+// no tienen landing: van como enlaces fijos, que se muestran aunque no haya precio fresco.
 export const RUBROS_CALC = [
   'black-friday-notebooks',
   'black-friday-celulares',
   'black-friday-smart-tv',
+  'black-friday-juguetes',
+  'black-friday-auriculares',
   'black-friday-aires-acondicionados',
-  'black-friday-heladeras',
-  'black-friday-lavarropas',
 ] as const
 
 /** Calculadora de consumo eléctrico: equipos que gastan menos luz. */
@@ -97,10 +98,12 @@ function verMas(): CtaDestacado['verMas'] {
  *  Todo al sitio de ofertas (`sitio` convierte ~7-8 %), con el utm de la calculadora solo para
  *  medir origen. Nunca a listados de ML. */
 export const ENLACES_CALCULADORA: { href: string; texto: string }[] = [
-  { href: `${DEALS_URL}/mejores`, texto: 'Comparativas: qué comprar' },
-  { href: `${DEALS_URL}/hoy`, texto: 'Ofertas de hoy' },
   { href: `${DEALS_URL}/regalos-navidad`, texto: 'Regalos de Navidad' },
+  { href: `${DEALS_URL}/hoy`, texto: 'Ofertas de hoy' },
   { href: `${DEALS_URL}/verano`, texto: 'Ofertas de verano' },
+  { href: `${DEALS_URL}/mejores/mejores-ventiladores`, texto: 'Ventiladores' },
+  { href: `${DEALS_URL}/categoria/piletas`, texto: 'Piletas' },
+  { href: `${DEALS_URL}/mejores`, texto: 'Comparativas: qué comprar' },
 ]
 
 function armar(

@@ -23,6 +23,8 @@ import TopOfertasHoy from '@/components/TopOfertasHoy'
 import TopConcurso from '@/components/TopConcurso'
 import { corregirConcurso } from '@/lib/topconcurso'
 import { categoriaPrioritaria, cupoComputacion, elegirMezcla, esExcluidaDeDestacados } from '@/lib/prioridades'
+import { elegirAncla } from '@/lib/ancla-oferta'
+import CtaAncla from '@/components/CtaAncla'
 import AtajosCelular from '@/components/AtajosCelular'
 import ChipsHero, { BotonMinimos, type ChipHero } from '@/components/ChipsHero'
 import NavInferior from '@/components/NavInferior'
@@ -31,7 +33,7 @@ import { BloqueSeguir } from '@/components/BloqueSeguir'
 import { OFERTAS_EN_HTML, PRESUPUESTOS_FILTRO, RUBROS_FILTRO, enPresupuesto } from '@/lib/rubros-filtro'
 import { enlaceNavidadVigente } from '@/lib/navidad-post-bf'
 import CajaQueConviene from '@/components/CajaQueConviene'
-import { ofertasVerificadasHome } from '@/lib/queconviene'
+import { ofertasVerificadasHome, precioReciente } from '@/lib/queconviene'
 import LoMasSeCompra from '@/components/LoMasSeCompra'
 import TendenciasML from '@/components/TendenciasML'
 import { TICKET_ALTO_DESDE } from '@/lib/ticketalto'
@@ -168,6 +170,7 @@ export default function HoyPage() {
   const tecnoIds = new Set(tecno.map(o => o.id_ml))
   const premiumIds = [...verificadasIds, ...notebooks.map(o => o.id_ml), ...tecnoIds]
   const top5 = elegirMezcla(ofertasLight, 5, premiumIds)
+  const anclaHome = elegirAncla(top5, ofertasLight.filter(o => precioReciente(o.precio_visto)))
   const top3Ids = new Set(top5.map(o => o.id_ml))
   const mezclaTendencia = elegirMezcla(ofertasLight, 6, [...top3Ids, ...premiumIds])
   const sacarIds = ofertasLight.filter(esExcluidaDeDestacados).map(o => o.id_ml)
@@ -410,6 +413,7 @@ export default function HoyPage() {
               </span>
             )}
           </p>
+          {anclaHome && <CtaAncla producto={anclaHome} seccion="ancla_home" titulo="Oferta para ver ahora" />}
           <div className="mt-4 space-y-3">
             <ChipsHero titulo="¿Cuánto querés gastar?" chips={chipsPresupuesto} />
             <ChipsHero titulo="¿Qué buscás?" chips={chipsRubro} />
@@ -919,13 +923,14 @@ export default function HoyPage() {
       </section>
 
       <Footer brand="ofertas" />
-      {ofertasLight[0] && (
+      {anclaHome && (
         <CtaFijoML
-          titulo={ofertasLight[0].titulo}
-          precio={'$' + Math.round(ofertasLight[0].precio_actual).toLocaleString('es-AR')}
-          url={ofertasLight[0].url_producto}
-          desde={500}
+          titulo={anclaHome.titulo}
+          precio={'$' + Math.round(anclaHome.precio_actual).toLocaleString('es-AR')}
+          url={anclaHome.url_producto}
+          desde={420}
           sobreNav
+          seccion="ancla_home_fija"
         />
       )}
       <BackToTop sobreNav />

@@ -109,6 +109,11 @@ export function seguidoPorId(id: string): Seguido | undefined {
   return porId.get(id)
 }
 
+/** Todos los slugs de ficha que el sitio puede abrir (con precio y sin precio). */
+export function slugsSeguidos(): Set<string> {
+  return new Set([...getSeguidos(), ...getSeguidosSinPrecio()].map(s => s.slug))
+}
+
 /** Mapa id_ml → slug para enlazar desde tarjetas y tablas. */
 export function slugPorId(): Record<string, string> {
   return Object.fromEntries(getSeguidos().map(s => [s.id, principalDe(s).slug]))

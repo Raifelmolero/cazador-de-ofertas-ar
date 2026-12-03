@@ -7,10 +7,11 @@ import { COMPARATIVAS, indexable } from '@/lib/comparativas'
 import { LANDINGS, indexableLanding } from '@/lib/landings'
 import { NICHOS } from '@/lib/nichos'
 import { preciosHoyVisibles } from '@/lib/preciohoy'
-import { getSeguidosPrincipales, getSeguidosSinPrecio } from '@/lib/seguimiento'
+import { getSeguidosPrincipales, getSeguidosSinPrecio, slugsSeguidos } from '@/lib/seguimiento'
 import { duelosConPrecio } from '@/lib/vs'
 import { presupuestosConEquipos } from '@/lib/presupuesto'
 import { guiaIndexable } from '@/lib/guias-equipos'
+import { guiaRallyIndexable } from '@/lib/rallies-navidad'
 import { TEXTO_MODIFICADO } from '@/lib/sitemap-fechas'
 
 // Estático: se genera en el build (ver comentario dentro de sitemap()).
@@ -24,6 +25,7 @@ const DEALS_URL = `https://${DEALS_HOST}`
 /** Sitemap de cazadordeofertas.com.ar (el de calculadoraml: app/sitemap-calc). */
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = getScrapedAt()
+  const slugsFicha = slugsSeguidos()
   const textoModificado = TEXTO_MODIFICADO
   // Texto permanente de las comparativas (lib/comparativas-contenido.ts): su fecha
   // real de cambio, no la del scraper. Subirla solo cuando se edite ese archivo.
@@ -92,7 +94,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${DEALS_URL}/guias`, lastModified, changeFrequency: 'weekly' as const, priority: 0.8 },
     { url: `${DEALS_URL}/mejores`, lastModified, changeFrequency: 'daily' as const, priority: 0.8 },
     // Las guías con equipos que hoy no llegan al mínimo quedan noindex: tampoco se anuncian.
-    ...GUIAS.filter(guiaIndexable).map(g => ({
+    ...GUIAS.filter(g => guiaIndexable(g) && guiaRallyIndexable(g.slug, new Date(), slugsFicha)).map(g => ({
       url: `${DEALS_URL}/guias/${g.slug}`,
       lastModified: textoModificado,
       changeFrequency: 'monthly' as const,

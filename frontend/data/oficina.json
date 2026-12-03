@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-03T14:26:58+00:00",
+  "generado": "2026-12-03T17:10:58+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -10,7 +10,7 @@
       "frecuencia": "3 veces por día (12:00, 17:00 y 21:00)",
       "badge": "Automático · 3×/día",
       "ventana_horas": 18,
-      "ultima_actividad": "2026-12-02T20:02:49+00:00",
+      "ultima_actividad": "2026-12-03T17:10:58+00:00",
       "agentes": [
         {
           "nombre": "Cazador (bot)",
@@ -20,19 +20,23 @@
       "metricas": [
         {
           "label": "Facebook",
+          "valor": 6
+        },
+        {
+          "label": "whatsapp_kit",
           "valor": 3
         },
         {
           "label": "Telegram",
-          "valor": 1
+          "valor": 2
         },
         {
           "label": "Threads",
-          "valor": 1
+          "valor": 2
         }
       ],
       "metricas_titulo": "Publicaciones en las últimas 24 h",
-      "ultimo_trabajo": "Notebook Asus TUF Gaming A16 para Juegos, con Ryzen 7, 16GB RAM y 1TB SSD"
+      "ultimo_trabajo": "Notebook Asus Tuf A16 R7 32gb 1tb Rtx5060 Wh"
     },
     {
       "id": "investigacion",

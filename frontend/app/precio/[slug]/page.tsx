@@ -517,14 +517,7 @@ function FichaSinPrecio({ s }: { s: Seguido }) {
         { '@type': 'ListItem', position: 3, name: nombreCorto(s), item: url },
       ],
     },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'Product',
-      name: s.titulo,
-      sku: s.id,
-      url,
-      // Sin precio confirmado se omite `offers`: un Offer sin `price` es error crítico en Search Console.
-    },
+    // Sin precio confirmado no va Product: sin offers/review/aggregateRating, Google lo marca inválido.
   ]
   return (
     <main className="lectura-movil min-h-screen pb-28 sm:pb-0">

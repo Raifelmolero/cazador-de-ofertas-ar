@@ -523,8 +523,7 @@ function FichaSinPrecio({ s }: { s: Seguido }) {
       name: s.titulo,
       sku: s.id,
       url,
-      // Sin `price`: no hay lectura propia y no se inventa.
-      offers: { '@type': 'Offer', url: conEtiqueta(s.url, ETIQUETA_JSONLD), priceCurrency: 'ARS' },
+      // Sin precio confirmado se omite `offers`: un Offer sin `price` es error crítico en Search Console.
     },
   ]
   return (

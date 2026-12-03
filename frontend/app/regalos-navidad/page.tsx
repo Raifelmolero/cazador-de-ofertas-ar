@@ -277,6 +277,19 @@ export default function RegalosNavidadPage() {
             destinatario. Cada regalo está comparado contra el precio más bajo que registramos, así sabés si el descuento
             es de verdad.
           </p>
+          <div className="mt-4 flex flex-wrap gap-2" data-seccion="navidad_botones_rally">
+            {ralliesNoTerminados().map(r => (
+              <VentanaRally key={r.id} {...ventanaRally(r)} visibleAlBuild={ralliesVigentes().some(v => v.id === r.id)}>
+                <a
+                  href={`#${r.id}`}
+                  data-evento="navidad_rally_boton"
+                  className="inline-block rounded-full bg-yellow-400 px-4 py-3 text-sm font-black text-zinc-950 hover:bg-yellow-300"
+                >
+                  {r.chip} →
+                </a>
+              </VentanaRally>
+            ))}
+          </div>
           <p className="mt-3 text-sm text-zinc-400 leading-relaxed">
             Si todavía no sabés qué elegir, leé{' '}
             <Link href="/guias/que-regalar-en-navidad-segun-presupuesto" className="font-semibold text-yellow-400 hover:underline">

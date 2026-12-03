@@ -1071,8 +1071,12 @@ def test_etiquetar_repo_cambia_solo_la_etiqueta_web():
     assert etiquetar_repo("matt_word=telegram&matt_tool=1") == "matt_word=telegram&matt_tool=1"
 
 
-def test_celulares_y_notebooks_pesan_como_7_por_ciento_y_los_accesorios_no():
+def test_celulares_y_notebooks_pesan_como_7_por_ciento_y_los_accesorios_no(monkeypatch):
+    import cazador_bot
     from cazador_bot import comision_estimada, es_equipo_tecno, ganancia_esperada
+    # Sin boost de fecha comercial: en diciembre un parlante entra en Navidad
+    # y el test dependía del día en que corría.
+    monkeypatch.setattr(cazador_bot, "temporada_boost", lambda *a, **k: 1.0)
     assert comision_estimada("Celular Samsung Galaxy A15 128gb") == 1.4
     assert comision_estimada("Notebook Lenovo Ideapad 15 8gb") == 1.4
     assert es_equipo_tecno("iPhone 15 128 Gb")

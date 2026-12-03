@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-03T12:42:14+00:00",
+  "generado": "2026-12-03T13:06:44+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -24,7 +24,7 @@
         },
         {
           "label": "Telegram",
-          "valor": 2
+          "valor": 1
         },
         {
           "label": "Threads",
@@ -189,7 +189,7 @@
       "automatico": true,
       "frecuencia": "Diario (08:00)",
       "badge": "Diario 08:00",
-      "ultima_actividad": "2026-12-03T12:42:13+00:00",
+      "ultima_actividad": "2026-12-03T13:06:44+00:00",
       "ventana_horas": 26,
       "agentes": [
         {

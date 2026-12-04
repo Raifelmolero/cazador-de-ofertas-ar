@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { MAX_DESCRIPCION, MAX_DESCRIPCION_TOP, conDiferencia, diferenciadores, esFichaTop, recortar, tituloPrecioHoy, tituloSeo } from '@/lib/seo'
 import AlertaCTA from '@/components/AlertaCTA'
 import TambienTeServira from '@/components/TambienTeServira'
-import { extrasDeCategoria, relacionadosDePrecio } from '@/lib/relacionados'
+import { complementariosDePrecio, extrasDeCategoria, relacionadosDePrecio } from '@/lib/relacionados'
 import Image from 'next/image'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
@@ -191,7 +191,8 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
   const nombre = nombreCorto(s)
   // Ficha de notebook: «Completá tu compra» con funda, mochila y mouse vigentes (30/11)
   const accesorios = cat?.slug === 'notebooks' ? accesoriosNotebook(getOfertas(), slugPorId()) : []
-  const tambien = sinOmen(relacionadosDePrecio(s, 8)).slice(0, 4)
+  const combinalo = complementariosDePrecio(s, 4)
+  const tambien = sinOmen(relacionadosDePrecio(s, 12)).filter(t => !combinalo.some(c => c.href === t.href)).slice(0, 4)
   const tambienExtras = extrasDeCategoria(cat?.slug)
   // Sin campo de marca en los datos: se deduce del título solo si es inequívoca
   const marca = marcaDeTitulo(s.titulo)
@@ -438,6 +439,7 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
           </section>
         )}
 
+        <TambienTeServira items={combinalo} titulo="Combinalo con" seccion="precio_combinalo" />
         <TambienTeServira items={tambien} extras={tambienExtras} seccion="precio_tambien" />
 
         <dl className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-8 text-sm">

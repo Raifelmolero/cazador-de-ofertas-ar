@@ -23,7 +23,7 @@ import TambienTeServira from '@/components/TambienTeServira'
 import CtaOfertaDestacada from '@/components/CtaOfertaDestacada'
 import EnlacesBF from '@/components/EnlacesBF'
 import { ctaDestacado } from '@/lib/cta-destacados'
-import { extrasDeCategoria, relacionadosDePrecioHoy } from '@/lib/relacionados'
+import { complementariosDeCategoria, extrasDeCategoria, relacionadosDePrecioHoy } from '@/lib/relacionados'
 
 const DEALS_URL = 'https://cazadordeofertas.com.ar'
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
@@ -181,7 +181,9 @@ export default async function PrecioHoyPage({ params }: { params: Promise<{ slug
   const cat = p.categoria ? getCategoria(p.categoria) : undefined
   // Fichas de la categoría que no son de este producto genérico (ya listadas arriba)
   const referencia = med || mediana(seguidos.map(precioActual))
-  const tambien = relacionadosDePrecioHoy(p.categoria, new Set(seguidos.map(x => x.id)), referencia, 4)
+  const yaListados = new Set(seguidos.map(x => x.id))
+  const combinalo = complementariosDeCategoria(p.categoria, referencia, yaListados, 4)
+  const tambien = relacionadosDePrecioHoy(p.categoria, yaListados, referencia, 12).filter(t => !combinalo.some(c => c.href === t.href)).slice(0, 4)
   const tambienExtras = extrasDeCategoria(p.categoria, p.slug)
   // Bloque de productos elegidos con botón en la primera pantalla (lote ctr-cta 24/11,
   // lib/cta-destacados.ts): iPhone (2.866 impresiones en 7 días y 0 clics), smart TV 32" y Galaxy S.
@@ -429,6 +431,7 @@ export default async function PrecioHoyPage({ params }: { params: Promise<{ slug
           </section>
         )}
 
+        <TambienTeServira items={combinalo} titulo="Combinalo con" seccion="preciohoy_combinalo" />
         <TambienTeServira items={tambien} extras={tambienExtras} seccion="preciohoy_tambien" />
 
         <div className="flex flex-wrap gap-3 mb-10">

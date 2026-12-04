@@ -465,6 +465,21 @@ export default function RegalosNavidadPage() {
       <article className="max-w-3xl mx-auto px-4 pb-10">
         <nav className="mb-10 text-sm" aria-label="Fichas de regalos">
           <h2 className="font-display text-xl sm:text-2xl font-black mb-3">Fichas con historial de precio</h2>
+          <p className="mb-4 text-sm text-zinc-400 leading-relaxed">
+            Si todavía no sabés qué elegir, leé{' '}
+            <Link href="/guias/que-regalar-en-navidad-segun-presupuesto" className="font-semibold text-yellow-400 hover:underline">
+              qué regalar en Navidad según el presupuesto
+            </Link>
+            {' '}o la guía{' '}
+            <Link href="/guias/que-regalarle-a-un-chico-en-navidad" className="font-semibold text-yellow-400 hover:underline">
+              qué regalarle a un chico
+            </Link>
+            . El historial de cada ficha está en{' '}
+            <Link href="/precio" className="font-semibold text-yellow-400 hover:underline">
+              /precio
+            </Link>
+            .
+          </p>
           <ul className="flex flex-wrap gap-2">
             {[
               ['consola-nintendo-switch-2-juego-descargable-mario-kart-world-mla80242025', 'Nintendo Switch 2'],

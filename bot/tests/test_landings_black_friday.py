@@ -300,7 +300,7 @@ class TestGuiasBF2026(unittest.TestCase):
     def test_en_guias_sitemap_y_llms(self):
         guias = (FRONT / "lib" / "guias.ts").read_text(encoding="utf-8")
         self.assertIn("...GUIAS_BF_2026", guias)
-        self.assertIn("GUIAS.filter(guiaIndexable)", (FRONT / "app" / "sitemap.ts").read_text(encoding="utf-8"))
+        self.assertIn("GUIAS.filter(g => guiaIndexable(g)", (FRONT / "app" / "sitemap.ts").read_text(encoding="utf-8"))
         llms = (FRONT / "app" / "llms.txt" / "route.ts").read_text(encoding="utf-8")
         for slug in self.guias:
             self.assertIn("/guias/" + slug + ")", llms)

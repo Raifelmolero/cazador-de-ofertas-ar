@@ -55,7 +55,7 @@ class TestSeoGeo0112(unittest.TestCase):
             self.assertIn(f"/guias/{slug}", llms)
             self.assertIn(f"'{slug}'", full)
         self.assertIn("mario-kart-world-mla80242025", llms)
-        self.assertIn("GUIAS.filter(guiaIndexable)", site)
+        self.assertIn("GUIAS.filter(g => guiaIndexable(g)", site)
         self.assertIn("/precio/${s.slug}", site)
 
     def test_robots_permite_crawlers_de_ia(self):

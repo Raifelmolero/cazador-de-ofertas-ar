@@ -114,13 +114,14 @@ export const SEGUIDOS_MANUALES: SeguidoManual[] = [
     url: 'https://www.mercadolibre.com.ar/kit-loreal-absolut-repair-molecular-shampoo-mascara-serum/p/MLA66686778?matt_word=web&matt_tool=37267219',
     img: 'https://http2.mlstatic.com/D_NQ_NP_2X_906409-MLA107996763566_032026-F.webp',
     precio_lista: 339300,
-    ultimo_visto: '2026-11-11',
+    ultimo_visto: '2026-12-04',
     relampago: false,
     min: 234117,
     min_ts: '2026-11-11',
     desde: '2026-11-11',
     serie: [
       ['2026-11-11', 234117],
+      ['2026-12-04', 292345],
     ],
     seoTitulo: "Kit L'Oréal Professionnel Absolut Repair Molecular: precio hoy",
     seoDescripcion:

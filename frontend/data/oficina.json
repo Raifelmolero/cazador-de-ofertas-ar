@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-04T10:11:32+00:00",
+  "generado": "2026-12-04T12:47:51+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -10,7 +10,7 @@
       "frecuencia": "3 veces por día (12:00, 17:00 y 21:00)",
       "badge": "Automático · 3×/día",
       "ventana_horas": 18,
-      "ultima_actividad": "2026-12-04T10:11:30+00:00",
+      "ultima_actividad": "2026-12-04T12:47:49+00:00",
       "agentes": [
         {
           "nombre": "Cazador (bot)",
@@ -24,7 +24,7 @@
         },
         {
           "label": "Telegram",
-          "valor": 3
+          "valor": 4
         },
         {
           "label": "whatsapp_kit",
@@ -36,7 +36,7 @@
         }
       ],
       "metricas_titulo": "Publicaciones en las últimas 24 h",
-      "ultimo_trabajo": "Colchón + Sommier Kavanag Titanium 2 Plazas 140x190cm Espuma Altísima Densidad 6"
+      "ultimo_trabajo": "Soldadora Mig 200amp 4 En 1 Mig + Tig + Mig Flux + Mma Aleba Amarillo"
     },
     {
       "id": "investigacion",

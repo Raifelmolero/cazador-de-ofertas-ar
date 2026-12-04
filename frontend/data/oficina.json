@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-04T14:29:09+00:00",
+  "generado": "2026-12-04T18:08:19+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -19,20 +19,16 @@
       ],
       "metricas": [
         {
-          "label": "Facebook",
-          "valor": 6
-        },
-        {
           "label": "Telegram",
-          "valor": 4
+          "valor": 3
         },
         {
-          "label": "whatsapp_kit",
+          "label": "Facebook",
           "valor": 3
         },
         {
           "label": "Threads",
-          "valor": 2
+          "valor": 1
         }
       ],
       "metricas_titulo": "Publicaciones en las últimas 24 h",

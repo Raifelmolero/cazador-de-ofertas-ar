@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-04T19:35:54+00:00",
+  "generado": "2026-12-04T22:27:30+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -10,7 +10,7 @@
       "frecuencia": "3 veces por día (12:00, 17:00 y 21:00)",
       "badge": "Automático · 3×/día",
       "ventana_horas": 18,
-      "ultima_actividad": "2026-12-04T12:47:49+00:00",
+      "ultima_actividad": "2026-12-04T22:27:30+00:00",
       "agentes": [
         {
           "nombre": "Cazador (bot)",
@@ -19,20 +19,24 @@
       ],
       "metricas": [
         {
-          "label": "Telegram",
-          "valor": 3
+          "label": "Facebook",
+          "valor": 6
         },
         {
-          "label": "Facebook",
-          "valor": 3
+          "label": "Telegram",
+          "valor": 4
         },
         {
           "label": "Threads",
+          "valor": 2
+        },
+        {
+          "label": "Instagram",
           "valor": 1
         }
       ],
       "metricas_titulo": "Publicaciones en las últimas 24 h",
-      "ultimo_trabajo": "Soldadora Mig 200amp 4 En 1 Mig + Tig + Mig Flux + Mma Aleba Amarillo"
+      "ultimo_trabajo": "Notebook Samsung Galaxy Book6 Pro 14 Pulgadas Oled Intel"
     },
     {
       "id": "investigacion",

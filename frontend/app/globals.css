@@ -141,6 +141,30 @@ body::before {
 .rn-slide-2 { animation-delay: -5.6s; }
 @keyframes rn-late { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
 .rn-late { animation: rn-late 1.4s ease-in-out infinite; }
+/* Botón «Ver precio y cuotas» (5/12): late suave + brillo que lo cruza cada 3 s; rebote al pasar el mouse o tocarlo */
+@keyframes rn-cta-late { 0%, 24%, 100% { transform: scale(1); } 12% { transform: scale(1.05); } }
+@keyframes rn-cta-brillo {
+  0%, 50% { transform: translateX(-120%) skewX(-20deg); }
+  80%, 100% { transform: translateX(260%) skewX(-20deg); }
+}
+@keyframes rn-cta-rebote {
+  0% { transform: scale(1); }
+  40% { transform: translateY(-3px) scale(1.08); }
+  70% { transform: scale(0.97); }
+  100% { transform: scale(1.03); }
+}
+.rn-cta { position: relative; overflow: hidden; isolation: isolate; animation: rn-cta-late 3s ease-in-out infinite; }
+.rn-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  animation: rn-cta-brillo 3s ease-in-out infinite;
+}
+.rn-cta:hover, .rn-cta:active { animation: rn-cta-rebote 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
 
 /* Custom scrollbar (paleta zinc, como el resto del sitio) */
 ::-webkit-scrollbar {
@@ -170,6 +194,8 @@ body::before {
   /* Rally Nintendo: sin estrellas y, en la variante B, las dos consolas una abajo de la otra */
   .rn-estrella { display: none; }
   .rn-slide { grid-area: auto; animation: none !important; opacity: 1; visibility: visible; transform: none; }
+  .rn-cta, .rn-cta:hover, .rn-cta:active { animation: none !important; transform: none; }
+  .rn-cta::after { display: none; }
 }
 
 /* En el verificador el sello responde a una acción: sin demora */

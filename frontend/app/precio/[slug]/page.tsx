@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { MAX_DESCRIPCION, conDiferencia, diferenciadores, recortar, tituloSeo } from '@/lib/seo'
+import { MAX_DESCRIPCION, MAX_DESCRIPCION_TOP, conDiferencia, diferenciadores, esFichaTop, recortar, tituloPrecioHoy, tituloSeo } from '@/lib/seo'
 import AlertaCTA from '@/components/AlertaCTA'
 import TambienTeServira from '@/components/TambienTeServira'
 import { extrasDeCategoria, relacionadosDePrecio } from '@/lib/relacionados'
@@ -84,6 +84,12 @@ function diferenciaDe(s: Seguido) {
   return difs.get(s.id)
 }
 
+/** Nombre para title/GEO de las fichas top: el corto de la ficha manual (antes de «:») o el título de ML. */
+function nombreTop(s: Seguido, dif?: string) {
+  const m = seoManual(s.id)
+  return m ? m.seoTitulo.split(':')[0] : dif ? `${s.titulo} ${dif}` : s.titulo
+}
+
 /** Foto de la ficha; sin foto, la imagen que ya genera /hoy (no hay generador por ficha: inflaría el build). */
 const imagenesOg = (img: string | null, alt: string) => [{ url: img || `${DEALS_URL}/hoy/opengraph-image`, alt }]
 
@@ -93,7 +99,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const url = `${DEALS_URL}/precio/${principalDe(s).slug}`
   if (s.sinPrecioRegistrado) {
     const m = seoManual(s.id)
-    const titulo = m?.seoTitulo ?? tituloSeo(s.titulo, [n => `${n}: ver precio en Mercado Libre`])
+    const titulo = esFichaTop(s.titulo)
+      ? tituloPrecioHoy(nombreTop(s), s.ultimo_visto)
+      : m?.seoTitulo ?? tituloSeo(s.titulo, [n => `${n}: ver precio en Mercado Libre`])
     const descripcion = recortar(m?.seoDescripcion ?? `${s.titulo}: ver precio en Mercado Libre.`, MAX_DESCRIPCION)
     return {
       title: titulo,
@@ -107,10 +115,20 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const dif = diferenciaDe(s)
   // Fichas confirmadas a mano (lib/seguidos-manuales.ts): title y description propios.
   const manual = seoManual(s.id)
-  const titulo = manual ? manual.seoTitulo : tituloSeo(s.titulo, conDiferencia(dif, FORMATOS_TITULO))
   const ultimo = s.serie[s.serie.length - 1]
+  const top = esFichaTop(s.titulo) && !!ultimo
+  const titulo = top
+    ? tituloPrecioHoy(nombreTop(s, dif), ultimo[0])
+    : manual ? manual.seoTitulo : tituloSeo(s.titulo, conDiferencia(dif, FORMATOS_TITULO))
   const piso = minimoDe(s.serie, s.min, s.min_ts)
-  const descripcion = manual
+  // Top: precio primero (el recorte a 155 come la cola, no el monto). «Tienda oficial» solo con el dato del catálogo.
+  const oficial = getProductoById(s.id)?.tienda_oficial ? ' (tienda oficial)' : ''
+  const descripcion = top
+    ? recortar(
+        `${recortar(nombreTop(s, dif), 70, '')}: ${precio(ultimo[1])} en Mercado Libre Argentina${oficial}, precio actualizado el ${fecha(ultimo[0])}. Historial diario de precios.`,
+        MAX_DESCRIPCION_TOP,
+      )
+    : manual
     ? recortar(`${manual.seoDescripcion} Último precio visto: ${precio(ultimo[1])} el ${fecha(ultimo[0])}.`, MAX_DESCRIPCION)
     : tituloSeo(s.titulo, conDiferencia(dif, [
     n => `Precio de hoy e historial de ${n} en Mercado Libre Argentina. Mínimo registrado: ${precio(piso.min)} el ${fecha(piso.min_ts)}. Seguido desde ${fecha(s.desde)}.`,
@@ -178,6 +196,14 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
   // Sin campo de marca en los datos: se deduce del título solo si es inequívoca
   const marca = marcaDeTitulo(s.titulo)
 
+  // GEO (plan 10M, 5/12): respuesta directa citable en las fichas top, solo con datos de la ficha y el catálogo.
+  const fechaPrecio = verificado ?? s.ultimo_visto
+  const respuestaTop = esFichaTop(s.titulo)
+    ? precioViejo
+      ? `El último precio que registramos de ${nombreTop(s)} en Mercado Libre Argentina fue ${precio(hoy)}, el ${fecha(fechaPrecio)}.`
+      : `${nombreTop(s)} cuesta ${precio(hoy)}${diasPrecio === 0 ? ' hoy' : ''} en Mercado Libre Argentina${ficha?.tienda_oficial ? ' (tienda oficial)' : ''}; precio actualizado el ${fecha(fechaPrecio)}.`
+    : null
+
   // «¿Es buen momento para comprar?» (rediseño 27/11): solo con ≥ 3 días de serie propia.
   const lectura = leerPrecio(hoy, s.serie, s.min)
 
@@ -238,7 +264,8 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
               '@type': 'Offer',
               price: hoy,
               priceCurrency: 'ARS',
-              ...(enOferta ? { availability: disponibilidadLD(hoy) } : {}),
+              // Precio visto en los últimos 7 días (la regla de frescura del sitio) también cuenta como en stock.
+              ...(enOferta || !precioViejo ? { availability: disponibilidadLD(hoy) } : {}),
               url: conEtiqueta(s.url, ETIQUETA_JSONLD),
               validFrom: s.ultimo_visto,
               // el precio lo seguimos a diario: se declara válido 2 días desde la última vez que se vio
@@ -338,6 +365,7 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
             {!verificado && <p className="text-base leading-snug text-zinc-300">último precio registrado</p>}
           </div>
         </div>
+        {respuestaTop && <p className="mb-2 text-base leading-snug text-zinc-200">{respuestaTop}</p>}
         {precioViejo && (
           <p className="mb-2 text-sm font-semibold text-amber-300">Confirmá el precio en Mercado Libre: puede haber cambiado.</p>
         )}

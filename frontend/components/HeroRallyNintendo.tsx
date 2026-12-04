@@ -64,7 +64,7 @@ function Tarjeta({ p, principal, variant }: { p: Producto; principal: boolean; v
         <Link
           href={p.href}
           data-seccion={SECCION}
-          className="presionable flex min-h-12 items-center justify-center rounded-full bg-[#E60012] px-3 text-center font-display text-base font-black leading-tight text-white hover:bg-[#c4000f] sm:text-lg"
+          className="presionable rn-cta flex min-h-12 items-center justify-center rounded-full bg-[#E60012] px-3 text-center font-display text-base font-black leading-tight text-white hover:bg-[#c4000f] sm:text-lg"
         >
           Ver precio y cuotas →
         </Link>

@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { descripcionSeo, tituloSeo } from '@/lib/seo'
+import { descripcionSeo, tituloSeo, urlInternaPrecio } from '@/lib/seo'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Footer from '@/components/Footer'
@@ -17,7 +17,7 @@ import { sinOmen } from '@/lib/prioridades'
 import DestacadoML from '@/components/DestacadoML'
 import { BOTON_ML, UltVerificacion } from '@/components/PartesTarjeta'
 import { PRECIOS_HOY, getPrecioHoy, mediana, ofertasDe, seguidosDe, art, precioHoyVisible, preciosHoyVisibles } from '@/lib/preciohoy'
-import { precioActual } from '@/lib/seguimiento'
+import { precioActual, slugPorId } from '@/lib/seguimiento'
 import { MARCA, ORG_ID, WEBSITE_ID } from '@/lib/marca'
 import TambienTeServira from '@/components/TambienTeServira'
 import CtaOfertaDestacada from '@/components/CtaOfertaDestacada'
@@ -188,8 +188,10 @@ export default async function PrecioHoyPage({ params }: { params: Promise<{ slug
   const destacado = ctaDestacado(`/precio-hoy/${p.slug}`)
 
   // El párrafo que un buscador o una IA puede citar tal cual
+  // GEO (plan 10M, 5/12): la primera oración trae producto, precio y fecha, para que una IA la cite sola.
+  const articulo = art(p, true)
   const respuesta = ofertas.length
-    ? `${sinRecientes ? 'Con los últimos precios que vimos' : 'Con los precios vistos en la última semana,'} ${art(p, true)} ${p.nombre} más barat${p.fem ? "a" : "o"} en oferta en Mercado Libre Argentina cuesta ${precio(min)}. ` +
+    ? `${articulo[0].toUpperCase() + articulo.slice(1)} ${p.nombre} más barat${p.fem ? "a" : "o"} en oferta en Mercado Libre Argentina cuesta ${precio(min)} (${sinRecientes ? `último precio visto el ${fecha(ofertas[0].precio_visto ?? scrapedAt)}` : `precio actualizado al ${hoy}`}). ` +
       (ofertas.length > 1
         ? `Entre las ${ofertas.length} ofertas que relevamos, el precio va de ${precio(min)} a ${precio(max)}, con una mediana de ${precio(med)}.`
         : 'Es la única oferta de este producto que relevamos.')
@@ -199,6 +201,9 @@ export default async function PrecioHoyPage({ params }: { params: Promise<{ slug
 
   const faqs = [
     { q: `¿Cuánto sale ${art(p, false)} ${p.nombre} hoy en Argentina?`, a: respuesta },
+    ...(ofertas[0]
+      ? [{ q: `¿Cuál es ${art(p, true)} ${p.nombre} más barat${p.fem ? 'a' : 'o'} hoy?`, a: `${nombreCorto(ofertas[0].titulo)}, a ${precio(min)} en Mercado Libre (precio visto el ${fecha(ofertas[0].precio_visto ?? scrapedAt)}).` }]
+      : []),
     { q: `¿Qué mirar antes de comprar ${art(p, false)} ${p.nombre}?`, a: p.consejo },
     {
       q: '¿De dónde salen estos precios?',
@@ -206,6 +211,7 @@ export default async function PrecioHoyPage({ params }: { params: Promise<{ slug
     },
   ]
 
+  const fichas = slugPorId()
   const jsonLd = [
     {
       '@context': 'https://schema.org',
@@ -233,6 +239,17 @@ export default async function PrecioHoyPage({ params }: { params: Promise<{ slug
       '@type': 'FAQPage',
       mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
     },
+    // Las mismas filas de la tabla, con la ficha /precio de cada una (sin ficha: esta página, como en /regalos-navidad).
+    ...(filasTabla.length
+      ? [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'ItemList',
+            name: `${p.nombre} en oferta en Mercado Libre`,
+            itemListElement: filasTabla.map((o, i) => ({ '@type': 'ListItem', position: i + 1, name: o.titulo, url: urlInternaPrecio(o.id_ml, fichas, url) })),
+          },
+        ]
+      : []),
     ...(ofertas.length
       ? [
           {
@@ -278,6 +295,8 @@ export default async function PrecioHoyPage({ params }: { params: Promise<{ slug
         <h1 className="font-display text-xl sm:text-4xl font-black leading-[1.1] tracking-tight mb-3 [text-wrap:balance]">
           {titulo(p.nombre)}
         </h1>
+        {/* Bloque citable (GEO): respuesta directa antes que todo lo demás. */}
+        <p className="text-base sm:text-lg text-zinc-200 leading-relaxed mb-4">{respuesta}</p>
         {destacado ? (
           <CtaOfertaDestacada cta={destacado} destacarPrimero className="mb-4" />
         ) : (
@@ -325,8 +344,6 @@ export default async function PrecioHoyPage({ params }: { params: Promise<{ slug
             </a>
           </div>
         )}
-
-        <p className="text-lg text-zinc-200 leading-relaxed mb-5">{respuesta}</p>
 
         {/* Botón a ML arriba: en el celular el scroll medio es 25% (Clarity 21-23/10)
             y el botón de abajo de las tablas casi nadie lo ve. */}

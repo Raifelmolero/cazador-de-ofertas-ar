@@ -53,6 +53,18 @@ export const sinOmen = <T extends { titulo: string }>(lista: T[]): T[] => lista.
 const MARCAS_EXCLUIDAS = /(?<!\d\s?)\bhp\b|\b(omen|victus|omnibook|bgh|vivobook|likon)\b/
 export const esMarcaExcluida = (titulo: string) => MARCAS_EXCLUIDAS.test(normalizar(titulo))
 
+/** Plan 10M #5 (5/12): ganancia esperada = precio × tasa del panel de afiliados. 15 % herramientas eléctricas,
+ *  bicis y colchones/sommiers (panel 11-17/11 y 28/09-05/10); 7 % el resto (tecnología, el grueso de la ganancia).
+ *  No se usa `prioridad` del JSON: en los lotes manuales es un valor fijo (200000), no una ganancia.
+ *  shortcut: no hay tasas por SKU en el repo; si aparecen (panel por producto), usarlas acá. */
+const RUBRO_15 = /^(kit |combo )?(taladro|atornillador|rotomartillo|amoladora|soldadora|hidrolavadora|sierra circular|bicicleta|colchon|sommier)/
+export const TASA_DEFECTO = 0.07
+export const gananciaEsperada = (o: { titulo: string; precio_actual: number }) =>
+  o.precio_actual * (RUBRO_15.test(normalizar(o.titulo)) ? 0.15 : TASA_DEFECTO)
+/** Copia ordenada de mayor a menor ganancia esperada (estable ante empates). */
+export const porGanancia = <T extends { titulo: string; precio_actual: number }>(lista: T[]): T[] =>
+  [...lista].sort((a, b) => gananciaEsperada(b) - gananciaEsperada(a))
+
 /** Lo que tendencias-hoy.md manda sacar de la home, más las marcas excluidas. */
 const NO_EFECTIVAS = new Set<string>((datos as { no_efectivas_ids?: string[] }).no_efectivas_ids ?? [])
 

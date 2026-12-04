@@ -103,7 +103,8 @@ export const SEGUIDOS_MANUALES: SeguidoManual[] = [
     serie: [
       ['2026-12-01', 799999],
     ],
-    seoTitulo: "Nintendo Switch OLED + Super Mario Bros. Wonder: precio hoy",
+    // Lo de antes de «:» es el nombre de la plantilla top (lib/seo tituloPrecioHoy): corto para que entre «Argentina» en 60.
+    seoTitulo: "Nintendo Switch OLED + Mario Wonder: precio hoy",
     seoDescripcion:
       "Nintendo Switch OLED con Super Mario Bros. Wonder y 3 meses de Nintendo Switch Online: precio de hoy en Mercado Libre e historial.",
   },
@@ -424,7 +425,7 @@ export const SEGUIDOS_MANUALES: SeguidoManual[] = [
     desde: '2026-12-01',
     serie: [],
     sinPrecioRegistrado: true,
-    seoTitulo: 'Pokémon Pokopia para Nintendo Switch 2: ver precio',
+    seoTitulo: 'Pokémon Pokopia para Switch 2: ver precio',
     seoDescripcion:
       'Pokémon Pokopia para Nintendo Switch 2: ver precio en Mercado Libre y entrar a la publicación.',
   },

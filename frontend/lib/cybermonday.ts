@@ -220,9 +220,10 @@ export const PAGINA_BF: Record<ModoBF, { titulo: string; descripcion: string; ki
   },
   // Después del BF (pedido del 27/11): la página empuja a Navidad sin cambiar la URL.
   termino: {
-    titulo: 'Terminó el Black Friday 2026: ofertas y regalos de Navidad',
+    // 5/12 (plan 10M #4): el title y la meta ya no dicen «Terminó»; responden la búsqueda de diciembre.
+    titulo: 'Ofertas de diciembre y regalos de Navidad 2026 en Mercado Libre',
     descripcion:
-      'El Black Friday 2026 terminó (fue el viernes 27/11). Ofertas de Mercado Libre que siguen con buen precio hoy y regalos de Navidad por presupuesto.',
+      'Ofertas de diciembre 2026 en Mercado Libre que siguen con buen precio hoy, y regalos de Navidad por presupuesto. El Black Friday fue el viernes 27/11.',
     kicker: 'Terminó el Black Friday 2026',
     h1: 'Terminó el Black Friday 2026: estas siguen con buen precio',
   },

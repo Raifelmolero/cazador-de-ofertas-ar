@@ -25,7 +25,8 @@ import RegalosTicketAlto from '@/components/RegalosTicketAlto'
 import { getEstudio } from '@/lib/estudio'
 import { getInfladas } from '@/lib/infladas'
 import { slugPorId, slugsSeguidos } from '@/lib/seguimiento'
-import { esMarcaExcluida } from '@/lib/prioridades'
+import { esMarcaExcluida, porGanancia } from '@/lib/prioridades'
+import { diasDesde, tramoEdad } from '@/lib/frescura'
 import { GUIAS_DICIEMBRE_2026 } from '@/lib/guias-diciembre-2026'
 import { gruposDecoracion } from '@/lib/decoracion-navidad'
 import { fichasPublicables, MIN_FICHAS_RALLY, ralliesNoTerminados, ralliesVigentes, ventanaRally } from '@/lib/rallies-navidad'
@@ -36,6 +37,7 @@ import PuentesNavidad from '@/components/PuentesNavidad'
 import { elegirAncla } from '@/lib/ancla-oferta'
 import { busquedaML } from '@/lib/afiliado'
 import { BOTON_ML } from '@/components/PartesTarjeta'
+import { X_URL } from '@/lib/marca'
 
 const DEALS_URL = 'https://cazadordeofertas.com.ar'
 const URL = `${DEALS_URL}/regalos-navidad`
@@ -147,9 +149,14 @@ export default function RegalosNavidadPage() {
   })
   const vistos = new Set<string>()
   // Sin HP/OMEN/Victus/Omnibook, BGH, Vivobook ni Likon (esMarcaExcluida: «1 hp» de una bomba no es la marca).
-  const regalos: ProductWithMargins[] = [...(comp ? productosDe(comp) : []), ...porCategoria].filter(p =>
-    vistos.has(p.id_ml) || esMarcaExcluida(p.titulo) ? false : (vistos.add(p.id_ml), true),
-  )
+  // Plan 10M #5: por ganancia esperada (precio × tasa), no por el orden de llegada de cada categoría.
+  // Los precios de la última semana siguen primero (sort estable: adentro de cada tramo manda la ganancia).
+  const tramo = (p: ProductWithMargins) => tramoEdad(diasDesde(p.precio_visto))
+  const regalos: ProductWithMargins[] = porGanancia(
+    [...(comp ? productosDe(comp) : []), ...porCategoria].filter(p =>
+      vistos.has(p.id_ml) || esMarcaExcluida(p.titulo) ? false : (vistos.add(p.id_ml), true),
+    ),
+  ).sort((a, b) => tramo(a) - tramo(b))
   const light = (o: ProductWithMargins): OfertaLight => ({
     id_ml: o.id_ml,
     titulo: o.titulo,
@@ -162,7 +169,7 @@ export default function RegalosNavidadPage() {
     url_imagen: o.url_imagen,
     historial: historial[o.id_ml],
   })
-  // Ya vienen ordenados por ganancia esperada (igual que /hoy).
+  // Ya vienen ordenados por ganancia esperada (porGanancia, arriba).
   const rangos = RANGOS.map(r => {
     const todos = regalos.filter(p => p.precio_actual >= r.min && p.precio_actual < r.max)
     return { ...r, total: todos.length, productos: todos.slice(0, POR_RANGO) }
@@ -619,7 +626,7 @@ export default function RegalosNavidadPage() {
 
         <section className="rounded-2xl border border-zinc-800 bg-zinc-900 px-6 py-8 text-center mb-10">
           <h2 className="font-display text-xl font-black mb-2">¿Querés los regalos que bajan de verdad?</h2>
-          <p className="text-sm text-zinc-400 mb-5">Publicamos las ofertas verificadas a diario, con alerta de mínimos históricos.</p>
+          <p className="text-sm text-zinc-400 mb-5">Publicamos las ofertas verificadas todos los días en WhatsApp, X y Telegram.</p>
           <div className="flex flex-wrap justify-center gap-3">
             <a
               href={WHATSAPP_URL}
@@ -636,6 +643,14 @@ export default function RegalosNavidadPage() {
               className="inline-block text-sm font-bold bg-yellow-400 hover:bg-yellow-300 text-black rounded-xl px-6 py-2.5 transition-colors"
             >
               Unirme al canal ✈️
+            </a>
+            <a
+              href={X_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block text-sm font-bold bg-white hover:bg-zinc-200 text-black rounded-xl px-6 py-2.5 transition-colors"
+            >
+              Seguirnos en X
             </a>
           </div>
         </section>

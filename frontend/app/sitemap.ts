@@ -6,7 +6,7 @@ import { categoriaIndexable } from '@/lib/categoria-indexable'
 import { COMPARATIVAS, indexable } from '@/lib/comparativas'
 import { LANDINGS, indexableLanding } from '@/lib/landings'
 import { NICHOS } from '@/lib/nichos'
-import { preciosHoyVisibles } from '@/lib/preciohoy'
+import { ofertasDe, preciosHoyVisibles, type PrecioHoy } from '@/lib/preciohoy'
 import { getSeguidosPrincipales, getSeguidosSinPrecio, slugsSeguidos } from '@/lib/seguimiento'
 import { duelosConPrecio } from '@/lib/vs'
 import { presupuestosConEquipos } from '@/lib/presupuesto'
@@ -21,6 +21,14 @@ export const dynamic = 'force-static'
 // app/hoy/page.tsx); acá va esa URL y no /hoy para no listar un duplicado.
 const DEALS_HOST = process.env.DEALS_HOST ?? 'cazadordeofertas.com.ar'
 const DEALS_URL = `https://${DEALS_HOST}`
+
+/** lastmod real de un /precio-hoy: el precio visto más nuevo de sus ofertas (las del bot no traen fecha → la del scraper). */
+function ultimaVista(p: PrecioHoy): Date | undefined {
+  const ofertas = ofertasDe(p)
+  if (!ofertas.length || ofertas.some(o => !o.precio_visto)) return undefined
+  const ultima = ofertas.reduce((max, o) => (o.precio_visto! > max ? o.precio_visto! : max), '')
+  return new Date(`${ultima.slice(0, 10)}T12:00:00Z`)
+}
 
 /** Sitemap de cazadordeofertas.com.ar (el de calculadoraml: app/sitemap-calc). */
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -83,7 +91,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${DEALS_URL}/verano`, lastModified, changeFrequency: 'daily' as const, priority: 0.9 },
     ...['hasta-300000', '300000-a-700000', '700000-a-1500000', 'mas-de-1500000'].map(s => ({ url: `${DEALS_URL}/regalos-navidad/${s}`, lastModified, changeFrequency: 'daily' as const, priority: 0.8 })),
     { url: `${DEALS_URL}/precio-hoy`, lastModified, changeFrequency: 'daily' as const, priority: 0.8 },
-    ...preciosHoyVisibles().map(p => ({ url: `${DEALS_URL}/precio-hoy/${p.slug}`, lastModified, changeFrequency: 'daily' as const, priority: 0.8 })),
+    ...preciosHoyVisibles().map(p => ({ url: `${DEALS_URL}/precio-hoy/${p.slug}`, lastModified: ultimaVista(p) ?? lastModified, changeFrequency: 'daily' as const, priority: 0.8 })),
     { url: `${DEALS_URL}/precio`, lastModified, changeFrequency: 'daily' as const, priority: 0.8 },
     { url: `${DEALS_URL}/privacidad`, changeFrequency: 'yearly' as const, priority: 0.1 },
     { url: `${DEALS_URL}/terminos`, changeFrequency: 'yearly' as const, priority: 0.1 },

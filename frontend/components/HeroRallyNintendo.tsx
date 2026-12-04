@@ -11,26 +11,30 @@ export const RALLY_NINTENDO = {
   tienda: 'Tienda oficial Nintendo',
   productos: [
     {
+      nombre: 'Switch 2 + EA Sports FC 27',
+      img: '/img/rally-nintendo/switch2-fc27.webp',
+      ancho: 821,
+      alto: 721,
+      precio: 1599999,
+      antes: 1869999,
+      cuotas: 12,
+      cuota: 133333,
+      medio: 'sin interés con Mastercard, Cabal, Argencard o Diners',
+      sello: 'Incluye el juego EA Sports FC 27',
+      href: '/precio/consola-nintendo-switch-2-juego-descargable-ea-sports-fc-27-mla80242009',
+    },
+    {
       nombre: 'Switch 2 + Mario Kart World',
       img: '/img/rally-nintendo/switch2-mario-kart.webp',
       ancho: 821,
       alto: 721,
       precio: 1536267,
       antes: 1869999,
-      cuotas: 6,
-      cuota: 256044,
+      cuotas: 12,
+      cuota: 128022,
+      medio: 'sin interés con Mastercard, Cabal, Argencard o Diners',
+      sello: 'Incluye Mario Kart World + 3 meses de Switch Online',
       href: '/precio/consola-nintendo-switch-2-juego-descargable-mario-kart-world-mla80242025',
-    },
-    {
-      nombre: 'Switch OLED + Super Mario Bros. Wonder',
-      img: '/img/rally-nintendo/switch-oled-mario-wonder.webp',
-      ancho: 669,
-      alto: 668,
-      precio: 770187,
-      antes: 1039999,
-      cuotas: 6,
-      cuota: 128364,
-      href: '/precio/consola-nintendo-switch-oled-juego-descargable-super-mario-bros-mla31000132',
     },
   ],
 }
@@ -53,12 +57,13 @@ function Tarjeta({ p, principal, variant }: { p: Producto; principal: boolean; v
         />
       </div>
       <p className="mt-2 font-display text-base font-extrabold leading-tight sm:text-xl">{p.nombre}</p>
+      <p className="mt-1 self-start rounded-lg bg-[#E60012] px-2 py-0.5 text-xs font-bold text-white sm:text-sm">{p.sello}</p>
       <p className="mt-1 text-sm text-zinc-500 line-through tabular-nums">{pesos(p.antes)}</p>
       <p className={`${variant === 'A' ? 'brillo-minimo' : ''} mt-1 self-start rounded-xl bg-[#FFD400] px-1.5 font-display text-xl font-black tabular-nums leading-snug sm:text-4xl`}>
         {pesos(p.precio)}
       </p>
       <p className={`${variant === 'B' ? 'rn-late' : ''} mt-2 self-start rounded-2xl bg-[#0058D6] px-2.5 py-1 text-sm font-bold leading-snug text-white`}>
-        {p.cuotas} cuotas de {pesos(p.cuota)} con Mercado Crédito
+        {p.cuotas} cuotas de {pesos(p.cuota)} {p.medio}
       </p>
       <div className="mt-auto pt-3">
         <Link

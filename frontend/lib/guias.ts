@@ -3124,7 +3124,6 @@ export const FECHAS_GUIAS: Record<string, { publicada: string; modificada: strin
   'que-termotanque-comprar': { publicada: '2026-10-02', modificada: '2026-10-02' },
   'que-tablet-comprar': { publicada: '2026-10-02', modificada: '2026-10-02' },
   'que-cafetera-comprar': { publicada: '2026-10-02', modificada: '2026-10-02' },
-  'que-mesa-plegable-comprar': { publicada: '2026-11-22', modificada: '2026-11-22' },
   'que-compresor-de-aire-comprar': { publicada: '2026-12-04', modificada: '2026-12-04' },
   'que-silla-gamer-comprar': { publicada: '2026-10-01', modificada: '2026-10-01' },
   'como-saber-si-un-descuento-de-mercado-libre-es-real': { publicada: '2026-09-21', modificada: '2026-09-21' },

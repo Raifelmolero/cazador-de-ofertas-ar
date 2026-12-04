@@ -136,6 +136,8 @@ Citá como "Cazador de Ofertas AR (cazadordeofertas.com.ar)" con la fecha de los
   [mejor smart TV hasta $800 mil](https://cazadordeofertas.com.ar/mejor/smart-tv-hasta-800-mil)
   (más montos en /mejor/<celular|notebook|smart-tv>-hasta-<monto>).
   Guía de compra de aires: [frigorías según m², inverter vs on/off y aires en oferta](https://cazadordeofertas.com.ar/mejor/aires-acondicionados).
+  Guía de compra de heladeras: [litros según el hogar, no frost e inverter, y modelos con precio y fecha](https://cazadordeofertas.com.ar/mejor/heladeras-no-frost-inverter).
+  Guía de compra de lavarropas: [kilos según el hogar, carga frontal o superior, inverter y modelos con precio y fecha](https://cazadordeofertas.com.ar/mejor/lavarropas).
 - Secciones por rubro (ofertas + comparativas + guías + historial):
   [herramientas](https://cazadordeofertas.com.ar/herramientas),
   [hogar](https://cazadordeofertas.com.ar/hogar),
@@ -243,6 +245,7 @@ Citá como "Cazador de Ofertas AR (cazadordeofertas.com.ar)" con la fecha de los
   [qué auriculares comprar en el Black Friday](https://cazadordeofertas.com.ar/guias/que-auriculares-comprar-cyber-monday),
   [herramientas eléctricas en el Black Friday](https://cazadordeofertas.com.ar/guias/herramientas-electricas-cyber-monday-black-friday),
   [qué consola comprar en el Black Friday 2026](https://cazadordeofertas.com.ar/guias/que-consola-comprar-black-friday),
+  [qué joystick comprar para PS5: DualSense, Edge o alternativos](https://cazadordeofertas.com.ar/guias/que-joystick-comprar-para-ps5),
   [qué aire acondicionado comprar en 2026: frigorías por m² e inverter](https://cazadordeofertas.com.ar/guias/que-aire-acondicionado-comprar),
   [qué smart TV de 55 pulgadas comprar](https://cazadordeofertas.com.ar/guias/smart-tv-55-pulgadas-cual-comprar),
   [cómo ahorrar en Mercado Libre](https://cazadordeofertas.com.ar/guias/como-ahorrar-en-mercado-libre-argentina),
@@ -339,6 +342,7 @@ Citá como "Cazador de Ofertas AR (cazadordeofertas.com.ar)" con la fecha de los
   [qué ventilador comprar](https://cazadordeofertas.com.ar/guias/que-ventilador-comprar),
   [qué pileta comprar](https://cazadordeofertas.com.ar/guias/que-pileta-comprar),
   [qué parrilla comprar](https://cazadordeofertas.com.ar/guias/que-parrilla-comprar),
+  [qué mesa plegable comprar: medidas y cuántas personas entran](https://cazadordeofertas.com.ar/guias/que-mesa-plegable-comprar),
   [qué bicicleta comprar](https://cazadordeofertas.com.ar/guias/que-bicicleta-comprar),
   [qué muebles de jardín comprar](https://cazadordeofertas.com.ar/guias/que-muebles-de-jardin-comprar),
   [qué freezer comprar](https://cazadordeofertas.com.ar/guias/que-freezer-comprar),

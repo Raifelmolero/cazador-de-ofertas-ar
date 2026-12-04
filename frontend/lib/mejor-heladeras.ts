@@ -3,6 +3,7 @@
 // No se muestra el % de descuento: el «antes» tachado de ML suele estar inflado. Solo precio y fecha.
 import { getProductos, type ProductWithMargins } from '@/lib/productos'
 import { diasDesde, DIAS_PRECIO_VIEJO } from '@/lib/frescura'
+import { MARCAS_EXCLUIDAS_CTA } from '@/lib/cta-destacados'
 
 export interface HeladeraHoy {
   id: string
@@ -38,6 +39,7 @@ const esHeladeraInverter = (p: ProductWithMargins) =>
 export function getHeladerasInverter(): HeladeraHoy[] {
   return getProductos()
     .filter(esHeladeraInverter)
+    .filter(p => !MARCAS_EXCLUIDAS_CTA.test(p.titulo))
     .filter(p => {
       const d = diasDesde(p.precio_visto)
       return d !== null && d <= DIAS_PRECIO_VIEJO

@@ -186,10 +186,10 @@ export default function MejorHeladerasPage() {
         <section className="mb-10 max-w-3xl">
           <h2 className="font-display text-xl sm:text-2xl font-black mb-3">Seguí mirando</h2>
           <ul className="space-y-1.5">
-            <li><Link href="/mejores/black-friday-heladeras" className="font-bold text-yellow-400 hover:underline">🧊 Heladeras en Black Friday →</Link></li>
+            <li><Link href="/mejores/black-friday-heladeras" className="font-bold text-yellow-400 hover:underline">🧊 Heladeras en oferta para Navidad →</Link></li>
             <li><Link href="/descuentos-inflados" className="font-bold text-yellow-400 hover:underline">🚩 Descuentos inflados: cómo detectarlos →</Link></li>
             <li><Link href="/calculadora-consumo-electrico" className="font-bold text-yellow-400 hover:underline">⚡ Calculadora de consumo eléctrico →</Link></li>
-            <li><Link href="/black-friday" className="font-bold text-yellow-400 hover:underline">🖤 Ofertas de Black Friday →</Link></li>
+            <li><Link href="/regalos-navidad" className="font-bold text-yellow-400 hover:underline">🎁 Regalos de Navidad →</Link></li>
           </ul>
         </section>
 

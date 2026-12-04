@@ -258,6 +258,9 @@ export const LANDINGS_BF: LandingBF[] = [
       { id: 'MLA65950656', nombre: 'Philco 11 kg Slim Fit', detalle: 'Carga frontal · inverter · 11 kg · blanco', nota: 'El de más capacidad de la lista.' },
       { id: 'MLA47905826', nombre: 'Drean automático 6 kg', detalle: 'Automático · 6 kg · blanco', nota: 'Para 1 a 3 personas.' },
       { id: 'MLA59107268', nombre: 'TCL lavasecarropas inverter 10/7 kg', detalle: 'Lava 10 kg y seca 7 kg · inverter', nota: 'Lava y seca en el mismo equipo.' },
+      // 4/12: precios vistos 3/12 y 4/12 en el catálogo de main.
+      { id: 'MLA65167202', nombre: 'Lavarropas Ecoinverter Drean 10,5 kg', detalle: 'Ecoinverter · 10,5 kg · blanco' },
+      { id: 'MLA53615583', nombre: 'Lavasecarropas Candy inverter', detalle: 'Inverter · 13 kg lava y 8 kg seca · blanco' },
     ],
     criterios: [
       'Kilos según la casa: 6 a 7 kg para 1 a 3 personas; 8 kg o más para una familia o si lavás acolchados.',
@@ -376,6 +379,9 @@ export const LANDINGS_BF: LandingBF[] = [
       // 26/11 (bf-ventas-2611): no frost inverter con precio visto el 25 y el 26/11 en los datos del repo.
       { id: 'MLA46219969', nombre: 'Midea Top Mount 412 L', detalle: 'No frost · inverter · freezer arriba · 412 litros · blanca', nota: 'Otra para familia, con más litros.' },
       { id: 'MLA58200691', nombre: 'Samsung RT42CG6720S9 407 L', detalle: 'Inverter · dispenser · 407 litros · inox', nota: 'Con dispenser de agua.' },
+      // 4/12: precio visto 2/12 en el catálogo de main, para que el cuadro de consumo tenga 3 equipos frescos.
+      { id: 'MLA82198117', nombre: 'Heladera Smartlife Inverter Combi 313 L', detalle: 'No frost · inverter · combi · 313 litros · inox' },
+      { id: 'MLA71570239', nombre: 'Heladera Whirlpool inverter', detalle: 'No frost · inverter · 496 litros · inox' },
     ],
     criterios: [
       'Litros según la casa: unos 250 para 1 o 2 personas; 300 a 400 para una familia; más de 450 si son muchos o comprás para el mes.',

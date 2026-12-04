@@ -29,10 +29,19 @@ class TestFichasVerano(unittest.TestCase):
             "aire-acondicionado-philco-ventana-5130w-mla15236640",
             "aire-acondicionado-portatil-noblex-2650w-nxp26hc9bn-mla80800299",
         ]
+        con_precio = {
+            "pileta-estructural-pelopincho-pxlrc16-16000-litros-mla22099002",
+            "aire-acondicionado-philco-ventana-5130w-mla15236640",
+        }
+        hub = leer("app/verano/page.tsx")
         for slug in slugs:
             b = manuales[manuales.index(f"slug: '{slug}'"):]
             b = b[: b.index("\n  },")]
-            self.assertIn("sinPrecioRegistrado: true", b, slug)
+            if slug in con_precio:
+                self.assertNotIn("sinPrecioRegistrado: true", b, slug)
+                self.assertIn(slug, hub)
+            else:
+                self.assertIn("sinPrecioRegistrado: true", b, slug)
             titulo = re.search(r"titulo: '([^']+)'", b).group(1)
             self.assertRegex(titulo.lower(), FILTRO, slug)
             self.assertNotRegex(titulo, EXCLUIDAS, slug)

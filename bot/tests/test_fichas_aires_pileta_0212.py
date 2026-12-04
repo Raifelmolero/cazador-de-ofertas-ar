@@ -20,10 +20,22 @@ class TestFichasAiresPileta(unittest.TestCase):
             self.assertIn(f"-{i.lower()}'", b)
 
     def test_sin_precio_y_serie_vacia(self):
+        # 4/12: Pelopincho y Philco ventana ya tienen el precio confirmado ese día en ML.
+        # Noblex portátil sigue sin precio.
+        con_precio = {
+            "MLA22099002": ("1367998", "2026-12-04"),
+            "MLA15236640": ("1099999", "2026-12-04"),
+        }
         for i, b in LOTE.items():
-            self.assertIn("sinPrecioRegistrado: true", b, i)
-            self.assertIn("serie: [],", b, i)
-            self.assertIn("precio_lista: 0,", b, i)
+            if i in con_precio:
+                precio, fecha = con_precio[i]
+                self.assertNotIn("sinPrecioRegistrado: true", b, i)
+                self.assertIn(f"['{fecha}', {precio}]", b, i)
+                self.assertIn(f"ultimo_visto: '{fecha}'", b, i)
+            else:
+                self.assertIn("sinPrecioRegistrado: true", b, i)
+                self.assertIn("serie: [],", b, i)
+                self.assertIn("precio_lista: 0,", b, i)
 
     def test_seo(self):
         for i, b in LOTE.items():

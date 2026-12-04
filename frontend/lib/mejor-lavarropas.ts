@@ -3,6 +3,7 @@
 // tachado de ML suele estar inflado. Solo precio y fecha.
 import { getProductos, type ProductWithMargins } from '@/lib/productos'
 import { diasDesde, DIAS_PRECIO_VIEJO } from '@/lib/frescura'
+import { MARCAS_EXCLUIDAS_CTA } from '@/lib/cta-destacados'
 
 export interface LavarropasHoy {
   id: string
@@ -39,6 +40,7 @@ const esLavarropas = (p: ProductWithMargins) =>
 export function getLavarropas(): LavarropasHoy[] {
   return getProductos()
     .filter(esLavarropas)
+    .filter(p => !MARCAS_EXCLUIDAS_CTA.test(p.titulo))
     .filter(p => {
       const d = diasDesde(p.precio_visto)
       return d !== null && d <= DIAS_PRECIO_VIEJO

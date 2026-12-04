@@ -9,13 +9,20 @@ import EnlacesVerano from '@/components/EnlacesVerano'
 import { seccionVerano } from '@/lib/secciones-temporada'
 import { tituloSeo, descripcionSeo } from '@/lib/seo'
 import { DEALS_URL } from '@/lib/marca'
-import { getSeguidosSinPrecio } from '@/lib/seguimiento'
+import { getSeguidos, getSeguidosSinPrecio } from '@/lib/seguimiento'
 import { normalizar } from '@/lib/categorias'
 import { MARCAS_EXCLUIDAS_CTA } from '@/lib/cta-destacados'
 
-// Fichas /precio de verano cargadas a mano sin precio registrado (lib/seguidos-manuales): no entran en los
-// listados ni en las comparativas, así que sin este bloque solo las encuentra el sitemap. Sin montos.
-const FICHAS_VERANO = getSeguidosSinPrecio().filter(
+// Fichas /precio de verano cargadas a mano (lib/seguidos-manuales). Las que ya tienen un precio
+// confirmado salen de getSeguidosSinPrecio; se vuelven a sumar por slug para no perder el link interno.
+const SLUGS_VERANO_CON_PRECIO = new Set([
+  'pileta-estructural-pelopincho-pxlrc16-16000-litros-mla22099002',
+  'aire-acondicionado-philco-ventana-5130w-mla15236640',
+])
+const FICHAS_VERANO = [
+  ...getSeguidosSinPrecio(),
+  ...getSeguidos().filter(s => SLUGS_VERANO_CON_PRECIO.has(s.slug)),
+].filter(
   s => /\b(aire acondicionado|pileta|ventilador)/.test(normalizar(s.titulo)) && !MARCAS_EXCLUIDAS_CTA.test(s.titulo),
 )
 

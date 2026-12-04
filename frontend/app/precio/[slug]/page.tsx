@@ -149,7 +149,10 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
   const hoy = precioActual(s)
   const enOferta = vigente(s)
   const piso = minimoDe(s.serie, s.min, s.min_ts)
-  const enMinimo = enOferta && hoy <= piso.min
+  const puntosSerie = s.serie.filter(([, n]) => Number.isFinite(n) && n > 0).length
+  // Con un solo día no hay historial: no decir que es el más bajo registrado.
+  const historialCorto = puntosSerie < 2
+  const enMinimo = enOferta && !historialCorto && hoy <= piso.min
   const cat = categoriaDeSeguido(s)
   // Si hoy no está en oferta, mostramos las de su categoría que sí lo están
   const alternativas = !enOferta && cat ? sinOmen(ofertasDeCategoria(cat)).filter(o => o.id_ml !== s.id).slice(0, 4) : []
@@ -178,16 +181,22 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
   // «¿Es buen momento para comprar?» (rediseño 27/11): solo con ≥ 3 días de serie propia.
   const lectura = leerPrecio(hoy, s.serie, s.min)
 
-  const veredicto = !enOferta
-    ? `Hoy no lo vemos en oferta en Mercado Libre. El último precio que registramos fue ${precio(hoy)} (${fecha(s.ultimo_visto)}); el más bajo, ${precio(piso.min)} el ${fecha(piso.min_ts)}.`
-    : enMinimo
-      ? `El último precio que vimos, ${precio(hoy)}, es el más bajo que registramos desde que lo seguimos (${fecha(s.desde)}).`
-      : `El último precio que vimos, ${precio(hoy)}, está por encima del mínimo que registramos (${precio(piso.min)} el ${fecha(piso.min_ts)}).`
+  const veredicto = historialCorto
+    ? enOferta
+      ? `El último precio que vimos es ${precio(hoy)} (${fecha(s.ultimo_visto)}).`
+      : `Hoy no lo vemos en oferta en Mercado Libre. El último precio que registramos fue ${precio(hoy)} (${fecha(s.ultimo_visto)}).`
+    : !enOferta
+      ? `Hoy no lo vemos en oferta en Mercado Libre. El último precio que registramos fue ${precio(hoy)} (${fecha(s.ultimo_visto)}); el más bajo, ${precio(piso.min)} el ${fecha(piso.min_ts)}.`
+      : enMinimo
+        ? `El último precio que vimos, ${precio(hoy)}, es el más bajo que registramos desde que lo seguimos (${fecha(s.desde)}).`
+        : `El último precio que vimos, ${precio(hoy)}, está por encima del mínimo que registramos (${precio(piso.min)} el ${fecha(piso.min_ts)}).`
 
   const faqs = [
     {
-      q: `¿Cuál es el precio más bajo de ${nombre}?`,
-      a: `El precio más bajo que registramos en Mercado Libre Argentina es ${precio(piso.min)}, el ${fecha(piso.min_ts)}. Seguimos el precio desde el ${fecha(s.desde)}.`,
+      q: historialCorto ? `¿Cuál es el precio de ${nombre}?` : `¿Cuál es el precio más bajo de ${nombre}?`,
+      a: historialCorto
+        ? `El precio que registramos en Mercado Libre Argentina es ${precio(hoy)}, el ${fecha(s.ultimo_visto)}.`
+        : `El precio más bajo que registramos en Mercado Libre Argentina es ${precio(piso.min)}, el ${fecha(piso.min_ts)}. Seguimos el precio desde el ${fecha(s.desde)}.`,
     },
     {
       q: `¿Conviene comprar ${nombre} hoy?`,
@@ -220,7 +229,9 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
             name: s.titulo,
             sku: s.id,
             url,
-            description: `Historial de precios de ${s.titulo} en Mercado Libre Argentina. Mínimo registrado: ${precio(piso.min)} el ${fecha(piso.min_ts)}.`,
+            description: historialCorto
+              ? `Precio de ${s.titulo} en Mercado Libre Argentina: ${precio(hoy)} el ${fecha(s.ultimo_visto)}.`
+              : `Historial de precios de ${s.titulo} en Mercado Libre Argentina. Mínimo registrado: ${precio(piso.min)} el ${fecha(piso.min_ts)}.`,
             ...(s.img ? { image: s.img } : {}),
             ...(marca ? { brand: { '@type': 'Brand', name: marca } } : {}),
             offers: {
@@ -403,7 +414,7 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
 
         <dl className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-8 text-sm">
           <Dato label="Último precio" valor={precio(hoy)} />
-          <Dato label="Más bajo registrado" valor={precio(piso.min)} sub={fecha(piso.min_ts)} />
+          <Dato label={historialCorto ? 'Precio registrado' : 'Más bajo registrado'} valor={precio(piso.min)} sub={fecha(piso.min_ts)} />
           <Dato label="Seguido desde" valor={fecha(s.desde)} />
         </dl>
 
@@ -411,12 +422,11 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
           <h2 className="font-display text-xl sm:text-2xl font-black mb-3">Evolución del precio</h2>
           {s.serie.length >= 2 ? (
             <Grafico serie={s.serie} min={piso.min} promedio={lectura?.promedio} />
-          ) : (
+          ) : s.serie.length === 1 ? (
             <p className="text-sm text-zinc-500">
               Empezamos a guardar la serie diaria el {fecha(s.serie[0][0])}; el gráfico aparece a partir del segundo día.
-              Mientras tanto, el precio más bajo que registramos es {precio(piso.min)} ({fecha(piso.min_ts)}).
             </p>
-          )}
+          ) : null}
         </section>
 
         <section className="mb-10">

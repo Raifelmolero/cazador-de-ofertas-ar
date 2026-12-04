@@ -665,41 +665,44 @@ export const SEGUIDOS_MANUALES: SeguidoManual[] = [
     seoDescripcion:
       'Consola Nintendo Switch 2: ver precio en Mercado Libre y entrar a la publicación. Fijate la edición y la tienda oficial.',
   },
-  // Lote aires/pileta 2/12. Pileta: precio visto hoy en ML vivo, pero con un solo punto la ficha
-  // mostraría «Más bajo registrado»; va sin precio hasta que haya serie. Philco: sin precio ni foto.
+  // Lote aires/pileta. Precio confirmado en ML vivo el 4/12: $1.367.998,86 (se guarda entero, como el kit L'Oréal).
+  // Un solo punto: la ficha no dice «más bajo registrado» (ver precio/[slug]).
   {
     id: 'MLA22099002',
     slug: 'pileta-estructural-pelopincho-pxlrc16-16000-litros-mla22099002',
     titulo: 'Pileta estructural Pelopincho PXLRC16 de 16.000 litros',
     url: 'https://www.mercadolibre.com.ar/p/MLA22099002?matt_word=web&matt_tool=37267219',
     img: null,
-    precio_lista: 0,
-    ultimo_visto: '2026-12-02',
+    precio_lista: 1367998,
+    ultimo_visto: '2026-12-04',
     relampago: false,
-    min: 0,
-    min_ts: '2026-12-02',
-    desde: '2026-12-02',
-    serie: [],
-    sinPrecioRegistrado: true,
-    seoTitulo: 'Pileta Pelopincho PXLRC16 16.000 L: ver precio',
+    min: 1367998,
+    min_ts: '2026-12-04',
+    desde: '2026-12-04',
+    serie: [
+      ['2026-12-04', 1367998],
+    ],
+    seoTitulo: 'Pileta Pelopincho PXLRC16 16.000 L: precio hoy',
     seoDescripcion:
       'Pileta estructural Pelopincho PXLRC16 de 16.000 litros: ver precio en Mercado Libre y entrar a la publicación.',
   },
+  // Precio confirmado en ML vivo el 4/12: $1.099.999. Un solo punto: la ficha no dice «más bajo registrado».
   {
     id: 'MLA15236640',
     slug: 'aire-acondicionado-philco-ventana-5130w-mla15236640',
     titulo: 'Aire acondicionado Philco ventana 5130W',
     url: 'https://www.mercadolibre.com.ar/p/MLA15236640?matt_word=web&matt_tool=37267219',
     img: null,
-    precio_lista: 0,
-    ultimo_visto: '2026-12-02',
+    precio_lista: 1099999,
+    ultimo_visto: '2026-12-04',
     relampago: false,
-    min: 0,
-    min_ts: '2026-12-02',
-    desde: '2026-12-02',
-    serie: [],
-    sinPrecioRegistrado: true,
-    seoTitulo: 'Aire acondicionado Philco ventana 5130W: ver precio',
+    min: 1099999,
+    min_ts: '2026-12-04',
+    desde: '2026-12-04',
+    serie: [
+      ['2026-12-04', 1099999],
+    ],
+    seoTitulo: 'Aire acondicionado Philco ventana 5130W: precio hoy',
     seoDescripcion:
       'Aire acondicionado Philco de ventana 5130W: ver precio en Mercado Libre y entrar a la publicación.',
   },

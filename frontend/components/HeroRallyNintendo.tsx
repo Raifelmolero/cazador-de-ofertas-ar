@@ -75,6 +75,7 @@ function Tarjeta({ p, principal, variant }: { p: Producto; principal: boolean; v
 
 export default function HeroRallyNintendo({ variant = 'A' }: { variant?: 'A' | 'B' }) {
   // Página estática: se evalúa en cada deploy. El script de abajo lo esconde si el deploy quedó viejo.
+  // eslint-disable-next-line react-hooks/purity -- corte de fecha intencional en página estática
   if (Date.now() > Date.parse(RALLY_NINTENDO.fin)) return null
   const [principal, segunda] = RALLY_NINTENDO.productos
 

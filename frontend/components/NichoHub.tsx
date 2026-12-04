@@ -120,9 +120,14 @@ export default function NichoHub({ nicho: n, extra }: { nicho: Nicho; extra?: Re
             {n.titulo}
           </h1>
           <p className="text-zinc-400 leading-relaxed [text-wrap:pretty]">{n.intro}</p>
-          <p className="mt-4 inline-flex flex-wrap items-center gap-x-2 text-[11px] sm:text-xs font-semibold text-yellow-400 bg-yellow-400/10 border border-yellow-400/20 rounded-full px-4 py-1.5">
-            <LastUpdated scrapedAt={scrapedAt} /> · {ofertas.length} {ofertas.length === 1 ? 'oferta' : 'ofertas'} hoy
-          </p>
+          {/* Clarity 2-4/12: clics muertos en /hogar; la píldora parecía botón y no hacía nada → baja a las ofertas */}
+          <a
+            href={`#ofertas-${n.slug}`}
+            data-evento="hub_pildora_ofertas"
+            className="mt-4 inline-flex flex-wrap items-center gap-x-2 text-[11px] sm:text-xs font-semibold text-yellow-400 bg-yellow-400/10 border border-yellow-400/20 rounded-full px-4 py-1.5 transition-colors hover:bg-yellow-400/20"
+          >
+            <LastUpdated scrapedAt={scrapedAt} /> · Ver las {ofertas.length} {ofertas.length === 1 ? 'oferta' : 'ofertas'} de hoy ↓
+          </a>
           {n.busquedas[0] && (
             <a
               href={busquedaML(n.busquedas[0], n.etiqueta)}
@@ -152,7 +157,7 @@ export default function NichoHub({ nicho: n, extra }: { nicho: Nicho; extra?: Re
       />
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
-        <div data-seccion={`hub_${n.slug}_ofertas`}>
+        <div id={`ofertas-${n.slug}`} data-seccion={`hub_${n.slug}_ofertas`} className="scroll-mt-20">
         <h2 className="font-display text-xl sm:text-2xl font-black mb-4">En oferta hoy</h2>
         {ofertas.length === 0 ? (
           <p className="text-sm text-zinc-500 mb-8">
@@ -182,7 +187,7 @@ export default function NichoHub({ nicho: n, extra }: { nicho: Nicho; extra?: Re
         )}
 
         <h2 className="font-display text-xl sm:text-2xl font-black mb-4">Buscá en Mercado Libre</h2>
-        <ul className="flex flex-wrap gap-2 mb-8">
+        <ul className="flex flex-wrap gap-2 mb-8" data-seccion={`hub_${n.slug}_busquedas`}>
           {n.busquedas.map(q => (
             <li key={q}>
               <a href={busquedaML(q, n.etiqueta)} target="_blank" rel="noopener noreferrer sponsored" className={chip}>

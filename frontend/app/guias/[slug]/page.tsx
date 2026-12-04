@@ -138,7 +138,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: descripcion,
     alternates: { canonical: url },
     // Guía con equipos que hoy no llega al mínimo, o un rally fuera de ventana / sin fichas: noindex.
-    ...(guiaIndexable(g) && guiaRallyIndexable(g.slug, new Date(), slugsSeguidos())
+    ...(!g.borrador && guiaIndexable(g) && guiaRallyIndexable(g.slug, new Date(), slugsSeguidos())
       ? {}
       : { robots: { index: false, follow: true } }),
     openGraph: {

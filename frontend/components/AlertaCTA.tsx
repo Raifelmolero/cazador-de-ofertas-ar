@@ -20,7 +20,7 @@ export default function AlertaCTA({ id, className = '' }: { id: string; classNam
         rel="noopener noreferrer"
         className="inline-block text-sm font-bold border border-sky-500/50 text-sky-300 hover:bg-sky-500/10 rounded-xl px-5 py-2.5"
       >
-        🔔 Avisame si baja
+        🔔 Te avisamos si baja
       </a>
       <p className="text-xs text-zinc-500 mt-1.5 [text-wrap:pretty]">
         Te escribimos una sola vez por Telegram cuando lo veamos más barato. Sin spam; lo cancelás con /stop.

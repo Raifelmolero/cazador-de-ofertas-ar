@@ -2606,6 +2606,114 @@ export const GUIAS: Guia[] = [
       { href: '/descuentos-inflados', texto: 'Descuentos inflados de hoy' },
     ],
   },
+  // ── 4/12: compresor de aire (Tendencias ML 3/12: «compresor» entre las búsquedas que más crecen).
+  // Precios de la tabla: catálogo del repo (data/productos_rentables.json), con la fecha en que se vieron.
+  {
+    slug: 'que-compresor-de-aire-comprar',
+    titulo: 'Qué compresor de aire comprar: litros, HP y uso',
+    seoTitulo: 'Qué compresor de aire comprar en 2026: litros y HP',
+    seoDescripcion:
+      'Qué compresor de aire comprar según el uso: inflar, pintar o herramientas neumáticas. Litros, HP, PSI, con o sin aceite, y precios vistos en Mercado Libre.',
+    descripcion:
+      'Cómo elegir un compresor de aire en Argentina: portátil de 12 V, de 24-25 litros o de 50 litros; HP, caudal, PSI, con o sin aceite, directo o a correa, y qué revisar en la publicación.',
+    pregunta: '¿Qué compresor de aire conviene comprar?',
+    respuestaCorta:
+      'Para inflar cubiertas, pelotas y la pileta alcanza un compresor portátil de 12 V o inalámbrico. Para la casa y el taller (sopletear, inflar, pintar de vez en cuando con soplete) el más elegido es uno de 50 litros y 2 a 2,5 HP, con 8 bar (116 PSI); entre el 1 y el 3 de diciembre de 2026 los vimos en Mercado Libre desde $218.598 (Kroner 50 L 2,5 HP) hasta $311.264 (Logus sin aceite silencioso). Para uso de muchas horas o herramientas neumáticas pesadas, uno a correa de 100 litros o más. Guía actualizada el 4/12/2026.',
+    tabla: {
+      titulo: 'Qué compresor de aire necesito según el uso (precios vistos en Mercado Libre)',
+      columnas: ['Uso', 'Tipo de compresor', 'Ejemplo en oferta', 'Precio visto'],
+      filas: [
+        ['Inflar cubiertas del auto, bici, pelotas', 'Portátil 12 V (encendedor del auto)', 'Spica Tools IDA-50', '$61.499 (2/12)'],
+        ['Inflar cubiertas, económico', 'Portátil 12 V doble pistón', 'JD Air Master 150 PSI', '$39.265 (2/12)'],
+        ['Casa, uso liviano y silencioso', 'Sin aceite, tanque chico (6 L)', 'Black+Decker 6 L 1 HP silencioso', '$179.989 (1/12)'],
+        ['Casa y taller: inflar, sopletear, pintar', '50 L, 2 a 2,5 HP, 8 bar', 'Lusqtoff LC2550B-8 50 L 2,5 HP', '$290.999 (3/12)'],
+        ['Casa y taller, marca conocida', '50 L, 2 HP, 8 bar', 'Stanley 50 L 2 HP 116 PSI', '$299.999 (2/12)'],
+        ['Taller donde se trabaja con ruido limitado', '50 L sin aceite, silencioso', 'Logus 50 L 2 HP sin aceite', '$311.264 (1/12)'],
+        ['Uso intensivo, herramientas neumáticas', 'A correa, 100 L, bicilíndrico', 'Pektra 100 L 1,5 HP a correa', '$423.404 (1/12)'],
+      ],
+      nota: 'Precios tomados de nuestro catálogo de ofertas de Mercado Libre en la fecha indicada; cambian todos los días. Los botones de abajo llevan a las ofertas con el precio de hoy. No elijas por el % de descuento: compará el precio final con envío entre compresores de los mismos litros y HP.',
+    },
+    secciones: [
+      {
+        h: 'Portátil, de 24-25 litros o de 50 litros',
+        p: [
+          'Portátil de 12 V o inalámbrico: se enchufa al encendedor del auto o funciona con batería. Sirve para inflar cubiertas, la bici, pelotas o un inflable. No tiene tanque: no sirve para pintar ni para herramientas.',
+          'Tanque chico (6 a 25 litros): para la casa, inflar, sopletear polvo y trabajos cortos. Ocupa poco y se lleva fácil, pero se vacía rápido y el motor arranca seguido.',
+          '50 litros: es el punto justo para la mayoría. Aguanta pintar con soplete por tandas, limpiar con pistola de aire y usar herramientas neumáticas livianas (engrampadora, clavadora). Es el tamaño que más se ofrece en Mercado Libre.',
+          '100 litros o más, a correa: para un taller donde el compresor trabaja muchas horas por día, pintura de superficies grandes o herramientas que consumen mucho aire, como la llave de impacto.',
+        ],
+      },
+      {
+        h: 'HP, caudal y PSI: qué mirar en la ficha',
+        p: [
+          'HP es la potencia del motor: en los de 50 litros lo habitual es 2 a 2,5 HP. Más HP llena el tanque más rápido, pero lo que define si te alcanza para una herramienta es el caudal.',
+          'Caudal (litros por minuto): es cuánto aire entrega. Fijate el consumo de la herramienta o del soplete que vas a usar y elegí un compresor que entregue más que eso, con margen. Si la ficha informa «caudal aspirado», el aire que llega a la herramienta es menos.',
+          'Presión (PSI o bar): 116 PSI equivalen a unos 8 bar, lo normal en compresores de casa y taller. Para inflar cubiertas de auto sobra; los portátiles que dicen 150 PSI no inflan más rápido por eso.',
+          'Voltaje: los de casa y taller van a 220 V monofásico. Algunos de 100 litros o más piden trifásico: confirmalo antes de comprar.',
+        ],
+      },
+      {
+        h: 'Con aceite o sin aceite, directo o a correa',
+        p: [
+          'Sin aceite (oil-free): no hay que cambiar aceite y el aire sale más limpio, útil para pintar. Los comunes son ruidosos; los que se venden como «silenciosos» bajan bastante el ruido, a cambio de un precio más alto.',
+          'Con aceite: el cabezal se lubrica y suele durar más con uso frecuente. Hay que controlar el nivel y cambiarlo según el manual.',
+          'Directo o a correa: el directo es más compacto y barato. El de correa gira más despacio, se calienta menos y aguanta mejor el uso continuo: es el de los talleres.',
+        ],
+      },
+      {
+        h: 'Qué revisar en la publicación',
+        p: [
+          'Litros del tanque, HP, caudal y presión máxima: que estén los cuatro. Si falta el caudal, preguntá antes de comprar.',
+          'Qué incluye: muchos traen un kit de pistola de aire, manguera y pico para inflar; otros, nada. En las fotos a veces aparecen accesorios que no vienen.',
+          'Garantía y repuestos: mirá cuánto dura la garantía y si la marca tiene service en el país. Pedí factura.',
+          'Envío: un compresor de 50 litros pesa entre 25 y 35 kg. Compará el precio final con envío, no solo el de la publicación.',
+        ],
+      },
+      {
+        h: '¿Conviene comprarlo ahora?',
+        p: [
+          'Ya pasaron el Black Friday y el Cyber Monday 2026, pero en diciembre siguen las ofertas del día en herramientas. Antes de pagar, mirá el historial del precio: si el «antes» tachado es el doble del precio actual, el descuento suele estar inflado.',
+          'Si es un regalo de Navidad, elegí una publicación con entrega antes del 24 de diciembre: los productos pesados a veces tardan más en llegar.',
+        ],
+      },
+    ],
+    categoria: { slug: 'herramientas-electricas', nombre: 'herramientas eléctricas' },
+    producto: { nombre: 'compresores de aire', patron: /^(mini )?compresor(a)? (de )?aire/ },
+    cta: { href: '/categoria/herramientas-electricas', titulo: 'Compresores y herramientas en oferta hoy', boton: 'Ver herramientas en oferta 🔧' },
+    faq: [
+      {
+        q: '¿De cuántos litros conviene un compresor para la casa?',
+        a: 'Para la mayoría de los usos de casa y taller, uno de 50 litros y 2 a 2,5 HP. Para inflar y sopletear de vez en cuando alcanza uno de 6 a 25 litros.',
+      },
+      {
+        q: '¿Qué compresor necesito para pintar con soplete?',
+        a: 'Uno de 50 litros que entregue más caudal (litros por minuto) que el que pide el soplete. Mejor sin aceite o con un filtro de aire, para que no llegue aceite a la pintura.',
+      },
+      {
+        q: '¿Qué compresor sirve para inflar las cubiertas del auto?',
+        a: 'Un compresor portátil de 12 V que se enchufa al encendedor del auto, o uno inalámbrico a batería. No hace falta uno con tanque.',
+      },
+      {
+        q: '¿Cuántos PSI necesita un compresor?',
+        a: 'Para casa y taller, unos 116 PSI (8 bar) es lo habitual y alcanza para inflar, pintar y herramientas neumáticas livianas.',
+      },
+      {
+        q: '¿Es mejor un compresor con aceite o sin aceite?',
+        a: 'Sin aceite no necesita mantenimiento de aceite y el aire sale más limpio. Con aceite suele aguantar mejor el uso frecuente. Para uso de casa, sin aceite es lo más práctico.',
+      },
+      {
+        q: '¿Cuánto sale un compresor de aire de 50 litros?',
+        a: 'Entre el 1 y el 3 de diciembre de 2026 vimos en Mercado Libre compresores de 50 litros y 2 a 2,5 HP desde $218.598 (Kroner) hasta $311.264 (Logus sin aceite); Lusqtoff y Stanley rondaban los $291.000 a $300.000. El precio cambia todos los días: miralo en el botón de la oferta.',
+      },
+    ],
+    enlaces: [
+      { href: '/categoria/herramientas-electricas', texto: 'Herramientas eléctricas en oferta' },
+      { href: '/guias/que-hidrolavadora-comprar', texto: 'Qué hidrolavadora comprar' },
+      { href: '/guias/que-taladro-comprar-para-la-casa', texto: 'Qué taladro comprar para la casa' },
+      { href: '/guias/cuando-cambiar-los-neumaticos', texto: 'Cuándo cambiar los neumáticos' },
+      { href: '/descuentos-inflados', texto: 'Descuentos inflados de hoy' },
+    ],
+  },
   {
     slug: 'que-parrilla-comprar',
     titulo: '¿Qué parrilla comprar? Carbón, leña, eléctrica, gas o para balcón',
@@ -2922,6 +3030,7 @@ export const FECHAS_GUIAS: Record<string, { publicada: string; modificada: strin
   'que-tablet-comprar': { publicada: '2026-10-02', modificada: '2026-10-02' },
   'que-cafetera-comprar': { publicada: '2026-10-02', modificada: '2026-10-02' },
   'que-mesa-plegable-comprar': { publicada: '2026-11-22', modificada: '2026-11-22' },
+  'que-compresor-de-aire-comprar': { publicada: '2026-12-04', modificada: '2026-12-04' },
   'que-silla-gamer-comprar': { publicada: '2026-10-01', modificada: '2026-10-01' },
   'como-saber-si-un-descuento-de-mercado-libre-es-real': { publicada: '2026-09-21', modificada: '2026-09-21' },
   'hot-sale-cyber-monday-o-dia-comun-cuando-comprar-en-mercado-libre': { publicada: '2026-09-21', modificada: '2026-09-21' },

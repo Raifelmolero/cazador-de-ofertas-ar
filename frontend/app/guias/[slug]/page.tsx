@@ -64,7 +64,7 @@ import { etiquetaEdad } from '@/lib/frescura'
 import { duelosConPrecio } from '@/lib/vs'
 import { presupuestosConEquipos } from '@/lib/presupuesto'
 import CajaQueConviene from '@/components/CajaQueConviene'
-import { cajaDeGuia, ofertasDeCategoriaGuia } from '@/lib/queconviene'
+import { cajaDeGuia, ofertasDeCategoriaGuia, ofertasDeProductoGuia } from '@/lib/queconviene'
 import { esAccesorioNoDestacar, esMarcaExcluida } from '@/lib/prioridades'
 import { estadoRallyGuia, guiaRallyIndexable } from '@/lib/rallies-navidad'
 import { slugsSeguidos } from '@/lib/seguimiento'
@@ -182,6 +182,8 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
     ? productosDe(comp)
     : deVendedor
     ? []
+    : g.producto && ofertasDeProductoGuia(g, getOfertas()).length > 0
+    ? ofertasDeProductoGuia(g, getOfertas())
     : ofertasDeCategoriaGuia(g, getOfertas())
   // Sin accesorios ni marcas excluidas. Si no queda ninguno, no hay tira ni barra fija.
   const ofertas = crudas.filter(p => !esAccesorioNoDestacar(p.titulo) && !esMarcaExcluida(p.titulo)).slice(0, 4)

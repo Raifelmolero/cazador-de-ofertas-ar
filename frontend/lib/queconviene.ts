@@ -157,6 +157,16 @@ export function ofertasDeCategoriaGuia<T extends OfertaMezclable>(g: Pick<Guia, 
   return (prio.length || cat.slug === 'gamer' ? prio : deCat(recientes)).slice(0, 4)
 }
 
+/** Guía de un producto puntual sin comparativa propia (g.producto): solo las ofertas recientes cuyo
+ *  título normalizado coincide (ej. compresores dentro de herramientas eléctricas). Sin coincidencias, nada. */
+export function ofertasDeProductoGuia<T extends OfertaMezclable>(g: Pick<Guia, 'producto'>, ofertas: T[]): T[] {
+  const patron = g.producto?.patron
+  if (!patron) return []
+  return ofertas
+    .filter(o => precioReciente(o.precio_visto) && !esExcluidaDeDestacados(o) && !esAccesorioNoDestacar(o.titulo) && patron.test(normalizar(o.titulo)))
+    .slice(0, 4)
+}
+
 const PS5 = /\bps5\b|playstation 5/
 
 /** Las guías que más entradas de Google reciben (Clarity 16-18/11) y qué muestra cada caja. */

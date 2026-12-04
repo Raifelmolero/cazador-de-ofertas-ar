@@ -11,6 +11,7 @@ import { disponibilidadLD } from '@/lib/bf-jsonld'
 import { getCategoria } from '@/lib/categorias'
 import { busquedaML } from '@/lib/afiliado'
 import { diasDesde, edadVieja } from '@/lib/frescura'
+import { diaMesART, hoyART } from '@/lib/actualizado'
 import { miniaturaML } from '@/lib/imagenml'
 import { nombreCorto } from '@/lib/nombrecorto'
 import { sinOmen } from '@/lib/prioridades'
@@ -42,6 +43,20 @@ export function generateStaticParams() {
 function titulo(nombre: string) {
   const d = getScrapedAt()
   return `Precio de ${nombre} hoy en Argentina (${MESES[d.getMonth()]} ${d.getFullYear()})`
+}
+
+// Urgencia veraz sobre el CTA (lote 5/12), solo en estas 3. Sin «stock limitado»: el catálogo no trae
+// stock. «Hoy» solo si el precio del más barato se vio hoy; si no, solo la fecha.
+const CON_URGENCIA = ['ventilador', 'pileta-estructural', 'notebook-gamer']
+function lineaUrgencia(slug: string, visto: string | null | undefined, hoy = hoyART()): string | null {
+  const dia = diaMesART(visto)
+  if (!CON_URGENCIA.includes(slug) || !dia) return null
+  if (diasDesde(visto, hoy) !== 0) return `Precio verificado el ${dia}`
+  const md = hoy.slice(5)
+  const frases = [`Precio de hoy, verificado el ${dia}`, `Precio verificado hoy (${dia})`]
+  if (md >= '12-01' && md <= '12-24') frases.push(`Antes de Navidad: mirá el envío en ML · precio verificado el ${dia}`)
+  const n = [...slug].reduce((a, c) => a + c.charCodeAt(0), 0)
+  return frases[n % frases.length]
 }
 
 // Title/description a mano para las búsquedas con CTR bajo en Search Console (lote 24/11). Solo con
@@ -188,6 +203,7 @@ export default async function PrecioHoyPage({ params }: { params: Promise<{ slug
   // Bloque de productos elegidos con botón en la primera pantalla (lote ctr-cta 24/11,
   // lib/cta-destacados.ts): iPhone (2.866 impresiones en 7 días y 0 clics), smart TV 32" y Galaxy S.
   const destacado = ctaDestacado(`/precio-hoy/${p.slug}`)
+  const urgencia = !destacado && ofertas[0] ? lineaUrgencia(p.slug, ofertas[0].precio_visto) : null
 
   // El párrafo que un buscador o una IA puede citar tal cual
   // GEO (plan 10M, 5/12): la primera oración trae producto, precio y fecha, para que una IA la cite sola.
@@ -299,6 +315,7 @@ export default async function PrecioHoyPage({ params }: { params: Promise<{ slug
         </h1>
         {/* Bloque citable (GEO): respuesta directa antes que todo lo demás. */}
         <p className="text-base sm:text-lg text-zinc-200 leading-relaxed mb-4">{respuesta}</p>
+        {urgencia && <p className="mb-1.5 text-sm font-semibold text-emerald-300">{urgencia}</p>}
         {destacado ? (
           <CtaOfertaDestacada cta={destacado} destacarPrimero className="mb-4" />
         ) : (

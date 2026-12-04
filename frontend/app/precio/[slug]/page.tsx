@@ -25,6 +25,7 @@ import NavInferior from '@/components/NavInferior'
 import AvisoSeguir from '@/components/AvisoSeguir'
 import { leerPrecio, minimoDe, type Lectura } from '@/lib/lectura-precio'
 import { diasDesde, edadVieja } from '@/lib/frescura'
+import { diaMesART } from '@/lib/actualizado'
 import { enlaceNavidadVigente } from '@/lib/navidad-post-bf'
 import {
   categoriaDeSeguido,
@@ -187,6 +188,8 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
   // Viejo solo si la última fecha que tenemos (catálogo o ficha) pasa los 7 días. Sin fecha, también.
   const diasPrecio = diasDesde(verificado ?? s.ultimo_visto)
   const precioViejo = diasPrecio === null || edadVieja(diasPrecio)
+  // Sello «Precio verificado el DD/MM»: último punto de la serie diaria que escribe el bot.
+  const verificadoSerie = diaMesART(s.serie[s.serie.length - 1]?.[0])
   const relacionados = sinOmen(hermanos(s, cat ? seguidosDeCategoria(cat.slug) : getSeguidosPrincipales()))
   const nombre = nombreCorto(s)
   // Ficha de notebook: «Completá tu compra» con funda, mochila y mouse vigentes (30/11)
@@ -279,7 +282,7 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
   ]
 
   return (
-    <main className="lectura-movil min-h-screen pb-28 sm:pb-0">
+    <main className="lectura-movil min-h-screen pb-[calc(7rem+env(safe-area-inset-bottom))] sm:pb-0">
       <meta property="og:type" content="product" />
       {jsonLd.map((j, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(j) }} />
@@ -362,6 +365,11 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
             >
               {precio(hoy)}
             </a>
+            {verificadoSerie && (
+              <span className="mt-1 inline-flex rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-xs font-semibold text-emerald-300">
+                Precio verificado el {verificadoSerie}
+              </span>
+            )}
             <UltVerificacion fecha={verificado} />
             {!verificado && <p className="text-base leading-snug text-zinc-300">último precio registrado</p>}
           </div>
@@ -541,8 +549,16 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
 
       <Footer brand="ofertas" />
 
-      {/* Celular: barra inferior con el botón de compra integrado (no se apilan dos barras fijas) */}
-      <NavInferior pagina="precio" cta={{ url: s.url, precio: precio(hoy), texto: precioViejo ? 'Confirmar en Mercado Libre' : 'Ver en Mercado Libre', seccion: 'precio_barra_fija' }} />
+      {/* Celular: barra inferior con el botón de compra integrado (no se apilan dos barras fijas).
+          Con link vigente, el botón fijo pedido en el lote 5/12 (sin precio: el texto largo ocupa las dos líneas). */}
+      <NavInferior
+        pagina="precio"
+        cta={
+          enOferta
+            ? { url: s.url, texto: 'Ver precio y cuotas en Mercado Libre', seccion: 'precio_sticky_mobile' }
+            : { url: s.url, precio: precio(hoy), texto: precioViejo ? 'Confirmar en Mercado Libre' : 'Ver en Mercado Libre', seccion: 'precio_barra_fija' }
+        }
+      />
       <AvisoSeguir />
     </main>
   )

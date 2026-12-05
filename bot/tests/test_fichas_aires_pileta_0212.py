@@ -23,7 +23,7 @@ class TestFichasAiresPileta(unittest.TestCase):
         # 4/12: Pelopincho y Philco ventana ya tienen el precio confirmado ese día en ML.
         # Noblex portátil sigue sin precio.
         con_precio = {
-            "MLA22099002": ("1367998", "2026-12-04"),
+            "MLA22099002": ("1367998", "2026-12-05"),
             "MLA15236640": ("1099999", "2026-12-04"),
         }
         for i, b in LOTE.items():

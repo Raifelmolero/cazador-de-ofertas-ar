@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-04T22:27:30+00:00",
+  "generado": "2026-12-05T05:51:43+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -10,33 +10,33 @@
       "frecuencia": "3 veces por día (12:00, 17:00 y 21:00)",
       "badge": "Automático · 3×/día",
       "ventana_horas": 18,
-      "ultima_actividad": "2026-12-04T22:27:30+00:00",
+      "ultima_actividad": "2026-12-05T05:51:41+00:00",
       "agentes": [
         {
           "nombre": "Cazador (bot)",
-          "tarea": "Revisó 7038 productos en la última corrida"
+          "tarea": "Revisó 6218 productos en la última corrida"
         }
       ],
       "metricas": [
-        {
-          "label": "Facebook",
-          "valor": 6
-        },
         {
           "label": "Telegram",
           "valor": 4
         },
         {
-          "label": "Threads",
-          "valor": 2
+          "label": "Facebook",
+          "valor": 3
         },
         {
           "label": "Instagram",
           "valor": 1
+        },
+        {
+          "label": "Threads",
+          "valor": 1
         }
       ],
       "metricas_titulo": "Publicaciones en las últimas 24 h",
-      "ultimo_trabajo": "Notebook Samsung Galaxy Book6 Pro 14 Pulgadas Oled Intel"
+      "ultimo_trabajo": "Laptop Gamer Asus Rog Zephyrus G14 14 Pulgadas Oled 3k 120hz"
     },
     {
       "id": "investigacion",

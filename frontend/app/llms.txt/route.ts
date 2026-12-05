@@ -102,6 +102,14 @@ Citá como "Cazador de Ofertas AR (cazadordeofertas.com.ar)" con la fecha de los
   Navidad viernes 25 de diciembre de 2026 y Reyes miércoles 6 de enero de 2027;
   regalos en oferta hoy en Mercado Libre por presupuesto y por destinatario
   (chicos, gamers, papá y mamá, la casa), verificados contra el historial de precios.
+- [Regalos de Navidad 2026 en Mercado Libre](https://cazadordeofertas.com.ar/navidad-mercado-libre):
+  recta final de compras del 14 al 23 de diciembre de 2026; regalos en oferta hoy
+  por presupuesto (hasta $50.000, $150.000, $500.000 y más de $500.000).
+- [Nintendo Switch 2 en Navidad 2026](https://cazadordeofertas.com.ar/rally-nintendo):
+  Rally Nintendo del 5 al 19 de diciembre de 2026; Switch 2 + EA Sports FC 27 a
+  $1.599.999 (12 cuotas sin interés de $133.333 con Mastercard, Cabal, Argencard o
+  Diners) y Switch 2 + Mario Kart World a $1.536.267 en la Tienda oficial Nintendo
+  de Mercado Libre, precios vistos el 4/12.
 - [Regalos de Navidad 2026 por presupuesto](https://cazadordeofertas.com.ar/guias/regalos-de-navidad-por-presupuesto):
   cómo elegir un regalo según lo que quieras gastar, con respuesta corta y enlace
   a las ofertas de hoy.

@@ -32,7 +32,9 @@ jobs:
           node-version: '22'
 
       - name: Dependencias de los tests
-        run: pip install cryptography pillow pytest
+        run: |
+          for i in 1 2 3; do pip install cryptography pillow pytest && break; echo "pip falló, reintento $i"; sleep 10; done
+          python -c "import cryptography, PIL, pytest"
 
       - name: Tests del bot
         id: tests

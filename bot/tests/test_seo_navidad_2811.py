@@ -29,8 +29,8 @@ class SeoNavidad2811(unittest.TestCase):
         self.assertNotRegex(self.rango, r"ItemList[\s\S]{0,400}url: p\.url_producto")
 
     def test_hub_title_y_enlaces_a_guias(self):
-        self.assertIn("Regalos de Navidad ${AÑO} en oferta, por presupuesto", self.hub)
-        self.assertIn("árboles y combos", self.hub)
+        self.assertIn("Regalos de Navidad ${AÑO} por presupuesto", self.hub)
+        self.assertIn("combos de luces y decoración", self.hub)
         self.assertIn("/guias/que-regalar-en-navidad-segun-presupuesto", self.hub)
         self.assertIn("/guias/que-regalarle-a-un-chico-en-navidad", self.hub)
         self.assertIn('href="/precio"', self.hub)

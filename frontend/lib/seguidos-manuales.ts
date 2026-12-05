@@ -22,6 +22,8 @@ export interface SeguidoManual extends Seguido {
   /** <title> y comienzo de la meta description (la página le suma el último precio visto de la serie). Sin «mínimo». */
   seoTitulo: string
   seoDescripcion: string
+  /** Ficha top (lib/seo esFichaTop): la meta va tal cual, sin la plantilla de precio (≤ 155, datos verificados a mano). */
+  metaPropia?: boolean
   /** Sin precio leído: la ficha manda a «Ver precio en Mercado Libre» y no muestra montos ni mínimo. `serie` va vacía. */
   sinPrecioRegistrado?: boolean
 }
@@ -70,23 +72,47 @@ export const SEGUIDOS_MANUALES: SeguidoManual[] = [
       'Llave de impacto inalámbrica Pektra 20 V brushless de 1/2": precio de hoy en Mercado Libre e historial.',
   },
   {
+    id: 'MLA80242009',
+    slug: 'consola-nintendo-switch-2-juego-descargable-ea-sports-fc-27-mla80242009',
+    titulo: 'Consola Nintendo Switch 2 + Juego Descargable EA Sports FC 27',
+    url: 'https://www.mercadolibre.com.ar/p/MLA80242009?matt_word=web&matt_tool=37267219',
+    img: 'https://http2.mlstatic.com/D_NQ_NP_2X_891780-MLA118776556471_102026-F.webp',
+    precio_lista: 1869999,
+    ultimo_visto: '2026-12-04',
+    relampago: false,
+    min: 1599999,
+    min_ts: '2026-12-04',
+    desde: '2026-12-04',
+    serie: [
+      ['2026-12-04', 1599999],
+    ],
+    // SEO 5/12: precio y cuotas confirmados por el dueño el 4/12.
+    // SEO 4/12: el nombre antes de «:» arma «… : precio hoy en Argentina» (60 justos).
+    seoTitulo: "Nintendo Switch 2 + EA Sports FC 27: precio hoy",
+    seoDescripcion:
+      "Switch 2 + FC 27 en la Tienda oficial Nintendo: $1.599.999 en 12 cuotas sin interés con Mastercard, Cabal, Argencard o Diners. Mirá precio y cuotas hoy.",
+    metaPropia: true,
+  },
+  {
     id: 'MLA80242025',
     slug: 'consola-nintendo-switch-2-juego-descargable-mario-kart-world-mla80242025',
     titulo: 'Consola Nintendo Switch 2 + Juego Descargable Mario Kart World + Código De 3 Meses De Nintendo Switch Online',
     url: 'https://www.mercadolibre.com.ar/consola-nintendo-switch-2-juego-descargable-mario-kart-world-codigo-de-3-meses-de-nintendo-switch-online/p/MLA80242025?matt_word=web&matt_tool=37267219',
     img: 'https://http2.mlstatic.com/D_NQ_NP_2X_860675-MLA118776527077_102026-F.webp',
     precio_lista: 1859999,
-    ultimo_visto: '2026-12-01',
+    ultimo_visto: '2026-12-04',
     relampago: false,
-    min: 1599999,
-    min_ts: '2026-12-01',
+    min: 1536267,
+    min_ts: '2026-12-04',
     desde: '2026-12-01',
     serie: [
       ['2026-12-01', 1599999],
+      ['2026-12-04', 1536267],
     ],
-    seoTitulo: "Nintendo Switch 2 + Mario Kart World: precio hoy",
+    seoTitulo: "Nintendo Switch 2 + Mario Kart: precio hoy",
     seoDescripcion:
-      "Nintendo Switch 2 con Mario Kart World y 3 meses de Nintendo Switch Online: precio de hoy en Mercado Libre e historial.",
+      "Nintendo Switch 2 con Mario Kart World y 3 meses de Nintendo Switch Online: la vimos a $1.536.267 en Mercado Libre el 4/12. Mirá precio y cuotas hoy.",
+    metaPropia: true,
   },
   {
     id: 'MLA31000132',
@@ -103,9 +129,11 @@ export const SEGUIDOS_MANUALES: SeguidoManual[] = [
     serie: [
       ['2026-12-01', 799999],
     ],
-    seoTitulo: "Nintendo Switch OLED + Super Mario Bros. Wonder: precio hoy",
+    // Lo de antes de «:» es el nombre de la plantilla top (lib/seo tituloPrecioHoy): corto para que entre «Argentina» en 60.
+    seoTitulo: "Nintendo Switch OLED + Mario Wonder: precio hoy",
     seoDescripcion:
-      "Nintendo Switch OLED con Super Mario Bros. Wonder y 3 meses de Nintendo Switch Online: precio de hoy en Mercado Libre e historial.",
+      "Nintendo Switch OLED con Super Mario Bros. Wonder y 3 meses de Nintendo Switch Online: un regalo seguro para Navidad. Mirá precio y cuotas hoy.",
+    metaPropia: true,
   },
   {
     id: 'MLA66686778',
@@ -114,13 +142,14 @@ export const SEGUIDOS_MANUALES: SeguidoManual[] = [
     url: 'https://www.mercadolibre.com.ar/kit-loreal-absolut-repair-molecular-shampoo-mascara-serum/p/MLA66686778?matt_word=web&matt_tool=37267219',
     img: 'https://http2.mlstatic.com/D_NQ_NP_2X_906409-MLA107996763566_032026-F.webp',
     precio_lista: 339300,
-    ultimo_visto: '2026-11-11',
+    ultimo_visto: '2026-12-04',
     relampago: false,
     min: 234117,
     min_ts: '2026-11-11',
     desde: '2026-11-11',
     serie: [
       ['2026-11-11', 234117],
+      ['2026-12-04', 292345],
     ],
     seoTitulo: "Kit L'Oréal Professionnel Absolut Repair Molecular: precio hoy",
     seoDescripcion:
@@ -423,7 +452,7 @@ export const SEGUIDOS_MANUALES: SeguidoManual[] = [
     desde: '2026-12-01',
     serie: [],
     sinPrecioRegistrado: true,
-    seoTitulo: 'Pokémon Pokopia para Nintendo Switch 2: ver precio',
+    seoTitulo: 'Pokémon Pokopia para Switch 2: ver precio',
     seoDescripcion:
       'Pokémon Pokopia para Nintendo Switch 2: ver precio en Mercado Libre y entrar a la publicación.',
   },
@@ -642,6 +671,153 @@ export const SEGUIDOS_MANUALES: SeguidoManual[] = [
     seoTitulo: 'Kit Elvive Reparación Total 5: ver precio',
     seoDescripcion:
       'Kit L\'Oréal Elvive Reparación Total 5 de 400 ml, shampoo y acondicionador: ver precio en Mercado Libre.',
+  },
+  // Lote 5/12 (2/12): Switch 2 sola. Dos MLA de catálogo llevan el mismo nombre (MLA48921521 y MLA49200061);
+  // se usa MLA48921521 porque el bot ya lo siguió como «Nintendo Switch 2 consola» (precio_testigo_2026.json).
+  // Sin precio registrado: la ficha no muestra montos y manda a ML. Reconfirmar en ML vivo antes de publicar.
+  {
+    id: 'MLA48921521',
+    slug: 'consola-nintendo-switch-2-mla48921521',
+    titulo: 'Consola Nintendo Switch 2',
+    url: 'https://www.mercadolibre.com.ar/p/MLA48921521?matt_word=web&matt_tool=37267219',
+    img: null,
+    precio_lista: 0,
+    ultimo_visto: '2026-12-02',
+    relampago: false,
+    min: 0,
+    min_ts: '2026-12-02',
+    desde: '2026-12-02',
+    serie: [],
+    sinPrecioRegistrado: true,
+    seoTitulo: 'Consola Nintendo Switch 2: ver precio en Mercado Libre',
+    seoDescripcion:
+      'Consola Nintendo Switch 2: ver precio en Mercado Libre y entrar a la publicación. Fijate la edición y la tienda oficial.',
+  },
+  // Lote aires/pileta. Precio confirmado en ML vivo el 4/12: $1.367.998,86 (se guarda entero, como el kit L'Oréal).
+  // Un solo punto: la ficha no dice «más bajo registrado» (ver precio/[slug]).
+  {
+    id: 'MLA22099002',
+    slug: 'pileta-estructural-pelopincho-pxlrc16-16000-litros-mla22099002',
+    titulo: 'Pileta estructural Pelopincho PXLRC16 de 16.000 litros',
+    url: 'https://www.mercadolibre.com.ar/p/MLA22099002?matt_word=web&matt_tool=37267219',
+    img: null,
+    precio_lista: 1367998,
+    ultimo_visto: '2026-12-04',
+    relampago: false,
+    min: 1367998,
+    min_ts: '2026-12-04',
+    desde: '2026-12-04',
+    serie: [
+      ['2026-12-04', 1367998],
+    ],
+    seoTitulo: 'Pileta Pelopincho PXLRC16 16.000 L: precio hoy',
+    seoDescripcion:
+      'Pileta estructural Pelopincho PXLRC16 de 16.000 litros: ver precio en Mercado Libre y entrar a la publicación.',
+  },
+  // Precio confirmado en ML vivo el 4/12: $1.099.999. Un solo punto: la ficha no dice «más bajo registrado».
+  {
+    id: 'MLA15236640',
+    slug: 'aire-acondicionado-philco-ventana-5130w-mla15236640',
+    titulo: 'Aire acondicionado Philco ventana 5130W',
+    url: 'https://www.mercadolibre.com.ar/p/MLA15236640?matt_word=web&matt_tool=37267219',
+    img: null,
+    precio_lista: 1099999,
+    ultimo_visto: '2026-12-04',
+    relampago: false,
+    min: 1099999,
+    min_ts: '2026-12-04',
+    desde: '2026-12-04',
+    serie: [
+      ['2026-12-04', 1099999],
+    ],
+    seoTitulo: 'Aire acondicionado Philco ventana 5130W: precio hoy',
+    seoDescripcion:
+      'Aire acondicionado Philco de ventana 5130W: ver precio en Mercado Libre y entrar a la publicación.',
+  },
+  // Lote 2/12: Noblex portátil 2650W NXP26HC9BN. Precio visto hoy en ML vivo ($549.999 a las 17:40),
+  // pero con un solo punto la ficha mostraría «Más bajo registrado»; va sin precio hasta que haya serie.
+  {
+    id: 'MLA80800299',
+    slug: 'aire-acondicionado-portatil-noblex-2650w-nxp26hc9bn-mla80800299',
+    titulo: 'Aire acondicionado portátil Noblex 2650W frío/calor NXP26HC9BN',
+    url: 'https://www.mercadolibre.com.ar/p/MLA80800299?matt_word=web&matt_tool=37267219',
+    img: null,
+    precio_lista: 0,
+    ultimo_visto: '2026-12-02',
+    relampago: false,
+    min: 0,
+    min_ts: '2026-12-02',
+    desde: '2026-12-02',
+    serie: [],
+    sinPrecioRegistrado: true,
+    seoTitulo: 'Aire portátil Noblex 2650W: ver precio en Mercado Libre',
+    seoDescripcion:
+      'Aire acondicionado portátil Noblex 2650W frío/calor NXP26HC9BN: ver precio en Mercado Libre y entrar a la publicación.',
+  },
+  // SEO 5/12 (más clics de Google 4/11-4/12): el bot ya las sigue, así que la ficha usa sus datos
+  // y de acá solo salen title y meta. Datos copiados de data/seguimiento.json del 3/12.
+  // La página le suma «Último precio visto: …» (~45 caracteres): la meta queda en ~150.
+  {
+    id: 'MLA57654117',
+    slug: 'freezer-vertical-bajo-mesada-origen-europeo-a-hemingway-frushuaia-mla57654117',
+    titulo: 'Freezer Vertical Bajo Mesada origen Europeo A+ Hemingway Frushuaia 103l Silver',
+    url: 'https://www.mercadolibre.com.ar/p/MLA57654117?matt_word=web&matt_tool=37267219',
+    img: 'https://http2.mlstatic.com/D_NQ_NP_2X_944685-MLA107477114976_032026-F.webp',
+    precio_lista: 800000,
+    ultimo_visto: '2026-12-03',
+    relampago: false,
+    min: 558720,
+    min_ts: '2026-11-24',
+    desde: '2026-11-24',
+    serie: [['2026-12-03', 558720]],
+    seoTitulo: 'Freezer Hemingway bajo mesada 103 L A+: precio hoy',
+    seoDescripcion:
+      'Freezer Hemingway Frushuaia bajo mesada, 103 litros y A+, ideal si te falta espacio. Mirá precio y cuotas hoy.',
+  },
+  {
+    id: 'MLA69428505',
+    slug: 'aspiradora-inalambrica-kenmed-gt-804-pro-485ml-negro-blanco-mla69428505',
+    titulo: 'Aspiradora Inalámbrica KENMED GT-804 PRO 485ml. Negro/Blanco',
+    url: 'https://www.mercadolibre.com.ar/p/MLA69428505?matt_word=web&matt_tool=37267219',
+    img: 'https://http2.mlstatic.com/D_NQ_NP_2X_845979-MLA111498586137_052026-F.webp',
+    precio_lista: 345260,
+    ultimo_visto: '2026-12-03',
+    relampago: false,
+    min: 241479,
+    min_ts: '2026-11-26',
+    desde: '2026-11-26',
+    serie: [['2026-12-03', 241479]],
+    seoTitulo: 'Aspiradora inalámbrica Kenmed GT-804 Pro: precio hoy',
+    seoDescripcion:
+      'Aspiradora inalámbrica Kenmed GT-804 Pro: tanque de 485 ml y cero cables. Mirá precio y cuotas hoy.',
+  },
+  // Colchón Norden: el bot lo siguió hasta el 21/11 (data/seguimiento.json de main); acá no está.
+  // Serie: los cambios de precio de esa misma serie, sin inventar puntos.
+  {
+    id: 'MLA80068342',
+    slug: 'colchon-norden-signia-pillow-top-2-plazas-hibrido-resortes-mla80068342',
+    titulo: 'Colchón Norden Signia Pillow Top 2 Plazas Híbrido Resortes En Caja 140 x 190 x 25cm Altura Espuma de Alta Densidad Premium 28D Blanco',
+    url: 'https://www.mercadolibre.com.ar/p/MLA80068342?matt_word=web&matt_tool=37267219',
+    img: 'https://http2.mlstatic.com/D_NQ_NP_2X_945039-MLA118458437013_092026-F.webp',
+    precio_lista: 749999,
+    ultimo_visto: '2026-11-21',
+    relampago: false,
+    min: 377768,
+    min_ts: '2026-10-31',
+    desde: '2026-10-02',
+    serie: [
+      ['2026-10-04', 419850],
+      ['2026-10-12', 398857],
+      ['2026-10-15', 389452],
+      ['2026-10-20', 389999],
+      ['2026-10-25', 381037],
+      ['2026-10-31', 377768],
+      ['2026-11-06', 382499],
+      ['2026-11-21', 382499],
+    ],
+    seoTitulo: 'Colchón Norden Signia Pillow Top 2 plazas: precio hoy',
+    seoDescripcion:
+      'Colchón Norden Signia híbrido de resortes, pillow top, 2 plazas, viene en caja. Mirá precio y cuotas hoy.',
   },
 ]
 

@@ -16,6 +16,7 @@ import { COMPARATIVAS, indexable } from '@/lib/comparativas'
 import { LANDINGS, indexableLanding } from '@/lib/landings'
 import { enlacesAfines } from '@/lib/afines'
 import SinOfertas from '@/components/SinOfertas'
+import { RUBROS_REGALO } from '@/lib/puentes-navidad'
 import { seguidosDeCategoria, slugPorId } from '@/lib/seguimiento'
 import { busquedaML, conEtiqueta, ETIQUETA_JSONLD } from '@/lib/afiliado'
 import DestacadoML, { elegirDestacado } from '@/components/DestacadoML'
@@ -222,6 +223,13 @@ export default async function CategoriaPage({ params }: { params: Promise<{ slug
               Qué mirar antes de comprar ↓
             </a>
           </p>
+          {RUBROS_REGALO.has(c.slug) && (
+            <p className="mt-3 text-sm">
+              <Link href="/regalos-navidad" data-evento="navidad_enlace" className="font-bold text-green-300 hover:underline">
+                Regalos de Navidad 2026 por presupuesto →
+              </Link>
+            </p>
+          )}
           {/* Clarity 21-23/10: esta píldora parecía un botón (16 clics muertos en
               notebooks). Ahora lleva a las ofertas. */}
           <a

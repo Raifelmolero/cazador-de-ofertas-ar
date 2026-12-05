@@ -233,7 +233,10 @@ export default function ComparadorEquipos({
           return (
             <li key={e.id} className={`flex gap-3 rounded-2xl border p-3 ${tildado ? 'border-cyan-400/60 bg-cyan-500/[0.05]' : 'border-zinc-800 bg-zinc-900/60'}`}>
               {e.img && (
-                <Image src={e.img} alt="" width={80} height={80} className="h-20 w-20 shrink-0 rounded-lg bg-white object-contain" />
+                /* Clarity 27-29/11: 15+ clics muertos sobre los nombres/fotos en /comparador/celulares → la foto ahora también lleva a ML */
+                <a href={e.url} target="_blank" rel="noopener noreferrer sponsored" data-seccion="comparador_foto" aria-label={`Ver ${e.titulo} en Mercado Libre`} className="shrink-0">
+                  <Image src={e.img} alt="" width={80} height={80} className="h-20 w-20 rounded-lg bg-white object-contain" />
+                </a>
               )}
               <div className="min-w-0 flex-1">
                 <a href={e.url} target="_blank" rel="noopener noreferrer sponsored" className="block text-sm font-semibold text-zinc-100 hover:text-yellow-400 line-clamp-2">
@@ -264,6 +267,9 @@ export default function ComparadorEquipos({
                     <input type="checkbox" checked={tildado} disabled={!tildado && comparar.length >= MAX_COMPARAR} onChange={() => toggleComparar(e.id)} className="accent-cyan-400" />
                     Comparar
                   </label>
+                  <a href={e.url} target="_blank" rel="noopener noreferrer sponsored" data-seccion="comparador_ver_ml" className="text-xs font-bold bg-yellow-400 hover:bg-yellow-300 text-black rounded-lg px-2.5 py-1">
+                    Ver en Mercado Libre ↗
+                  </a>
                   {e.historial && (
                     <a href={`/precio/${e.historial}`} className="text-xs font-semibold text-yellow-400 hover:underline">Historial →</a>
                   )}

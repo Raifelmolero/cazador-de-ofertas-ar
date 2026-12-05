@@ -16,7 +16,7 @@ import type { Guia } from '@/lib/guias'
 import { equiposDeGuia } from '@/lib/guias-equipos'
 import { ofertasHoyLight } from '@/lib/ofertashoy'
 import { getOfertas } from '@/lib/productos'
-import { candidatasDeCategoria, claveModelo, elegirMezcla, esExcluidaDeDestacados, type OfertaMezclable } from '@/lib/prioridades'
+import { candidatasDeCategoria, claveModelo, elegirMezcla, esAccesorioNoDestacar, esExcluidaDeDestacados, type OfertaMezclable } from '@/lib/prioridades'
 import { vidrieraTecno } from '@/lib/vidrieratecno'
 
 export interface ItemConviene {
@@ -95,7 +95,7 @@ function deComparativa(slug: string, n: number): ItemConviene[] {
   const vistos = new Set<string>()
   return productosDe(comp)
     .filter(p => {
-      if (!precioReciente(p.precio_visto) || esExcluidaDeDestacados(p)) return false
+      if (!precioReciente(p.precio_visto) || esExcluidaDeDestacados(p) || esAccesorioNoDestacar(p.titulo)) return false
       const m = claveModelo(p.titulo)
       if (vistos.has(m)) return false
       vistos.add(m)
@@ -150,11 +150,21 @@ const PRIORITARIA: Record<string, string> = {
 export function ofertasDeCategoriaGuia<T extends OfertaMezclable>(g: Pick<Guia, 'categoria'>, ofertas: T[]): T[] {
   const cat = g.categoria && getCategoria(g.categoria.slug)
   if (!cat) return []
-  const recientes = ofertas.filter(o => precioReciente(o.precio_visto) && !esExcluidaDeDestacados(o))
+  const recientes = ofertas.filter(o => precioReciente(o.precio_visto) && !esExcluidaDeDestacados(o) && !esAccesorioNoDestacar(o.titulo))
   const deCat = (l: T[]) => l.filter(o => enCategoria(cat, o.titulo))
   const prio = PRIORITARIA[cat.slug] ? deCat(candidatasDeCategoria(recientes, PRIORITARIA[cat.slug])) : []
   // «gamer» junta PC armadas, sillas y placas: sus guías son de consolas, sin reserva de toda la categoría.
   return (prio.length || cat.slug === 'gamer' ? prio : deCat(recientes)).slice(0, 4)
+}
+
+/** Guía de un producto puntual sin comparativa propia (g.producto): solo las ofertas recientes cuyo
+ *  título normalizado coincide (ej. compresores dentro de herramientas eléctricas). Sin coincidencias, nada. */
+export function ofertasDeProductoGuia<T extends OfertaMezclable>(g: Pick<Guia, 'producto'>, ofertas: T[]): T[] {
+  const patron = g.producto?.patron
+  if (!patron) return []
+  return ofertas
+    .filter(o => precioReciente(o.precio_visto) && !esExcluidaDeDestacados(o) && !esAccesorioNoDestacar(o.titulo) && patron.test(normalizar(o.titulo)))
+    .slice(0, 4)
 }
 
 const PS5 = /\bps5\b|playstation 5/

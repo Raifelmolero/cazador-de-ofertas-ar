@@ -18,6 +18,10 @@ export const MAS_ELEGIDOS_REGALAR: ElegidoRegalo[] = [
     etiqueta: 'Nintendo Switch 2 + Mario Kart World',
   },
   {
+    slug: 'consola-nintendo-switch-2-mla48921521',
+    etiqueta: 'Consola Nintendo Switch 2',
+  },
+  {
     slug: 'consola-nintendo-switch-oled-juego-descargable-super-mario-bros-mla31000132',
     etiqueta: 'Nintendo Switch OLED + Super Mario Bros. Wonder',
   },

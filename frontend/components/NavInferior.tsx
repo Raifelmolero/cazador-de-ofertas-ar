@@ -85,10 +85,11 @@ export default function NavInferior({
               href={cta.url}
               data-seccion={cta.seccion}
               target="_blank"
-              rel="sponsored nofollow noopener"
+              rel="sponsored nofollow noopener noreferrer"
               className="presionable flex h-full w-full flex-col items-center justify-center rounded-xl bg-[#FACC15] px-2 text-center font-black leading-tight text-black shadow-md"
             >
-              <span className="text-[17px]">{cta.texto ?? 'Ver en Mercado Libre'}</span>
+              {/* texto largo («Ver precio y cuotas…») en dos líneas: tiene que entrar en los 44 px del botón */}
+              <span className={(cta.texto?.length ?? 0) > 26 ? 'text-[15px]' : 'text-[17px]'}>{cta.texto ?? 'Ver en Mercado Libre'}</span>
               {cta.precio && <span className="mt-0.5 font-display text-[13px] tabular-nums text-black/75">{cta.precio}</span>}
             </a>
           </div>

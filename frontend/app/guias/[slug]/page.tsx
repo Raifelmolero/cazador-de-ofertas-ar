@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { descripcionSeo, tituloSeo } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import Footer from '@/components/Footer'
@@ -50,7 +51,7 @@ function getGuia(slug: string, modo: ModoBF = modoBF()) {
     ...(g.cta ? { cta: { ...g.cta, titulo: m(g.cta.titulo) } } : {}),
   }
 }
-import { DEALS_URL, MARCA, ORG_ID, TELEGRAM_URL, WEBSITE_ID, WHATSAPP_URL } from '@/lib/marca'
+import { DEALS_URL, MARCA, ORG_ID, TELEGRAM_URL, WEBSITE_ID, WHATSAPP_URL, X_URL } from '@/lib/marca'
 import { getComparativa, productosDe } from '@/lib/comparativas'
 import { getOfertas } from '@/lib/productos'
 import { landingsDeGuia } from '@/lib/landings'
@@ -63,7 +64,11 @@ import { etiquetaEdad } from '@/lib/frescura'
 import { duelosConPrecio } from '@/lib/vs'
 import { presupuestosConEquipos } from '@/lib/presupuesto'
 import CajaQueConviene from '@/components/CajaQueConviene'
-import { cajaDeGuia, ofertasDeCategoriaGuia } from '@/lib/queconviene'
+import { cajaDeGuia, ofertasDeCategoriaGuia, ofertasDeProductoGuia } from '@/lib/queconviene'
+import { esAccesorioNoDestacar, esMarcaExcluida } from '@/lib/prioridades'
+import { estadoRallyGuia, guiaRallyIndexable } from '@/lib/rallies-navidad'
+import { slugsSeguidos } from '@/lib/seguimiento'
+import { puentesDeGuia } from '@/lib/puentes-navidad'
 import CtaOfertaDestacada from '@/components/CtaOfertaDestacada'
 import EnlacesBF from '@/components/EnlacesBF'
 import { MAX_TITULO_CTA, SEO_CTA, ctaDestacado, desdeCta } from '@/lib/cta-destacados'
@@ -132,8 +137,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: titulo,
     description: descripcion,
     alternates: { canonical: url },
-    // Guía con equipos que hoy no llega al mínimo: noindex (página flaca), igual que las comparativas.
-    ...(guiaIndexable(g) ? {} : { robots: { index: false, follow: true } }),
+    // Guía con equipos que hoy no llega al mínimo, o un rally fuera de ventana / sin fichas: noindex.
+    ...(!g.borrador && guiaIndexable(g) && guiaRallyIndexable(g.slug, new Date(), slugsSeguidos())
+      ? {}
+      : { robots: { index: false, follow: true } }),
     openGraph: {
       title: titulo,
       description: descripcion,
@@ -153,6 +160,7 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
   // Guías de Black Friday 2026 (lib/guias-bf-2026.ts): recomendado y botón de afiliado arriba, sin descuentos.
   if (g.bf) return <GuiaBFPage g={g} />
   const url = `${DEALS_URL}/guias/${g.slug}`
+  const estadoRally = estadoRallyGuia(g.slug, new Date(), slugsSeguidos())
   // Guías de Black Friday (lib/bf-guias.ts): sin % de descuento ni «mínimo» (no van la tira de ofertas
   // del día ni la caja «qué conviene»); en su lugar, los elegidos de la landing BF con su botón.
   const guiaBF = esGuiaBF(g.slug)
@@ -168,13 +176,17 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
   // Sin comparativa propia: ofertas recientes de la categoría de la guía (1/12; antes, los mínimos
   // históricos de todo el sitio: un colchón en la guía de auriculares). Sin categoría, nada. Vendedores, no.
   const deVendedor = /vend|comisi|tiendanube|factur|monotrib/.test(g.slug)
-  const ofertas = equipos.length > 0 || guiaBF
+  const crudas = equipos.length > 0 || guiaBF
     ? []
     : comp
-    ? productosDe(comp).slice(0, 4)
+    ? productosDe(comp)
     : deVendedor
     ? []
+    : g.producto && ofertasDeProductoGuia(g, getOfertas()).length > 0
+    ? ofertasDeProductoGuia(g, getOfertas())
     : ofertasDeCategoriaGuia(g, getOfertas())
+  // Sin accesorios ni marcas excluidas. Si no queda ninguno, no hay tira ni barra fija.
+  const ofertas = crudas.filter(p => !esAccesorioNoDestacar(p.titulo) && !esMarcaExcluida(p.titulo)).slice(0, 4)
   // Barra fija de compra en celular: solo si la guía muestra ofertas reales del día.
   const destacado = ofertas.length > 0 ? elegirDestacado(ofertas) : undefined
   const equipoFijo = equipos[0]
@@ -183,7 +195,9 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
     ...duelosConPrecio().map(x => `/vs/${x.duelo.slug}`),
     ...presupuestosConEquipos().map(x => `/mejor/${x.p.slug}`),
   ])
-  const enlaces = (g.enlaces ?? []).filter(e => !/^\/(vs|mejor)\//.test(e.href) || vivos.has(e.href))
+  const propios = (g.enlaces ?? []).filter(e => !/^\/(vs|mejor)\//.test(e.href) || vivos.has(e.href))
+  const ya = new Set(propios.map(e => e.href))
+  const enlaces = [...propios, ...puentesDeGuia(g.slug).filter(e => !ya.has(e.href))]
   const fechas = fechasGuia(g.slug)
   // Guías de alto impresiones y bajo CTR en Search Console (lote 24/11, lib/cta-destacados.ts):
   // bloque de productos elegidos con botón arriba. Si está, reemplaza a la caja «qué conviene».
@@ -281,6 +295,24 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
         <h1 className="font-display text-3xl sm:text-5xl font-black leading-[1.05] tracking-tight mb-6 [text-wrap:balance]">
           {g.titulo}
         </h1>
+        {estadoRally === 'termino' && (
+          <p className="mb-6 rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-3 text-sm text-zinc-300">
+            Este rally ya terminó. Las ofertas de hoy están en{' '}
+            <Link href="/regalos-navidad" className="font-bold text-yellow-400 hover:underline">regalos de Navidad</Link>.
+          </p>
+        )}
+        {estadoRally === 'pronto' && (
+          <p className="mb-6 rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-3 text-sm text-zinc-300">
+            El rally todavía no empezó. Mientras tanto, mirá{' '}
+            <Link href="/regalos-navidad" className="font-bold text-yellow-400 hover:underline">los regalos de Navidad por presupuesto</Link>.
+          </p>
+        )}
+        {estadoRally === 'poco' && (
+          <p className="mb-6 rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-3 text-sm text-zinc-300">
+            Hoy no hay suficientes productos de este rally. Mirá{' '}
+            <Link href="/regalos-navidad" className="font-bold text-yellow-400 hover:underline">los regalos de Navidad</Link>.
+          </p>
+        )}
         {conModoBF && <TerminoBF modo={modo} landing={landingBF?.slug} className="mb-6" />}
 
         {/* Propuesta 1 (19/11): guías que más entran de Google, producto con botón en la primera pantalla. */}
@@ -333,7 +365,7 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
 
         {ofertas.length > 0 && (
           <section className="mb-8 -mx-4 sm:mx-0" aria-label="En oferta hoy">
-            <p className="px-4 sm:px-0 text-xs font-bold tracking-widest text-yellow-400 mb-2">{comp ? '🔥 EN OFERTA HOY' : '🔥 HOY EN SU PRECIO MÁS BAJO'}</p>
+            <p className="px-4 sm:px-0 text-xs font-bold tracking-widest text-yellow-400 mb-2">🔥 EN OFERTA HOY</p>
             <ul className="flex gap-3 overflow-x-auto px-4 sm:px-0 pb-1 snap-x">
               {ofertas.map(p => (
                 <li key={p.id_ml} className="snap-start shrink-0 w-40 rounded-2xl border border-zinc-800 bg-zinc-900 p-2">
@@ -345,10 +377,7 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
                       )}
                     </div>
                     <p className="mt-2 text-xs text-zinc-300 line-clamp-2">{p.titulo}</p>
-                    <p className="mt-1 flex items-baseline gap-1.5">
-                      <span className="font-black text-zinc-50">${p.precio_actual.toLocaleString('es-AR')}</span>
-                      {p.descuento_pct != null && <span className="text-[11px] font-bold text-red-400">-{p.descuento_pct}%</span>}
-                    </p>
+                    <p className="mt-1 font-black text-zinc-50">${p.precio_actual.toLocaleString('es-AR')}</p>
                     <span className="mt-2 block rounded-lg bg-yellow-400 py-1.5 text-center text-xs font-black text-black">Ver en ML ↗</span>
                   </a>
                 </li>
@@ -610,6 +639,14 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
               className="text-sm font-bold text-black bg-yellow-400 hover:bg-yellow-300 px-4 py-2 rounded-full transition-colors"
             >
               Unirme a Telegram ✈️
+            </a>
+            <a
+              href={X_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm font-bold text-black bg-white hover:bg-zinc-200 px-4 py-2 rounded-full transition-colors"
+            >
+              Seguirnos en X
             </a>
           </div>
         </section>

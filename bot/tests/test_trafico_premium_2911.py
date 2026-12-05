@@ -38,8 +38,9 @@ class TestOrdenHoy(unittest.TestCase):
         self.assertEqual(self.jsx.count("<VidrieraTecno"), 2)
 
     def test_premium_se_elige_primero_y_no_se_repite(self):
-        self.assertLess(self.src.index("const notebooks = vidrieraTecno("), self.src.index("const top5 = elegirMezcla("))
-        self.assertIn("const top5 = elegirMezcla(ofertasLight, 5, premiumIds)", self.src)
+        # 5/12 (plan 10M #5): las vidrieras se muestran por ganancia esperada (porGanancia).
+        self.assertLess(self.src.index("const notebooks = vidrieraTecno("), self.src.index("const top5 = porGanancia(elegirMezcla("))
+        self.assertIn("const top5 = porGanancia(elegirMezcla(ofertasLight, 5, premiumIds))", self.src)
         self.assertIn("elegirMezcla(ofertasLight, 6, [...top3Ids, ...premiumIds])", self.src)
         self.assertIn("...notebooks.map(o => o.id_ml)], solo: 'celular' })", self.src)
 

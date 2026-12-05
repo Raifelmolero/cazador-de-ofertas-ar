@@ -9,6 +9,22 @@ import EnlacesVerano from '@/components/EnlacesVerano'
 import { seccionVerano } from '@/lib/secciones-temporada'
 import { tituloSeo, descripcionSeo } from '@/lib/seo'
 import { DEALS_URL } from '@/lib/marca'
+import { getSeguidos, getSeguidosSinPrecio } from '@/lib/seguimiento'
+import { normalizar } from '@/lib/categorias'
+import { MARCAS_EXCLUIDAS_CTA } from '@/lib/cta-destacados'
+
+// Fichas /precio de verano cargadas a mano (lib/seguidos-manuales). Las que ya tienen un precio
+// confirmado salen de getSeguidosSinPrecio; se vuelven a sumar por slug para no perder el link interno.
+const SLUGS_VERANO_CON_PRECIO = new Set([
+  'pileta-estructural-pelopincho-pxlrc16-16000-litros-mla22099002',
+  'aire-acondicionado-philco-ventana-5130w-mla15236640',
+])
+const FICHAS_VERANO = [
+  ...getSeguidosSinPrecio(),
+  ...getSeguidos().filter(s => SLUGS_VERANO_CON_PRECIO.has(s.slug)),
+].filter(
+  s => /\b(aire acondicionado|pileta|ventilador)/.test(normalizar(s.titulo)) && !MARCAS_EXCLUIDAS_CTA.test(s.titulo),
+)
 
 const URL = `${DEALS_URL}/verano`
 const TITULO = 'Ofertas de verano 2026: piletas, aires y ventiladores'
@@ -79,6 +95,21 @@ export default function VeranoPage() {
         <p className="max-w-7xl mx-auto px-4 sm:px-6 pt-6 text-zinc-400">
           Hoy no hay ofertas de verano con precio reciente. Mirá las <Link href="/hoy" className="text-yellow-400 underline">ofertas de hoy</Link>.
         </p>
+      )}
+
+      {FICHAS_VERANO.length > 0 && (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-10" data-seccion="verano_hub_fichas">
+          <h2 className="font-display text-xl font-black mb-3">Aires y piletas que seguimos</h2>
+          <ul className="grid gap-2 sm:grid-cols-2">
+            {FICHAS_VERANO.map(s => (
+              <li key={s.slug}>
+                <Link href={`/precio/${s.slug}`} className="flex min-h-11 items-center rounded-xl border border-zinc-800 bg-zinc-900 px-4 text-base font-semibold text-zinc-100 hover:border-yellow-400/50">
+                  {s.titulo} · ver precio →
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-12" data-seccion="verano_hub_guias">

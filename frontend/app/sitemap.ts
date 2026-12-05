@@ -6,11 +6,12 @@ import { categoriaIndexable } from '@/lib/categoria-indexable'
 import { COMPARATIVAS, indexable } from '@/lib/comparativas'
 import { LANDINGS, indexableLanding } from '@/lib/landings'
 import { NICHOS } from '@/lib/nichos'
-import { preciosHoyVisibles } from '@/lib/preciohoy'
-import { getSeguidosPrincipales, getSeguidosSinPrecio } from '@/lib/seguimiento'
+import { ofertasDe, preciosHoyVisibles, type PrecioHoy } from '@/lib/preciohoy'
+import { getSeguidosPrincipales, getSeguidosSinPrecio, slugsSeguidos } from '@/lib/seguimiento'
 import { duelosConPrecio } from '@/lib/vs'
 import { presupuestosConEquipos } from '@/lib/presupuesto'
 import { guiaIndexable } from '@/lib/guias-equipos'
+import { guiaRallyIndexable } from '@/lib/rallies-navidad'
 import { TEXTO_MODIFICADO } from '@/lib/sitemap-fechas'
 
 // Estático: se genera en el build (ver comentario dentro de sitemap()).
@@ -21,9 +22,18 @@ export const dynamic = 'force-static'
 const DEALS_HOST = process.env.DEALS_HOST ?? 'cazadordeofertas.com.ar'
 const DEALS_URL = `https://${DEALS_HOST}`
 
+/** lastmod real de un /precio-hoy: el precio visto más nuevo de sus ofertas (las del bot no traen fecha → la del scraper). */
+function ultimaVista(p: PrecioHoy): Date | undefined {
+  const ofertas = ofertasDe(p)
+  if (!ofertas.length || ofertas.some(o => !o.precio_visto)) return undefined
+  const ultima = ofertas.reduce((max, o) => (o.precio_visto! > max ? o.precio_visto! : max), '')
+  return new Date(`${ultima.slice(0, 10)}T12:00:00Z`)
+}
+
 /** Sitemap de cazadordeofertas.com.ar (el de calculadoraml: app/sitemap-calc). */
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = getScrapedAt()
+  const slugsFicha = slugsSeguidos()
   const textoModificado = TEXTO_MODIFICADO
   // Texto permanente de las comparativas (lib/comparativas-contenido.ts): su fecha
   // real de cambio, no la del scraper. Subirla solo cuando se edite ese archivo.
@@ -72,14 +82,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...duelosConPrecio().map(x => ({ url: `${DEALS_URL}/vs/${x.duelo.slug}`, lastModified, changeFrequency: 'daily' as const, priority: 0.8 })),
     ...presupuestosConEquipos().map(x => ({ url: `${DEALS_URL}/mejor/${x.p.slug}`, lastModified, changeFrequency: 'daily' as const, priority: 0.8 })),
     { url: `${DEALS_URL}/mejor/aires-acondicionados`, lastModified, changeFrequency: 'daily' as const, priority: 0.8 },
+    { url: `${DEALS_URL}/mejor/heladeras-no-frost-inverter`, lastModified, changeFrequency: 'daily' as const, priority: 0.8 },
+    { url: `${DEALS_URL}/mejor/lavarropas`, lastModified, changeFrequency: 'daily' as const, priority: 0.8 },
     { url: `${DEALS_URL}/black-friday`, lastModified, changeFrequency: 'daily' as const, priority: 0.9 },
     { url: `${DEALS_URL}/dia-de-la-madre`, lastModified, changeFrequency: 'daily' as const, priority: 0.9 },
     { url: `${DEALS_URL}/ofertas-de-la-semana`, lastModified, changeFrequency: 'daily' as const, priority: 0.8 },
     { url: `${DEALS_URL}/regalos-navidad`, lastModified, changeFrequency: 'daily' as const, priority: 0.9 },
+    { url: `${DEALS_URL}/navidad-mercado-libre`, lastModified, changeFrequency: 'daily' as const, priority: 0.9 },
+    { url: `${DEALS_URL}/rally-nintendo`, lastModified: textoModificado, changeFrequency: 'weekly' as const, priority: 0.8 },
     { url: `${DEALS_URL}/verano`, lastModified, changeFrequency: 'daily' as const, priority: 0.9 },
     ...['hasta-300000', '300000-a-700000', '700000-a-1500000', 'mas-de-1500000'].map(s => ({ url: `${DEALS_URL}/regalos-navidad/${s}`, lastModified, changeFrequency: 'daily' as const, priority: 0.8 })),
     { url: `${DEALS_URL}/precio-hoy`, lastModified, changeFrequency: 'daily' as const, priority: 0.8 },
-    ...preciosHoyVisibles().map(p => ({ url: `${DEALS_URL}/precio-hoy/${p.slug}`, lastModified, changeFrequency: 'daily' as const, priority: 0.8 })),
+    ...preciosHoyVisibles().map(p => ({ url: `${DEALS_URL}/precio-hoy/${p.slug}`, lastModified: ultimaVista(p) ?? lastModified, changeFrequency: 'daily' as const, priority: 0.8 })),
     { url: `${DEALS_URL}/precio`, lastModified, changeFrequency: 'daily' as const, priority: 0.8 },
     { url: `${DEALS_URL}/privacidad`, changeFrequency: 'yearly' as const, priority: 0.1 },
     { url: `${DEALS_URL}/terminos`, changeFrequency: 'yearly' as const, priority: 0.1 },
@@ -92,7 +106,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${DEALS_URL}/guias`, lastModified, changeFrequency: 'weekly' as const, priority: 0.8 },
     { url: `${DEALS_URL}/mejores`, lastModified, changeFrequency: 'daily' as const, priority: 0.8 },
     // Las guías con equipos que hoy no llegan al mínimo quedan noindex: tampoco se anuncian.
-    ...GUIAS.filter(guiaIndexable).map(g => ({
+    ...GUIAS.filter(g => guiaIndexable(g) && guiaRallyIndexable(g.slug, new Date(), slugsFicha)).map(g => ({
       url: `${DEALS_URL}/guias/${g.slug}`,
       lastModified: textoModificado,
       changeFrequency: 'monthly' as const,

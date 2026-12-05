@@ -1,6 +1,10 @@
 // Datos de /mejor/aires-acondicionados (T-010). Precios verificados a mano el 18/11/2026
 // (informe de tendencias del día). Se actualizan editando este archivo; no se scrapea nada.
 // No se muestra el % de descuento anunciado: en varios aires el "antes" estaba inflado.
+import { getSeguidosPrincipales, precioActual } from '@/lib/seguimiento'
+import { getProductos } from '@/lib/productos'
+import { diasDesde, DIAS_PRECIO_VIEJO } from '@/lib/frescura'
+
 export const AIRES_VERIFICADO = '2026-11-18'
 const TAG = 'matt_word=web&matt_tool=37267219'
 
@@ -22,3 +26,61 @@ export const AIRES_HOY: AireHoy[] = [
   { id: 'MLA60932288', titulo: 'Aire Samsung split inverter frío/calor 2580F', capacidad: '2580 frigorías', precio: 883599, url: link('MLA60932288'), nota: 'Otro vendedor lo tiene a $1.055.999: comparar antes de comprar.' },
   { id: 'MLA15316559', titulo: 'Aire LG DualCool 4500 frío/calor inverter', capacidad: '4500 frigorías', precio: 1458329, url: link('MLA15316559'), nota: 'El de mayor capacidad de la lista.' },
 ]
+
+// ── Sin instalación de split (3/12): portátiles y de ventana salen de /precio (lib/seguimiento.ts) y
+// los climatizadores evaporativos del feed del día (lib/productos.ts). Se calculan al armar el sitio:
+// solo entran los que el bot vio en los últimos 7 días; si no hay ninguno, la sección no se muestra.
+
+export type TipoSinInstalar = 'Portátil' | 'De ventana' | 'Climatizador evaporativo'
+
+export interface AireSinInstalar {
+  id: string
+  tipo: TipoSinInstalar
+  titulo: string
+  precio: number
+  visto: string
+  url: string
+  /** Ficha /precio/<slug> con el historial, si existe. */
+  slug?: string
+}
+
+const fresco = (f?: string | null) => {
+  const d = diasDesde(f)
+  return d !== null && d <= DIAS_PRECIO_VIEJO
+}
+
+export function getAiresSinInstalar(): AireSinInstalar[] {
+  const seguidos: AireSinInstalar[] = getSeguidosPrincipales()
+    .filter(s => /^aire (acondicionado )?(port[aá]til|ventana)/i.test(s.titulo) && fresco(s.ultimo_visto))
+    .map(s => ({
+      id: s.id,
+      tipo: /ventana/i.test(s.titulo) ? 'De ventana' : 'Portátil',
+      titulo: s.titulo,
+      precio: precioActual(s),
+      visto: s.ultimo_visto,
+      url: s.url,
+      slug: s.slug,
+    }))
+  const vistos = new Set<string>()
+  const climatizadores: AireSinInstalar[] = getProductos()
+    .filter(p => /^climatizador/i.test(p.titulo) && /evaporativ|port[aá]til|litros|\d+\s?l\b/i.test(p.titulo))
+    .filter(p => !/encendido|repuesto|control|filtro/i.test(p.titulo) && fresco(p.precio_visto))
+    .sort((a, b) => a.precio_actual - b.precio_actual)
+    .filter(p => (vistos.has(p.id_ml) ? false : (vistos.add(p.id_ml), true)))
+    .slice(0, 4)
+    .map(p => ({
+      id: p.id_ml,
+      tipo: 'Climatizador evaporativo' as const,
+      titulo: p.titulo,
+      precio: p.precio_actual,
+      visto: p.precio_visto as string,
+      url: p.url_producto,
+    }))
+  return [...seguidos, ...climatizadores].sort((a, b) => a.precio - b.precio)
+}
+
+/** El más barato de cada tipo, para la tabla comparativa. */
+export function desdeSinInstalar(lista: AireSinInstalar[]) {
+  const orden: TipoSinInstalar[] = ['De ventana', 'Portátil', 'Climatizador evaporativo']
+  return Object.fromEntries(orden.map(t => [t, lista.find(a => a.tipo === t) ?? null])) as Record<TipoSinInstalar, AireSinInstalar | null>
+}

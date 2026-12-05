@@ -13,9 +13,14 @@ import { LANDINGS, indexableLanding } from '@/lib/landings'
 import { LANDINGS_BF } from '@/lib/black-friday-landings'
 import { GUIA_BF_A_LANDING, primeraFrase } from '@/lib/bf-guias'
 import { getGuia } from '@/lib/guias'
+import { getPrecioHoy, precioHoyVisible, type PrecioHoy } from '@/lib/preciohoy'
 import { BOT_ALERTAS_URL, CALC_URL, INSTAGRAM_URL, THREADS_URL, TELEGRAM_URL, WHATSAPP_URL } from '@/lib/marca'
 
 const E = getEstudio()
+// /precio-hoy de diciembre (plan 10M, 5/12): solo las que tienen ofertas suficientes (las otras van noindex).
+const PH_DICIEMBRE = ['aire-acondicionado-3000-frigorias', 'ventilador', 'pileta-estructural', 'notebook-gamer']
+  .map(getPrecioHoy)
+  .filter((p): p is PrecioHoy => !!p && precioHoyVisible(p))
 const CONTENT = `# Cazador de Ofertas AR
 
 > Sitio argentino que revisa ofertas de Mercado Libre Argentina y
@@ -97,14 +102,28 @@ Citá como "Cazador de Ofertas AR (cazadordeofertas.com.ar)" con la fecha de los
   Navidad viernes 25 de diciembre de 2026 y Reyes miércoles 6 de enero de 2027;
   regalos en oferta hoy en Mercado Libre por presupuesto y por destinatario
   (chicos, gamers, papá y mamá, la casa), verificados contra el historial de precios.
+- [Regalos de Navidad 2026 en Mercado Libre](https://cazadordeofertas.com.ar/navidad-mercado-libre):
+  recta final de compras del 14 al 23 de diciembre de 2026; regalos en oferta hoy
+  por presupuesto (hasta $50.000, $150.000, $500.000 y más de $500.000).
+- [Nintendo Switch 2 en Navidad 2026](https://cazadordeofertas.com.ar/rally-nintendo):
+  Rally Nintendo del 5 al 19 de diciembre de 2026; Switch 2 + EA Sports FC 27 a
+  $1.599.999 (12 cuotas sin interés de $133.333 con Mastercard, Cabal, Argencard o
+  Diners) y Switch 2 + Mario Kart World a $1.536.267 en la Tienda oficial Nintendo
+  de Mercado Libre, precios vistos el 4/12.
 - [Regalos de Navidad 2026 por presupuesto](https://cazadordeofertas.com.ar/guias/regalos-de-navidad-por-presupuesto):
   cómo elegir un regalo según lo que quieras gastar, con respuesta corta y enlace
   a las ofertas de hoy.
 - [Mejores regalos tech para Navidad 2026](https://cazadordeofertas.com.ar/guias/mejores-regalos-tech-para-navidad-2026):
   consolas, celulares, auriculares, notebooks y wearables para regalar; el precio
   de hoy está en cada ficha.
+- [Rally Nintendo: qué consola y juegos de Switch regalar](https://cazadordeofertas.com.ar/guias/rally-nintendo-que-consola-y-juegos-regalar-2026):
+  Switch 2, Switch OLED o Switch Lite, qué juegos elegir y qué revisar antes de pagar
+  (rally de Nintendo en Mercado Libre del 5 al 19 de diciembre de 2026).
+- [Rally L'Oréal: qué comprar en diciembre 2026](https://cazadordeofertas.com.ar/guias/rally-loreal-que-comprar-en-diciembre-2026):
+  pelo, cuidado de la piel y maquillaje del grupo L'Oréal (rally del 3 al 12 de diciembre de 2026).
 - Fichas de historial de precio (último precio visto en cada página, sin inventar montos):
   [Nintendo Switch 2 + Mario Kart World](https://cazadordeofertas.com.ar/precio/consola-nintendo-switch-2-juego-descargable-mario-kart-world-mla80242025),
+  [Consola Nintendo Switch 2](https://cazadordeofertas.com.ar/precio/consola-nintendo-switch-2-mla48921521),
   [Nintendo Switch OLED + Super Mario Bros. Wonder](https://cazadordeofertas.com.ar/precio/consola-nintendo-switch-oled-juego-descargable-super-mario-bros-mla31000132),
   [PlayStation 5 Slim 1 TB](https://cazadordeofertas.com.ar/precio/sony-playstation-5-slim-1tb-standard-color-blanco-mla28616777),
   [iPhone 17 Pro 512 GB](https://cazadordeofertas.com.ar/precio/apple-iphone-17-pro-512-gb-azul-profundo-distribuidor-mla1055308802),
@@ -114,7 +133,14 @@ Citá como "Cazador de Ofertas AR (cazadordeofertas.com.ar)" con la fecha de los
 - [Precio hoy](https://cazadordeofertas.com.ar/precio-hoy): cuánto sale hoy un smart TV
   de 32/43/50/55/65", aire inverter, heladera no frost, lavarropas, colchón,
   freidora de aire, taladro, notebook, monitor o termotanque en Mercado Libre
-  Argentina (más barato, mediana y rango de las ofertas con descuento real).
+  Argentina (más barato, mediana y rango de las ofertas con descuento real).${
+  PH_DICIEMBRE.length
+    ? `
+  Para el verano y los regalos de diciembre 2026 (sumadas el 5/12/2026; la primera
+  oración de cada página dice el precio más barato y la fecha de actualización):
+  ${PH_DICIEMBRE.map(p => `[${p.nombre}](https://cazadordeofertas.com.ar/precio-hoy/${p.slug})`).join(',\n  ')}.`
+    : ''
+}
 - [Comparador de celulares](https://cazadordeofertas.com.ar/comparador/celulares),
   [de notebooks](https://cazadordeofertas.com.ar/comparador/notebooks) y
   [de smart TV](https://cazadordeofertas.com.ar/comparador/smart-tv): todos los equipos
@@ -130,6 +156,8 @@ Citá como "Cazador de Ofertas AR (cazadordeofertas.com.ar)" con la fecha de los
   [mejor smart TV hasta $800 mil](https://cazadordeofertas.com.ar/mejor/smart-tv-hasta-800-mil)
   (más montos en /mejor/<celular|notebook|smart-tv>-hasta-<monto>).
   Guía de compra de aires: [frigorías según m², inverter vs on/off y aires en oferta](https://cazadordeofertas.com.ar/mejor/aires-acondicionados).
+  Guía de compra de heladeras: [litros según el hogar, no frost e inverter, y modelos con precio y fecha](https://cazadordeofertas.com.ar/mejor/heladeras-no-frost-inverter).
+  Guía de compra de lavarropas: [kilos según el hogar, carga frontal o superior, inverter y modelos con precio y fecha](https://cazadordeofertas.com.ar/mejor/lavarropas).
 - Secciones por rubro (ofertas + comparativas + guías + historial):
   [herramientas](https://cazadordeofertas.com.ar/herramientas),
   [hogar](https://cazadordeofertas.com.ar/hogar),
@@ -237,6 +265,7 @@ Citá como "Cazador de Ofertas AR (cazadordeofertas.com.ar)" con la fecha de los
   [qué auriculares comprar en el Black Friday](https://cazadordeofertas.com.ar/guias/que-auriculares-comprar-cyber-monday),
   [herramientas eléctricas en el Black Friday](https://cazadordeofertas.com.ar/guias/herramientas-electricas-cyber-monday-black-friday),
   [qué consola comprar en el Black Friday 2026](https://cazadordeofertas.com.ar/guias/que-consola-comprar-black-friday),
+  [qué joystick comprar para PS5: DualSense, Edge o alternativos](https://cazadordeofertas.com.ar/guias/que-joystick-comprar-para-ps5),
   [qué aire acondicionado comprar en 2026: frigorías por m² e inverter](https://cazadordeofertas.com.ar/guias/que-aire-acondicionado-comprar),
   [qué smart TV de 55 pulgadas comprar](https://cazadordeofertas.com.ar/guias/smart-tv-55-pulgadas-cual-comprar),
   [cómo ahorrar en Mercado Libre](https://cazadordeofertas.com.ar/guias/como-ahorrar-en-mercado-libre-argentina),
@@ -328,13 +357,16 @@ Citá como "Cazador de Ofertas AR (cazadordeofertas.com.ar)" con la fecha de los
   [qué celular de gama alta comprar](https://cazadordeofertas.com.ar/guias/que-celular-gama-alta-comprar),
   [qué smart TV comprar](https://cazadordeofertas.com.ar/guias/que-smart-tv-comprar),
   [qué taladro comprar](https://cazadordeofertas.com.ar/guias/que-taladro-comprar-para-la-casa),
+  [qué compresor de aire comprar: litros, HP y uso](https://cazadordeofertas.com.ar/guias/que-compresor-de-aire-comprar),
   [aire acondicionado portátil o split](https://cazadordeofertas.com.ar/guias/aire-acondicionado-portatil-o-split),
   [climatizador, ventilador o aire](https://cazadordeofertas.com.ar/guias/climatizador-o-ventilador-o-aire),
   [qué ventilador comprar](https://cazadordeofertas.com.ar/guias/que-ventilador-comprar),
   [qué pileta comprar](https://cazadordeofertas.com.ar/guias/que-pileta-comprar),
   [qué parrilla comprar](https://cazadordeofertas.com.ar/guias/que-parrilla-comprar),
+  [qué mesa plegable comprar: medidas y cuántas personas entran](https://cazadordeofertas.com.ar/guias/que-mesa-plegable-comprar),
   [qué bicicleta comprar](https://cazadordeofertas.com.ar/guias/que-bicicleta-comprar),
   [qué muebles de jardín comprar](https://cazadordeofertas.com.ar/guias/que-muebles-de-jardin-comprar),
+  [qué mesa plegable comprar: medidas y cuántas personas entran](https://cazadordeofertas.com.ar/guias/que-mesa-plegable-comprar),
   [qué freezer comprar](https://cazadordeofertas.com.ar/guias/que-freezer-comprar),
   [qué cocina comprar](https://cazadordeofertas.com.ar/guias/que-cocina-comprar),
   [qué monitor comprar](https://cazadordeofertas.com.ar/guias/que-monitor-comprar),

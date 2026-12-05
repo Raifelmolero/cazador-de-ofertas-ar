@@ -6,7 +6,7 @@ import type { Metadata } from 'next'
 import { tituloSeo, descripcionSeo } from '@/lib/seo'
 import Footer from '@/components/Footer'
 import AvisoBFRubro from '@/components/AvisoBFRubro'
-import { AIRES_HOY, AIRES_VERIFICADO } from '@/lib/mejor-aires'
+import { AIRES_HOY, AIRES_VERIFICADO, getAiresSinInstalar, desdeSinInstalar } from '@/lib/mejor-aires'
 
 const DEALS_URL = 'https://cazadordeofertas.com.ar'
 const TELEGRAM_URL = 'https://t.me/cazadordeofertasar'
@@ -15,7 +15,15 @@ const URL_PAGINA = `${DEALS_URL}/mejor/aires-acondicionados`
 const pesos = (n: number) => `$${n.toLocaleString('es-AR')}`
 const fechaAR = (iso: string) => iso.split('-').reverse().join('/')
 const verificado = fechaAR(AIRES_VERIFICADO)
+const ACTUALIZADO_ISO = '2026-12-03'
+const actualizadoPagina = fechaAR(ACTUALIZADO_ISO)
 const masBarato = AIRES_HOY.reduce((a, b) => (b.precio < a.precio ? b : a))
+// Portátiles, de ventana y climatizadores: precios del feed/seguimiento del repo, vistos en los últimos 7 días.
+const SIN_INSTALAR = getAiresSinInstalar()
+const DESDE = desdeSinInstalar(SIN_INSTALAR)
+const portatilODeVentana = [DESDE['Portátil'], DESDE['De ventana']]
+  .filter((a): a is NonNullable<typeof a> => a !== null)
+  .sort((a, b) => a.precio - b.precio)[0]
 const TITULO = 'Mejor aire acondicionado split inverter: cuál comprar y ofertas de hoy'
 
 const DESC = descripcionSeo(
@@ -30,19 +38,32 @@ export const metadata: Metadata = {
   openGraph: { title: TITULO, description: DESC, url: URL_PAGINA, type: 'article', locale: 'es_AR', siteName: 'Cazador de Ofertas AR' },
 }
 
-const RESUMEN = `Para un ambiente de hasta unos 20 m² alcanza un split de 2.500 a 3.000 frigorías; para 30 m², cerca de 4.500. Hoy (${verificado}) el más barato que verificamos es ${masBarato.titulo}, a ${pesos(masBarato.precio)}. Conviene que sea inverter: gasta menos luz que uno on/off y mantiene la temperatura más estable.`
+const RESUMEN = `Para un ambiente de hasta unos 20 m² alcanza un split de 2.500 a 3.000 frigorías; para 30 m², cerca de 4.500. Hoy (${verificado}) el más barato que verificamos es ${masBarato.titulo}, a ${pesos(masBarato.precio)}. Conviene que sea inverter: gasta menos luz que uno on/off y mantiene la temperatura más estable.${portatilODeVentana ? ` Si no podés instalar un split (alquilás o no hay lugar para la unidad exterior), un aire ${portatilODeVentana.tipo === 'Portátil' ? 'portátil' : 'de ventana'} arranca en ${pesos(portatilODeVentana.precio)} (visto el ${fechaAR(portatilODeVentana.visto)}), aunque gasta más y hace más ruido.` : ''} Ignorá el porcentaje anunciado: mirá el precio final y compará el mismo modelo entre vendedores. Los precios de los split son del ${verificado} y pueden haber cambiado.`
 
 const FAQS = [
   { q: '¿Cuántas frigorías necesito según los m²?', a: 'Como regla práctica, unas 100 a 150 frigorías por m², según cuánto sol recibe el ambiente, la altura del techo, cuántas personas lo usan y si hay cocina o equipos que dan calor. Orientativamente: hasta 15 m², 2.000 a 2.500 frigorías; hasta 20 m², 2.500 a 3.000; hasta 30 m², cerca de 4.500; más grande, 6.000 o más. Si dudás, es mejor pasarse un poco que quedarse corto: uno justo trabaja al máximo todo el día.' },
   { q: '¿Inverter o on/off?', a: 'El inverter regula la potencia del compresor en vez de prenderse y apagarse: consume menos, mantiene una temperatura más pareja y hace menos ruido. Cuesta más al comprarlo, pero se recupera con la factura de luz si lo usás muchas horas. El on/off es más barato y sirve para un uso ocasional.' },
   { q: '¿Cuánto consume un aire acondicionado?', a: 'Depende de la potencia (en watts) y de las horas de uso. Mirá la etiqueta de eficiencia (A o A++ es mejor) y calculá: potencia en kW × horas × precio del kWh. Podés hacer la cuenta con la calculadora de consumo eléctrico del sitio. El inverter suele gastar menos que el on/off de igual capacidad.' },
   { q: '¿Frío solo o frío/calor?', a: 'El frío/calor (bomba de calor) cuesta algo más pero te sirve también en invierno y suele ser más eficiente que una estufa eléctrica. Si vivís donde casi no hace frío, el de solo frío alcanza.' },
-  { q: '¿Cuándo conviene comprar un aire acondicionado?', a: 'Antes de que arranque el calor fuerte: en noviembre y diciembre hay más stock y promociones (Black Friday el 27/11), y todavía no hay demoras de instalación como en enero. En plena ola de calor los precios y los turnos de instalación empeoran. Pedí siempre la instalación aparte: no suele estar incluida.' },
+  { q: '¿Cuándo conviene comprar un aire acondicionado?', a: 'Antes de que arranque el calor fuerte: en diciembre todavía hay stock y turnos de instalación, que en enero se demoran semanas. En plena ola de calor los precios y los turnos empeoran. Pedí siempre la instalación aparte: no suele estar incluida.' },
+  { q: '¿Aire portátil, de ventana o split?', a: 'El split inverter es el más eficiente y silencioso, pero necesita instalación profesional y lugar para la unidad exterior. El de ventana va en un hueco de la pared o de la ventana, se instala más fácil y enfría bien, pero hace más ruido y casi siempre es solo frío. El portátil no necesita instalación (saca el aire caliente con una manguera por la ventana), sirve si alquilás o lo querés mover, pero es el que más consume y más ruido hace por frigoría. Para usarlo muchas horas por día, conviene el split.' },
+  { q: '¿Un climatizador evaporativo reemplaza a un aire acondicionado?', a: 'No. El climatizador evaporativo refresca soplando aire a través de agua: baja unos grados y funciona mejor en clima seco, pero en días húmedos (como en Buenos Aires o el Litoral) rinde poco y suma humedad. Consume mucho menos que un aire y no necesita instalación, así que sirve como complemento barato para un ambiente chico, no para enfriar un living en una ola de calor.' },
+  { q: '¿Cómo sé si el descuento de un aire es real?', a: 'Tres pasos: 1) anotá el precio final, no el porcentaje; 2) buscá el historial del modelo para ver cuánto costó antes del evento; 3) compará el mismo modelo con otros vendedores. En el sitio publicamos casos reales en la página de descuentos inflados. Un ejemplo: el 13/10 un Philco inverter 3750 W anunciaba 46 % de descuento sobre $1.499.999, pero ya había estado a $667.399 el 2 de agosto, así que el «antes» no reflejaba un precio que se hubiera cobrado en las semanas previas.' },
   { q: '¿Por qué no muestran el porcentaje de descuento?', a: 'Porque en varios aires el precio "antes" que muestra la publicación está inflado. Preferimos mostrar el precio real de hoy y compararlo entre vendedores. Los precios cambian todos los días: confirmalo en Mercado Libre antes de comprar.' },
-  { q: '¿De dónde salen los precios?', a: `Los verificamos a mano en Mercado Libre Argentina el ${verificado}. Pueden haber cambiado desde entonces.` },
+  { q: '¿De dónde salen los precios?', a: `Los de los split los verificamos a mano en Mercado Libre Argentina el ${verificado}. Los de portátiles, de ventana y climatizadores salen del seguimiento diario del sitio y cada uno muestra el día en que lo vimos. Pueden haber cambiado desde entonces.` },
 ]
 
 const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: TITULO,
+    inLanguage: 'es-AR',
+    dateModified: ACTUALIZADO_ISO,
+    mainEntityOfPage: URL_PAGINA,
+    author: { '@type': 'Organization', name: 'Cazador de Ofertas AR', url: DEALS_URL },
+    publisher: { '@type': 'Organization', name: 'Cazador de Ofertas AR', url: DEALS_URL },
+  },
   {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -56,7 +77,7 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: TITULO,
-    itemListElement: AIRES_HOY.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: a.titulo, url: a.url })),
+    itemListElement: [...AIRES_HOY, ...SIN_INSTALAR].map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: a.titulo, url: a.url })),
   },
   {
     '@context': 'https://schema.org',
@@ -97,7 +118,7 @@ export default function MejorAiresPage() {
           <p className="max-w-3xl text-zinc-400 leading-relaxed [text-wrap:pretty]">
             Cuántas frigorías necesitás, si te conviene inverter, cuánto consumen y cuándo comprar. Más {AIRES_HOY.length} aires en oferta en Mercado Libre Argentina, con el precio que verificamos el {verificado}.
           </p>
-          <p className="mt-3 text-sm text-zinc-500">Precios verificados el {verificado}.</p>
+          <p className="mt-3 text-sm text-zinc-500">Guía actualizada el {actualizadoPagina}. Precios verificados el {verificado}.</p>
         </div>
       </section>
 
@@ -128,6 +149,34 @@ export default function MejorAiresPage() {
           <p className="mt-2 text-xs text-zinc-500">Sumá capacidad si el ambiente recibe mucho sol, tiene techo alto o hay mucha gente o equipos prendidos.</p>
         </section>
 
+        <section className="mb-10 max-w-3xl">
+          <h2 className="font-display text-xl sm:text-2xl font-black mb-3">Cómo no caer en un descuento inflado al comprar un aire</h2>
+          <p className="mb-3 text-zinc-300 leading-relaxed [text-wrap:pretty]">
+            En aires el porcentaje que ves en la publicación casi siempre se calcula sobre un «antes» alto. Lo que importa es el precio final y cuánto costó el mismo modelo en las semanas previas.
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-zinc-800 text-left text-zinc-400">
+                  <th className="py-2 pr-4 font-semibold">Qué mirar</th>
+                  <th className="py-2 font-semibold">Cómo comprobarlo</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-zinc-900 text-zinc-200">
+                <tr><td className="py-2 pr-4">Precio final</td><td>El que pagás con envío y cuotas, no el porcentaje anunciado.</td></tr>
+                <tr><td className="py-2 pr-4">Mínimo registrado</td><td>Si hoy está cerca del más bajo que registramos, es buena señal; si está muy arriba, no es un piso.</td></tr>
+                <tr><td className="py-2 pr-4">Mismo modelo, otro vendedor</td><td>Con el código del modelo (por ejemplo, 2580F) y no con la marca; a veces hay 20 % de diferencia.</td></tr>
+                <tr><td className="py-2 pr-4">Instalación</td><td>Se paga aparte: pedí presupuesto antes de decidir.</td></tr>
+                <tr><td className="py-2 pr-4">Frigorías</td><td>Que alcance para tus m² (tabla de arriba); un aire corto trabaja al máximo todo el día.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-3 text-sm text-zinc-400 leading-relaxed [text-wrap:pretty]">
+            Caso real de nuestro registro: el 13/10 un Philco inverter 3750 W figuraba con 46 % de descuento sobre $1.499.999; el 2 de agosto había estado a $667.399. Más ejemplos en{' '}
+            <Link href="/descuentos-inflados" className="font-bold text-yellow-400 hover:underline">descuentos inflados</Link>.
+          </p>
+        </section>
+
         <section className="mb-10">
           <h2 className="font-display text-xl sm:text-2xl font-black mb-1">Aires en oferta hoy ({ordenados.length})</h2>
           <p className="mb-3 text-xs text-zinc-500">Ordenados de menor a mayor precio. Verificados el {verificado}; la capacidad es la que dice cada publicación.</p>
@@ -148,6 +197,56 @@ export default function MejorAiresPage() {
           </ul>
         </section>
 
+        {SIN_INSTALAR.length > 0 && (
+          <section className="mb-10">
+            <h2 className="font-display text-xl sm:text-2xl font-black mb-2">¿No podés instalar un split? Portátil, de ventana o climatizador</h2>
+            <p className="mb-3 max-w-3xl text-zinc-300 leading-relaxed [text-wrap:pretty]">
+              Si alquilás o no hay lugar para la unidad exterior, hay tres alternativas sin instalador. Ninguna rinde como un split inverter: elegí según cuántas horas lo vas a usar.
+            </p>
+            <div className="mb-4 max-w-3xl overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b border-zinc-800 text-left text-zinc-400">
+                    <th className="py-2 pr-4 font-semibold">Tipo</th>
+                    <th className="py-2 pr-4 font-semibold">Instalación</th>
+                    <th className="py-2 pr-4 font-semibold">Enfría</th>
+                    <th className="py-2 font-semibold">Desde</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-zinc-900 text-zinc-200">
+                  <tr><td className="py-2 pr-4">Split inverter</td><td className="pr-4">Profesional (aparte)</td><td className="pr-4">Muy bien, el que menos gasta</td><td>{pesos(masBarato.precio)} <span className="text-xs text-zinc-500">({verificado})</span></td></tr>
+                  <tr><td className="py-2 pr-4">De ventana</td><td className="pr-4">Hueco en pared o ventana</td><td className="pr-4">Bien, más ruidoso</td><td>{DESDE['De ventana'] ? <>{pesos(DESDE['De ventana'].precio)} <span className="text-xs text-zinc-500">({fechaAR(DESDE['De ventana'].visto)})</span></> : '—'}</td></tr>
+                  <tr><td className="py-2 pr-4">Portátil</td><td className="pr-4">Ninguna (manguera a la ventana)</td><td className="pr-4">Regular, gasta más</td><td>{DESDE['Portátil'] ? <>{pesos(DESDE['Portátil'].precio)} <span className="text-xs text-zinc-500">({fechaAR(DESDE['Portátil'].visto)})</span></> : '—'}</td></tr>
+                  <tr><td className="py-2 pr-4">Climatizador evaporativo</td><td className="pr-4">Ninguna (se carga agua)</td><td className="pr-4">Refresca unos grados, mejor en clima seco</td><td>{DESDE['Climatizador evaporativo'] ? <>{pesos(DESDE['Climatizador evaporativo'].precio)} <span className="text-xs text-zinc-500">({fechaAR(DESDE['Climatizador evaporativo'].visto)})</span></> : '—'}</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {SIN_INSTALAR.map(a => (
+                <li key={a.id} className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-3 text-sm">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-zinc-500">{a.tipo}</p>
+                  <a href={a.url} target="_blank" rel="noopener noreferrer sponsored" data-seccion="mejor_aires_sin_instalar" className="font-semibold text-zinc-100 hover:text-yellow-400 line-clamp-2">
+                    {a.titulo}
+                  </a>
+                  <p>
+                    <strong className="text-yellow-400">{pesos(a.precio)}</strong>
+                    <span className="ml-1 text-xs text-zinc-500">(visto el {fechaAR(a.visto)})</span>
+                  </p>
+                  <p className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs">
+                    <a href={a.url} target="_blank" rel="noopener noreferrer sponsored" data-seccion="mejor_aires_sin_instalar_boton" className="font-bold text-black bg-yellow-400 hover:bg-yellow-300 px-2.5 py-1 rounded-full">
+                      Ver en Mercado Libre
+                    </a>
+                    {a.slug && (
+                      <Link href={`/precio/${a.slug}`} className="self-center font-semibold text-yellow-400 hover:underline">Historial de precio</Link>
+                    )}
+                  </p>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 text-xs text-zinc-500">Precio que vimos ese día; confirmalo en Mercado Libre antes de comprar.</p>
+          </section>
+        )}
+
         <section className="mb-10 max-w-3xl">
           <h2 className="font-display text-xl sm:text-2xl font-black mb-3">Seguí mirando</h2>
           <ul className="space-y-1.5">
@@ -155,10 +254,16 @@ export default function MejorAiresPage() {
               <Link href="/mejores/mejores-aires-acondicionados" className="font-bold text-yellow-400 hover:underline">❄️ Comparativa de aires con precio y mínimo registrado →</Link>
             </li>
             <li>
+              <Link href="/mejores/black-friday-aires-acondicionados" className="font-bold text-yellow-400 hover:underline">🛒 Los aires que elegimos, con precio →</Link>
+            </li>
+            <li>
+              <Link href="/descuentos-inflados" className="font-bold text-yellow-400 hover:underline">🚩 Descuentos inflados: cómo detectarlos →</Link>
+            </li>
+            <li>
               <Link href="/calculadora-consumo-electrico" className="font-bold text-yellow-400 hover:underline">⚡ Calculadora de consumo eléctrico →</Link>
             </li>
             <li>
-              <Link href="/black-friday" className="font-bold text-yellow-400 hover:underline">🖤 Ofertas de Black Friday →</Link>
+              <Link href="/mejor/heladeras-no-frost-inverter" className="font-bold text-yellow-400 hover:underline">🧊 Heladeras no frost inverter para el verano →</Link>
             </li>
           </ul>
         </section>

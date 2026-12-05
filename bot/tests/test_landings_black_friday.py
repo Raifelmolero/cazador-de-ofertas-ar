@@ -176,7 +176,7 @@ class TestBicicletasBF(unittest.TestCase):
     def test_battle_primera_y_todas_r29(self):
         b = self.bloques["black-friday-bicicletas"]
         ids = re.findall(r"id: '(MLA\d+)'", b)
-        self.assertEqual(ids[0], "MLA47246159")
+        self.assertEqual(ids[0], "MLA42258450")  # Overtech Q6 R29 (la Fortis Sport R29 salió del catálogo el 2/12)
         for i in ids:
             p = self.catalogo.get(i)
             if p:
@@ -300,7 +300,7 @@ class TestGuiasBF2026(unittest.TestCase):
     def test_en_guias_sitemap_y_llms(self):
         guias = (FRONT / "lib" / "guias.ts").read_text(encoding="utf-8")
         self.assertIn("...GUIAS_BF_2026", guias)
-        self.assertIn("GUIAS.filter(guiaIndexable)", (FRONT / "app" / "sitemap.ts").read_text(encoding="utf-8"))
+        self.assertIn("GUIAS.filter(g => guiaIndexable(g)", (FRONT / "app" / "sitemap.ts").read_text(encoding="utf-8"))
         llms = (FRONT / "app" / "llms.txt" / "route.ts").read_text(encoding="utf-8")
         for slug in self.guias:
             self.assertIn("/guias/" + slug + ")", llms)

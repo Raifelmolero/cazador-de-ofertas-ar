@@ -28,6 +28,13 @@ SLUGS_DICIEMBRE = [
     "regalos-de-navidad-hasta-100-mil",
     "regalos-de-navidad-por-presupuesto",
     "mejores-regalos-tech-para-navidad-2026",
+    "rally-nintendo-que-consola-y-juegos-regalar-2026",
+    "rally-loreal-que-comprar-en-diciembre-2026",
+    "que-iphone-regalar-en-navidad",
+    "regalos-gamer-navidad-2026",
+    "regalos-para-papa-navidad-2026",
+    "regalos-para-mama-navidad-2026",
+    "regalos-de-navidad-hasta-100000-pesos",
 ]
 EXCLUIDAS = re.compile(r"\b(hp|omen|victus|omnibook|bgh|vivobook|likon)\b", re.I)
 DESDE = " desde $1.234.567"
@@ -62,8 +69,8 @@ class TestGuiasDiciembre(unittest.TestCase):
     def test_seo_y_contenido_honesto(self):
         titulos = re.findall(r"seoTitulo: '([^']+)'", self.mod)
         descs = re.findall(r"seoDescripcion:\s*'([^']+)'", self.mod)
-        self.assertEqual(len(titulos), 14)
-        self.assertEqual(len(descs), 14)
+        self.assertEqual(len(titulos), 21)
+        self.assertEqual(len(descs), 21)
         for t in titulos:
             self.assertLessEqual(len(t), 60, t)
         for d in descs:

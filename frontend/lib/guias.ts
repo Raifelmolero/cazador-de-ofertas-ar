@@ -11,6 +11,7 @@ import type { ItemBF } from './black-friday-landings'
 import { FECHAS_GUIAS_BF_2026, GUIAS_BF_2026 } from './guias-bf-2026'
 import { FECHAS_GUIAS_DICIEMBRE_2026, GUIAS_DICIEMBRE_2026 } from './guias-diciembre-2026'
 import { FECHAS_GUIAS_NAVIDAD_TICKET_ALTO, GUIAS_NAVIDAD_TICKET_ALTO } from './guias-navidad-ticket-alto'
+import { GUIAS_BORRADOR } from './guias-borrador'
 import { TEXTO_MODIFICADO_ISO } from './sitemap-fechas'
 import { FECHA_REVISION_BF, esGuiaBF } from './bf-guias'
 
@@ -40,12 +41,17 @@ export interface Guia {
   fuentes?: { texto: string; url: string }[]
   /** Slug de /mejores/* de donde mostrar ofertas reales del catálogo del día. */
   comparativa?: string
+  /** Guía de un producto puntual dentro de una comparativa más amplia: de ahí muestra solo lo que coincide
+   *  (título normalizado, precio con fecha, descuento de hasta 50 %) y la búsqueda en ML usa este nombre. */
+  producto?: { nombre: string; patron: RegExp }
   /** Equipos del comparador que cumplen el criterio de la guía (lib/guias-equipos.ts).
    *  Con menos de 3 hoy, la guía queda noindex y fuera del sitemap. */
   equipos?: SeleccionEquipos
   /** Guía de Black Friday 2026 (lib/guias-bf-2026.ts): la arma components/black-friday/GuiaBF.tsx
    *  con el recomendado y su botón de afiliado arriba. `landing` = slug de /mejores/black-friday-*. */
   bf?: { landing: string; items: ItemBF[] }
+  /** Sin publicar (lib/guias-borrador.ts): solo por URL directa, noindex, fuera de GUIAS y del sitemap. */
+  borrador?: true
 }
 
 export const GUIAS: Guia[] = [
@@ -2177,11 +2183,30 @@ export const GUIAS: Guia[] = [
   {
     slug: 'que-pileta-comprar',
     titulo: '¿Qué pileta comprar para el verano? Estructural, inflable o de lona',
+    seoTitulo: 'Qué pileta comprar en 2026: litros, tipos y precios',
+    seoDescripcion:
+      'Qué pileta comprar este verano: inflable, de lona o estructural, cuántos litros según el patio y precios vistos en Mercado Libre en diciembre de 2026.',
     descripcion:
       'Cómo elegir una pileta para el verano en Argentina: estructural, inflable o de lona, litros y medidas según el patio y cuántos la usan, terreno, filtro y cloro, seguridad con chicos, agua, armado y guardado.',
     pregunta: '¿Qué pileta conviene comprar para el verano?',
     respuestaCorta:
-      'Para el verano, primero medí el patio y pensá cuántos la van a usar: dejá espacio libre alrededor y elegí los litros en base a eso. La estructural (caños de acero y lona) dura más temporadas y aguanta más litros; la inflable es la más rápida de armar y guardar, ideal para chicos o espacios chicos; la de lona tipo pelopincho es el término medio. Armala siempre sobre terreno nivelado, sumá un filtro acorde a los litros y cloro, y si hay chicos, nunca los dejes solos: usá cerco o cobertor.',
+      'Para chicos chicos alcanza una inflable o una estructural de 500 a 1.000 litros (las vimos en Mercado Libre entre $55.000 y $110.000 a fines de noviembre y principios de diciembre de 2026); para una familia, una de lona estructural de 2.500 a 6.000 litros ($165.000 a $260.000); y para adultos que quieren nadar un poco, una estructural de 10.000 litros o más (desde $1.060.000). Antes de comprar, medí el patio y pensá cuántos la van a usar: dejá espacio libre alrededor y elegí los litros en base a eso. La estructural (caños de acero y lona) dura más temporadas y aguanta más litros; la inflable es la más rápida de armar y guardar, ideal para chicos o espacios chicos; la de lona tipo pelopincho es el término medio. Armala siempre sobre terreno nivelado, sumá un filtro acorde a los litros y cloro, y si hay chicos, nunca los dejes solos: usá cerco o cobertor.',
+    tabla: {
+      titulo: 'Qué pileta comprar según cuántos la usan (precios vistos en Mercado Libre)',
+      columnas: ['Para quién', 'Tipo y litros', 'Ejemplo en oferta', 'Precio visto'],
+      filas: [
+        ['Bebés y chicos chicos, balcón o patio chico', 'Inflable, menos de 1.000 L', 'Bestway gomón 940 L', '$54.992 (29/11)'],
+        ['Chicos, patio chico', 'Inflable rectangular 210 x 145 x 68 cm', 'Alberca inflable rectangular', '$69.840 (1/12)'],
+        ['Chicos, que dure más de una temporada', 'Estructural chica, 500 L (1,10 x 1,50 m)', 'Bestway 10472', '$83.062 (30/11)'],
+        ['Chicos y un adulto, patio chico', 'Estructural, 1.000 L (1,85 x 1,45 m)', 'Pelopincho 1020', '$109.999 (1/12)'],
+        ['Familia chica', 'Lona estructural, 2.612 L (2,58 x 1,79 m)', 'Avenli 17805 rectangular', '$164.990 (1/12)'],
+        ['Familia, patio mediano', 'Lona estructural redonda, 6.125 L (3,60 m x 76 cm)', 'Avenli 17799 circular', '$237.999 (1/12)'],
+        ['Familia, patio mediano', 'Lona estructural, 4.600 L (3 x 2,2 m)', 'Sol de Verano S300', '$259.999 (1/12)'],
+        ['Adultos y chicos, patio grande', 'Estructural redonda, 10.250 L', 'Bestway 56420', '$1.059.999 (1/12)'],
+        ['Adultos, patio grande', 'Estructural, 16.000 L', 'Pelopincho PXLRC16', '$1.367.998 (4/12)'],
+      ],
+      nota: 'Precios tomados de nuestro catálogo de ofertas de Mercado Libre en la fecha indicada; cambian todos los días y en diciembre suben con la demanda. Los botones de abajo llevan a las ofertas con el precio de hoy. No elijas por el % de descuento: una pileta con 40 % o más de descuento suele tener el precio tachado inflado. Compará el precio final con envío entre piletas de los mismos litros.',
+    },
     secciones: [
       {
         h: 'Estructural, inflable o de lona',
@@ -2239,7 +2264,9 @@ export const GUIAS: Guia[] = [
       {
         h: 'Cuánto sale',
         p: [
-          'El precio cambia mucho según tipo, litros y si trae filtro. No damos un precio fijo: en la comparativa de piletas están las que están en oferta hoy, con el precio actual y el mínimo que registramos para cada una.',
+          'El precio cambia mucho según tipo, litros y si trae filtro. Como referencia, entre fines de noviembre y principios de diciembre de 2026 vimos en Mercado Libre inflables y estructurales chicas (hasta 1.000 L) de $55.000 a $110.000, lonas estructurales familiares (2.500 a 6.000 L) de $165.000 a $260.000 y estructurales grandes (10.000 L o más) desde $1.060.000.',
+          'En diciembre la categoría de piletas y juegos de agua es de las que más crece en Mercado Libre, y los precios suben a medida que se acerca el calor: si ya sabés qué medida querés, conviene no dejarlo para enero.',
+          'En la comparativa de piletas están las que están en oferta hoy, con el precio actual y el mínimo que registramos para cada una.',
         ],
       },
     ],
@@ -2260,12 +2287,26 @@ export const GUIAS: Guia[] = [
         a: 'Con filtro y cloro el agua se mantiene limpia mucho más tiempo y no hay que vaciarla seguido. Elegí uno con un caudal en litros por hora acorde al volumen de la pileta.',
       },
       {
+        q: '¿Cuánto sale una pileta de lona en diciembre de 2026?',
+        a: 'Entre fines de noviembre y principios de diciembre de 2026 vimos en Mercado Libre piletas chicas (inflables o estructurales de hasta 1.000 litros) entre $55.000 y $110.000, lonas estructurales familiares de 2.500 a 6.000 litros entre $165.000 y $260.000, y estructurales de 10.000 litros o más desde $1.060.000. Los precios cambian todos los días.',
+      },
+      {
+        q: '¿Qué pileta conviene para chicos chicos?',
+        a: 'Una inflable o una estructural baja de 500 a 1.000 litros: se arma rápido, se llena con poca agua y se vacía fácil. Igual tiene que haber siempre un adulto mirando, aunque el agua sea poca.',
+      },
+      {
+        q: '¿Conviene comprar la pileta en diciembre o esperar a enero?',
+        a: 'En diciembre la demanda de piletas sube fuerte y los precios acompañan. Si ya sabés la medida que te entra en el patio, conviene comprarla antes del calor fuerte; en enero suele haber menos stock de las medidas más buscadas.',
+      },
+      {
         q: '¿Cómo hago segura la pileta si hay chicos?',
         a: 'Nunca los dejes solos: siempre tiene que haber un adulto mirando. Sumá cerco o barrera, cobertor cuando no se usa y sacá la escalera de las piletas elevadas.',
       },
     ],
     enlaces: [
       { href: '/mejores/mejores-piletas', texto: 'Comparativa de piletas' },
+      { href: '/precio/pileta-estructural-pelopincho-pxlrc16-16000-litros-mla22099002', texto: 'Precio de la Pelopincho PXLRC16 de 16.000 litros' },
+      { href: '/verano', texto: 'Ofertas de verano' },
       { href: '/mejores/mejores-muebles-de-jardin', texto: 'Muebles de jardín en oferta' },
       { href: '/mejores/mejores-parrillas', texto: 'Parrillas en oferta' },
       { href: '/hoy', texto: 'Ofertas de hoy' },
@@ -2502,9 +2543,213 @@ export const GUIAS: Guia[] = [
     ],
     enlaces: [
       { href: '/mejores/mejores-muebles-de-jardin', texto: 'Comparativa de muebles de jardín' },
+      { href: '/guias/que-mesa-plegable-comprar', texto: 'Qué mesa plegable comprar' },
       { href: '/guias/que-pileta-comprar', texto: 'Qué pileta comprar' },
       { href: '/mejores/mejores-parrillas', texto: 'Comparativa de parrillas' },
       { href: '/hoy', texto: 'Ofertas de hoy' },
+    ],
+  },
+  // ── 22/11: mesa plegable (Tendencias 21/11: 3.ª búsqueda que más crece). Sin precios fijos: salen del catálogo.
+  {
+    slug: 'que-mesa-plegable-comprar',
+    titulo: 'Qué mesa plegable comprar en 2026: medidas y personas',
+    descripcion:
+      'Qué mesa plegable comprar para las fiestas y el verano: 120, 180 o 240 cm, cuántas personas entran, plástica, de madera o metal y qué revisar antes de comprar.',
+    pregunta: '¿Qué mesa plegable conviene comprar?',
+    respuestaCorta:
+      'Para las fiestas, el patio o un camping, la más práctica es una mesa plástica tipo valija de 180 cm con patas metálicas: entran 6 personas cómodas (8 ajustadas) y se guarda doblada al medio. Para 4 personas o un balcón grande alcanza una de 120 cm; en un balcón chico va mejor una mesita plegable de metal con 2 sillas. Guía actualizada el 22/11/2026.',
+    tabla: {
+      titulo: 'Qué medida de mesa plegable necesito',
+      columnas: ['Mesa', 'Personas cómodas', 'Ajustadas', 'Para qué conviene'],
+      filas: [
+        ['Mesita de balcón con 2 sillas', '2', '2', 'desayuno o mate en un espacio chico'],
+        ['120 cm', '4', '6', 'comedor chico, balcón grande, camping en familia'],
+        ['180 cm tipo valija', '6', '8', 'fiestas, asados, patio y quincho'],
+        ['240 cm', '8', '10', 'reuniones grandes, si tenés dónde guardarla'],
+        ['Dos de 180 cm en fila', '12', '14', 'Nochebuena con mucha gente'],
+      ],
+      nota: 'Cuenta orientativa: unos 60 cm de borde por persona. En «cómodas», nadie se sienta en las cabeceras. Las mesas en oferta, con su precio, salen de nuestro catálogo de Mercado Libre.',
+    },
+    secciones: [
+      {
+        h: 'Cómo calcular cuántas personas entran',
+        p: [
+          'Calculá unos 60 cm de borde por persona. En una mesa de 180 cm entran 3 de cada lado; sumando las dos cabeceras llegás a 8, más apretados. En una de 120 cm entran 2 de cada lado.',
+          'Mirá también el ancho: las de 180 cm suelen tener entre 70 y 75 cm. Alcanza para platos de los dos lados, con poco lugar para fuentes en el medio. Si en Nochebuena ponés muchas fuentes, sumá una mesa auxiliar.',
+          'Dejá unos 75 cm libres detrás de las sillas para poder levantarse y pasar. Una mesa de 180 x 74 cm con sillas de los dos lados pide un espacio de unos 2,25 m de ancho.',
+        ],
+      },
+      {
+        h: 'Plástica, de madera o de metal',
+        p: [
+          'Plástica con patas metálicas: es la más común. Se limpia fácil y no se arruina si se moja, aunque al sol permanente pierde color y con algo muy caliente se marca. Usá siempre posafuentes.',
+          'De madera o MDF: se ve mejor adentro, pero suele pesar más y el MDF se hincha con el agua. «Símil madera» en una publicación suele querer decir plástico con esa textura: confirmá el material en la ficha.',
+          'De metal: las de chapa o hierro van bien en un balcón porque son firmes, pero se oxidan si se salta la pintura. Las de aluminio son livianas y no se oxidan como el hierro, útiles para camping.',
+        ],
+      },
+      {
+        h: '¿Tipo valija o tapa entera?',
+        p: [
+          'La mesa tipo valija se dobla al medio y trae manija: una de 180 cm queda de unos 90 cm de largo y entra más fácil en un placard o un baúl. La bisagra del medio es su punto débil: que nadie se siente arriba y no cargues todo el peso en el centro.',
+          'La de tapa entera, con patas rebatibles, no tiene unión en el medio, pero para guardarla necesitás una pared libre del largo de la mesa. Si la vas a transportar, elegí tipo valija.',
+        ],
+      },
+      {
+        h: 'Qué revisar en la publicación',
+        p: [
+          'Medidas abierta y plegada, peso de la mesa y altura: para comer sentado, lo habitual son 72 a 75 cm. Algunas de 120 cm tienen altura regulable y también sirven de mesa baja o auxiliar.',
+          'Carga máxima: suele estar informada como carga repartida, no en un solo punto. Buscá trabas en las patas y en la bisagra, y regatones para no marcar el piso.',
+          'Qué incluye: muchas fotos muestran sillas o banquetas que no vienen. Leé el título y la ficha, y compará el costo de envío, porque es un producto voluminoso.',
+        ],
+      },
+      {
+        h: '¿Conviene esperar al Black Friday 2026?',
+        p: [
+          'El Black Friday es el viernes 27 de noviembre de 2026 y el Cyber Monday, el lunes 30. Si la querés para Nochebuena, esas fechas te dejan margen para el envío y para cambiarla si llega con una falla.',
+          'En mesas plegables hay publicaciones casi iguales con descuentos anunciados muy distintos. No elijas por el porcentaje: compará el precio final con envío entre mesas de la misma medida y mirá el historial.',
+        ],
+      },
+    ],
+    categoria: { slug: 'muebles-de-jardin', nombre: 'muebles de jardín' },
+    comparativa: 'mejores-muebles-de-jardin',
+    producto: { nombre: 'mesas plegables', patron: /^mesa (exterior )?plegable/ },
+    cta: { href: '/mejores/mejores-muebles-de-jardin', titulo: 'Mesas y muebles de exterior en oferta, comparados', boton: 'Comparar mesas y muebles de exterior' },
+    faq: [
+      {
+        q: '¿Cuántas personas entran en una mesa plegable de 180 cm?',
+        a: 'Entran 6 personas cómodas, 3 de cada lado, y hasta 8 si usás las dos cabeceras.',
+      },
+      {
+        q: '¿Qué mesa plegable necesito para 12 personas?',
+        a: 'Dos mesas de 180 cm puestas en fila: entran 6 personas de cada lado, y 14 en total si usás las cabeceras.',
+      },
+      {
+        q: '¿Cuánto ocupa guardada una mesa tipo valija de 180 cm?',
+        a: 'Doblada al medio mide unos 90 cm de largo por el ancho de la tapa, en general 70 a 75 cm. El espesor cambia según el modelo: miralo en la ficha.',
+      },
+      {
+        q: '¿Una mesa plegable de plástico puede quedar a la intemperie?',
+        a: 'Aguanta que se moje, pero no conviene dejarla siempre al sol y la lluvia: el plástico pierde color y las patas de hierro se pueden oxidar. Secala y guardala bajo techo.',
+      },
+      {
+        q: '¿Es mejor una mesa plegable de plástico o de madera?',
+        a: 'La de plástico es más práctica para exterior, porque se lava fácil y tolera el agua. La de madera queda mejor adentro, pero suele pesar más y necesita más cuidado.',
+      },
+    ],
+    enlaces: [
+      { href: '/mejores/mejores-muebles-de-jardin', texto: 'Comparativa de muebles de jardín' },
+      { href: '/guias/que-muebles-de-jardin-comprar', texto: 'Qué muebles de jardín comprar' },
+      { href: '/guias/que-parrilla-comprar', texto: 'Qué parrilla comprar' },
+      { href: '/black-friday', texto: 'Black Friday 2026' },
+      { href: '/descuentos-inflados', texto: 'Descuentos inflados de hoy' },
+    ],
+  },
+  // ── 4/12: compresor de aire (Tendencias ML 3/12: «compresor» entre las búsquedas que más crecen).
+  // Precios de la tabla: catálogo del repo (data/productos_rentables.json), con la fecha en que se vieron.
+  {
+    slug: 'que-compresor-de-aire-comprar',
+    titulo: 'Qué compresor de aire comprar: litros, HP y uso',
+    seoTitulo: 'Qué compresor de aire comprar en 2026: litros y HP',
+    seoDescripcion:
+      'Qué compresor de aire comprar según el uso: inflar, pintar o herramientas neumáticas. Litros, HP, PSI, con o sin aceite, y precios vistos en Mercado Libre.',
+    descripcion:
+      'Cómo elegir un compresor de aire en Argentina: portátil de 12 V, de 24-25 litros o de 50 litros; HP, caudal, PSI, con o sin aceite, directo o a correa, y qué revisar en la publicación.',
+    pregunta: '¿Qué compresor de aire conviene comprar?',
+    respuestaCorta:
+      'Para inflar cubiertas, pelotas y la pileta alcanza un compresor portátil de 12 V o inalámbrico. Para la casa y el taller (sopletear, inflar, pintar de vez en cuando con soplete) el más elegido es uno de 50 litros y 2 a 2,5 HP, con 8 bar (116 PSI); entre el 1 y el 3 de diciembre de 2026 los vimos en Mercado Libre desde $218.598 (Kroner 50 L 2,5 HP) hasta $311.264 (Logus sin aceite silencioso). Para uso de muchas horas o herramientas neumáticas pesadas, uno a correa de 100 litros o más. Guía actualizada el 4/12/2026.',
+    tabla: {
+      titulo: 'Qué compresor de aire necesito según el uso (precios vistos en Mercado Libre)',
+      columnas: ['Uso', 'Tipo de compresor', 'Ejemplo en oferta', 'Precio visto'],
+      filas: [
+        ['Inflar cubiertas del auto, bici, pelotas', 'Portátil 12 V (encendedor del auto)', 'Spica Tools IDA-50', '$61.499 (2/12)'],
+        ['Inflar cubiertas, económico', 'Portátil 12 V doble pistón', 'JD Air Master 150 PSI', '$39.265 (2/12)'],
+        ['Casa, uso liviano y silencioso', 'Sin aceite, tanque chico (6 L)', 'Black+Decker 6 L 1 HP silencioso', '$179.989 (1/12)'],
+        ['Casa y taller: inflar, sopletear, pintar', '50 L, 2 a 2,5 HP, 8 bar', 'Lusqtoff LC2550B-8 50 L 2,5 HP', '$290.999 (3/12)'],
+        ['Casa y taller, marca conocida', '50 L, 2 HP, 8 bar', 'Stanley 50 L 2 HP 116 PSI', '$299.999 (2/12)'],
+        ['Taller donde se trabaja con ruido limitado', '50 L sin aceite, silencioso', 'Logus 50 L 2 HP sin aceite', '$311.264 (1/12)'],
+        ['Uso intensivo, herramientas neumáticas', 'A correa, 100 L, bicilíndrico', 'Pektra 100 L 1,5 HP a correa', '$423.404 (1/12)'],
+      ],
+      nota: 'Precios tomados de nuestro catálogo de ofertas de Mercado Libre en la fecha indicada; cambian todos los días. Los botones de abajo llevan a las ofertas con el precio de hoy. No elijas por el % de descuento: compará el precio final con envío entre compresores de los mismos litros y HP.',
+    },
+    secciones: [
+      {
+        h: 'Portátil, de 24-25 litros o de 50 litros',
+        p: [
+          'Portátil de 12 V o inalámbrico: se enchufa al encendedor del auto o funciona con batería. Sirve para inflar cubiertas, la bici, pelotas o un inflable. No tiene tanque: no sirve para pintar ni para herramientas.',
+          'Tanque chico (6 a 25 litros): para la casa, inflar, sopletear polvo y trabajos cortos. Ocupa poco y se lleva fácil, pero se vacía rápido y el motor arranca seguido.',
+          '50 litros: es el punto justo para la mayoría. Aguanta pintar con soplete por tandas, limpiar con pistola de aire y usar herramientas neumáticas livianas (engrampadora, clavadora). Es el tamaño que más se ofrece en Mercado Libre.',
+          '100 litros o más, a correa: para un taller donde el compresor trabaja muchas horas por día, pintura de superficies grandes o herramientas que consumen mucho aire, como la llave de impacto.',
+        ],
+      },
+      {
+        h: 'HP, caudal y PSI: qué mirar en la ficha',
+        p: [
+          'HP es la potencia del motor: en los de 50 litros lo habitual es 2 a 2,5 HP. Más HP llena el tanque más rápido, pero lo que define si te alcanza para una herramienta es el caudal.',
+          'Caudal (litros por minuto): es cuánto aire entrega. Fijate el consumo de la herramienta o del soplete que vas a usar y elegí un compresor que entregue más que eso, con margen. Si la ficha informa «caudal aspirado», el aire que llega a la herramienta es menos.',
+          'Presión (PSI o bar): 116 PSI equivalen a unos 8 bar, lo normal en compresores de casa y taller. Para inflar cubiertas de auto sobra; los portátiles que dicen 150 PSI no inflan más rápido por eso.',
+          'Voltaje: los de casa y taller van a 220 V monofásico. Algunos de 100 litros o más piden trifásico: confirmalo antes de comprar.',
+        ],
+      },
+      {
+        h: 'Con aceite o sin aceite, directo o a correa',
+        p: [
+          'Sin aceite (oil-free): no hay que cambiar aceite y el aire sale más limpio, útil para pintar. Los comunes son ruidosos; los que se venden como «silenciosos» bajan bastante el ruido, a cambio de un precio más alto.',
+          'Con aceite: el cabezal se lubrica y suele durar más con uso frecuente. Hay que controlar el nivel y cambiarlo según el manual.',
+          'Directo o a correa: el directo es más compacto y barato. El de correa gira más despacio, se calienta menos y aguanta mejor el uso continuo: es el de los talleres.',
+        ],
+      },
+      {
+        h: 'Qué revisar en la publicación',
+        p: [
+          'Litros del tanque, HP, caudal y presión máxima: que estén los cuatro. Si falta el caudal, preguntá antes de comprar.',
+          'Qué incluye: muchos traen un kit de pistola de aire, manguera y pico para inflar; otros, nada. En las fotos a veces aparecen accesorios que no vienen.',
+          'Garantía y repuestos: mirá cuánto dura la garantía y si la marca tiene service en el país. Pedí factura.',
+          'Envío: un compresor de 50 litros pesa entre 25 y 35 kg. Compará el precio final con envío, no solo el de la publicación.',
+        ],
+      },
+      {
+        h: '¿Conviene comprarlo ahora?',
+        p: [
+          'Ya pasaron el Black Friday y el Cyber Monday 2026, pero en diciembre siguen las ofertas del día en herramientas. Antes de pagar, mirá el historial del precio: si el «antes» tachado es el doble del precio actual, el descuento suele estar inflado.',
+          'Si es un regalo de Navidad, elegí una publicación con entrega antes del 24 de diciembre: los productos pesados a veces tardan más en llegar.',
+        ],
+      },
+    ],
+    categoria: { slug: 'herramientas-electricas', nombre: 'herramientas eléctricas' },
+    producto: { nombre: 'compresores de aire', patron: /^(mini )?compresor(a)? (de )?aire/ },
+    cta: { href: '/categoria/herramientas-electricas', titulo: 'Compresores y herramientas en oferta hoy', boton: 'Ver herramientas en oferta 🔧' },
+    faq: [
+      {
+        q: '¿De cuántos litros conviene un compresor para la casa?',
+        a: 'Para la mayoría de los usos de casa y taller, uno de 50 litros y 2 a 2,5 HP. Para inflar y sopletear de vez en cuando alcanza uno de 6 a 25 litros.',
+      },
+      {
+        q: '¿Qué compresor necesito para pintar con soplete?',
+        a: 'Uno de 50 litros que entregue más caudal (litros por minuto) que el que pide el soplete. Mejor sin aceite o con un filtro de aire, para que no llegue aceite a la pintura.',
+      },
+      {
+        q: '¿Qué compresor sirve para inflar las cubiertas del auto?',
+        a: 'Un compresor portátil de 12 V que se enchufa al encendedor del auto, o uno inalámbrico a batería. No hace falta uno con tanque.',
+      },
+      {
+        q: '¿Cuántos PSI necesita un compresor?',
+        a: 'Para casa y taller, unos 116 PSI (8 bar) es lo habitual y alcanza para inflar, pintar y herramientas neumáticas livianas.',
+      },
+      {
+        q: '¿Es mejor un compresor con aceite o sin aceite?',
+        a: 'Sin aceite no necesita mantenimiento de aceite y el aire sale más limpio. Con aceite suele aguantar mejor el uso frecuente. Para uso de casa, sin aceite es lo más práctico.',
+      },
+      {
+        q: '¿Cuánto sale un compresor de aire de 50 litros?',
+        a: 'Entre el 1 y el 3 de diciembre de 2026 vimos en Mercado Libre compresores de 50 litros y 2 a 2,5 HP desde $218.598 (Kroner) hasta $311.264 (Logus sin aceite); Lusqtoff y Stanley rondaban los $291.000 a $300.000. El precio cambia todos los días: miralo en el botón de la oferta.',
+      },
+    ],
+    enlaces: [
+      { href: '/categoria/herramientas-electricas', texto: 'Herramientas eléctricas en oferta' },
+      { href: '/guias/que-hidrolavadora-comprar', texto: 'Qué hidrolavadora comprar' },
+      { href: '/guias/que-taladro-comprar-para-la-casa', texto: 'Qué taladro comprar para la casa' },
+      { href: '/guias/cuando-cambiar-los-neumaticos', texto: 'Cuándo cambiar los neumáticos' },
+      { href: '/descuentos-inflados', texto: 'Descuentos inflados de hoy' },
     ],
   },
   {
@@ -2797,7 +3042,8 @@ export const GUIAS: Guia[] = [
   },
 ]
 
-export const getGuia = (slug: string) => GUIAS.find(g => g.slug === slug)
+// Los borradores no están en GUIAS (listados, sitemap, IndexNow) pero se abren por URL directa.
+export const getGuia = (slug: string) => GUIAS.find(g => g.slug === slug) ?? GUIAS_BORRADOR.find(g => g.slug === slug)
 
 /** Fechas de publicación y última revisión (del historial de git) para el
  *  Article JSON-LD. Al revisar una guía a fondo, actualizá `modificada`. */
@@ -2811,9 +3057,10 @@ export const FECHAS_GUIAS: Record<string, { publicada: string; modificada: strin
   'climatizador-o-ventilador-o-aire': { publicada: '2026-10-03', modificada: '2026-10-03' },
   'que-bicicleta-comprar': { publicada: '2026-10-03', modificada: '2026-10-03' },
   'que-parrilla-comprar': { publicada: '2026-10-03', modificada: '2026-10-03' },
+  'que-mesa-plegable-comprar': { publicada: '2026-11-22', modificada: '2026-12-03' },
   'aire-acondicionado-portatil-o-split': { publicada: '2026-10-02', modificada: '2026-10-02' },
   'que-ventilador-comprar': { publicada: '2026-10-02', modificada: '2026-10-02' },
-  'que-pileta-comprar': { publicada: '2026-10-02', modificada: '2026-10-02' },
+  'que-pileta-comprar': { publicada: '2026-10-02', modificada: '2026-12-05' },
   'que-freezer-comprar': { publicada: '2026-10-02', modificada: '2026-10-02' },
   'que-aspiradora-comprar': { publicada: '2026-10-02', modificada: '2026-10-02' },
   'que-smartwatch-comprar': { publicada: '2026-10-02', modificada: '2026-10-02' },
@@ -2822,6 +3069,7 @@ export const FECHAS_GUIAS: Record<string, { publicada: string; modificada: strin
   'que-termotanque-comprar': { publicada: '2026-10-02', modificada: '2026-10-02' },
   'que-tablet-comprar': { publicada: '2026-10-02', modificada: '2026-10-02' },
   'que-cafetera-comprar': { publicada: '2026-10-02', modificada: '2026-10-02' },
+  'que-compresor-de-aire-comprar': { publicada: '2026-12-04', modificada: '2026-12-04' },
   'que-silla-gamer-comprar': { publicada: '2026-10-01', modificada: '2026-10-01' },
   'como-saber-si-un-descuento-de-mercado-libre-es-real': { publicada: '2026-09-21', modificada: '2026-09-21' },
   'hot-sale-cyber-monday-o-dia-comun-cuando-comprar-en-mercado-libre': { publicada: '2026-09-21', modificada: '2026-09-21' },

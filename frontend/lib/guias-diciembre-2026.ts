@@ -836,6 +836,8 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
       { href: '/precio/kit-descubrimiento-kerastase-genesis-anti-caida-mla43767552', texto: 'Kit Kérastase Génesis anti-caída: ver precio en Mercado Libre' },
       { href: '/precio/maybelline-mascara-lash-sensational-sky-high-very-black-mla50186822', texto: 'Maybelline Sky High máscara de pestañas: ver precio en Mercado Libre' },
       { href: '/precio/kit-elvive-dream-liso-mla53514934', texto: 'Kit Elvive Dream Liso: ver precio en Mercado Libre' },
+      { href: '/guias/rally-nintendo-que-consola-y-juegos-regalar-2026', texto: 'Rally Nintendo: qué consola y juegos regalar' },
+      { href: '/guias/rally-loreal-que-comprar-en-diciembre-2026', texto: 'Rally L’Oréal: qué comprar en diciembre' },
       { href: '/precio-hoy', texto: 'Precios de hoy por categoría' },
     ],
   },
@@ -922,7 +924,496 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
       { href: '/guias/mejores-auriculares-para-regalar', texto: 'Mejores auriculares para regalar' },
       { href: '/guias/regalos-tecnologicos-para-hombre', texto: 'Regalos tecnológicos para hombre' },
       { href: '/mejores/mejores-smartwatch', texto: 'Relojes inteligentes, comparados' },
+      { href: '/guias/rally-nintendo-que-consola-y-juegos-regalar-2026', texto: 'Rally Nintendo: qué consola y juegos regalar' },
+      { href: '/guias/rally-loreal-que-comprar-en-diciembre-2026', texto: 'Rally L’Oréal: qué comprar en diciembre' },
       { href: '/precio-hoy', texto: 'Precios de hoy por categoría' },
+    ],
+  },
+  {
+    slug: 'rally-nintendo-que-consola-y-juegos-regalar-2026',
+    titulo: 'Rally Nintendo: qué consola y juegos de Switch regalar en diciembre 2026',
+    seoTitulo: 'Qué consola Nintendo regalar en 2026: Switch 2, OLED o Lite',
+    seoDescripcion:
+      'Switch 2, Switch OLED o Switch Lite: cuál regalar según quién juega, qué juegos elegir y qué chequear antes de pagar. Fichas para ver el precio de hoy.',
+    descripcion:
+      'Cómo elegir una consola Nintendo para regalar en el rally de diciembre: diferencias entre Switch 2, Switch OLED y Switch Lite, qué juegos conviene sumar, edición correcta y qué revisar antes de pagar.',
+    pregunta: '¿Qué consola de Nintendo conviene regalar en diciembre de 2026?',
+    respuestaCorta:
+      'Si la persona juega en el living y en familia, la Switch 2 o la Switch OLED; si juega sobre todo sola y en movimiento, la Switch Lite, que es solo portátil. Fijate que el juego sea de la edición de esa consola, que el pack traiga lo que esperás y que la publicación sea de tienda oficial con garantía en Argentina. El precio de hoy está en cada ficha.',
+    secciones: [
+      {
+        h: 'Switch 2, Switch OLED o Switch Lite: cuál elegir',
+        p: [
+          'La Switch 2 es la consola más nueva de Nintendo. Muchos juegos de la Switch anterior también funcionan en ella, pero los juegos hechos para Switch 2 solo se juegan en Switch 2.',
+          'La Switch OLED es de la generación anterior, con pantalla OLED, y se usa en la tele o como portátil. Sigue teniendo el catálogo más grande de juegos de Switch.',
+          'La Switch Lite es más chica y liviana, pero es solo portátil: no se conecta a la tele. Sirve para quien juega en el colectivo o en el cuarto, y no para jugar en familia en el living.',
+        ],
+      },
+      {
+        h: 'Qué juegos suman más para regalar',
+        p: [
+          'Para jugar de a varios, buscá Mario Kart (hay una versión para Switch 2 y otra, Mario Kart 8 Deluxe, para Switch) o Super Mario Party Jamboree. Para jugar solo, Zelda, Pokémon y los juegos de aventura.',
+          'Revisá siempre en la publicación para qué consola es el juego. Hay ediciones para Switch y para Switch 2 con nombres parecidos, y no es lo mismo.',
+        ],
+      },
+      {
+        h: 'Físico o digital, y qué más hace falta',
+        p: [
+          'El juego físico se puede prestar y revender, y es más fácil de regalar envuelto. El digital se descarga y queda en la cuenta de quien lo canjea.',
+          'Si van a jugar de a dos, fijate si hace falta un segundo joystick. Una tarjeta de saldo o una suscripción online también son regalos útiles.',
+        ],
+      },
+      {
+        h: 'Antes de pagar: tienda oficial, garantía y entrega',
+        p: [
+          'Elegí tienda oficial o vendedor con buena reputación y garantía en Argentina. Con consolas, un precio muy por debajo del resto de las publicaciones merece una segunda mirada.',
+          'Mirá la fecha de entrega en la publicación y elegí una que llegue antes del 24 de diciembre. El rally de Nintendo en Mercado Libre va del 5 al 19 de diciembre.',
+        ],
+      },
+    ],
+    cta: { href: '/regalos-navidad#rally-nintendo', titulo: 'Rally Nintendo: consolas y juegos', boton: 'Ver el rally Nintendo 🎮' },
+    faq: [
+      {
+        q: '¿Cuál es la diferencia entre la Switch 2 y la Switch OLED?',
+        a: 'La Switch 2 es la consola más nueva y corre los juegos hechos para Switch 2; la Switch OLED es de la generación anterior y tiene pantalla OLED. Revisá para qué consola es cada juego antes de comprarlo.',
+      },
+      {
+        q: '¿La Switch Lite se puede conectar a la tele?',
+        a: 'No: es solo portátil. Si querés jugar en el televisor, elegí la Switch OLED o la Switch 2.',
+      },
+      {
+        q: '¿Qué juego conviene regalar si van a jugar varios?',
+        a: 'Mario Kart y Super Mario Party Jamboree son de los más elegidos para jugar de a varios. Fijate si necesitan un segundo joystick.',
+      },
+      {
+        q: '¿Cuándo es el rally de Nintendo en Mercado Libre?',
+        a: 'Del 5 al 19 de diciembre de 2026. En las fichas de este sitio ves el precio de hoy en Mercado Libre.',
+      },
+    ],
+    enlaces: [
+      { href: '/regalos-navidad#rally-nintendo', texto: 'Rally Nintendo: consolas y juegos' },
+      { href: '/precio/consola-nintendo-switch-2-juego-descargable-mario-kart-world-mla80242025', texto: 'Nintendo Switch 2 + Mario Kart World: ver el precio de hoy' },
+      { href: '/precio/consola-nintendo-switch-2-mla48921521', texto: 'Consola Nintendo Switch 2: ver precio en Mercado Libre' },
+      { href: '/precio/consola-nintendo-switch-oled-juego-descargable-super-mario-bros-mla31000132', texto: 'Nintendo Switch OLED + Super Mario Bros. Wonder: ver el precio de hoy' },
+      { href: '/precio/nintendo-switch-lite-32gb-azul-mla17974763', texto: 'Nintendo Switch Lite 32 GB azul: ver precio en Mercado Libre' },
+      { href: '/precio/mario-kart-world-nintendo-switch-2-fisico-mla51929491', texto: 'Mario Kart World para Switch 2: ver precio en Mercado Libre' },
+      { href: '/precio/mario-kart-8-deluxe-nintendo-switch-fisico-mla6407334', texto: 'Mario Kart 8 Deluxe para Switch: ver precio en Mercado Libre' },
+      { href: '/precio/zelda-tears-of-the-kingdom-switch-2-edition-fisico-mla49823187', texto: 'Zelda Tears of the Kingdom para Switch 2: ver precio en Mercado Libre' },
+      { href: '/precio/pokemon-legends-z-a-nintendo-switch-mla53220256', texto: 'Pokémon Legends Z-A para Switch: ver precio en Mercado Libre' },
+      { href: '/precio/super-mario-party-jamboree-nintendo-switch-mla47224089', texto: 'Super Mario Party Jamboree para Switch: ver precio en Mercado Libre' },
+      { href: '/guias/mejores-regalos-tech-para-navidad-2026', texto: 'Mejores regalos tech para Navidad 2026' },
+      { href: '/guias/regalos-de-navidad-por-presupuesto', texto: 'Regalos de Navidad por presupuesto' },
+    ],
+  },
+  {
+    slug: 'rally-loreal-que-comprar-en-diciembre-2026',
+    titulo: 'Rally L’Oréal: qué comprar en diciembre 2026 para el pelo, la piel y el maquillaje',
+    seoTitulo: 'Rally L’Oréal 2026: qué comprar para pelo, piel y maquillaje',
+    seoDescripcion:
+      'Cómo elegir en el rally L’Oréal de Mercado Libre (3 al 12/12): pelo, cuidado de la piel y maquillaje. Qué mirar en cada uno y fichas para ver el precio.',
+    descripcion:
+      'Guía para elegir productos del grupo L’Oréal durante el rally de diciembre: tratamiento capilar, cuidado de la piel y maquillaje, qué mirar en cada rubro y cómo comprar con garantía de originalidad.',
+    pregunta: '¿Qué conviene comprar en el rally L’Oréal de diciembre de 2026?',
+    respuestaCorta:
+      'Elegí según lo que necesita la persona: para el pelo, un kit de tratamiento (reparación, antifrizz o anticaída); para la piel, una crema hidratante o un sérum acorde a su tipo de piel; para maquillaje, productos básicos de uso diario. Comprá en tienda oficial de la marca para asegurarte de que sea original, y mirá la fecha de entrega si es para regalar. El rally va del 3 al 12 de diciembre.',
+    secciones: [
+      {
+        h: 'Pelo: reparación, antifrizz o anticaída',
+        p: [
+          'Un kit con shampoo y máscara o sérum rinde más que un producto suelto. Elegí según el problema: pelo seco o dañado, frizz o caída.',
+          'Las líneas profesionales como Série Expert y Kérastase se venden en distintos formatos; revisá los mililitros para comparar de verdad entre publicaciones.',
+        ],
+      },
+      {
+        h: 'Piel: hidratar primero, activos después',
+        p: [
+          'Una crema hidratante como la de CeraVe sirve para piel seca y se usa todos los días. Para un cuidado más específico hay cremas y sérums de Vichy y La Roche-Posay.',
+          'Con productos que llevan retinol conviene empezar de a poco y usar protector solar de día. Ante dudas o piel sensible, consultá con un dermatólogo antes de regalarlo.',
+        ],
+      },
+      {
+        h: 'Maquillaje: básicos que se usan seguido',
+        p: [
+          'Una máscara de pestañas, un polvo compacto o un labial líquido son regalos que se usan seguido. Elegí el tono con cuidado: en el caso de bases, labiales y polvos, si dudás, regalá un producto sin tono o pedí que incluyan el ticket de cambio.',
+        ],
+      },
+      {
+        h: 'Cómo comprar sin errores',
+        p: [
+          'Priorizá tienda oficial de la marca: en cosmética y perfumería es la forma de asegurarte de que el producto sea original y esté en fecha.',
+          'Antes de pagar, mirá los mililitros, el contenido del kit y la fecha de entrega. Si es para Navidad, elegí una entrega que llegue antes del 24 de diciembre.',
+        ],
+      },
+    ],
+    cta: { href: '/regalos-navidad#rally-loreal', titulo: 'Rally L’Oréal: pelo, piel y maquillaje', boton: 'Ver el rally L’Oréal 💄' },
+    faq: [
+      {
+        q: '¿Cuándo es el rally L’Oréal en Mercado Libre?',
+        a: 'Del 3 al 12 de diciembre de 2026. En las fichas de este sitio ves el precio de hoy en Mercado Libre.',
+      },
+      {
+        q: '¿Cómo sé si un producto de cosmética es original?',
+        a: 'Comprá en la tienda oficial de la marca en Mercado Libre y revisá las opiniones y la fecha de vencimiento que figure en la publicación.',
+      },
+      {
+        q: '¿Qué conviene para regalar: pelo, piel o maquillaje?',
+        a: 'El tratamiento capilar y las cremas hidratantes son los más fáciles de acertar. El maquillaje conviene si conocés el tono que usa la persona.',
+      },
+    ],
+    enlaces: [
+      { href: '/regalos-navidad#rally-loreal', texto: 'Rally L’Oréal: pelo, piel y maquillaje' },
+      { href: '/precio/kit-loreal-absolut-repair-molecular-shampoo-mascara-serum-mla66686778', texto: 'Kit L’Oréal Absolut Repair Molecular: ver el precio de hoy' },
+      { href: '/precio/shampoo-l-oreal-x-1500-serie-expert-absolut-repair-p-secos-mla46498757', texto: 'Shampoo Série Expert Absolut Repair: ver el precio de hoy' },
+      { href: '/precio/kerastase-aceite-antifrizz-elixir-ultime-75ml-mla73089380', texto: 'Kérastase Elixir Ultime aceite antifrizz: ver precio en Mercado Libre' },
+      { href: '/precio/kit-descubrimiento-kerastase-genesis-anti-caida-mla43767552', texto: 'Kit Kérastase Génesis anti-caída: ver precio en Mercado Libre' },
+      { href: '/precio/crema-redensificante-de-dia-vichy-neovadiol-dia-para-piel-mla21459156', texto: 'Vichy Neovadiol: ver el precio de hoy' },
+      { href: '/precio/la-roche-posay-retinol-b3-serum-facial-antiarrugas-profundas-mla73447678', texto: 'La Roche-Posay Retinol B3: ver el precio de hoy' },
+      { href: '/precio/crema-hidratante-cerave-rostro-y-cuerpo-piel-seca-454g-mla19309318', texto: 'CeraVe crema hidratante: ver el precio de hoy' },
+      { href: '/precio/maybelline-mascara-lash-sensational-sky-high-very-black-mla50186822', texto: 'Maybelline Sky High máscara de pestañas: ver precio en Mercado Libre' },
+      { href: '/precio/kit-elvive-dream-liso-mla53514934', texto: 'Kit Elvive Dream Liso: ver precio en Mercado Libre' },
+      { href: '/guias/regalos-de-navidad-por-presupuesto', texto: 'Regalos de Navidad por presupuesto' },
+    ],
+  },
+  {
+    slug: 'que-iphone-regalar-en-navidad',
+    titulo: '¿Qué iPhone regalar en Navidad 2026? Modelo, almacenamiento y dónde comprar',
+    seoTitulo: 'Qué iPhone regalar en Navidad 2026: guía rápida',
+    seoDescripcion:
+      'Qué iPhone regalar en Navidad 2026: modelo, cuánto almacenamiento, nuevo o reacondicionado y dónde comprar con garantía. Mirá el precio de hoy.',
+    descripcion:
+      'Cómo elegir un iPhone para regalar en Navidad 2026: qué modelo, cuánto almacenamiento, nuevo con garantía o reacondicionado, chip físico o eSIM, a quién comprarle y cómo asegurar la entrega antes del 24/12.',
+    pregunta: '¿Qué iPhone conviene regalar en Navidad 2026?',
+    respuestaCorta:
+      'Primero definí el almacenamiento y después el modelo: 128 GB alcanza para un uso común, 256 GB conviene si la persona saca muchas fotos y videos. Nuevo con garantía es lo más seguro para regalar; un reacondicionado sirve si el presupuesto es más ajustado. Comprá a la tienda oficial o a un distribuidor autorizado, pedí factura y elegí una entrega antes del 24/12. El precio de hoy está en nuestra página de iPhone.',
+    secciones: [
+      {
+        h: 'Qué modelo mirar',
+        p: [
+          'En Mercado Libre hay publicaciones de iPhone 15, iPhone 16, iPhone 17, iPhone 17 Pro, iPhone 17 Pro Max y iPhone 18 Pro. Entre modelos cercanos, lo que más cambia el precio es la capacidad.',
+          'Si la persona usa el celular para mensajes, redes y fotos, un modelo de línea común alcanza. Los Pro y Pro Max tienen sentido para quien lo usa mucho y lo piensa tener varios años.',
+        ],
+      },
+      {
+        h: 'Cuánto almacenamiento',
+        p: [
+          '128 GB alcanza si la persona guarda fotos en la nube y no graba mucho video. 256 GB conviene si saca muchas fotos, graba videos o no quiere andar borrando cosas.',
+          'Más que eso tiene sentido solo para quien graba mucho video o guarda todo en el teléfono. Antes de pagar, revisá qué capacidad dice la publicación: el mismo modelo aparece con varias.',
+        ],
+      },
+      {
+        h: 'Nuevo o reacondicionado',
+        p: [
+          'Para regalar, nuevo con garantía es lo más seguro: llega en caja cerrada y, si falla, hay a quién reclamar.',
+          'También hay reacondicionados, por ejemplo iPhone 13, iPhone 14 y iPhone SE de 3ª generación. Pueden servir si el presupuesto es más ajustado: fijate que la publicación diga «reacondicionado», el estado del equipo y qué garantía ofrece el vendedor.',
+        ],
+      },
+      {
+        h: 'Chip físico o eSIM',
+        p: [
+          'Algunas versiones de iPhone funcionan solo con eSIM. Si la persona usa chip físico y no quiere cambiarlo, revisá en la publicación que la versión acepte chip.',
+          'Revisá también que funcione con las bandas de su compañía.',
+        ],
+      },
+      {
+        h: 'Dónde comprar y cuándo',
+        p: [
+          'Comprá a la tienda oficial o a vendedores con la etiqueta «Distribuidor Autorizado», con garantía en Argentina. Pedí factura: la vas a necesitar si hay que usar la garantía.',
+          'Mirá la fecha de entrega antes de pagar y elegí una que llegue antes del 24 de diciembre. El precio de hoy de cada modelo está en nuestra página de iPhone.',
+        ],
+      },
+    ],
+    categoria: { slug: 'celulares', nombre: 'celulares' },
+    comparativa: 'mejores-celulares-gama-alta',
+    cta: { href: '/precio-hoy/iphone', titulo: 'iPhone: el precio de hoy en Mercado Libre', boton: 'Ver el precio de hoy de iPhone 📱' },
+    faq: [
+      {
+        q: '¿Con 128 GB alcanza?',
+        a: 'Sí, si la persona guarda las fotos en la nube y no graba mucho video. Si saca muchas fotos o graba seguido, conviene 256 GB.',
+      },
+      {
+        q: '¿Conviene regalar un iPhone reacondicionado?',
+        a: 'Puede servir si el presupuesto es más ajustado. Fijate el estado del equipo y la garantía que ofrece el vendedor. Para un regalo sin sorpresas, nuevo con garantía es lo más seguro.',
+      },
+      {
+        q: '¿Dónde conviene comprar un iPhone en Mercado Libre?',
+        a: 'En la tienda oficial o a vendedores con la etiqueta «Distribuidor Autorizado», con garantía en Argentina y factura.',
+      },
+      {
+        q: '¿Qué pasa si la persona usa chip físico?',
+        a: 'Revisá en la publicación que esa versión acepte chip físico: algunas funcionan solo con eSIM.',
+      },
+      {
+        q: '¿Llega antes de Navidad?',
+        a: 'Depende de la publicación: mirá la fecha de entrega antes de pagar y elegí una que llegue antes del 24 de diciembre.',
+      },
+    ],
+    enlaces: [
+      { href: '/precio-hoy/iphone', texto: 'iPhone: precio hoy' },
+      { href: '/guias/que-iphone-comprar', texto: 'Qué iPhone comprar' },
+      { href: '/guias/iphone-o-samsung-cual-conviene-argentina', texto: 'iPhone o Samsung: cuál conviene en Argentina' },
+      { href: '/mejores/mejores-celulares-gama-alta', texto: 'Celulares de gama alta, comparados' },
+      { href: '/guias/mejores-regalos-tech-para-navidad-2026', texto: 'Mejores regalos tech para Navidad 2026' },
+      { href: '/regalos-navidad', texto: 'Regalos de Navidad por presupuesto' },
+    ],
+  },
+  // Guías de regalos del 5/12/2026. Solo productos con ficha /precio en el catálogo (data/seguimiento.json
+  // o lib/seguidos-manuales.ts); sin precios en el texto: los muestra cada ficha. Sin HP, OMEN, Victus,
+  // Omnibook, BGH, Vivobook ni Likon. Accesorios de Switch (Joy-Con, Pro Controller, microSD Express): hoy
+  // no hay fichas, por eso la gamer suma accesorios de PlayStation y PC.
+  {
+    slug: 'regalos-gamer-navidad-2026',
+    titulo: 'Regalos gamer para Navidad 2026: Switch 2, juegos y más',
+    seoTitulo: 'Regalos gamer para Navidad 2026: Switch 2, juegos y más',
+    seoDescripcion:
+      'Regalos gamer para Navidad 2026: Switch 2 con FC 27 o Mario Kart World, Switch OLED, joystick, auriculares y monitor. Precio de hoy en cada ficha.',
+    descripcion:
+      'Qué regalarle a alguien que juega en Navidad 2026: Nintendo Switch 2 con EA Sports FC 27 o Mario Kart World, Switch OLED, juegos y accesorios gamer, con la ficha de precio de cada uno.',
+    pregunta: '¿Qué regalo gamer conviene para Navidad 2026?',
+    respuestaCorta:
+      'Para quien juega, el regalo más fuerte de esta Navidad es la Nintendo Switch 2 en combo con un juego: con EA Sports FC 27 si le gusta el fútbol, o con Mario Kart World si van a jugar en familia. Si ya tiene la Switch 2, Mario Kart World en cartucho; si el presupuesto no llega, la Switch OLED con Super Mario Bros. Wonder. Para quien juega en PlayStation o PC, un joystick DualSense, auriculares gamer o un monitor de alta frecuencia. El precio de hoy está en la ficha de cada uno.',
+    secciones: [
+      {
+        h: 'Switch 2 con FC 27 o con Mario Kart World',
+        p: [
+          'Los dos combos traen la consola y un juego descargable. El de EA Sports FC 27 es para quien juega al fútbol online o con amigos; el de Mario Kart World, para jugar de a varios en el living y con chicos.',
+          'Si la persona ya tiene una Switch 1 u OLED, puede seguir usando gran parte de sus juegos en la Switch 2. Qué sirve y qué no (Joy-Con, dock, microSD) está en nuestra guía de compatibilidad.',
+        ],
+      },
+      {
+        h: 'Si ya tiene consola: juegos',
+        p: [
+          'Para quien ya tiene la Switch 2, Mario Kart World en cartucho es el juego más elegido para jugar en grupo. El físico se puede envolver, prestar y revender.',
+          'Revisá en la publicación para qué consola es el juego: hay ediciones de Switch y de Switch 2 con nombres parecidos.',
+        ],
+      },
+      {
+        h: 'Switch OLED: la opción de la generación anterior',
+        p: [
+          'La Switch OLED con Super Mario Bros. Wonder sirve para jugar en la tele y como portátil, con pantalla OLED de 7 pulgadas. No corre los juegos hechos para Switch 2, pero tiene el catálogo más grande de Switch.',
+        ],
+      },
+      {
+        h: 'Para quien juega en PlayStation o PC',
+        p: [
+          'Un segundo joystick DualSense es el regalo más práctico para quien tiene una PS5: sirve para jugar de a dos sin esperar turno.',
+          'Unos auriculares gamer inalámbricos o un monitor de alta frecuencia mejoran cualquier partida en PC. Antes de pagar, fijate en la publicación con qué equipos es compatible cada uno.',
+        ],
+      },
+    ],
+    cta: {
+      href: '/precio/consola-nintendo-switch-2-juego-descargable-ea-sports-fc-27-mla80242009',
+      titulo: 'Nintendo Switch 2 + EA Sports FC 27: mirá el precio de hoy',
+      boton: 'Ver el precio de hoy 🎮',
+    },
+    faq: [
+      {
+        q: '¿Switch 2 con FC 27 o con Mario Kart World?',
+        a: 'Con FC 27 si a la persona le gusta el fútbol y juega online; con Mario Kart World si van a jugar en familia o con chicos. La consola es la misma en los dos combos.',
+      },
+      {
+        q: '¿Conviene la Switch OLED o la Switch 2?',
+        a: 'La Switch 2 corre los juegos nuevos de Switch 2 y la mayoría de los de Switch. La OLED es de la generación anterior y solo corre juegos de Switch.',
+      },
+      {
+        q: '¿Qué le regalo a alguien que ya tiene consola?',
+        a: 'Un juego para su consola, un segundo joystick o unos auriculares gamer. Revisá que el juego sea de la edición de su consola.',
+      },
+    ],
+    enlaces: [
+      { href: '/precio/consola-nintendo-switch-2-juego-descargable-ea-sports-fc-27-mla80242009', texto: 'Nintendo Switch 2 + EA Sports FC 27: precio hoy' },
+      { href: '/precio/consola-nintendo-switch-2-juego-descargable-mario-kart-world-mla80242025', texto: 'Nintendo Switch 2 + Mario Kart World: precio hoy' },
+      { href: '/precio/mario-kart-world-nintendo-switch-2-fisico-mla51929491', texto: 'Mario Kart World para Switch 2: precio hoy' },
+      { href: '/precio/consola-nintendo-switch-oled-juego-descargable-super-mario-bros-mla31000132', texto: 'Nintendo Switch OLED + Mario Wonder: precio hoy' },
+      { href: '/precio/joystick-inalambrico-sony-dualsense-para-playstation-5-color-mla33997846', texto: 'Joystick DualSense para PS5: precio hoy' },
+      { href: '/precio/auriculares-jbl-quantum-520-violeta-mla81609539', texto: 'Auriculares gamer JBL Quantum 520: precio hoy' },
+      { href: '/precio/monitor-gamer-lg-ultragear-24gs60f-b-con-pantalla-de-mla43957281', texto: 'Monitor gamer LG UltraGear 24": precio hoy' },
+      { href: '/guias/guia-compatibilidad-nintendo-switch-2', texto: 'Switch 1, OLED y Switch 2: compatibilidad' },
+      { href: '/regalos-navidad', texto: 'Regalos de Navidad por presupuesto' },
+    ],
+  },
+  {
+    slug: 'regalos-para-papa-navidad-2026',
+    titulo: 'Regalos para papá en Navidad 2026: herramientas y tecno',
+    seoTitulo: 'Regalos para papá en Navidad 2026: herramientas y tecno',
+    seoDescripcion:
+      'Qué regalarle a papá en Navidad 2026: taladro, amoladora, llave de impacto, hidrolavadora, smartwatch, auriculares y cafetera. Precio de hoy en cada ficha.',
+    descripcion:
+      'Ideas de regalo para papá en Navidad 2026: herramientas eléctricas, tecnología y algo para la casa, de marcas conocidas y con la ficha de precio de cada uno.',
+    pregunta: '¿Qué le regalo a mi papá en Navidad 2026?',
+    respuestaCorta:
+      'Si le gusta arreglar cosas en casa, una herramienta eléctrica de marca conocida: un taladro percutor DeWalt, una amoladora Makita, una llave de impacto o una hidrolavadora para el auto y el patio. Si prefiere la tecnología, un smartwatch Huawei Watch GT 7 o auriculares JBL. Y si toma café todos los días, una cafetera de cápsulas. El precio de hoy está en la ficha de cada uno.',
+    secciones: [
+      {
+        h: 'Herramientas: para el que arregla todo',
+        p: [
+          'Un taladro percutor a batería es la herramienta que más se usa en una casa: colgar estantes, armar muebles, perforar pared. El DeWalt de la lista viene con dos baterías y cargador.',
+          'La amoladora sirve para cortar y desbastar metal y cerámica; la llave de impacto, para el auto y los bulones duros. Si ya tiene taladro, cualquiera de las dos suma.',
+          'La hidrolavadora es para el que lava el auto, la vereda o el patio: fijate la presión y que tenga manguera larga.',
+        ],
+      },
+      {
+        h: 'Tecnología: reloj y auriculares',
+        p: [
+          'Un smartwatch le sirve si camina, sale a correr o quiere ver las notificaciones sin sacar el celular. El Huawei Watch GT 7 tiene GPS; revisá en la publicación que sea compatible con su celular.',
+          'Unos auriculares inalámbricos de vincha como los JBL Tune 730BT son cómodos para escuchar música o partidos y para las llamadas.',
+        ],
+      },
+      {
+        h: 'Para la casa: café',
+        p: [
+          'Si toma café todos los días, una cafetera de cápsulas Dolce Gusto es fácil de usar y no ocupa lugar. Sumale unas cajas de cápsulas para que la estrene.',
+        ],
+      },
+    ],
+    cta: { href: '/regalos-navidad', titulo: 'Regalos de Navidad por presupuesto', boton: 'Ver regalos de Navidad 🎁' },
+    faq: [
+      {
+        q: '¿Qué herramienta le regalo a mi papá si no sé cuáles tiene?',
+        a: 'Un taladro percutor a batería: es la que más se usa y se renueva seguido. Si ya tiene uno, una amoladora o una llave de impacto.',
+      },
+      {
+        q: '¿Conviene una herramienta a batería o con cable?',
+        a: 'A batería si la va a usar en distintos lugares; con cable si hace trabajos largos. Si es a batería, mejor que traiga dos baterías y cargador.',
+      },
+      {
+        q: '¿Qué regalo tecnológico le sirve a un papá?',
+        a: 'Un smartwatch si hace actividad o quiere ver las notificaciones en la muñeca, o unos auriculares inalámbricos para música y llamadas.',
+      },
+    ],
+    enlaces: [
+      { href: '/precio/taladro-percutor-dewalt-dcd7781d2-2bat-carg-mla47372713', texto: 'Taladro percutor DeWalt DCD7781D2: precio hoy' },
+      { href: '/precio/amoladora-angular-makita-9557hpg-color-turquesa-840-w-220-mla13088632', texto: 'Amoladora Makita 9557HPG: precio hoy' },
+      { href: '/precio/llave-impacto-inalambrica-20v-1-2-pulgadas-pektra-brushless-mla42782167', texto: 'Llave de impacto Pektra 20 V: precio hoy' },
+      { href: '/precio/hidrolavadora-electrica-logus-170-bar-alta-presion-2200w-con-mla17940501', texto: 'Hidrolavadora Logus 170 bar: precio hoy' },
+      { href: '/precio/smartwatch-huawei-watch-gt-7-de-46-mm-con-mla77843335', texto: 'Smartwatch Huawei Watch GT 7 46 mm: precio hoy' },
+      { href: '/precio/auriculares-inalambricos-bluetooth-negros-jbl-tune-730bt-mla63948159', texto: 'Auriculares JBL Tune 730BT: precio hoy' },
+      { href: '/precio/cafetera-nescafe-dolce-gusto-230v-blanca-genio-s-blanco-mla18060098', texto: 'Cafetera Dolce Gusto Genio S: precio hoy' },
+      { href: '/guias/regalos-tecnologicos-para-hombre', texto: 'Regalos tecnológicos para hombre' },
+      { href: '/regalos-navidad', texto: 'Regalos de Navidad por presupuesto' },
+    ],
+  },
+  {
+    slug: 'regalos-para-mama-navidad-2026',
+    titulo: 'Regalos para mamá en Navidad 2026: hogar, belleza y cocina',
+    seoTitulo: 'Regalos para mamá en Navidad 2026: hogar, belleza y cocina',
+    seoDescripcion:
+      'Qué regalarle a mamá en Navidad 2026: freidora, batidora, cafetera, robot aspiradora, perfume y cuidado del pelo y la piel. Precio de hoy en cada ficha.',
+    descripcion:
+      'Ideas de regalo para mamá en Navidad 2026: cocina, hogar y belleza de marcas conocidas, con la ficha de precio de cada uno.',
+    pregunta: '¿Qué le regalo a mi mamá en Navidad 2026?',
+    respuestaCorta:
+      'Si cocina, una freidora de aire Philips o una batidora planetaria Atma; si toma café, una cafetera Nespresso Essenza Mini. Para la casa, un robot aspiradora Xiaomi que limpia solo. Si preferís algo personal, un perfume Guerlain Insolence, un kit L’Oréal Absolut Repair para el pelo o una crema Vichy Neovadiol. El precio de hoy está en la ficha de cada uno.',
+    secciones: [
+      {
+        h: 'Cocina: freidora, batidora y cafetera',
+        p: [
+          'La freidora de aire es el electrodoméstico que más se usa después de la heladera: cocina con poco aceite y en menos tiempo. Una de 6 litros alcanza para una familia.',
+          'Si le gusta hacer tortas o pan, una batidora planetaria le ahorra el trabajo de amasar. Si toma café todos los días, una cafetera de cápsulas es simple de usar y de limpiar.',
+        ],
+      },
+      {
+        h: 'Hogar: robot aspiradora',
+        p: [
+          'Un robot aspiradora con navegación láser arma el mapa de la casa y limpia solo, también cuando no hay nadie. Fijate que la casa no tenga muchos escalones ni alfombras de pelo largo.',
+        ],
+      },
+      {
+        h: 'Belleza: perfume, pelo y piel',
+        p: [
+          'Un perfume es el regalo clásico: si no conocés su fragancia, elegí una de la familia que ya usa. Comprá en tienda oficial para asegurarte de que sea original.',
+          'Para el pelo, un kit de tratamiento como el L’Oréal Absolut Repair; para la piel, una crema de día como Vichy Neovadiol. Revisá en la publicación para qué tipo de pelo o piel es.',
+        ],
+      },
+    ],
+    cta: { href: '/regalos-navidad', titulo: 'Regalos de Navidad por presupuesto', boton: 'Ver regalos de Navidad 🎁' },
+    faq: [
+      {
+        q: '¿Qué electrodoméstico le regalo a mi mamá?',
+        a: 'Una freidora de aire si cocina seguido, una batidora planetaria si hace tortas o pan, o un robot aspiradora para la limpieza diaria.',
+      },
+      {
+        q: '¿Cómo acierto con un perfume si no sé cuál usa?',
+        a: 'Elegí uno de la misma familia de fragancia que ya usa y comprá en tienda oficial. Si dudás, un kit de cuidado del pelo o de la piel es más fácil de acertar.',
+      },
+      {
+        q: '¿El robot aspiradora sirve en cualquier casa?',
+        a: 'Sirve en pisos y alfombras bajas. No sube escaleras, así que limpia un piso por vez.',
+      },
+    ],
+    enlaces: [
+      { href: '/precio/freidora-de-aire-philips-phna13000-xl-series-6-2-mla54262263', texto: 'Freidora de aire Philips 6,2 L: precio hoy' },
+      { href: '/precio/batidora-planetaria-12-velocidades-bp242-atma-negra-negro-60hz-mla43944933', texto: 'Batidora planetaria Atma BP242: precio hoy' },
+      { href: '/precio/cafetera-nespresso-essenza-mini-c30-color-negro-mla15261607', texto: 'Cafetera Nespresso Essenza Mini: precio hoy' },
+      { href: '/precio/aspiradora-robot-xiaomi-vacuum-s40c-blanco-5000-pa-navegacion-mla51669529', texto: 'Robot aspiradora Xiaomi S40C: precio hoy' },
+      { href: '/precio/perfume-guerlain-insolence-eau-de-parfum-mujer-75ml-francia-mla27817465', texto: 'Perfume Guerlain Insolence 75 ml: precio hoy' },
+      { href: '/precio/kit-loreal-absolut-repair-molecular-shampoo-mascara-serum-mla66686778', texto: 'Kit L’Oréal Absolut Repair Molecular: precio hoy' },
+      { href: '/precio/crema-redensificante-de-dia-vichy-neovadiol-dia-para-piel-mla21459156', texto: 'Crema Vichy Neovadiol día: precio hoy' },
+      { href: '/guias/regalos-tecnologicos-para-mujer', texto: 'Regalos tecnológicos para mujer' },
+      { href: '/regalos-navidad', texto: 'Regalos de Navidad por presupuesto' },
+    ],
+  },
+  {
+    slug: 'regalos-de-navidad-hasta-100000-pesos',
+    titulo: 'Regalos de Navidad hasta 100.000 pesos: 7 ideas 2026',
+    seoTitulo: 'Regalos de Navidad hasta 100.000 pesos: 7 ideas 2026',
+    seoDescripcion:
+      'Regalos de Navidad hasta 100.000 pesos: perfume, cuidado de la piel, licuadora portátil, taladro, amoladora e hidrolavadora. Precio de hoy en cada ficha.',
+    descripcion:
+      'Siete regalos de Navidad 2026 que en nuestro catálogo se vieron por hasta 100.000 pesos: perfume, cuidado de la piel, cocina y herramientas, con la ficha de precio de cada uno.',
+    pregunta: '¿Qué regalo de Navidad compro con hasta 100.000 pesos?',
+    respuestaCorta:
+      'Con hasta 100.000 pesos entran un perfume Armani Code en tamaño de viaje, un sérum La Roche-Posay Retinol B3, una crema CeraVe, una licuadora portátil Ninja Blast, un taladro a batería Metalkraff, una amoladora Vöhler o una hidrolavadora Pektra. Los elegimos por el último precio que registramos en el catálogo; como los precios cambian, confirmá el de hoy en la ficha de cada uno antes de pagar.',
+    secciones: [
+      {
+        h: 'Perfume y cuidado de la piel',
+        p: [
+          'Un perfume en tamaño de viaje permite regalar una marca conocida dentro del presupuesto. Para el cuidado de la piel, un sérum o una crema hidratante de marca dermatológica se usan todos los días.',
+        ],
+      },
+      {
+        h: 'Cocina: licuadora portátil',
+        p: [
+          'Una licuadora portátil sirve para licuados y batidos en el momento, y se lleva al trabajo o al gimnasio. Fijate la capacidad del vaso y cómo se carga.',
+        ],
+      },
+      {
+        h: 'Herramientas para la casa',
+        p: [
+          'Un taladro a batería, una amoladora o una hidrolavadora de entrada son regalos útiles para quien hace arreglos en casa o lava el auto. En este rango, revisá qué trae el kit (baterías, discos, accesorios) y la garantía.',
+        ],
+      },
+      {
+        h: 'Cómo elegimos la lista',
+        p: [
+          'Son productos con ficha de precio en el sitio cuyo último precio registrado estaba dentro de los 100.000 pesos. El precio de hoy puede ser otro: en cada ficha ves el actual y cómo se movió.',
+        ],
+      },
+    ],
+    cta: { href: '/regalos-navidad', titulo: 'Regalos de Navidad por presupuesto', boton: 'Ver regalos de Navidad 🎁' },
+    faq: [
+      {
+        q: '¿Qué regalo útil entra en 100.000 pesos?',
+        a: 'Un taladro a batería, una licuadora portátil o una crema de marca dermatológica: son de uso diario y de marcas conocidas.',
+      },
+      {
+        q: '¿El precio de la lista es el de hoy?',
+        a: 'No necesariamente: elegimos por el último precio que registramos. El de hoy está en la ficha de cada producto.',
+      },
+      {
+        q: '¿Hay regalos de perfume en ese presupuesto?',
+        a: 'Sí, en tamaño de viaje, como el Armani Code de 15 ml.',
+      },
+    ],
+    enlaces: [
+      { href: '/precio/giorgio-armani-code-eau-de-toilette-15ml-travel-size-para-mla36428179', texto: 'Armani Code Eau de Toilette 15 ml: precio hoy' },
+      { href: '/precio/la-roche-posay-retinol-b3-serum-facial-antiarrugas-profundas-mla73447678', texto: 'Sérum La Roche-Posay Retinol B3: precio hoy' },
+      { href: '/precio/crema-hidratante-cerave-rostro-y-cuerpo-piel-seca-454g-mla19309318', texto: 'Crema hidratante CeraVe 454 g: precio hoy' },
+      { href: '/precio/licuadora-portatil-ninja-blast-blender-530l-rojo-mla62803319', texto: 'Licuadora portátil Ninja Blast: precio hoy' },
+      { href: '/precio/taladro-inalambrico-percutor-brushless-metalkraff-21v-50-nm-azul-mlau3462065809', texto: 'Taladro percutor Metalkraff 21 V: precio hoy' },
+      { href: '/precio/amoladora-angular-v-hler-115mm-800w-11000rpm-accesorios-azul-mlau5228721183', texto: 'Amoladora Vöhler 115 mm 800 W: precio hoy' },
+      { href: '/precio/hidrolavadora-1400w-90bar-pektra-alta-presion-autostop-lanza-color-mla54474544', texto: 'Hidrolavadora Pektra 1400 W: precio hoy' },
+      { href: '/guias/regalos-de-navidad-hasta-100-mil', texto: 'Regalos de Navidad hasta 100 mil: cómo elegir' },
+      { href: '/regalos-navidad', texto: 'Regalos de Navidad por presupuesto' },
     ],
   },
 ]
@@ -930,9 +1421,13 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
 export const FECHAS_GUIAS_DICIEMBRE_2026: Record<string, { publicada: string; modificada: string }> = Object.fromEntries(
   GUIAS_DICIEMBRE_2026.map(g => [
     g.slug,
-    // Las dos guías del 1/12 (presupuesto y tech) salen con fecha propia; el resto, 30/11.
-    ['regalos-de-navidad-por-presupuesto', 'mejores-regalos-tech-para-navidad-2026'].includes(g.slug)
+    // Las dos guías del 1/12 (presupuesto y tech), las de los rallies y la de iPhone (2/12) salen con fecha propia; el resto, 30/11.
+    ['regalos-gamer-navidad-2026', 'regalos-para-papa-navidad-2026', 'regalos-para-mama-navidad-2026', 'regalos-de-navidad-hasta-100000-pesos'].includes(g.slug)
+      ? { publicada: '2026-12-05', modificada: '2026-12-05' }
+      : ['regalos-de-navidad-por-presupuesto', 'mejores-regalos-tech-para-navidad-2026'].includes(g.slug)
       ? { publicada: '2026-12-01', modificada: '2026-12-01' }
-      : { publicada: '2026-11-30', modificada: '2026-11-30' },
+      : ['rally-nintendo-que-consola-y-juegos-regalar-2026', 'rally-loreal-que-comprar-en-diciembre-2026', 'que-iphone-regalar-en-navidad'].includes(g.slug)
+        ? { publicada: '2026-12-02', modificada: '2026-12-02' }
+        : { publicada: '2026-11-30', modificada: '2026-11-30' },
   ]),
 )

@@ -297,19 +297,19 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
         </h1>
         {estadoRally === 'termino' && (
           <p className="mb-6 rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-3 text-sm text-zinc-300">
-            Este rally ya terminó. Las ofertas de hoy están en{' '}
+            Esta selección ya no está disponible. Las ofertas de hoy están en{' '}
             <Link href="/regalos-navidad" className="font-bold text-yellow-400 hover:underline">regalos de Navidad</Link>.
           </p>
         )}
         {estadoRally === 'pronto' && (
           <p className="mb-6 rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-3 text-sm text-zinc-300">
-            El rally todavía no empezó. Mientras tanto, mirá{' '}
+            Esta selección todavía no está publicada. Mientras tanto, mirá{' '}
             <Link href="/regalos-navidad" className="font-bold text-yellow-400 hover:underline">los regalos de Navidad por presupuesto</Link>.
           </p>
         )}
         {estadoRally === 'poco' && (
           <p className="mb-6 rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-3 text-sm text-zinc-300">
-            Hoy no hay suficientes productos de este rally. Mirá{' '}
+            Hoy no hay suficientes productos en esta selección. Mirá{' '}
             <Link href="/regalos-navidad" className="font-bold text-yellow-400 hover:underline">los regalos de Navidad</Link>.
           </p>
         )}

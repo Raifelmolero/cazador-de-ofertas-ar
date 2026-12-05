@@ -96,9 +96,12 @@ class TestGuiasRallies(unittest.TestCase):
             self.assertIn(f"slug: '{s}'", rallies)
         self.assertIn("consola-nintendo-switch-2-mla48921521", leer("app/llms.txt/route.ts"))
 
-    def test_guias_citan_fechas_de_los_rallies(self):
-        self.assertIn("5 al 19 de diciembre", bloque_guia(SLUGS[0]))
-        self.assertIn("3 al 12 de diciembre", bloque_guia(SLUGS[1]))
+    def test_copy_para_compradores_sin_la_palabra_rally(self):
+        self.assertIn("Qué Nintendo Switch regalar en Navidad 2026", bloque_guia(SLUGS[0]))
+        self.assertIn("L’Oréal para regalar 2026", bloque_guia(SLUGS[1]))
+        for s in SLUGS:
+            txt = re.sub(r"href: '[^']*'|slug: '[^']*'", "", bloque_guia(s))
+            self.assertIsNone(re.search(r"(?i)\brally\b", txt), s)
 
 
 class TestVentanaRally(unittest.TestCase):

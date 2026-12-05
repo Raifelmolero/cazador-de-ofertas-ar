@@ -702,7 +702,7 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
   {
     slug: 'regalos-de-navidad-hasta-100-mil',
     titulo: 'Regalos de Navidad hasta 100 mil pesos: ideas que sirven',
-    seoTitulo: 'Regalos de Navidad hasta 100 mil pesos: ideas 2026',
+    seoTitulo: 'Regalos de Navidad hasta 100 mil: cómo elegir 2026',
     seoDescripcion:
       'Ideas de regalos de Navidad hasta 100 mil pesos: tecnología, hogar y cuidado personal. Cómo elegir bien con poco presupuesto y verificar el precio.',
     descripcion:
@@ -752,6 +752,7 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
       },
     ],
     enlaces: [
+      { href: '/guias/regalos-de-navidad-hasta-100000-pesos', texto: '7 regalos concretos de hasta 100 mil pesos' },
       { href: '/regalos-navidad', texto: 'Regalos de Navidad por presupuesto' },
       { href: '/regalos-navidad/hasta-300000', texto: 'Regalos de Navidad en un presupuesto mayor' },
       { href: '/mejores/mejores-auriculares', texto: 'Auriculares, comparados' },
@@ -836,8 +837,8 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
       { href: '/precio/kit-descubrimiento-kerastase-genesis-anti-caida-mla43767552', texto: 'Kit Kérastase Génesis anti-caída: ver precio en Mercado Libre' },
       { href: '/precio/maybelline-mascara-lash-sensational-sky-high-very-black-mla50186822', texto: 'Maybelline Sky High máscara de pestañas: ver precio en Mercado Libre' },
       { href: '/precio/kit-elvive-dream-liso-mla53514934', texto: 'Kit Elvive Dream Liso: ver precio en Mercado Libre' },
-      { href: '/guias/rally-nintendo-que-consola-y-juegos-regalar-2026', texto: 'Rally Nintendo: qué consola y juegos regalar' },
-      { href: '/guias/rally-loreal-que-comprar-en-diciembre-2026', texto: 'Rally L’Oréal: qué comprar en diciembre' },
+      { href: '/guias/rally-nintendo-que-consola-y-juegos-regalar-2026', texto: 'Qué Nintendo Switch regalar en Navidad 2026' },
+      { href: '/guias/rally-loreal-que-comprar-en-diciembre-2026', texto: 'L’Oréal para regalar: pelo, piel y maquillaje' },
       { href: '/precio-hoy', texto: 'Precios de hoy por categoría' },
     ],
   },
@@ -924,19 +925,19 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
       { href: '/guias/mejores-auriculares-para-regalar', texto: 'Mejores auriculares para regalar' },
       { href: '/guias/regalos-tecnologicos-para-hombre', texto: 'Regalos tecnológicos para hombre' },
       { href: '/mejores/mejores-smartwatch', texto: 'Relojes inteligentes, comparados' },
-      { href: '/guias/rally-nintendo-que-consola-y-juegos-regalar-2026', texto: 'Rally Nintendo: qué consola y juegos regalar' },
-      { href: '/guias/rally-loreal-que-comprar-en-diciembre-2026', texto: 'Rally L’Oréal: qué comprar en diciembre' },
+      { href: '/guias/rally-nintendo-que-consola-y-juegos-regalar-2026', texto: 'Qué Nintendo Switch regalar en Navidad 2026' },
+      { href: '/guias/rally-loreal-que-comprar-en-diciembre-2026', texto: 'L’Oréal para regalar: pelo, piel y maquillaje' },
       { href: '/precio-hoy', texto: 'Precios de hoy por categoría' },
     ],
   },
   {
     slug: 'rally-nintendo-que-consola-y-juegos-regalar-2026',
-    titulo: 'Rally Nintendo: qué consola y juegos de Switch regalar en diciembre 2026',
+    titulo: 'Qué Nintendo Switch regalar en Navidad 2026',
     seoTitulo: 'Qué consola Nintendo regalar en 2026: Switch 2, OLED o Lite',
     seoDescripcion:
       'Switch 2, Switch OLED o Switch Lite: cuál regalar según quién juega, qué juegos elegir y qué chequear antes de pagar. Fichas para ver el precio de hoy.',
     descripcion:
-      'Cómo elegir una consola Nintendo para regalar en el rally de diciembre: diferencias entre Switch 2, Switch OLED y Switch Lite, qué juegos conviene sumar, edición correcta y qué revisar antes de pagar.',
+      'Cómo elegir una consola Nintendo para regalar en Navidad: diferencias entre Switch 2, Switch OLED y Switch Lite, qué juegos conviene sumar, edición correcta y qué revisar antes de pagar.',
     pregunta: '¿Qué consola de Nintendo conviene regalar en diciembre de 2026?',
     respuestaCorta:
       'Si la persona juega en el living y en familia, la Switch 2 o la Switch OLED; si juega sobre todo sola y en movimiento, la Switch Lite, que es solo portátil. Fijate que el juego sea de la edición de esa consola, que el pack traiga lo que esperás y que la publicación sea de tienda oficial con garantía en Argentina. El precio de hoy está en cada ficha.',
@@ -967,11 +968,11 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
         h: 'Antes de pagar: tienda oficial, garantía y entrega',
         p: [
           'Elegí tienda oficial o vendedor con buena reputación y garantía en Argentina. Con consolas, un precio muy por debajo del resto de las publicaciones merece una segunda mirada.',
-          'Mirá la fecha de entrega en la publicación y elegí una que llegue antes del 24 de diciembre. El rally de Nintendo en Mercado Libre va del 5 al 19 de diciembre.',
+          'Mirá la fecha de entrega en la publicación y elegí una que llegue antes del 24 de diciembre.',
         ],
       },
     ],
-    cta: { href: '/regalos-navidad#rally-nintendo', titulo: 'Rally Nintendo: consolas y juegos', boton: 'Ver el rally Nintendo 🎮' },
+    cta: { href: '/regalos-navidad#rally-nintendo', titulo: 'Nintendo Switch para Navidad', boton: 'Ver consolas Nintendo 🎮' },
     faq: [
       {
         q: '¿Cuál es la diferencia entre la Switch 2 y la Switch OLED?',
@@ -985,13 +986,9 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
         q: '¿Qué juego conviene regalar si van a jugar varios?',
         a: 'Mario Kart y Super Mario Party Jamboree son de los más elegidos para jugar de a varios. Fijate si necesitan un segundo joystick.',
       },
-      {
-        q: '¿Cuándo es el rally de Nintendo en Mercado Libre?',
-        a: 'Del 5 al 19 de diciembre de 2026. En las fichas de este sitio ves el precio de hoy en Mercado Libre.',
-      },
     ],
     enlaces: [
-      { href: '/regalos-navidad#rally-nintendo', texto: 'Rally Nintendo: consolas y juegos' },
+      { href: '/regalos-navidad#rally-nintendo', texto: 'Nintendo Switch para Navidad' },
       { href: '/precio/consola-nintendo-switch-2-juego-descargable-mario-kart-world-mla80242025', texto: 'Nintendo Switch 2 + Mario Kart World: ver el precio de hoy' },
       { href: '/precio/consola-nintendo-switch-2-mla48921521', texto: 'Consola Nintendo Switch 2: ver precio en Mercado Libre' },
       { href: '/precio/consola-nintendo-switch-oled-juego-descargable-super-mario-bros-mla31000132', texto: 'Nintendo Switch OLED + Super Mario Bros. Wonder: ver el precio de hoy' },
@@ -1007,15 +1004,15 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
   },
   {
     slug: 'rally-loreal-que-comprar-en-diciembre-2026',
-    titulo: 'Rally L’Oréal: qué comprar en diciembre 2026 para el pelo, la piel y el maquillaje',
-    seoTitulo: 'Rally L’Oréal 2026: qué comprar para pelo, piel y maquillaje',
+    titulo: 'L’Oréal para regalar en Navidad 2026: pelo, piel y maquillaje',
+    seoTitulo: 'L’Oréal para regalar 2026: pelo, piel y maquillaje',
     seoDescripcion:
-      'Cómo elegir en el rally L’Oréal de Mercado Libre (3 al 12/12): pelo, cuidado de la piel y maquillaje. Qué mirar en cada uno y fichas para ver el precio.',
+      'Cómo elegir L’Oréal para regalar: pelo, cuidado de la piel y maquillaje. Qué mirar en cada uno y fichas para ver el precio de hoy en Mercado Libre.',
     descripcion:
-      'Guía para elegir productos del grupo L’Oréal durante el rally de diciembre: tratamiento capilar, cuidado de la piel y maquillaje, qué mirar en cada rubro y cómo comprar con garantía de originalidad.',
-    pregunta: '¿Qué conviene comprar en el rally L’Oréal de diciembre de 2026?',
+      'Guía para elegir productos del grupo L’Oréal para regalar: tratamiento capilar, cuidado de la piel y maquillaje, qué mirar en cada rubro y cómo comprar con garantía de originalidad.',
+    pregunta: '¿Qué producto L’Oréal conviene regalar en diciembre de 2026?',
     respuestaCorta:
-      'Elegí según lo que necesita la persona: para el pelo, un kit de tratamiento (reparación, antifrizz o anticaída); para la piel, una crema hidratante o un sérum acorde a su tipo de piel; para maquillaje, productos básicos de uso diario. Comprá en tienda oficial de la marca para asegurarte de que sea original, y mirá la fecha de entrega si es para regalar. El rally va del 3 al 12 de diciembre.',
+      'Elegí según lo que necesita la persona: para el pelo, un kit de tratamiento (reparación, antifrizz o anticaída); para la piel, una crema hidratante o un sérum acorde a su tipo de piel; para maquillaje, productos básicos de uso diario. Comprá en tienda oficial de la marca para asegurarte de que sea original, y mirá la fecha de entrega si es para regalar.',
     secciones: [
       {
         h: 'Pelo: reparación, antifrizz o anticaída',
@@ -1045,11 +1042,11 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
         ],
       },
     ],
-    cta: { href: '/regalos-navidad#rally-loreal', titulo: 'Rally L’Oréal: pelo, piel y maquillaje', boton: 'Ver el rally L’Oréal 💄' },
+    cta: { href: '/regalos-navidad#rally-loreal', titulo: 'L’Oréal: pelo, piel y maquillaje', boton: 'Ver ofertas L’Oréal 💄' },
     faq: [
       {
-        q: '¿Cuándo es el rally L’Oréal en Mercado Libre?',
-        a: 'Del 3 al 12 de diciembre de 2026. En las fichas de este sitio ves el precio de hoy en Mercado Libre.',
+        q: '¿Llegan estos productos antes de Navidad?',
+        a: 'La fecha de entrega aparece en la publicación antes de pagar. Elegí una que llegue antes del 24 de diciembre.',
       },
       {
         q: '¿Cómo sé si un producto de cosmética es original?',
@@ -1061,7 +1058,7 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
       },
     ],
     enlaces: [
-      { href: '/regalos-navidad#rally-loreal', texto: 'Rally L’Oréal: pelo, piel y maquillaje' },
+      { href: '/regalos-navidad#rally-loreal', texto: 'L’Oréal: pelo, piel y maquillaje' },
       { href: '/precio/kit-loreal-absolut-repair-molecular-shampoo-mascara-serum-mla66686778', texto: 'Kit L’Oréal Absolut Repair Molecular: ver el precio de hoy' },
       { href: '/precio/shampoo-l-oreal-x-1500-serie-expert-absolut-repair-p-secos-mla46498757', texto: 'Shampoo Série Expert Absolut Repair: ver el precio de hoy' },
       { href: '/precio/kerastase-aceite-antifrizz-elixir-ultime-75ml-mla73089380', texto: 'Kérastase Elixir Ultime aceite antifrizz: ver precio en Mercado Libre' },
@@ -1355,7 +1352,7 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
   {
     slug: 'regalos-de-navidad-hasta-100000-pesos',
     titulo: 'Regalos de Navidad hasta 100.000 pesos: 7 ideas 2026',
-    seoTitulo: 'Regalos de Navidad hasta 100.000 pesos: 7 ideas 2026',
+    seoTitulo: '7 regalos concretos de Navidad hasta 100 mil 2026',
     seoDescripcion:
       'Regalos de Navidad hasta 100.000 pesos: perfume, cuidado de la piel, licuadora portátil, taladro, amoladora e hidrolavadora. Precio de hoy en cada ficha.',
     descripcion:

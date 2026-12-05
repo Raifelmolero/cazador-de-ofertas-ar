@@ -46,7 +46,7 @@ type Producto = (typeof RALLY_NINTENDO.productos)[number]
 function Tarjeta({ p, principal, variant }: { p: Producto; principal: boolean; variant: 'A' | 'B' }) {
   return (
     <div className="flex h-full flex-col rounded-3xl border-4 border-[#FFD400] bg-white p-2 text-zinc-900 shadow-[0_8px_0_#9b000c] sm:p-4">
-      <div className="relative mx-auto aspect-square w-full max-w-[22rem]">
+      <div className="relative mx-auto aspect-square w-full max-w-[12rem] sm:max-w-[22rem]">
         <Image
           src={p.img}
           alt={p.nombre}
@@ -56,10 +56,10 @@ function Tarjeta({ p, principal, variant }: { p: Producto; principal: boolean; v
           className="object-contain"
         />
       </div>
-      <p className="mt-2 font-display text-base font-extrabold leading-tight sm:text-xl">{p.nombre}</p>
-      <p className="mt-1 self-start rounded-lg bg-[#E60012] px-2 py-0.5 text-xs font-bold text-white sm:text-sm">{p.sello}</p>
+      <p className="mt-2 font-display text-lg font-extrabold leading-tight sm:text-xl">{p.nombre}</p>
+      <p className="mt-1 self-start rounded-lg bg-[#E60012] px-2 py-0.5 text-sm font-bold text-white">{p.sello}</p>
       <p className="mt-1 text-sm text-zinc-500 line-through tabular-nums">{pesos(p.antes)}</p>
-      <p className={`${variant === 'A' ? 'brillo-minimo' : ''} mt-1 self-start rounded-xl bg-[#FFD400] px-1.5 font-display text-xl font-black tabular-nums leading-snug sm:text-4xl`}>
+      <p className={`${variant === 'A' ? 'brillo-minimo' : ''} mt-1 self-start rounded-xl bg-[#FFD400] px-1.5 font-display text-3xl font-black tabular-nums leading-snug sm:text-4xl`}>
         {pesos(p.precio)}
       </p>
       <p className={`${variant === 'B' ? 'rn-late' : ''} mt-2 self-start rounded-2xl bg-[#0058D6] px-2.5 py-1 text-sm font-bold leading-snug text-white`}>
@@ -69,7 +69,7 @@ function Tarjeta({ p, principal, variant }: { p: Producto; principal: boolean; v
         <Link
           href={p.href}
           data-seccion={SECCION}
-          className="presionable rn-cta flex min-h-12 items-center justify-center rounded-full bg-[#E60012] px-3 text-center font-display text-base font-black leading-tight text-white hover:bg-[#c4000f] sm:text-lg"
+          className="presionable rn-cta flex min-h-14 items-center justify-center rounded-full bg-[#E60012] px-3 text-center font-display text-base font-black leading-tight text-white hover:bg-[#c4000f] sm:text-lg"
         >
           Ver precio y cuotas →
         </Link>
@@ -90,7 +90,7 @@ export default function HeroRallyNintendo({ variant = 'A' }: { variant?: 'A' | '
         id={SECCION}
         data-seccion={SECCION}
         aria-labelledby="rn-titulo"
-        className="rn-fondo relative flex min-h-[calc(100svh-7rem)] flex-col justify-center overflow-hidden border-b-4 border-[#FFD400] px-4 py-6 sm:py-10"
+        className="rn-fondo relative flex min-h-0 flex-col justify-center overflow-hidden border-b-4 border-[#FFD400] px-4 py-5 pb-24 sm:min-h-[calc(100svh-7rem)] sm:py-10"
       >
         {variant === 'A' && (
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">
@@ -108,14 +108,15 @@ export default function HeroRallyNintendo({ variant = 'A' }: { variant?: 'A' | '
 
         <div className="relative mx-auto w-full max-w-5xl">
           <p className="text-center text-sm font-bold uppercase tracking-widest text-[#FFD400]">
-            Del 5 al 19 de diciembre · {RALLY_NINTENDO.tienda}
+            {RALLY_NINTENDO.tienda}
           </p>
           <h2 id="rn-titulo" className="mt-1 text-center font-display text-4xl font-black leading-none text-white [text-shadow:0_4px_0_#9b000c] sm:text-7xl">
-            Rally <span className="text-[#FFD400]">Nintendo</span>
+            Nintendo <span className="text-[#FFD400]">Switch 2</span>
           </h2>
+          <p className="mt-2 text-center font-display text-xl font-black text-white sm:text-3xl">El regalo ideal para Navidad</p>
 
           {variant === 'A' ? (
-            <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-6">
+            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-6">
               <div className="rn-entra-izq">
                 <Tarjeta p={principal} principal variant="A" />
               </div>
@@ -134,7 +135,7 @@ export default function HeroRallyNintendo({ variant = 'A' }: { variant?: 'A' | '
           )}
 
           <p className="mt-4 text-center text-xs text-white/80">
-            Precios vistos el {RALLY_NINTENDO.visto}; pueden cambiar.
+            Precio verificado el {RALLY_NINTENDO.visto}; puede cambiar.
           </p>
         </div>
       </section>

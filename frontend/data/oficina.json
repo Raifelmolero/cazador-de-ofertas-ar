@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-03T23:33:34+00:00",
+  "generado": "2026-12-05T05:51:43+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -10,33 +10,33 @@
       "frecuencia": "3 veces por día (12:00, 17:00 y 21:00)",
       "badge": "Automático · 3×/día",
       "ventana_horas": 18,
-      "ultima_actividad": "2026-12-03T23:33:33+00:00",
+      "ultima_actividad": "2026-12-05T05:51:41+00:00",
       "agentes": [
         {
           "nombre": "Cazador (bot)",
-          "tarea": "Revisó 7273 productos en la última corrida"
+          "tarea": "Revisó 6218 productos en la última corrida"
         }
       ],
       "metricas": [
         {
-          "label": "Facebook",
-          "valor": 6
+          "label": "Telegram",
+          "valor": 4
         },
         {
-          "label": "whatsapp_kit",
+          "label": "Facebook",
           "valor": 3
         },
         {
-          "label": "Telegram",
-          "valor": 2
+          "label": "Instagram",
+          "valor": 1
         },
         {
           "label": "Threads",
-          "valor": 2
+          "valor": 1
         }
       ],
       "metricas_titulo": "Publicaciones en las últimas 24 h",
-      "ultimo_trabajo": "Notebook ASUS TUF FA506NCG-HN338 Gaming Laptop 15.6\" AMD Ryzen 7 8845HS 32GB RAM"
+      "ultimo_trabajo": "Laptop Gamer Asus Rog Zephyrus G14 14 Pulgadas Oled 3k 120hz"
     },
     {
       "id": "investigacion",
@@ -193,7 +193,7 @@
       "automatico": true,
       "frecuencia": "Diario (08:00)",
       "badge": "Diario 08:00",
-      "ultima_actividad": "2026-12-03T13:06:44+00:00",
+      "ultima_actividad": "2026-12-04T19:35:53+00:00",
       "ventana_horas": 26,
       "agentes": [
         {
@@ -205,7 +205,7 @@
       "entregas": [
         {
           "fecha": "",
-          "titulo": "✖ Última publicación hace 17 h"
+          "titulo": "✔ Última publicación hace 7 h"
         },
         {
           "fecha": "",
@@ -213,7 +213,7 @@
         },
         {
           "fecha": "",
-          "titulo": "✔ Tests del bot OK"
+          "titulo": "✖ Tests del bot FALLAN"
         },
         {
           "fecha": "",

@@ -10,9 +10,10 @@ import { getGuia } from '@/lib/guias'
 
 const DEALS_URL = 'https://cazadordeofertas.com.ar'
 const URL = `${DEALS_URL}/rally-nintendo`
-const TITULO = 'Nintendo Switch 2 en Navidad 2026: precios hoy en Argentina'
+const TITULO = 'Nintendo Switch 2: el regalo ideal para Navidad'
+const TITULO_SEO = 'Switch 2, el regalo ideal para Navidad 2026'
 const DESCRIPCION =
-  'Switch 2 con EA Sports FC 27 o Mario Kart World de la Tienda oficial Nintendo en Mercado Libre: precio de hoy, cuotas y qué accesorios sumar para Navidad.'
+  'Switch 2 con FC 27 o Mario Kart, de la Tienda oficial Nintendo: precio verificado el 4/12 y 12 cuotas sin interés. Confirmá el precio en la publicación.'
 const GUIA_COMPAT = 'guia-compatibilidad-nintendo-switch-2'
 
 const pesos = (n: number) => '$' + n.toLocaleString('es-AR')
@@ -32,6 +33,8 @@ type Consola = {
   precio: number
   antes: number
   visto: string
+  sello: string
+  cuotas?: string
   detalle: string[]
   url: string
   ficha: string
@@ -45,11 +48,9 @@ const CONSOLAS: Consola[] = ([] as (Consola | undefined)[]).concat(
     precio: 1599999,
     antes: 1869999,
     visto: '4/12',
-    detalle: [
-      'Tienda oficial Nintendo. Incluye el juego EA Sports FC 27.',
-      '12 cuotas sin interés de $133.333 con Mastercard, Cabal, Argencard o Diners.',
-      'También 9 cuotas con Mercado Crédito, que tienen interés.',
-    ],
+    sello: 'Incluye el juego EA Sports FC 27',
+    cuotas: '12 cuotas sin interés de $133.333 con Mastercard, Cabal, Argencard o Diners',
+    detalle: ['Tienda oficial Nintendo.', 'También 9 cuotas con Mercado Crédito, que tienen interés.'],
     url: fc27.url,
     ficha: fc27.slug,
   },
@@ -60,6 +61,8 @@ const CONSOLAS: Consola[] = ([] as (Consola | undefined)[]).concat(
     precio: 1536267,
     antes: 1869999,
     visto: '4/12',
+    sello: 'Incluye Mario Kart World + 3 meses de Switch Online',
+    cuotas: '12 cuotas sin interés de $128.022 con Mastercard, Cabal, Argencard o Diners',
     detalle: ['Incluye Mario Kart World y 3 meses de Nintendo Switch Online.'],
     url: mk.url,
     ficha: mk.slug,
@@ -71,6 +74,7 @@ const CONSOLAS: Consola[] = ([] as (Consola | undefined)[]).concat(
     precio: oled.serie.at(-1)![1],
     antes: oled.precio_lista,
     visto: oled.ultimo_visto.split('-').reverse().slice(0, 2).join('/'),
+    sello: 'Incluye el juego Super Mario Bros. Wonder',
     detalle: ['Incluye Super Mario Bros. Wonder y 3 meses de Nintendo Switch Online.'],
     url: oled.url,
     ficha: oled.slug,
@@ -99,14 +103,73 @@ const FAQS = [
   },
 ]
 
+// Solo hechos de esta página y de la guía de compatibilidad: nada de stock, envíos ni «mejor precio».
+const POR_QUE = [
+  ['Viene con un juego', 'Cada pack de Switch 2 incluye su juego: EA Sports FC 27 o Mario Kart World. Lo vende la Tienda oficial Nintendo en Mercado Libre.'],
+  ['12 cuotas sin interés', 'Con Mastercard, Cabal, Argencard o Diners en el pack con EA Sports FC 27 (visto el 4/12).'],
+  ['Para jugar en el living y de a varios', 'Se juega en la tele con toda la familia, y si ya tienen una Switch 1 u OLED, la guía te dice qué les sirve.'],
+]
+
+const COMPARA = [
+  ['Generación', 'Nueva', 'Anterior'],
+  ['Juegos de Switch 2', 'Sí', 'No'],
+  ['Jugar en la tele', 'Sí', 'Sí'],
+]
+
+function Tarjeta({ c, destacada = false }: { c: Consola; destacada?: boolean }) {
+  return (
+    <article
+      className={`flex h-full flex-col rounded-3xl border-4 border-[#FFD400] bg-white p-4 text-zinc-900 ${destacada ? 'shadow-[0_8px_0_#9b000c]' : ''}`}
+    >
+      <Image
+        src={c.img}
+        alt={c.nombre}
+        width={821}
+        height={721}
+        priority={destacada}
+        sizes={destacada ? '(min-width: 640px) 34rem, 92vw' : '(min-width: 768px) 30rem, 90vw'}
+        className="mx-auto h-auto w-full max-w-sm"
+      />
+      <h2 className={`mt-3 font-display text-2xl font-black leading-tight ${destacada ? 'sm:text-3xl' : ''}`}>{c.nombre}</h2>
+      <p className="mt-2 self-start rounded-lg bg-[#E60012] px-2 py-0.5 text-sm font-bold text-white">{c.sello}</p>
+      <p className="mt-2 text-base text-zinc-700">
+        Antes <span className="line-through tabular-nums">{pesos(c.antes)}</span>
+      </p>
+      <p className="font-display text-4xl font-black tabular-nums text-[#B8000E] sm:text-5xl">{pesos(c.precio)}</p>
+      {c.cuotas && (
+        <p className="mt-2 self-start rounded-2xl bg-[#0058D6] px-3 py-1.5 text-base font-bold leading-snug text-white">{c.cuotas}</p>
+      )}
+      <p className="mt-2 self-start rounded-full border-2 border-emerald-600 px-2.5 py-0.5 text-sm font-bold text-emerald-700">
+        Precio verificado el {c.visto}
+      </p>
+      <ul className="mt-2 space-y-1 text-base leading-snug text-zinc-800">
+        {c.detalle.map(d => <li key={d}>{d}</li>)}
+        <li className="text-zinc-700">Los precios pueden cambiar: confirmalos en la publicación.</li>
+      </ul>
+      <div className="mt-auto space-y-2 pt-4">
+        <a href={c.url} target="_blank" rel={REL} data-seccion={`rally-nintendo-cta-${c.id}`} className={CTA}>
+          Ver precio y cuotas en Mercado Libre
+        </a>
+        <Link
+          href={`/precio/${c.ficha}`}
+          data-seccion={`rally-nintendo-ficha-${c.id}`}
+          className="flex min-h-12 items-center justify-center text-base font-bold text-[#B8000E] underline underline-offset-4"
+        >
+          Ver el historial de precio →
+        </Link>
+      </div>
+    </article>
+  )
+}
+
 export function generateMetadata(): Metadata {
   return {
-    title: TITULO,
+    title: TITULO_SEO,
     description: DESCRIPCION,
     metadataBase: new globalThis.URL(DEALS_URL),
     alternates: { canonical: URL },
     openGraph: {
-      title: TITULO,
+      title: TITULO_SEO,
       description: DESCRIPCION,
       url: URL,
       type: 'website',
@@ -144,8 +207,10 @@ export default function RallyNintendoPage() {
     },
   ]
 
+  const [principal, ...resto] = CONSOLAS
+
   return (
-    <main className="min-h-screen overflow-x-hidden bg-[#E60012] text-base text-white">
+    <main className="min-h-screen overflow-x-hidden bg-[#E60012] pb-[calc(5.5rem+env(safe-area-inset-bottom))] text-base text-white md:pb-0">
       {jsonLd.map((j, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(j) }} />
       ))}
@@ -155,52 +220,73 @@ export default function RallyNintendoPage() {
           <a href={DEALS_URL} className="underline">Ofertas de hoy</a> <span aria-hidden="true">/</span> Nintendo Switch 2
         </nav>
         <p className="mt-3 inline-block rounded-full bg-[#FFD400] px-3 py-1 text-base font-black text-zinc-950">
-          Nintendo Switch 2 para Navidad
+          Tienda oficial Nintendo en Mercado Libre
         </p>
-        <h1 className="mt-3 font-display text-3xl font-black leading-tight [text-wrap:balance] sm:text-5xl">{TITULO}</h1>
-        <p className="mt-3 text-lg leading-relaxed [text-wrap:pretty]">
+        <h1 className="mt-3 font-display text-3xl font-black leading-tight [text-shadow:0_3px_0_#9b000c] sm:text-5xl">
+          <span className="whitespace-nowrap">Nintendo Switch 2:</span>{' '}
+          <span className="text-[#FFD400]">el regalo ideal para Navidad</span>
+        </h1>
+      </section>
+
+      {principal && (
+        <section aria-label="Pack recomendado" className="mx-auto max-w-xl px-4 pb-6">
+          <Tarjeta c={principal} destacada />
+        </section>
+      )}
+
+      <section className="mx-auto max-w-3xl px-4 pb-6">
+        <p className="text-lg leading-relaxed [text-wrap:pretty]">
           La Switch 2 con EA Sports FC 27 de la Tienda oficial Nintendo sale <strong>$1.599.999</strong> en Mercado Libre,
           en 12 cuotas sin interés de $133.333 con Mastercard, Cabal, Argencard o Diners. Con Mario Kart World y 3 meses de
           Nintendo Switch Online sale <strong>$1.536.267</strong>. Precios vistos el 4/12; confirmalos en la publicación.
         </p>
+
+        <h2 className="mt-8 font-display text-2xl font-black sm:text-3xl">¿Por qué es el regalo ideal?</h2>
+        <ul className="mt-4 space-y-3">
+          {POR_QUE.map(([t, d]) => (
+            <li key={t} className="rounded-2xl border-4 border-[#FFD400] bg-white p-4 text-zinc-900 shadow-[0_6px_0_#9b000c]">
+              <p className="font-display text-xl font-black leading-tight">{t}</p>
+              <p className="mt-1 text-base leading-snug text-zinc-800">{d}</p>
+            </li>
+          ))}
+        </ul>
+
+        <h2 className="mt-8 font-display text-2xl font-black sm:text-3xl">¿Switch 2 u OLED?</h2>
+        <table className="mt-4 w-full overflow-hidden rounded-2xl bg-white text-left text-base text-zinc-900">
+          <thead className="bg-[#FFD400] font-display font-black">
+            <tr>
+              <th scope="col" className="px-3 py-2"><span className="sr-only">Diferencia</span></th>
+              <th scope="col" className="px-3 py-2">Switch 2</th>
+              <th scope="col" className="px-3 py-2">Switch OLED</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-zinc-200">
+            {COMPARA.map(([fila, s2, o]) => (
+              <tr key={fila}>
+                <th scope="row" className="px-3 py-2 font-bold">{fila}</th>
+                <td className="px-3 py-2">{s2}</td>
+                <td className="px-3 py-2">{o}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="mt-3 text-base leading-relaxed [text-wrap:pretty]">
+          La Switch OLED es de la generación anterior y tiene pantalla OLED. Los juegos hechos para Switch 2 solo se juegan en Switch 2.
+        </p>
+        {guia && (
+          <p className="mt-3 text-base">
+            <Link href={`/guias/${GUIA_COMPAT}`} data-seccion="rally-nintendo-guia-compat-comparador" className="font-bold text-white underline underline-offset-4">
+              Qué te sirve de la Switch 1 u OLED en la Switch 2 →
+            </Link>
+          </p>
+        )}
       </section>
 
-      <section aria-label="Consolas" className="mx-auto grid max-w-5xl gap-5 px-4 pb-8 md:grid-cols-2">
-        {CONSOLAS.map((c, i) => (
-          <article key={c.id} className="flex flex-col rounded-3xl border-4 border-[#FFD400] bg-white p-4 text-zinc-900">
-            <Image
-              src={c.img}
-              alt={c.nombre}
-              width={821}
-              height={721}
-              priority={i === 0}
-              sizes="(min-width: 768px) 30rem, 90vw"
-              className="mx-auto h-auto w-full max-w-sm"
-            />
-            <h2 className="mt-3 font-display text-2xl font-black leading-tight">{c.nombre}</h2>
-            <p className="mt-2 text-base text-zinc-700">
-              Antes <span className="line-through tabular-nums">{pesos(c.antes)}</span>
-            </p>
-            <p className="font-display text-4xl font-black tabular-nums text-[#B8000E] sm:text-5xl">{pesos(c.precio)}</p>
-            <ul className="mt-2 space-y-1 text-base leading-snug text-zinc-800">
-              {c.detalle.map(d => <li key={d}>{d}</li>)}
-              <li className="text-zinc-700">Precio visto el {c.visto}; puede cambiar.</li>
-            </ul>
-            <div className="mt-auto space-y-2 pt-4">
-              <a href={c.url} target="_blank" rel={REL} data-seccion={`rally-nintendo-cta-${c.id}`} className={CTA}>
-                Ver precio y cuotas en Mercado Libre
-              </a>
-              <Link
-                href={`/precio/${c.ficha}`}
-                data-seccion={`rally-nintendo-ficha-${c.id}`}
-                className="flex min-h-12 items-center justify-center text-base font-bold text-[#B8000E] underline underline-offset-4"
-              >
-                Ver el historial de precio →
-              </Link>
-            </div>
-          </article>
-        ))}
-      </section>
+      {resto.length > 0 && (
+        <section aria-label="Otras consolas" className="mx-auto grid max-w-5xl gap-5 px-4 pb-8 md:grid-cols-2">
+          {resto.map(c => <Tarjeta key={c.id} c={c} />)}
+        </section>
+      )}
 
       <section className="bg-white px-4 py-8 text-zinc-900">
         <div className="mx-auto max-w-3xl">
@@ -245,6 +331,27 @@ export default function RallyNintendoPage() {
       </section>
 
       <Footer brand="ofertas" />
+
+      {/* Celular: compra del pack principal a un toque. Sticky CSS, sin JS; el pb del <main> evita que tape el footer. */}
+      {principal?.id === 'fc27' && (
+        <div className="fixed inset-x-0 bottom-0 z-30 border-t-4 border-[#FFD400] bg-[#E60012] px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] md:hidden">
+          <div className="flex items-center gap-3">
+            <p className="shrink-0 leading-tight">
+              <span className="block font-display text-xl font-black tabular-nums">{pesos(principal.precio)}</span>
+              <span className="block text-xs font-bold text-[#FFD400]">12 cuotas sin interés</span>
+            </p>
+            <a
+              href={principal.url}
+              target="_blank"
+              rel={REL}
+              data-seccion="rally-nintendo-cta-sticky-fc27"
+              className="presionable flex min-h-14 flex-1 items-center justify-center rounded-full bg-[#FFD400] px-3 text-center font-display text-base font-black leading-tight text-zinc-950 shadow-[0_4px_0_#9b000c]"
+            >
+              Ver precio y cuotas en Mercado Libre
+            </a>
+          </div>
+        </div>
+      )}
     </main>
   )
 }

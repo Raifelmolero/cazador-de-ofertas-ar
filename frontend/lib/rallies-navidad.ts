@@ -22,12 +22,12 @@ export interface Rally {
 export const RALLIES: Rally[] = [
   {
     id: 'rally-loreal',
-    titulo: 'Rally L’Oréal',
+    titulo: 'Ofertas L’Oréal para regalar',
     desde: '2026-12-03',
     hasta: '2026-12-12',
     masDe: 'Más del grupo L’Oréal',
-    chip: '💄 Rally L’Oréal: pelo, piel y maquillaje',
-    guia: { slug: 'rally-loreal-que-comprar-en-diciembre-2026', texto: 'Guía: qué comprar en el rally L’Oréal' },
+    chip: '💄 L’Oréal: pelo, piel y maquillaje',
+    guia: { slug: 'rally-loreal-que-comprar-en-diciembre-2026', texto: 'Guía: qué L’Oréal comprar para regalar' },
     intro: 'Cuidado del pelo, la piel y maquillaje del grupo L’Oréal. Entrá a la ficha para ver el historial y el precio de hoy.',
     fichas: [
       { slug: 'kit-loreal-absolut-repair-molecular-shampoo-mascara-serum-mla66686778', nombre: 'Kit Absolut Repair Molecular' },
@@ -47,12 +47,12 @@ export const RALLIES: Rally[] = [
   },
   {
     id: 'rally-nintendo',
-    titulo: 'Rally Nintendo',
+    titulo: 'Nintendo Switch 2 para Navidad',
     desde: '2026-12-05',
     hasta: '2026-12-19',
     masDe: 'Más de Nintendo',
-    chip: '🎮 Rally Nintendo: consolas y juegos',
-    guia: { slug: 'rally-nintendo-que-consola-y-juegos-regalar-2026', texto: 'Guía: qué consola y juegos de Nintendo regalar' },
+    chip: '🎮 Nintendo Switch 2 para Navidad',
+    guia: { slug: 'rally-nintendo-que-consola-y-juegos-regalar-2026', texto: 'Guía: qué Nintendo Switch regalar' },
     intro: 'Consolas y juegos de Nintendo para regalar. Entrá a la ficha para ver el historial y el precio de hoy.',
     fichas: [
       { slug: 'consola-nintendo-switch-2-juego-descargable-mario-kart-world-mla80242025', nombre: 'Switch 2 + Mario Kart World' },

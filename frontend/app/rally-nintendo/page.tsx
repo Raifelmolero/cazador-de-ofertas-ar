@@ -5,7 +5,6 @@ import Image from 'next/image'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import Footer from '@/components/Footer'
-import VentanaRally from '@/components/VentanaRally'
 import { SEGUIDOS_MANUALES } from '@/lib/seguidos-manuales'
 import { getGuia } from '@/lib/guias'
 
@@ -14,9 +13,6 @@ const URL = `${DEALS_URL}/rally-nintendo`
 const TITULO = 'Nintendo Switch 2 en Navidad 2026: precios hoy en Argentina'
 const DESCRIPCION =
   'Switch 2 con EA Sports FC 27 o Mario Kart World de la Tienda oficial Nintendo en Mercado Libre: precio de hoy, cuotas y qué accesorios sumar para Navidad.'
-// Hora argentina (UTC-3): del 5/12 00:00 al 19/12 23:59.
-const INICIO = Date.parse('2026-12-05T03:00:00Z')
-const FIN = Date.parse('2026-12-20T03:00:00Z') - 1
 const GUIA_COMPAT = 'guia-compatibilidad-nintendo-switch-2'
 
 const pesos = (n: number) => '$' + n.toLocaleString('es-AR')
@@ -98,10 +94,6 @@ const FAQS = [
     a: 'Sí. La Switch 2 con EA Sports FC 27 tenía, el 4/12, 12 cuotas sin interés de $133.333 con Mastercard, Cabal, Argencard o Diners. Con Mercado Crédito eran 9 cuotas, con interés.',
   },
   {
-    q: '¿Qué es el Rally Nintendo?',
-    a: 'Es el período del 5 al 19 de diciembre de 2026 en el que esta página junta las consolas de Nintendo de la Tienda oficial en Mercado Libre, con el precio y las cuotas vistos en la publicación.',
-  },
-  {
     q: '¿La microSD común sirve para la Switch 2?',
     a: 'No para guardar juegos: la Switch 2 solo usa tarjetas microSD Express. El 4/12, una microSD Express SanDisk de 256 GB estaba a $183.800 en Mercado Libre.',
   },
@@ -127,11 +119,6 @@ export function generateMetadata(): Metadata {
 
 export default function RallyNintendoPage() {
   const guia = getGuia(GUIA_COMPAT)
-  // Página estática: se evalúa en cada deploy; VentanaRally corrige con la hora real en el navegador.
-  // eslint-disable-next-line react-hooks/purity -- corte de fecha intencional en página estática
-  const ahora = Date.now()
-  const enRally = ahora >= INICIO && ahora <= FIN
-
   const jsonLd = [
     {
       '@context': 'https://schema.org',
@@ -167,11 +154,9 @@ export default function RallyNintendoPage() {
         <nav aria-label="Ruta" className="text-base text-white">
           <a href={DEALS_URL} className="underline">Ofertas de hoy</a> <span aria-hidden="true">/</span> Nintendo Switch 2
         </nav>
-        <VentanaRally inicio={INICIO} fin={FIN} visibleAlBuild={enRally}>
-          <p className="mt-3 inline-block rounded-full bg-[#FFD400] px-3 py-1 text-base font-black text-zinc-950">
-            Rally Nintendo · del 5 al 19 de diciembre
-          </p>
-        </VentanaRally>
+        <p className="mt-3 inline-block rounded-full bg-[#FFD400] px-3 py-1 text-base font-black text-zinc-950">
+          Nintendo Switch 2 para Navidad
+        </p>
         <h1 className="mt-3 font-display text-3xl font-black leading-tight [text-wrap:balance] sm:text-5xl">{TITULO}</h1>
         <p className="mt-3 text-lg leading-relaxed [text-wrap:pretty]">
           La Switch 2 con EA Sports FC 27 de la Tienda oficial Nintendo sale <strong>$1.599.999</strong> en Mercado Libre,

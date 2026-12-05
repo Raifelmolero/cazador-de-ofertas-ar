@@ -69,7 +69,7 @@ function Tarjeta({ p, principal, variant }: { p: Producto; principal: boolean; v
         <Link
           href={p.href}
           data-seccion={SECCION}
-          className="presionable rn-cta flex min-h-12 items-center justify-center rounded-full bg-[#E60012] px-3 text-center font-display text-base font-black leading-tight text-white hover:bg-[#c4000f] sm:text-lg"
+          className="presionable rn-cta flex min-h-14 items-center justify-center rounded-full bg-[#E60012] px-3 text-center font-display text-base font-black leading-tight text-white hover:bg-[#c4000f] sm:text-lg"
         >
           Ver precio y cuotas →
         </Link>
@@ -108,14 +108,14 @@ export default function HeroRallyNintendo({ variant = 'A' }: { variant?: 'A' | '
 
         <div className="relative mx-auto w-full max-w-5xl">
           <p className="text-center text-sm font-bold uppercase tracking-widest text-[#FFD400]">
-            Del 5 al 19 de diciembre · {RALLY_NINTENDO.tienda}
+            Para Navidad · {RALLY_NINTENDO.tienda}
           </p>
           <h2 id="rn-titulo" className="mt-1 text-center font-display text-4xl font-black leading-none text-white [text-shadow:0_4px_0_#9b000c] sm:text-7xl">
-            Rally <span className="text-[#FFD400]">Nintendo</span>
+            Nintendo <span className="text-[#FFD400]">Switch 2</span>
           </h2>
 
           {variant === 'A' ? (
-            <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-6">
+            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-6">
               <div className="rn-entra-izq">
                 <Tarjeta p={principal} principal variant="A" />
               </div>

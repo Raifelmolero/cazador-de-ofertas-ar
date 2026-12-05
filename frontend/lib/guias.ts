@@ -2180,11 +2180,30 @@ export const GUIAS: Guia[] = [
   {
     slug: 'que-pileta-comprar',
     titulo: '¿Qué pileta comprar para el verano? Estructural, inflable o de lona',
+    seoTitulo: 'Qué pileta comprar en 2026: litros, tipos y precios',
+    seoDescripcion:
+      'Qué pileta comprar este verano: inflable, de lona o estructural, cuántos litros según el patio y precios vistos en Mercado Libre en diciembre de 2026.',
     descripcion:
       'Cómo elegir una pileta para el verano en Argentina: estructural, inflable o de lona, litros y medidas según el patio y cuántos la usan, terreno, filtro y cloro, seguridad con chicos, agua, armado y guardado.',
     pregunta: '¿Qué pileta conviene comprar para el verano?',
     respuestaCorta:
-      'Para el verano, primero medí el patio y pensá cuántos la van a usar: dejá espacio libre alrededor y elegí los litros en base a eso. La estructural (caños de acero y lona) dura más temporadas y aguanta más litros; la inflable es la más rápida de armar y guardar, ideal para chicos o espacios chicos; la de lona tipo pelopincho es el término medio. Armala siempre sobre terreno nivelado, sumá un filtro acorde a los litros y cloro, y si hay chicos, nunca los dejes solos: usá cerco o cobertor.',
+      'Para chicos chicos alcanza una inflable o una estructural de 500 a 1.000 litros (las vimos en Mercado Libre entre $55.000 y $110.000 a fines de noviembre y principios de diciembre de 2026); para una familia, una de lona estructural de 2.500 a 6.000 litros ($165.000 a $260.000); y para adultos que quieren nadar un poco, una estructural de 10.000 litros o más (desde $1.060.000). Antes de comprar, medí el patio y pensá cuántos la van a usar: dejá espacio libre alrededor y elegí los litros en base a eso. La estructural (caños de acero y lona) dura más temporadas y aguanta más litros; la inflable es la más rápida de armar y guardar, ideal para chicos o espacios chicos; la de lona tipo pelopincho es el término medio. Armala siempre sobre terreno nivelado, sumá un filtro acorde a los litros y cloro, y si hay chicos, nunca los dejes solos: usá cerco o cobertor.',
+    tabla: {
+      titulo: 'Qué pileta comprar según cuántos la usan (precios vistos en Mercado Libre)',
+      columnas: ['Para quién', 'Tipo y litros', 'Ejemplo en oferta', 'Precio visto'],
+      filas: [
+        ['Bebés y chicos chicos, balcón o patio chico', 'Inflable, menos de 1.000 L', 'Bestway gomón 940 L', '$54.992 (29/11)'],
+        ['Chicos, patio chico', 'Inflable rectangular 210 x 145 x 68 cm', 'Alberca inflable rectangular', '$69.840 (1/12)'],
+        ['Chicos, que dure más de una temporada', 'Estructural chica, 500 L (1,10 x 1,50 m)', 'Bestway 10472', '$83.062 (30/11)'],
+        ['Chicos y un adulto, patio chico', 'Estructural, 1.000 L (1,85 x 1,45 m)', 'Pelopincho 1020', '$109.999 (1/12)'],
+        ['Familia chica', 'Lona estructural, 2.612 L (2,58 x 1,79 m)', 'Avenli 17805 rectangular', '$164.990 (1/12)'],
+        ['Familia, patio mediano', 'Lona estructural redonda, 6.125 L (3,60 m x 76 cm)', 'Avenli 17799 circular', '$237.999 (1/12)'],
+        ['Familia, patio mediano', 'Lona estructural, 4.600 L (3 x 2,2 m)', 'Sol de Verano S300', '$259.999 (1/12)'],
+        ['Adultos y chicos, patio grande', 'Estructural redonda, 10.250 L', 'Bestway 56420', '$1.059.999 (1/12)'],
+        ['Adultos, patio grande', 'Estructural, 16.000 L', 'Pelopincho PXLRC16', '$1.367.998 (4/12)'],
+      ],
+      nota: 'Precios tomados de nuestro catálogo de ofertas de Mercado Libre en la fecha indicada; cambian todos los días y en diciembre suben con la demanda. Los botones de abajo llevan a las ofertas con el precio de hoy. No elijas por el % de descuento: una pileta con 40 % o más de descuento suele tener el precio tachado inflado. Compará el precio final con envío entre piletas de los mismos litros.',
+    },
     secciones: [
       {
         h: 'Estructural, inflable o de lona',
@@ -2242,7 +2261,9 @@ export const GUIAS: Guia[] = [
       {
         h: 'Cuánto sale',
         p: [
-          'El precio cambia mucho según tipo, litros y si trae filtro. No damos un precio fijo: en la comparativa de piletas están las que están en oferta hoy, con el precio actual y el mínimo que registramos para cada una.',
+          'El precio cambia mucho según tipo, litros y si trae filtro. Como referencia, entre fines de noviembre y principios de diciembre de 2026 vimos en Mercado Libre inflables y estructurales chicas (hasta 1.000 L) de $55.000 a $110.000, lonas estructurales familiares (2.500 a 6.000 L) de $165.000 a $260.000 y estructurales grandes (10.000 L o más) desde $1.060.000.',
+          'En diciembre la categoría de piletas y juegos de agua es de las que más crece en Mercado Libre, y los precios suben a medida que se acerca el calor: si ya sabés qué medida querés, conviene no dejarlo para enero.',
+          'En la comparativa de piletas están las que están en oferta hoy, con el precio actual y el mínimo que registramos para cada una.',
         ],
       },
     ],
@@ -2263,12 +2284,26 @@ export const GUIAS: Guia[] = [
         a: 'Con filtro y cloro el agua se mantiene limpia mucho más tiempo y no hay que vaciarla seguido. Elegí uno con un caudal en litros por hora acorde al volumen de la pileta.',
       },
       {
+        q: '¿Cuánto sale una pileta de lona en diciembre de 2026?',
+        a: 'Entre fines de noviembre y principios de diciembre de 2026 vimos en Mercado Libre piletas chicas (inflables o estructurales de hasta 1.000 litros) entre $55.000 y $110.000, lonas estructurales familiares de 2.500 a 6.000 litros entre $165.000 y $260.000, y estructurales de 10.000 litros o más desde $1.060.000. Los precios cambian todos los días.',
+      },
+      {
+        q: '¿Qué pileta conviene para chicos chicos?',
+        a: 'Una inflable o una estructural baja de 500 a 1.000 litros: se arma rápido, se llena con poca agua y se vacía fácil. Igual tiene que haber siempre un adulto mirando, aunque el agua sea poca.',
+      },
+      {
+        q: '¿Conviene comprar la pileta en diciembre o esperar a enero?',
+        a: 'En diciembre la demanda de piletas sube fuerte y los precios acompañan. Si ya sabés la medida que te entra en el patio, conviene comprarla antes del calor fuerte; en enero suele haber menos stock de las medidas más buscadas.',
+      },
+      {
         q: '¿Cómo hago segura la pileta si hay chicos?',
         a: 'Nunca los dejes solos: siempre tiene que haber un adulto mirando. Sumá cerco o barrera, cobertor cuando no se usa y sacá la escalera de las piletas elevadas.',
       },
     ],
     enlaces: [
       { href: '/mejores/mejores-piletas', texto: 'Comparativa de piletas' },
+      { href: '/precio/pileta-estructural-pelopincho-pxlrc16-16000-litros-mla22099002', texto: 'Precio de la Pelopincho PXLRC16 de 16.000 litros' },
+      { href: '/verano', texto: 'Ofertas de verano' },
       { href: '/mejores/mejores-muebles-de-jardin', texto: 'Muebles de jardín en oferta' },
       { href: '/mejores/mejores-parrillas', texto: 'Parrillas en oferta' },
       { href: '/hoy', texto: 'Ofertas de hoy' },
@@ -3020,7 +3055,7 @@ export const FECHAS_GUIAS: Record<string, { publicada: string; modificada: strin
   'que-parrilla-comprar': { publicada: '2026-10-03', modificada: '2026-10-03' },
   'aire-acondicionado-portatil-o-split': { publicada: '2026-10-02', modificada: '2026-10-02' },
   'que-ventilador-comprar': { publicada: '2026-10-02', modificada: '2026-10-02' },
-  'que-pileta-comprar': { publicada: '2026-10-02', modificada: '2026-10-02' },
+  'que-pileta-comprar': { publicada: '2026-10-02', modificada: '2026-12-05' },
   'que-freezer-comprar': { publicada: '2026-10-02', modificada: '2026-10-02' },
   'que-aspiradora-comprar': { publicada: '2026-10-02', modificada: '2026-10-02' },
   'que-smartwatch-comprar': { publicada: '2026-10-02', modificada: '2026-10-02' },

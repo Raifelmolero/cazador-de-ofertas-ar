@@ -124,7 +124,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const piso = minimoDe(s.serie, s.min, s.min_ts)
   // Top: precio primero (el recorte a 155 come la cola, no el monto). «Tienda oficial» solo con el dato del catálogo.
   const oficial = getProductoById(s.id)?.tienda_oficial ? ' (tienda oficial)' : ''
-  const descripcion = top
+  const descripcion = top && manual?.metaPropia
+    ? recortar(manual.seoDescripcion, MAX_DESCRIPCION_TOP)
+    : top
     ? recortar(
         `${recortar(nombreTop(s, dif), 70, '')}: ${precio(ultimo[1])} en Mercado Libre Argentina${oficial}, precio actualizado el ${fecha(ultimo[0])}. Historial diario de precios.`,
         MAX_DESCRIPCION_TOP,

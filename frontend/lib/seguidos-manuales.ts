@@ -22,6 +22,8 @@ export interface SeguidoManual extends Seguido {
   /** <title> y comienzo de la meta description (la página le suma el último precio visto de la serie). Sin «mínimo». */
   seoTitulo: string
   seoDescripcion: string
+  /** Ficha top (lib/seo esFichaTop): la meta va tal cual, sin la plantilla de precio (≤ 155, datos verificados a mano). */
+  metaPropia?: boolean
   /** Sin precio leído: la ficha manda a «Ver precio en Mercado Libre» y no muestra montos ni mínimo. `serie` va vacía. */
   sinPrecioRegistrado?: boolean
 }
@@ -84,9 +86,11 @@ export const SEGUIDOS_MANUALES: SeguidoManual[] = [
     serie: [
       ['2026-12-04', 1599999],
     ],
-    seoTitulo: "Nintendo Switch 2 + EA Sports FC 27: precio hoy",
+    // SEO 5/12: precio y cuotas confirmados por el dueño el 4/12.
+    seoTitulo: "Nintendo Switch 2 + FC 27: precio hoy",
     seoDescripcion:
-      "Nintendo Switch 2 con EA Sports FC 27 de la Tienda oficial Nintendo: precio de hoy en Mercado Libre, 12 cuotas e historial.",
+      "Switch 2 + EA Sports FC 27, Tienda oficial Nintendo: $1.599.999 en 12 cuotas sin interés con Mastercard, Cabal, Argencard o Diners. Mirá las cuotas hoy.",
+    metaPropia: true,
   },
   {
     id: 'MLA80242025',
@@ -104,9 +108,10 @@ export const SEGUIDOS_MANUALES: SeguidoManual[] = [
       ['2026-12-01', 1599999],
       ['2026-12-04', 1536267],
     ],
-    seoTitulo: "Nintendo Switch 2 + Mario Kart World: precio hoy",
+    seoTitulo: "Nintendo Switch 2 + Mario Kart: precio hoy",
     seoDescripcion:
-      "Nintendo Switch 2 con Mario Kart World y 3 meses de Nintendo Switch Online: precio de hoy en Mercado Libre e historial.",
+      "Nintendo Switch 2 con Mario Kart World y 3 meses de Nintendo Switch Online: $1.536.267 en Mercado Libre, visto el 4/12. Mirá precio y cuotas hoy.",
+    metaPropia: true,
   },
   {
     id: 'MLA31000132',
@@ -126,7 +131,8 @@ export const SEGUIDOS_MANUALES: SeguidoManual[] = [
     // Lo de antes de «:» es el nombre de la plantilla top (lib/seo tituloPrecioHoy): corto para que entre «Argentina» en 60.
     seoTitulo: "Nintendo Switch OLED + Mario Wonder: precio hoy",
     seoDescripcion:
-      "Nintendo Switch OLED con Super Mario Bros. Wonder y 3 meses de Nintendo Switch Online: precio de hoy en Mercado Libre e historial.",
+      "Nintendo Switch OLED con Super Mario Bros. Wonder y 3 meses de Nintendo Switch Online, un regalo para Navidad. Mirá precio y cuotas hoy en Mercado Libre.",
+    metaPropia: true,
   },
   {
     id: 'MLA66686778',
@@ -746,6 +752,41 @@ export const SEGUIDOS_MANUALES: SeguidoManual[] = [
     seoTitulo: 'Aire portátil Noblex 2650W: ver precio en Mercado Libre',
     seoDescripcion:
       'Aire acondicionado portátil Noblex 2650W frío/calor NXP26HC9BN: ver precio en Mercado Libre y entrar a la publicación.',
+  },
+  // SEO 5/12 (más clics de Google 4/11-4/12): el bot ya las sigue, así que la ficha usa sus datos
+  // y de acá solo salen title y meta. Datos copiados de data/seguimiento.json del 3/12.
+  // La página le suma «Último precio visto: …» (~45 caracteres): la meta queda en ~150.
+  {
+    id: 'MLA57654117',
+    slug: 'freezer-vertical-bajo-mesada-origen-europeo-a-hemingway-frushuaia-mla57654117',
+    titulo: 'Freezer Vertical Bajo Mesada origen Europeo A+ Hemingway Frushuaia 103l Silver',
+    url: 'https://www.mercadolibre.com.ar/p/MLA57654117?matt_word=web&matt_tool=37267219',
+    img: 'https://http2.mlstatic.com/D_NQ_NP_2X_944685-MLA107477114976_032026-F.webp',
+    precio_lista: 800000,
+    ultimo_visto: '2026-12-03',
+    relampago: false,
+    min: 558720,
+    min_ts: '2026-11-24',
+    desde: '2026-11-24',
+    serie: [['2026-12-03', 558720]],
+    seoTitulo: 'Freezer bajo mesada Hemingway 103 L A+: precio hoy',
+    seoDescripcion: 'Freezer bajo mesada Hemingway de 103 litros, eficiencia A+, en Mercado Libre. Mirá precio y cuotas hoy.',
+  },
+  {
+    id: 'MLA69428505',
+    slug: 'aspiradora-inalambrica-kenmed-gt-804-pro-485ml-negro-blanco-mla69428505',
+    titulo: 'Aspiradora Inalámbrica KENMED GT-804 PRO 485ml. Negro/Blanco',
+    url: 'https://www.mercadolibre.com.ar/p/MLA69428505?matt_word=web&matt_tool=37267219',
+    img: 'https://http2.mlstatic.com/D_NQ_NP_2X_845979-MLA111498586137_052026-F.webp',
+    precio_lista: 345260,
+    ultimo_visto: '2026-12-03',
+    relampago: false,
+    min: 241479,
+    min_ts: '2026-11-26',
+    desde: '2026-11-26',
+    serie: [['2026-12-03', 241479]],
+    seoTitulo: 'Aspiradora inalámbrica Kenmed GT-804 Pro: precio hoy',
+    seoDescripcion: 'Aspiradora inalámbrica Kenmed GT-804 Pro con depósito de 485 ml, en Mercado Libre. Mirá precio y cuotas hoy.',
   },
 ]
 

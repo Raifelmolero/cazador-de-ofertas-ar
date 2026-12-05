@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-05T19:05:28+00:00",
+  "generado": "2026-12-05T22:15:56+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -10,7 +10,7 @@
       "frecuencia": "3 veces por día (12:00, 17:00 y 21:00)",
       "badge": "Automático · 3×/día",
       "ventana_horas": 18,
-      "ultima_actividad": "2026-12-05T05:51:41+00:00",
+      "ultima_actividad": "2026-12-05T22:15:56+00:00",
       "agentes": [
         {
           "nombre": "Cazador (bot)",
@@ -20,23 +20,23 @@
       "metricas": [
         {
           "label": "Facebook",
-          "valor": 3
+          "valor": 6
         },
         {
           "label": "Telegram",
-          "valor": 2
+          "valor": 3
         },
         {
           "label": "Instagram",
-          "valor": 1
+          "valor": 2
         },
         {
           "label": "Threads",
-          "valor": 1
+          "valor": 2
         }
       ],
       "metricas_titulo": "Publicaciones en las últimas 24 h",
-      "ultimo_trabajo": "Laptop Gamer Asus Rog Zephyrus G14 14 Pulgadas Oled 3k 120hz"
+      "ultimo_trabajo": "Laptop Asus Zenbook 14 Pulgadas Oled Táctil Intel Core Ultra"
     },
     {
       "id": "investigacion",

@@ -87,9 +87,10 @@ export const SEGUIDOS_MANUALES: SeguidoManual[] = [
       ['2026-12-04', 1599999],
     ],
     // SEO 5/12: precio y cuotas confirmados por el dueño el 4/12.
-    seoTitulo: "Nintendo Switch 2 + FC 27: precio hoy",
+    // SEO 4/12: el nombre antes de «:» arma «… : precio hoy en Argentina» (60 justos).
+    seoTitulo: "Nintendo Switch 2 + EA Sports FC 27: precio hoy",
     seoDescripcion:
-      "Switch 2 + EA Sports FC 27, Tienda oficial Nintendo: $1.599.999 en 12 cuotas sin interés con Mastercard, Cabal, Argencard o Diners. Mirá las cuotas hoy.",
+      "Switch 2 + FC 27 en la Tienda oficial Nintendo: $1.599.999 en 12 cuotas sin interés con Mastercard, Cabal, Argencard o Diners. Mirá precio y cuotas hoy.",
     metaPropia: true,
   },
   {
@@ -110,7 +111,7 @@ export const SEGUIDOS_MANUALES: SeguidoManual[] = [
     ],
     seoTitulo: "Nintendo Switch 2 + Mario Kart: precio hoy",
     seoDescripcion:
-      "Nintendo Switch 2 con Mario Kart World y 3 meses de Nintendo Switch Online: $1.536.267 en Mercado Libre, visto el 4/12. Mirá precio y cuotas hoy.",
+      "Nintendo Switch 2 con Mario Kart World y 3 meses de Nintendo Switch Online: la vimos a $1.536.267 en Mercado Libre el 4/12. Mirá precio y cuotas hoy.",
     metaPropia: true,
   },
   {
@@ -131,7 +132,7 @@ export const SEGUIDOS_MANUALES: SeguidoManual[] = [
     // Lo de antes de «:» es el nombre de la plantilla top (lib/seo tituloPrecioHoy): corto para que entre «Argentina» en 60.
     seoTitulo: "Nintendo Switch OLED + Mario Wonder: precio hoy",
     seoDescripcion:
-      "Nintendo Switch OLED con Super Mario Bros. Wonder y 3 meses de Nintendo Switch Online, un regalo para Navidad. Mirá precio y cuotas hoy en Mercado Libre.",
+      "Nintendo Switch OLED con Super Mario Bros. Wonder y 3 meses de Nintendo Switch Online: un regalo seguro para Navidad. Mirá precio y cuotas hoy.",
     metaPropia: true,
   },
   {
@@ -769,8 +770,9 @@ export const SEGUIDOS_MANUALES: SeguidoManual[] = [
     min_ts: '2026-11-24',
     desde: '2026-11-24',
     serie: [['2026-12-03', 558720]],
-    seoTitulo: 'Freezer bajo mesada Hemingway 103 L A+: precio hoy',
-    seoDescripcion: 'Freezer bajo mesada Hemingway de 103 litros, eficiencia A+, en Mercado Libre. Mirá precio y cuotas hoy.',
+    seoTitulo: 'Freezer Hemingway bajo mesada 103 L A+: precio hoy',
+    seoDescripcion:
+      'Freezer Hemingway Frushuaia bajo mesada, 103 litros y A+, ideal si te falta espacio. Mirá precio y cuotas hoy.',
   },
   {
     id: 'MLA69428505',
@@ -786,7 +788,36 @@ export const SEGUIDOS_MANUALES: SeguidoManual[] = [
     desde: '2026-11-26',
     serie: [['2026-12-03', 241479]],
     seoTitulo: 'Aspiradora inalámbrica Kenmed GT-804 Pro: precio hoy',
-    seoDescripcion: 'Aspiradora inalámbrica Kenmed GT-804 Pro con depósito de 485 ml, en Mercado Libre. Mirá precio y cuotas hoy.',
+    seoDescripcion:
+      'Aspiradora inalámbrica Kenmed GT-804 Pro: tanque de 485 ml y cero cables. Mirá precio y cuotas hoy.',
+  },
+  // Colchón Norden: el bot lo siguió hasta el 21/11 (data/seguimiento.json de main); acá no está.
+  // Serie: los cambios de precio de esa misma serie, sin inventar puntos.
+  {
+    id: 'MLA80068342',
+    slug: 'colchon-norden-signia-pillow-top-2-plazas-hibrido-resortes-mla80068342',
+    titulo: 'Colchón Norden Signia Pillow Top 2 Plazas Híbrido Resortes En Caja 140 x 190 x 25cm Altura Espuma de Alta Densidad Premium 28D Blanco',
+    url: 'https://www.mercadolibre.com.ar/p/MLA80068342?matt_word=web&matt_tool=37267219',
+    img: 'https://http2.mlstatic.com/D_NQ_NP_2X_945039-MLA118458437013_092026-F.webp',
+    precio_lista: 749999,
+    ultimo_visto: '2026-11-21',
+    relampago: false,
+    min: 377768,
+    min_ts: '2026-10-31',
+    desde: '2026-10-02',
+    serie: [
+      ['2026-10-04', 419850],
+      ['2026-10-12', 398857],
+      ['2026-10-15', 389452],
+      ['2026-10-20', 389999],
+      ['2026-10-25', 381037],
+      ['2026-10-31', 377768],
+      ['2026-11-06', 382499],
+      ['2026-11-21', 382499],
+    ],
+    seoTitulo: 'Colchón Norden Signia Pillow Top 2 plazas: precio hoy',
+    seoDescripcion:
+      'Colchón Norden Signia híbrido de resortes, pillow top, 2 plazas, viene en caja. Mirá precio y cuotas hoy.',
   },
 ]
 

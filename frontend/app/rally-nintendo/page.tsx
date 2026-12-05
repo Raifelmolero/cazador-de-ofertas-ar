@@ -113,7 +113,7 @@ const POR_QUE = [
 const COMPARA = [
   ['Generación', 'Nueva', 'Anterior'],
   ['Juegos de Switch 2', 'Sí', 'No'],
-  ['Jugar en la tele', 'Sí', 'Sí'],
+  ['En la tele', 'Hasta 4K en juegos compatibles y con TV compatible', 'Con su dock, que trae puerto LAN'],
 ]
 
 function Tarjeta({ c, destacada = false }: { c: Consola; destacada?: boolean }) {

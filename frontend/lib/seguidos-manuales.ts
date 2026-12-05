@@ -693,7 +693,7 @@ export const SEGUIDOS_MANUALES: SeguidoManual[] = [
     seoDescripcion:
       'Consola Nintendo Switch 2: ver precio en Mercado Libre y entrar a la publicación. Fijate la edición y la tienda oficial.',
   },
-  // Lote aires/pileta. Precio confirmado en ML vivo el 4/12: $1.367.998,86 (se guarda entero, como el kit L'Oréal).
+  // Lote aires/pileta. Precio reconfirmado en ML vivo el 5/12 11:15 (tienda oficial Otero): $1.367.998 (el 4/12 era $1.367.998,86; se guarda entero, como el kit L'Oréal).
   // Un solo punto: la ficha no dice «más bajo registrado» (ver precio/[slug]).
   {
     id: 'MLA22099002',
@@ -702,13 +702,13 @@ export const SEGUIDOS_MANUALES: SeguidoManual[] = [
     url: 'https://www.mercadolibre.com.ar/p/MLA22099002?matt_word=web&matt_tool=37267219',
     img: null,
     precio_lista: 1367998,
-    ultimo_visto: '2026-12-04',
+    ultimo_visto: '2026-12-05',
     relampago: false,
     min: 1367998,
-    min_ts: '2026-12-04',
+    min_ts: '2026-12-05',
     desde: '2026-12-04',
     serie: [
-      ['2026-12-04', 1367998],
+      ['2026-12-05', 1367998],
     ],
     seoTitulo: 'Pileta Pelopincho PXLRC16 16.000 L: precio hoy',
     seoDescripcion:
@@ -818,6 +818,86 @@ export const SEGUIDOS_MANUALES: SeguidoManual[] = [
     seoTitulo: 'Colchón Norden Signia Pillow Top 2 plazas: precio hoy',
     seoDescripcion:
       'Colchón Norden Signia híbrido de resortes, pillow top, 2 plazas, viene en caja. Mirá precio y cuotas hoy.',
+  },
+  // Lote 8/12. Precios confirmados en ML vivo (fecha_precio = ultimo_visto). Un solo punto por ficha:
+  // la página no dice «más bajo registrado» (ver precio/[slug]). Sin foto: no hay imagen verificada en el repo.
+  // Bici MTB Overtech: precio $710.000 confirmado el 5/12.
+  {
+    id: 'MLA47685739',
+    slug: 'bicicleta-mtb-overtech-peregrine-gt-r29-mla47685739',
+    titulo: 'Bicicleta MTB Overtech Peregrine GT R29',
+    url: 'https://www.mercadolibre.com.ar/p/MLA47685739?matt_word=web&matt_tool=37267219',
+    img: null,
+    precio_lista: 710000,
+    ultimo_visto: '2026-12-05',
+    relampago: false,
+    min: 710000,
+    min_ts: '2026-12-05',
+    desde: '2026-12-05',
+    serie: [
+      ['2026-12-05', 710000],
+    ],
+    seoTitulo: 'Bicicleta MTB Overtech Peregrine GT R29: precio hoy',
+    seoDescripcion:
+      'Bicicleta MTB Overtech Peregrine GT R29: ver precio en Mercado Libre y entrar a la publicación.',
+  },
+  // Accesorios Nintendo Switch 2: precios confirmados en ML vivo el 4/12 20:04 (vlogs-accesorios/plan.md).
+  {
+    id: 'MLA64827192',
+    slug: 'joy-con-2-par-l-r-para-nintendo-switch-2-mla64827192',
+    titulo: 'Joy-Con 2 (par L/R) para Nintendo Switch 2',
+    url: 'https://www.mercadolibre.com.ar/joy-con-2-lr-light-purplelight-green-control-inalambrico-para-nintendo-switch-2/p/MLA64827192?matt_word=web&matt_tool=37267219',
+    img: null,
+    precio_lista: 239999,
+    ultimo_visto: '2026-12-04',
+    relampago: false,
+    min: 239999,
+    min_ts: '2026-12-04',
+    desde: '2026-12-04',
+    serie: [
+      ['2026-12-04', 239999],
+    ],
+    seoTitulo: 'Joy-Con 2 para Nintendo Switch 2: precio hoy',
+    seoDescripcion:
+      'Joy-Con 2 (par L/R) para Nintendo Switch 2: ver precio en Mercado Libre y entrar a la publicación.',
+  },
+  {
+    id: 'MLA48924402',
+    slug: 'pro-controller-2-control-inalambrico-nintendo-switch-2-mla48924402',
+    titulo: 'Pro Controller 2, control inalámbrico para Nintendo Switch 2',
+    url: 'https://www.mercadolibre.com.ar/pro-controller-2-control-inalambrico-para-nintendo-switch-2/p/MLA48924402?matt_word=web&matt_tool=37267219',
+    img: null,
+    precio_lista: 229999,
+    ultimo_visto: '2026-12-04',
+    relampago: false,
+    min: 229999,
+    min_ts: '2026-12-04',
+    desde: '2026-12-04',
+    serie: [
+      ['2026-12-04', 229999],
+    ],
+    seoTitulo: 'Pro Controller 2 para Nintendo Switch 2: precio hoy',
+    seoDescripcion:
+      'Pro Controller 2 para Nintendo Switch 2: ver precio en Mercado Libre y entrar a la publicación.',
+  },
+  {
+    id: 'MLAU6036011376',
+    slug: 'memoria-microsd-express-sandisk-256gb-nintendo-switch-2-mlau6036011376',
+    titulo: 'Memoria microSD Express SanDisk 256 GB para Nintendo Switch 2',
+    url: 'https://www.mercadolibre.com.ar/memoria-nintendo-switch-2-sandisk-microsd-express-256gb/up/MLAU6036011376?matt_word=web&matt_tool=37267219',
+    img: null,
+    precio_lista: 183800,
+    ultimo_visto: '2026-12-04',
+    relampago: false,
+    min: 183800,
+    min_ts: '2026-12-04',
+    desde: '2026-12-04',
+    serie: [
+      ['2026-12-04', 183800],
+    ],
+    seoTitulo: 'microSD Express SanDisk 256 GB Switch 2: precio hoy',
+    seoDescripcion:
+      'microSD Express SanDisk de 256 GB para Nintendo Switch 2: ver precio en Mercado Libre y entrar a la publicación.',
   },
 ]
 

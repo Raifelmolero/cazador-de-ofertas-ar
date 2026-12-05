@@ -397,7 +397,7 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
             </Link>
           </p>
         )}
-        <MomentoDeCompra lectura={lectura} enOferta={enOferta} min={piso.min} />
+        <MomentoDeCompra lectura={lectura} enOferta={enOferta} min={piso.min} url={s.url} />
 
         <section
           className={`rounded-2xl border p-5 mb-6 ${
@@ -649,7 +649,7 @@ function Dato({ label, valor, sub }: { label: string; valor: string; sub?: strin
  * Veredicto corto arriba del pliegue: compara el último precio con NUESTRO mínimo y promedio.
  * Sin ≥ 3 días de serie no opina (nunca un «buen momento» sin datos).
  */
-function MomentoDeCompra({ lectura, enOferta, min }: { lectura: Lectura | null; enOferta: boolean; min: number }) {
+function MomentoDeCompra({ lectura, enOferta, min, url }: { lectura: Lectura | null; enOferta: boolean; min: number; url: string }) {
   if (!lectura || !enOferta) return null
   const v = {
     minimo: { tono: 'border-emerald-400/50 bg-emerald-400/10 text-emerald-200', titulo: 'Sí: es el precio más bajo que registramos', icono: '🟢' },
@@ -658,7 +658,14 @@ function MomentoDeCompra({ lectura, enOferta, min }: { lectura: Lectura | null; 
     caro: { tono: 'border-amber-400/50 bg-amber-400/10 text-amber-200', titulo: `Si no te urge, esperá: ${-lectura.vsPromedioPct}% arriba de su promedio`, icono: '🟠' },
   }[lectura.veredicto]
   return (
-    <div data-seccion="precio_veredicto" className={`mb-3 rounded-xl border px-3 py-2.5 ${v.tono}`}>
+    // Es un link a ML (antes un recuadro mudo): Clarity 3-5/12 marcaba clics muertos en las fichas /precio.
+    <a
+      href={url}
+      data-seccion="precio_veredicto"
+      target="_blank"
+      rel="sponsored nofollow noopener"
+      className={`group mb-3 block rounded-xl border px-3 py-2.5 transition-colors hover:border-yellow-400/70 ${v.tono}`}
+    >
       <p className="text-xs font-bold uppercase tracking-[0.12em] text-zinc-400">¿Es buen momento para comprar?</p>
       <p className="mt-0.5 font-display text-base sm:text-lg font-black leading-snug">
         <span aria-hidden="true">{v.icono}</span> {v.titulo}
@@ -666,7 +673,8 @@ function MomentoDeCompra({ lectura, enOferta, min }: { lectura: Lectura | null; 
       <p className="text-sm text-zinc-400 tabular-nums">
         Promedio {precio(lectura.promedio)} · mínimo {precio(min)} · {lectura.dias} días registrados
       </p>
-    </div>
+      <p className="mt-1 text-sm font-bold text-yellow-400 group-hover:underline">Ver el precio de hoy en Mercado Libre →</p>
+    </a>
   )
 }
 

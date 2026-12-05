@@ -99,7 +99,19 @@ const nextConfig = {
       ),
       ...cyberABF.map(([source, destination]) => ({ source, destination, permanent: true })),
     ]
+    // /buscar nunca existió como página: el buscador del sitio es el de la grilla de la home (?q=).
+    // Sólo en el dominio de ofertas (en calculadoraml.com.ar la raíz es otra cosa).
+    const buscar = [DEALS_HOST, `www.${DEALS_HOST}`].flatMap(host => [
+      {
+        source: '/buscar',
+        has: [{ type: 'host', value: host }, { type: 'query', key: 'q', value: '(?<q>.+)' }],
+        destination: '/?q=:q#ofertas',
+        permanent: false,
+      },
+      { source: '/buscar', has: [{ type: 'host', value: host }], destination: '/#ofertas', permanent: false },
+    ])
     return [
+      ...buscar,
       ...cyber,
       ...aOfertas,
       ...Object.entries(guiasDuplicadas).map(([source, destination]) => ({ source, destination, permanent: true })),

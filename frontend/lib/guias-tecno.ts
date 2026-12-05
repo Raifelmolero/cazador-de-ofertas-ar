@@ -2119,9 +2119,116 @@ export const GUIAS_TECNO: Guia[] = [
       { texto: 'Nintendo: preguntas sobre tarjetas microSD', url: 'https://en-americas-support.nintendo.com/app/answers/detail/a_id/22481/' },
     ],
   },
+  // 5/12/2026: cuál comprar (ideas 7 y 8 de vlogs-accesorios/plan.md). Mismos datos técnicos y fuentes [A]-[G]
+  // que la guía de compatibilidad de arriba; el detalle de accesorios queda allá (acá solo se enlaza).
+  // Sin precios ni cuotas en el texto: los últimos son del 4/12 y salen de las fichas /precio.
+  {
+    slug: 'switch-1-oled-o-switch-2-cual-comprar',
+    titulo: 'Switch 1, OLED o Switch 2: cuál conviene comprar en 2026',
+    descripcion:
+      'Cuál de las tres Nintendo Switch conviene comprar o regalar según el caso: si arrancás de cero, si ya tenés una Switch, si el presupuesto es ajustado o si juegan en familia.',
+    seoTitulo: 'Switch 1, OLED o Switch 2: cuál conviene comprar en 2026',
+    seoDescripcion:
+      'Switch 1, OLED o Switch 2: diferencias clave, qué juegos corre cada una y cuál conviene comprar o regalar según el caso. Precio de hoy en cada ficha.',
+    pregunta: '¿Qué Nintendo Switch conviene comprar: la Switch 1, la OLED o la Switch 2?',
+    respuestaCorta:
+      'Si arrancás de cero, la Switch 2: es la única que corre los juegos nuevos de Switch 2 y también los compatibles de Switch. Si el presupuesto no llega, la OLED juega todo el catálogo de Switch con mejor pantalla que la Switch 1. Si ya tenés una Switch 1 u OLED, pasar a la Switch 2 vale la pena solo si querés los juegos nuevos.',
+    tabla: {
+      titulo: 'Switch 1, OLED y Switch 2: para quién es cada una',
+      columnas: ['', 'Switch 1', 'Switch OLED', 'Switch 2'],
+      filas: [
+        ['Para quién', 'Quien ya la tiene y juega el catálogo de Switch', 'Quien quiere el catálogo de Switch con mejor pantalla', 'Quien arranca de cero o quiere los juegos nuevos'],
+        ['Pantalla', '6,2" LCD, 1280 x 720', '7" OLED', '7,9" LCD 1080p, con HDR'],
+        ['Memoria interna', '32 GB', '64 GB', '256 GB'],
+        ['Juegos que corre', 'De Switch', 'De Switch', 'De Switch 2 y los compatibles de Switch'],
+        ['En el TV', 'Con su dock', 'Con su dock, que trae puerto LAN', 'Hasta 4K en juegos compatibles y con TV compatible'],
+        ['Tarjeta de memoria', 'microSD común (hasta 2 TB)', 'microSD común (hasta 2 TB)', 'Solo microSD Express (hasta 2 TB)'],
+      ],
+      nota: 'Datos de las páginas oficiales de Nintendo (nintendo.com), consultadas en diciembre de 2026. El precio cambia todos los días: miralo en las fichas de abajo.',
+    },
+    secciones: [
+      {
+        h: 'Cuál te conviene según tu caso',
+        p: [
+          'Arrancás de cero: la Switch 2. Es la única de las tres que corre los juegos nuevos de Switch 2 y además juega los compatibles de Switch, así que no te cerrás ninguna puerta.',
+          'Ya tenés una Switch 1 u OLED: no hace falta cambiar por cambiar. Pasá a la Switch 2 si querés jugar los juegos nuevos de Switch 2 o la mejor imagen en el TV; si lo que jugás anda bien, tu consola sigue sirviendo.',
+          'Presupuesto más ajustado: la OLED juega todo el catálogo de Switch, con pantalla OLED de 7" y el doble de memoria que la Switch 1. Antes de decidir, compará el precio de hoy de la OLED y de la Switch 2 en sus fichas: los combos cambian seguido.',
+          'Juegan en familia: si los chicos van a querer los lanzamientos nuevos, la Switch 2 es la que más dura, y los Joy-Con o el Pro Controller de una Switch 1 que ya tengan se pueden sumar como controles extra. Si alcanza con el catálogo de Switch, la OLED también rinde para jugar todos juntos en el TV.',
+        ],
+      },
+      {
+        h: 'Diferencias clave, en corto',
+        p: [
+          'La Switch 1 y la OLED son la misma consola por dentro y corren los mismos juegos. La OLED suma mejor pantalla, más memoria y un dock con puerto LAN.',
+          'La Switch 2 es otra generación: pantalla más grande con 1080p y HDR, hasta 4K en el TV en juegos compatibles y 256 GB de memoria. Sus juegos no corren en la Switch 1 ni en la OLED.',
+        ],
+      },
+      {
+        h: 'Compatibilidad, en resumen',
+        p: [
+          'La Switch 2 corre los juegos compatibles de Switch, en cartucho y digitales; algunos pueden no funcionar del todo.',
+          'Los Joy-Con y el Pro Controller de la Switch 1 se usan en la Switch 2 de forma inalámbrica. El dock y el cable HDMI de la Switch 1 no sirven para la Switch 2.',
+          'Para guardar juegos, la Switch 2 solo acepta microSD Express: la microSD común de tu Switch 1 no sirve para eso.',
+          'El detalle completo (juegos, Joy-Con, Pro Controller, dock, cargador y microSD) está en nuestra guía de compatibilidad de Switch 1, OLED y Switch 2.',
+        ],
+      },
+      {
+        h: 'Combos y precio de hoy',
+        p: [
+          'Además de la Switch 2 sola, hay combos con un juego descargable, como Mario Kart World o EA Sports FC 27, y la OLED con Super Mario Bros. Wonder. Si el juego del combo es uno que ibas a comprar igual, conviene comparar el combo contra la consola sola más el juego por separado.',
+          'No ponemos montos en esta guía porque el precio cambia seguido: en cada ficha de abajo vas a ver el precio actualizado y cómo viene moviéndose.',
+        ],
+      },
+    ],
+    cta: {
+      href: '/precio/consola-nintendo-switch-2-mla48921521',
+      titulo: 'Nintendo Switch 2: mirá el precio de hoy',
+      boton: 'Ver el precio de hoy 🎮',
+    },
+    faq: [
+      {
+        q: '¿Qué Nintendo Switch conviene comprar en 2026?',
+        a: 'Si arrancás de cero, la Switch 2: corre sus juegos nuevos y los compatibles de Switch. Si el presupuesto no llega, la OLED juega todo el catálogo de Switch con mejor pantalla que la Switch 1.',
+      },
+      {
+        q: '¿Los juegos de la Switch 1 andan en la Switch 2?',
+        a: 'Sí, los compatibles: físicos y digitales. Algunos pueden no funcionar del todo. El detalle está en nuestra guía de compatibilidad.',
+      },
+      {
+        q: '¿Switch OLED o Switch 2?',
+        a: 'La OLED alcanza si te interesa el catálogo de Switch. La Switch 2 conviene si querés los juegos nuevos de Switch 2 o la mejor imagen en el TV, hasta 4K en juegos compatibles.',
+      },
+      {
+        q: '¿Conviene una Switch 1 usada?',
+        a: 'No seguimos precios de consolas usadas, así que no podemos decirte si conviene. Si comprás una, revisá el estado de los Joy-Con y que traiga dock y cargador.',
+      },
+      {
+        q: '¿Dónde veo el precio de hoy?',
+        a: 'En las fichas de cada consola y combo enlazadas en esta guía: muestran el precio actualizado y cómo viene moviéndose.',
+      },
+    ],
+    enlaces: [
+      { href: '/guias/guia-compatibilidad-nintendo-switch-2', texto: 'Compatibilidad de juegos y accesorios: Switch 1, OLED y Switch 2' },
+      { href: '/precio/consola-nintendo-switch-2-mla48921521', texto: 'Nintendo Switch 2 sola: ver precio de hoy' },
+      { href: '/precio/consola-nintendo-switch-2-juego-descargable-mario-kart-world-mla80242025', texto: 'Nintendo Switch 2 + Mario Kart World: ver precio de hoy' },
+      { href: '/precio/consola-nintendo-switch-2-juego-descargable-ea-sports-fc-27-mla80242009', texto: 'Nintendo Switch 2 + EA Sports FC 27: ver precio de hoy' },
+      { href: '/precio/consola-nintendo-switch-oled-juego-descargable-super-mario-bros-mla31000132', texto: 'Nintendo Switch OLED + Super Mario Bros. Wonder: ver precio de hoy' },
+      { href: '/precio/mario-kart-world-nintendo-switch-2-fisico-mla51929491', texto: 'Mario Kart World para Switch 2: ver precio de hoy' },
+      { href: '/precio/mario-kart-8-deluxe-nintendo-switch-fisico-mla6407334', texto: 'Mario Kart 8 Deluxe para Switch: ver precio de hoy' },
+      { href: '/precio/zelda-tears-of-the-kingdom-switch-2-edition-fisico-mla49823187', texto: 'Zelda Tears of the Kingdom Switch 2 Edition: ver precio de hoy' },
+      { href: '/guias/regalos-gamer-navidad-2026', texto: 'Regalos gamer para Navidad 2026' },
+    ],
+    fuentes: [
+      { texto: 'Nintendo: funciones de Nintendo Switch 2', url: 'https://www.nintendo.com/us/gaming-systems/switch-2/features/' },
+      { texto: 'Nintendo: especificaciones de Nintendo Switch', url: 'https://www.nintendo.com/us/gaming-systems/switch/tech-specs/' },
+      { texto: 'Nintendo: Nintendo Switch OLED', url: 'https://www.nintendo.com/us/gaming-systems/switch/oled-model/' },
+      { texto: 'Nintendo: compatibilidad de Nintendo Switch con Nintendo Switch 2', url: 'https://en-americas-support.nintendo.com/app/answers/detail/a_id/68426/' },
+      { texto: 'Nintendo: preguntas sobre tarjetas microSD', url: 'https://en-americas-support.nintendo.com/app/answers/detail/a_id/22481/' },
+    ],
+  },
 ]
 
-const FECHA_GUIA_TECNO: Record<string, string> = { 'guia-compatibilidad-nintendo-switch-2': '2026-12-05','smart-tv-55-pulgadas-cual-comprar': '2026-11-08', 'que-aire-acondicionado-comprar': '2026-11-09', 'que-consola-comprar-black-friday': '2026-11-09', 'mejores-aires-acondicionados-black-friday-2026': '2026-11-13', 'mejores-lavarropas-black-friday-2026': '2026-11-13', 'ps5-digital-standard-o-pro': '2026-11-23', 'que-joystick-comprar-para-ps5': '2026-11-21' }
+const FECHA_GUIA_TECNO: Record<string, string> = { 'guia-compatibilidad-nintendo-switch-2': '2026-12-05', 'switch-1-oled-o-switch-2-cual-comprar': '2026-12-05', 'smart-tv-55-pulgadas-cual-comprar': '2026-11-08', 'que-aire-acondicionado-comprar': '2026-11-09', 'que-consola-comprar-black-friday': '2026-11-09', 'mejores-aires-acondicionados-black-friday-2026': '2026-11-13', 'mejores-lavarropas-black-friday-2026': '2026-11-13', 'ps5-digital-standard-o-pro': '2026-11-23', 'que-joystick-comprar-para-ps5': '2026-11-21' }
 // Guías revisadas después de publicarse (dateModified del JSON-LD).
 const FECHA_MOD_GUIA_TECNO: Record<string, string> = { 'que-consola-comprar-black-friday': '2026-11-19', 'google-tv-roku-tizen-o-webos-cual-conviene': '2026-11-24' }
 

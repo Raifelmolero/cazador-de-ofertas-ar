@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { descripcionSeo, tituloSeo } from '@/lib/seo'
+import { descripcionSeo, tituloSeo, urlInternaPrecio } from '@/lib/seo'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Footer from '@/components/Footer'
@@ -11,19 +11,20 @@ import { disponibilidadLD } from '@/lib/bf-jsonld'
 import { getCategoria } from '@/lib/categorias'
 import { busquedaML } from '@/lib/afiliado'
 import { diasDesde, edadVieja } from '@/lib/frescura'
+import { diaMesART, hoyART } from '@/lib/actualizado'
 import { miniaturaML } from '@/lib/imagenml'
 import { nombreCorto } from '@/lib/nombrecorto'
 import { sinOmen } from '@/lib/prioridades'
 import DestacadoML from '@/components/DestacadoML'
 import { BOTON_ML, UltVerificacion } from '@/components/PartesTarjeta'
 import { PRECIOS_HOY, getPrecioHoy, mediana, ofertasDe, seguidosDe, art, precioHoyVisible, preciosHoyVisibles } from '@/lib/preciohoy'
-import { precioActual } from '@/lib/seguimiento'
+import { precioActual, slugPorId } from '@/lib/seguimiento'
 import { MARCA, ORG_ID, WEBSITE_ID } from '@/lib/marca'
 import TambienTeServira from '@/components/TambienTeServira'
 import CtaOfertaDestacada from '@/components/CtaOfertaDestacada'
 import EnlacesBF from '@/components/EnlacesBF'
 import { ctaDestacado } from '@/lib/cta-destacados'
-import { extrasDeCategoria, relacionadosDePrecioHoy } from '@/lib/relacionados'
+import { complementariosDeCategoria, extrasDeCategoria, relacionadosDePrecioHoy } from '@/lib/relacionados'
 
 const DEALS_URL = 'https://cazadordeofertas.com.ar'
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
@@ -42,6 +43,20 @@ export function generateStaticParams() {
 function titulo(nombre: string) {
   const d = getScrapedAt()
   return `Precio de ${nombre} hoy en Argentina (${MESES[d.getMonth()]} ${d.getFullYear()})`
+}
+
+// Urgencia veraz sobre el CTA (lote 5/12), solo en estas 3. Sin «stock limitado»: el catálogo no trae
+// stock. «Hoy» solo si el precio del más barato se vio hoy; si no, solo la fecha.
+const CON_URGENCIA = ['ventilador', 'pileta-estructural', 'notebook-gamer']
+function lineaUrgencia(slug: string, visto: string | null | undefined, hoy = hoyART()): string | null {
+  const dia = diaMesART(visto)
+  if (!CON_URGENCIA.includes(slug) || !dia) return null
+  if (diasDesde(visto, hoy) !== 0) return `Precio verificado el ${dia}`
+  const md = hoy.slice(5)
+  const frases = [`Precio de hoy, verificado el ${dia}`, `Precio verificado hoy (${dia})`]
+  if (md >= '12-01' && md <= '12-24') frases.push(`Antes de Navidad: mirá el envío en ML · precio verificado el ${dia}`)
+  const n = [...slug].reduce((a, c) => a + c.charCodeAt(0), 0)
+  return frases[n % frases.length]
 }
 
 // Title/description a mano para las búsquedas con CTR bajo en Search Console (lote 24/11). Solo con
@@ -181,15 +196,20 @@ export default async function PrecioHoyPage({ params }: { params: Promise<{ slug
   const cat = p.categoria ? getCategoria(p.categoria) : undefined
   // Fichas de la categoría que no son de este producto genérico (ya listadas arriba)
   const referencia = med || mediana(seguidos.map(precioActual))
-  const tambien = relacionadosDePrecioHoy(p.categoria, new Set(seguidos.map(x => x.id)), referencia, 4)
+  const yaListados = new Set(seguidos.map(x => x.id))
+  const combinalo = complementariosDeCategoria(p.categoria, referencia, yaListados, 4)
+  const tambien = relacionadosDePrecioHoy(p.categoria, yaListados, referencia, 12).filter(t => !combinalo.some(c => c.href === t.href)).slice(0, 4)
   const tambienExtras = extrasDeCategoria(p.categoria, p.slug)
   // Bloque de productos elegidos con botón en la primera pantalla (lote ctr-cta 24/11,
   // lib/cta-destacados.ts): iPhone (2.866 impresiones en 7 días y 0 clics), smart TV 32" y Galaxy S.
   const destacado = ctaDestacado(`/precio-hoy/${p.slug}`)
+  const urgencia = !destacado && ofertas[0] ? lineaUrgencia(p.slug, ofertas[0].precio_visto) : null
 
   // El párrafo que un buscador o una IA puede citar tal cual
+  // GEO (plan 10M, 5/12): la primera oración trae producto, precio y fecha, para que una IA la cite sola.
+  const articulo = art(p, true)
   const respuesta = ofertas.length
-    ? `${sinRecientes ? 'Con los últimos precios que vimos' : 'Con los precios vistos en la última semana,'} ${art(p, true)} ${p.nombre} más barat${p.fem ? "a" : "o"} en oferta en Mercado Libre Argentina cuesta ${precio(min)}. ` +
+    ? `${articulo[0].toUpperCase() + articulo.slice(1)} ${p.nombre} más barat${p.fem ? "a" : "o"} en oferta en Mercado Libre Argentina cuesta ${precio(min)} (${sinRecientes ? `último precio visto el ${fecha(ofertas[0].precio_visto ?? scrapedAt)}` : `precio actualizado al ${hoy}`}). ` +
       (ofertas.length > 1
         ? `Entre las ${ofertas.length} ofertas que relevamos, el precio va de ${precio(min)} a ${precio(max)}, con una mediana de ${precio(med)}.`
         : 'Es la única oferta de este producto que relevamos.')
@@ -199,6 +219,9 @@ export default async function PrecioHoyPage({ params }: { params: Promise<{ slug
 
   const faqs = [
     { q: `¿Cuánto sale ${art(p, false)} ${p.nombre} hoy en Argentina?`, a: respuesta },
+    ...(ofertas[0]
+      ? [{ q: `¿Cuál es ${art(p, true)} ${p.nombre} más barat${p.fem ? 'a' : 'o'} hoy?`, a: `${nombreCorto(ofertas[0].titulo)}, a ${precio(min)} en Mercado Libre (precio visto el ${fecha(ofertas[0].precio_visto ?? scrapedAt)}).` }]
+      : []),
     { q: `¿Qué mirar antes de comprar ${art(p, false)} ${p.nombre}?`, a: p.consejo },
     {
       q: '¿De dónde salen estos precios?',
@@ -206,6 +229,7 @@ export default async function PrecioHoyPage({ params }: { params: Promise<{ slug
     },
   ]
 
+  const fichas = slugPorId()
   const jsonLd = [
     {
       '@context': 'https://schema.org',
@@ -233,6 +257,17 @@ export default async function PrecioHoyPage({ params }: { params: Promise<{ slug
       '@type': 'FAQPage',
       mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
     },
+    // Las mismas filas de la tabla, con la ficha /precio de cada una (sin ficha: esta página, como en /regalos-navidad).
+    ...(filasTabla.length
+      ? [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'ItemList',
+            name: `${p.nombre} en oferta en Mercado Libre`,
+            itemListElement: filasTabla.map((o, i) => ({ '@type': 'ListItem', position: i + 1, name: o.titulo, url: urlInternaPrecio(o.id_ml, fichas, url) })),
+          },
+        ]
+      : []),
     ...(ofertas.length
       ? [
           {
@@ -278,6 +313,9 @@ export default async function PrecioHoyPage({ params }: { params: Promise<{ slug
         <h1 className="font-display text-xl sm:text-4xl font-black leading-[1.1] tracking-tight mb-3 [text-wrap:balance]">
           {titulo(p.nombre)}
         </h1>
+        {/* Bloque citable (GEO): respuesta directa antes que todo lo demás. */}
+        <p className="text-base sm:text-lg text-zinc-200 leading-relaxed mb-4">{respuesta}</p>
+        {urgencia && <p className="mb-1.5 text-sm font-semibold text-emerald-300">{urgencia}</p>}
         {destacado ? (
           <CtaOfertaDestacada cta={destacado} destacarPrimero className="mb-4" />
         ) : (
@@ -325,8 +363,6 @@ export default async function PrecioHoyPage({ params }: { params: Promise<{ slug
             </a>
           </div>
         )}
-
-        <p className="text-lg text-zinc-200 leading-relaxed mb-5">{respuesta}</p>
 
         {/* Botón a ML arriba: en el celular el scroll medio es 25% (Clarity 21-23/10)
             y el botón de abajo de las tablas casi nadie lo ve. */}
@@ -412,6 +448,7 @@ export default async function PrecioHoyPage({ params }: { params: Promise<{ slug
           </section>
         )}
 
+        <TambienTeServira items={combinalo} titulo="Combinalo con" seccion="preciohoy_combinalo" />
         <TambienTeServira items={tambien} extras={tambienExtras} seccion="preciohoy_tambien" />
 
         <div className="flex flex-wrap gap-3 mb-10">

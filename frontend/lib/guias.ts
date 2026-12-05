@@ -11,6 +11,7 @@ import type { ItemBF } from './black-friday-landings'
 import { FECHAS_GUIAS_BF_2026, GUIAS_BF_2026 } from './guias-bf-2026'
 import { FECHAS_GUIAS_DICIEMBRE_2026, GUIAS_DICIEMBRE_2026 } from './guias-diciembre-2026'
 import { FECHAS_GUIAS_NAVIDAD_TICKET_ALTO, GUIAS_NAVIDAD_TICKET_ALTO } from './guias-navidad-ticket-alto'
+import { GUIAS_BORRADOR } from './guias-borrador'
 import { TEXTO_MODIFICADO_ISO } from './sitemap-fechas'
 import { FECHA_REVISION_BF, esGuiaBF } from './bf-guias'
 
@@ -49,6 +50,8 @@ export interface Guia {
   /** Guía de Black Friday 2026 (lib/guias-bf-2026.ts): la arma components/black-friday/GuiaBF.tsx
    *  con el recomendado y su botón de afiliado arriba. `landing` = slug de /mejores/black-friday-*. */
   bf?: { landing: string; items: ItemBF[] }
+  /** Sin publicar (lib/guias-borrador.ts): solo por URL directa, noindex, fuera de GUIAS y del sitemap. */
+  borrador?: true
 }
 
 export const GUIAS: Guia[] = [
@@ -3039,7 +3042,8 @@ export const GUIAS: Guia[] = [
   },
 ]
 
-export const getGuia = (slug: string) => GUIAS.find(g => g.slug === slug)
+// Los borradores no están en GUIAS (listados, sitemap, IndexNow) pero se abren por URL directa.
+export const getGuia = (slug: string) => GUIAS.find(g => g.slug === slug) ?? GUIAS_BORRADOR.find(g => g.slug === slug)
 
 /** Fechas de publicación y última revisión (del historial de git) para el
  *  Article JSON-LD. Al revisar una guía a fondo, actualizá `modificada`. */
@@ -3053,6 +3057,7 @@ export const FECHAS_GUIAS: Record<string, { publicada: string; modificada: strin
   'climatizador-o-ventilador-o-aire': { publicada: '2026-10-03', modificada: '2026-10-03' },
   'que-bicicleta-comprar': { publicada: '2026-10-03', modificada: '2026-10-03' },
   'que-parrilla-comprar': { publicada: '2026-10-03', modificada: '2026-10-03' },
+  'que-mesa-plegable-comprar': { publicada: '2026-11-22', modificada: '2026-12-03' },
   'aire-acondicionado-portatil-o-split': { publicada: '2026-10-02', modificada: '2026-10-02' },
   'que-ventilador-comprar': { publicada: '2026-10-02', modificada: '2026-10-02' },
   'que-pileta-comprar': { publicada: '2026-10-02', modificada: '2026-12-05' },
@@ -3064,7 +3069,6 @@ export const FECHAS_GUIAS: Record<string, { publicada: string; modificada: strin
   'que-termotanque-comprar': { publicada: '2026-10-02', modificada: '2026-10-02' },
   'que-tablet-comprar': { publicada: '2026-10-02', modificada: '2026-10-02' },
   'que-cafetera-comprar': { publicada: '2026-10-02', modificada: '2026-10-02' },
-  'que-mesa-plegable-comprar': { publicada: '2026-11-22', modificada: '2026-11-22' },
   'que-compresor-de-aire-comprar': { publicada: '2026-12-04', modificada: '2026-12-04' },
   'que-silla-gamer-comprar': { publicada: '2026-10-01', modificada: '2026-10-01' },
   'como-saber-si-un-descuento-de-mercado-libre-es-real': { publicada: '2026-09-21', modificada: '2026-09-21' },

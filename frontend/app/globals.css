@@ -115,6 +115,57 @@ body::before {
 }
 .aviso-entra { animation: aviso-entra 0.28s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 
+/* Hero Rally Nintendo (components/HeroRallyNintendo.tsx). Solo transform/opacity: no repinta. */
+.rn-fondo {
+  background:
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.12) 1.5px, transparent 0) 0 0 / 22px 22px,
+    radial-gradient(ellipse 90% 70% at 50% 0%, #ff2a3a 0%, #e60012 55%, #b8000e 100%);
+}
+/* Variante A: las consolas entran de los costados (sin opacity: la foto es el LCP) + estrellas */
+@keyframes rn-izq { from { transform: translateX(-115%) rotate(-4deg); } to { transform: none; } }
+@keyframes rn-der { from { transform: translateX(115%) rotate(4deg); } to { transform: none; } }
+.rn-entra-izq { animation: rn-izq 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.15) both; }
+.rn-entra-der { animation: rn-der 0.7s 0.12s cubic-bezier(0.2, 0.9, 0.3, 1.15) both; }
+@keyframes rn-flota {
+  0%, 100% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0.9; }
+  50% { transform: translateY(-14px) rotate(20deg) scale(1.15); opacity: 0.5; }
+}
+.rn-estrella { animation: rn-flota 5s ease-in-out infinite; }
+/* Variante B: carrusel de 10 s (cada consola 5 s), apiladas en la misma celda de la grilla */
+@keyframes rn-carrusel {
+  0% { opacity: 0; transform: translateX(40px); visibility: visible; }
+  6%, 44% { opacity: 1; transform: none; visibility: visible; }
+  50%, 100% { opacity: 0; transform: translateX(-40px); visibility: hidden; }
+}
+.rn-slide { grid-area: 1 / 1; animation: rn-carrusel 10s ease-in-out -0.6s infinite both; }
+.rn-slide-2 { animation-delay: -5.6s; }
+@keyframes rn-late { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+.rn-late { animation: rn-late 1.4s ease-in-out infinite; }
+/* Botón «Ver precio y cuotas» (5/12): late suave + brillo que lo cruza cada 3 s; rebote al pasar el mouse o tocarlo */
+@keyframes rn-cta-late { 0%, 24%, 100% { transform: scale(1); } 12% { transform: scale(1.05); } }
+@keyframes rn-cta-brillo {
+  0%, 50% { transform: translateX(-120%) skewX(-20deg); }
+  80%, 100% { transform: translateX(260%) skewX(-20deg); }
+}
+@keyframes rn-cta-rebote {
+  0% { transform: scale(1); }
+  40% { transform: translateY(-3px) scale(1.08); }
+  70% { transform: scale(0.97); }
+  100% { transform: scale(1.03); }
+}
+.rn-cta { position: relative; overflow: hidden; isolation: isolate; animation: rn-cta-late 3s ease-in-out infinite; }
+.rn-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  animation: rn-cta-brillo 3s ease-in-out infinite;
+}
+.rn-cta:hover, .rn-cta:active { animation: rn-cta-rebote 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+
 /* Custom scrollbar (paleta zinc, como el resto del sitio) */
 ::-webkit-scrollbar {
   width: 6px;
@@ -140,6 +191,11 @@ body::before {
   }
   .brillo-minimo::after { display: none; }
   .presionable:active, .chip:active { transform: none; }
+  /* Rally Nintendo: sin estrellas y, en la variante B, las dos consolas una abajo de la otra */
+  .rn-estrella { display: none; }
+  .rn-slide { grid-area: auto; animation: none !important; opacity: 1; visibility: visible; transform: none; }
+  .rn-cta, .rn-cta:hover, .rn-cta:active { animation: none !important; transform: none; }
+  .rn-cta::after { display: none; }
 }
 
 /* En el verificador el sello responde a una acción: sin demora */

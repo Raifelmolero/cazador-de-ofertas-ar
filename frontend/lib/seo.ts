@@ -65,6 +65,28 @@ export function diferenciadores(nombres: Map<string, string>, recortado: (n: str
 export const conDiferencia = (dif: string | undefined, formatos: ((n: string) => string)[]) =>
   dif ? formatos.map(f => (n: string) => f(`${n} ${dif}`)) : formatos
 
+// Fichas /precio top (plan 10M, 5/12): Nintendo, celulares, notebooks, aires, heladeras y smart TV.
+// Las marcas excluidas también entran: el title no es un destacado.
+const RUBROS_TOP = /nintendo switch|pok[eé]mon pokopia|iphone|galaxy|motorola|notebook|aire acondicionado|heladera|smart tv/i
+export const esFichaTop = (titulo: string) => RUBROS_TOP.test(titulo)
+
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
+export const MAX_TITULO_TOP = 60
+export const MAX_DESCRIPCION_TOP = 155
+
+/** «Nintendo Switch 2: precio hoy en Argentina (diciembre 2026)», del más completo al más corto (≤ 60). */
+export function tituloPrecioHoy(nombre: string, fechaIso: string): string {
+  const [y, m] = fechaIso.slice(0, 10).split('-')
+  const mes = `${MESES[Number(m) - 1]} ${y}`
+  return tituloSeo(nombre, [
+    n => `${n}: precio hoy en Argentina (${mes})`,
+    n => `${n}: precio hoy en Argentina`,
+    n => `${n} precio hoy en Argentina`,
+    n => `${n}: precio hoy (${mes})`,
+    n => `${n}: precio hoy`,
+  ], MAX_TITULO_TOP)
+}
+
 const SITIO = 'https://cazadordeofertas.com.ar'
 
 /** URL de ficha en el sitio para JSON-LD ItemList (nunca un link de Mercado Libre). */

@@ -326,10 +326,11 @@ const TODAS: Comparativa[] = [
   },
   {
     slug: 'cyber-monday-smart-tv',
-    nombre: 'smart TV en el Cyber Monday',
-    titulo: `Smart TV en Black Friday y Cyber Monday: cuáles bajan de verdad`,
+    // 5/12 (plan 10M #4): pasados BF y Cyber, title y meta van a diciembre/Navidad; la URL no cambia.
+    nombre: 'smart TV en oferta en diciembre',
+    titulo: `Ofertas de diciembre en smart TV: regalos de Navidad ${AÑO}`,
     descripcion:
-      'Smart TV en oferta para el Black Friday (27/11) y el Cyber Monday 2026 en Mercado Libre Argentina: precio de hoy, descuento y mínimo registrado de cada modelo.',
+      'Smart TV en oferta en diciembre 2026 para regalar en Navidad: precio de hoy en Mercado Libre Argentina, comparado con el historial de cada modelo.',
     intro:
       'El Cyber Monday 2026 de la CACE fue del 2 al 4 de noviembre, y el Black Friday, el viernes 27/11; ahora vienen Navidad y el verano.Los smart TV son de lo más buscado del evento y también de lo más inflado: esta tabla compara cada modelo contra el precio más bajo que registramos. Se actualiza a medida que cargamos ofertas nuevas.',
     categoria: 'smart-tv',
@@ -344,10 +345,10 @@ const TODAS: Comparativa[] = [
   },
   {
     slug: 'cyber-monday-aires-acondicionados',
-    nombre: 'aires acondicionados en el Cyber Monday',
-    titulo: `Aires acondicionados en Black Friday y Cyber Monday: ofertas con precio verificado`,
+    nombre: 'aires acondicionados en oferta en diciembre',
+    titulo: `Ofertas de diciembre en aires acondicionados: Navidad ${AÑO}`,
     descripcion:
-      'Aires acondicionados split en oferta para el Black Friday (27/11) y el Cyber Monday 2026 en Mercado Libre Argentina: precio, descuento y mínimo registrado, justo antes del verano.',
+      'Aires acondicionados split en oferta en diciembre 2026, para el verano y las fiestas: precio de hoy en Mercado Libre Argentina, comparado con el historial de cada equipo.',
     intro:
       'El Cyber Monday 2026 de la CACE fue del 2 al 4 de noviembre, y el Black Friday, el viernes 27/11; ahora vienen Navidad y el verano.Cae justo antes del verano, cuando los aires suben: comprarlo en noviembre suele salir más barato que en diciembre. Cada equipo se compara contra el precio más bajo que registramos.',
     categoria: 'aire-acondicionado',
@@ -361,10 +362,10 @@ const TODAS: Comparativa[] = [
   },
   {
     slug: 'cyber-monday-notebooks',
-    nombre: 'notebooks en el Cyber Monday',
-    titulo: `Notebooks en Black Friday y Cyber Monday: ofertas con descuento verificado`,
+    nombre: 'notebooks en oferta en diciembre',
+    titulo: `Ofertas de diciembre en notebooks: regalos de Navidad ${AÑO}`,
     descripcion:
-      'Notebooks en oferta para el Black Friday (27/11) y el Cyber Monday 2026 en Mercado Libre Argentina, comparadas contra el precio mínimo registrado de cada modelo.',
+      'Notebooks en oferta en diciembre 2026 para regalar en Navidad: precio de hoy en Mercado Libre Argentina, comparado con el historial de cada modelo.',
     intro:
       'El Cyber Monday 2026 de la CACE fue del 2 al 4 de noviembre, y el Black Friday, el viernes 27/11; ahora vienen Navidad y el verano.Las notebooks son la categoría estrella del evento. Esta tabla compara cada modelo contra el precio más bajo que registramos para que sepas si la baja es real.',
     keywords: ['notebook', 'laptop', 'macbook'],
@@ -379,10 +380,10 @@ const TODAS: Comparativa[] = [
   },
   {
     slug: 'cyber-monday-celulares',
-    nombre: 'celulares en el Cyber Monday',
-    titulo: `Celulares en Black Friday y Cyber Monday: ofertas reales en Mercado Libre`,
+    nombre: 'celulares en oferta en diciembre',
+    titulo: `Ofertas de diciembre en celulares: regalos de Navidad ${AÑO}`,
     descripcion:
-      'Celulares en oferta para el Black Friday (27/11) y el Cyber Monday 2026 en Mercado Libre Argentina: Samsung, Motorola, iPhone y más, con el precio comparado contra el mínimo registrado.',
+      'Celulares en oferta en diciembre 2026 para regalar en Navidad: Samsung, Motorola, iPhone y más en Mercado Libre Argentina, con el precio comparado con su historial.',
     intro:
       'El Cyber Monday 2026 de la CACE fue del 2 al 4 de noviembre, y el Black Friday, el viernes 27/11; ahora vienen Navidad y el verano.Cada celular de esta tabla se compara contra el precio más bajo que registramos, así distinguís una baja de verdad de un precio de lista inflado.',
     keywords: ['celular', 'smartphone', 'iphone', 'samsung galaxy', 'motorola moto'],
@@ -397,11 +398,11 @@ const TODAS: Comparativa[] = [
   },
   {
     slug: 'cyber-monday-lavarropas',
-    nombre: 'lavarropas en el Cyber Monday',
+    nombre: 'lavarropas en oferta en diciembre',
     excluir: ['pastillas', 'protector', 'mueble', 'organizador', 'bolsa', 'canilla'],
-    titulo: `Lavarropas en Black Friday y Cyber Monday: precios comparados`,
+    titulo: `Ofertas de diciembre en lavarropas: Navidad ${AÑO}`,
     descripcion:
-      'Lavarropas en oferta para el Black Friday (27/11) y el Cyber Monday 2026 en Mercado Libre Argentina: carga frontal y superior, con el descuento verificado contra el historial de precios.',
+      'Lavarropas en oferta en diciembre 2026, de cara a Navidad: carga frontal y superior en Mercado Libre Argentina, con el precio comparado con su historial.',
     intro:
       'El Cyber Monday 2026 de la CACE fue del 2 al 4 de noviembre, y el Black Friday, el viernes 27/11; ahora vienen Navidad y el verano.Los lavarropas son una de las compras grandes que más conviene hacer en el evento, siempre que la baja sea real: acá cada uno se compara contra el mínimo que registramos.',
     categoria: 'lavarropas',
@@ -416,10 +417,10 @@ const TODAS: Comparativa[] = [
   },
   {
     slug: 'cyber-monday-auriculares',
-    nombre: 'auriculares en el Cyber Monday',
-    titulo: `Auriculares en Black Friday y Cyber Monday: ofertas con descuento verificado`,
+    nombre: 'auriculares en oferta en diciembre',
+    titulo: `Ofertas de diciembre en auriculares: regalos de Navidad ${AÑO}`,
     descripcion:
-      'Auriculares en oferta para el Black Friday (27/11) y el Cyber Monday 2026 en Mercado Libre Argentina: inalámbricos, in-ear y over-ear, con el precio comparado contra el mínimo registrado.',
+      'Auriculares en oferta en diciembre 2026 para regalar en Navidad: inalámbricos, in-ear y over-ear en Mercado Libre Argentina, con el precio comparado con su historial.',
     intro:
       'El Cyber Monday 2026 de la CACE fue del 2 al 4 de noviembre, y el Black Friday, el viernes 27/11; ahora vienen Navidad y el verano.Los auriculares son un regalo fácil y un clásico del evento. Cada modelo se compara contra el precio más bajo que registramos.',
     keywords: ['auriculares', 'auricular'],
@@ -434,10 +435,10 @@ const TODAS: Comparativa[] = [
   },
   {
     slug: 'cyber-monday-cafeteras',
-    nombre: 'cafeteras en el Cyber Monday',
-    titulo: `Cafeteras en Black Friday y Cyber Monday: ofertas con descuento verificado`,
+    nombre: 'cafeteras en oferta en diciembre',
+    titulo: `Ofertas de diciembre en cafeteras: regalos de Navidad ${AÑO}`,
     descripcion:
-      'Cafeteras en oferta para el Black Friday (27/11) y el Cyber Monday 2026 en Mercado Libre Argentina: espresso, de cápsulas y de filtro, con el precio comparado contra el mínimo registrado.',
+      'Cafeteras en oferta en diciembre 2026 para regalar en Navidad: espresso, de cápsulas y de filtro en Mercado Libre Argentina, con el precio comparado con su historial.',
     intro:
       'El Cyber Monday 2026 de la CACE fue del 2 al 4 de noviembre, y el Black Friday, el viernes 27/11; ahora vienen Navidad y el verano.Las cafeteras suelen estar entre los electrodomésticos con más descuentos. Cada modelo se compara contra el precio más bajo que registramos.',
     keywords: ['cafetera', 'espresso', 'nespresso', 'dolce gusto'],
@@ -452,11 +453,11 @@ const TODAS: Comparativa[] = [
   },
   {
     slug: 'cyber-monday-heladeras',
-    nombre: 'heladeras en el Cyber Monday',
+    nombre: 'heladeras en oferta en diciembre',
     excluir: ['estabilizador', 'protector', 'taper', 'frasco', 'organizador', 'zapatilla', 'carro de traslado'],
-    titulo: `Heladeras en Black Friday y Cyber Monday: precios comparados`,
+    titulo: `Ofertas de diciembre en heladeras: Navidad ${AÑO}`,
     descripcion:
-      'Heladeras en oferta para el Black Friday (27/11) y el Cyber Monday 2026 en Mercado Libre Argentina: no frost y cíclicas, con el descuento verificado contra el historial de precios.',
+      'Heladeras en oferta en diciembre 2026, de cara a Navidad y al verano: no frost y cíclicas en Mercado Libre Argentina, con el precio comparado con su historial.',
     intro:
       'El Cyber Monday 2026 de la CACE fue del 2 al 4 de noviembre, y el Black Friday, el viernes 27/11; ahora vienen Navidad y el verano.La heladera es de las compras más caras de la casa y conviene hacerla con una baja real: acá cada modelo se compara contra el precio más bajo que registramos.',
     categoria: 'heladeras',
@@ -471,10 +472,10 @@ const TODAS: Comparativa[] = [
   },
   {
     slug: 'cyber-monday-colchones',
-    nombre: 'colchones y sommiers en el Cyber Monday',
-    titulo: `Colchones y sommiers en Black Friday y Cyber Monday: ofertas reales`,
+    nombre: 'colchones y sommiers en oferta en diciembre',
+    titulo: `Ofertas de diciembre en colchones y sommiers: Navidad ${AÑO}`,
     descripcion:
-      'Colchones y sommiers en oferta para el Black Friday (27/11) y el Cyber Monday 2026 en Mercado Libre Argentina: espuma, resortes pocket y viscoelástico, con el precio comparado contra el mínimo registrado.',
+      'Colchones y sommiers en oferta en diciembre 2026, de cara a Navidad: espuma, resortes pocket y viscoelástico en Mercado Libre Argentina, con el precio comparado con su historial.',
     intro:
       'El Cyber Monday 2026 de la CACE fue del 2 al 4 de noviembre, y el Black Friday, el viernes 27/11; ahora vienen Navidad y el verano.En colchones el precio de lista sube y baja mucho, así que el % OFF solo no alcanza: cada modelo se compara contra el precio más bajo que registramos.',
     categoria: 'colchones',

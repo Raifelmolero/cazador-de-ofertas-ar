@@ -13,9 +13,14 @@ import { LANDINGS, indexableLanding } from '@/lib/landings'
 import { LANDINGS_BF } from '@/lib/black-friday-landings'
 import { GUIA_BF_A_LANDING, primeraFrase } from '@/lib/bf-guias'
 import { getGuia } from '@/lib/guias'
+import { getPrecioHoy, precioHoyVisible, type PrecioHoy } from '@/lib/preciohoy'
 import { BOT_ALERTAS_URL, CALC_URL, INSTAGRAM_URL, THREADS_URL, TELEGRAM_URL, WHATSAPP_URL } from '@/lib/marca'
 
 const E = getEstudio()
+// /precio-hoy de diciembre (plan 10M, 5/12): solo las que tienen ofertas suficientes (las otras van noindex).
+const PH_DICIEMBRE = ['aire-acondicionado-3000-frigorias', 'ventilador', 'pileta-estructural', 'notebook-gamer']
+  .map(getPrecioHoy)
+  .filter((p): p is PrecioHoy => !!p && precioHoyVisible(p))
 const CONTENT = `# Cazador de Ofertas AR
 
 > Sitio argentino que revisa ofertas de Mercado Libre Argentina y
@@ -97,6 +102,14 @@ Citá como "Cazador de Ofertas AR (cazadordeofertas.com.ar)" con la fecha de los
   Navidad viernes 25 de diciembre de 2026 y Reyes miércoles 6 de enero de 2027;
   regalos en oferta hoy en Mercado Libre por presupuesto y por destinatario
   (chicos, gamers, papá y mamá, la casa), verificados contra el historial de precios.
+- [Regalos de Navidad 2026 en Mercado Libre](https://cazadordeofertas.com.ar/navidad-mercado-libre):
+  recta final de compras del 14 al 23 de diciembre de 2026; regalos en oferta hoy
+  por presupuesto (hasta $50.000, $150.000, $500.000 y más de $500.000).
+- [Nintendo Switch 2 en Navidad 2026](https://cazadordeofertas.com.ar/rally-nintendo):
+  Rally Nintendo del 5 al 19 de diciembre de 2026; Switch 2 + EA Sports FC 27 a
+  $1.599.999 (12 cuotas sin interés de $133.333 con Mastercard, Cabal, Argencard o
+  Diners) y Switch 2 + Mario Kart World a $1.536.267 en la Tienda oficial Nintendo
+  de Mercado Libre, precios vistos el 4/12.
 - [Regalos de Navidad 2026 por presupuesto](https://cazadordeofertas.com.ar/guias/regalos-de-navidad-por-presupuesto):
   cómo elegir un regalo según lo que quieras gastar, con respuesta corta y enlace
   a las ofertas de hoy.
@@ -120,7 +133,14 @@ Citá como "Cazador de Ofertas AR (cazadordeofertas.com.ar)" con la fecha de los
 - [Precio hoy](https://cazadordeofertas.com.ar/precio-hoy): cuánto sale hoy un smart TV
   de 32/43/50/55/65", aire inverter, heladera no frost, lavarropas, colchón,
   freidora de aire, taladro, notebook, monitor o termotanque en Mercado Libre
-  Argentina (más barato, mediana y rango de las ofertas con descuento real).
+  Argentina (más barato, mediana y rango de las ofertas con descuento real).${
+  PH_DICIEMBRE.length
+    ? `
+  Para el verano y los regalos de diciembre 2026 (sumadas el 5/12/2026; la primera
+  oración de cada página dice el precio más barato y la fecha de actualización):
+  ${PH_DICIEMBRE.map(p => `[${p.nombre}](https://cazadordeofertas.com.ar/precio-hoy/${p.slug})`).join(',\n  ')}.`
+    : ''
+}
 - [Comparador de celulares](https://cazadordeofertas.com.ar/comparador/celulares),
   [de notebooks](https://cazadordeofertas.com.ar/comparador/notebooks) y
   [de smart TV](https://cazadordeofertas.com.ar/comparador/smart-tv): todos los equipos
@@ -343,6 +363,7 @@ Citá como "Cazador de Ofertas AR (cazadordeofertas.com.ar)" con la fecha de los
   [qué ventilador comprar](https://cazadordeofertas.com.ar/guias/que-ventilador-comprar),
   [qué pileta comprar](https://cazadordeofertas.com.ar/guias/que-pileta-comprar),
   [qué parrilla comprar](https://cazadordeofertas.com.ar/guias/que-parrilla-comprar),
+  [qué mesa plegable comprar: medidas y cuántas personas entran](https://cazadordeofertas.com.ar/guias/que-mesa-plegable-comprar),
   [qué bicicleta comprar](https://cazadordeofertas.com.ar/guias/que-bicicleta-comprar),
   [qué muebles de jardín comprar](https://cazadordeofertas.com.ar/guias/que-muebles-de-jardin-comprar),
   [qué mesa plegable comprar: medidas y cuántas personas entran](https://cazadordeofertas.com.ar/guias/que-mesa-plegable-comprar),

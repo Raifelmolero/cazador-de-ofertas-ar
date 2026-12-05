@@ -22,7 +22,7 @@ import { seccionNavidad, seccionVerano } from '@/lib/secciones-temporada'
 import TopOfertasHoy from '@/components/TopOfertasHoy'
 import TopConcurso from '@/components/TopConcurso'
 import { corregirConcurso } from '@/lib/topconcurso'
-import { categoriaPrioritaria, cupoComputacion, elegirMezcla, esExcluidaDeDestacados } from '@/lib/prioridades'
+import { categoriaPrioritaria, cupoComputacion, elegirMezcla, esExcluidaDeDestacados, porGanancia } from '@/lib/prioridades'
 import { elegirAncla } from '@/lib/ancla-oferta'
 import CtaAncla from '@/components/CtaAncla'
 import AtajosCelular from '@/components/AtajosCelular'
@@ -58,6 +58,7 @@ import { conEtiqueta, ETIQUETA_JSONLD } from '@/lib/afiliado'
 import { sinOmen } from '@/lib/prioridades'
 import { DEALS_URL, MARCA, ORG_ID, SAME_AS, TELEGRAM_URL, WEBSITE_ID } from '@/lib/marca'
 import MasElegidosParaRegalar from '@/components/MasElegidosParaRegalar'
+import HeroRallyNintendo from '@/components/HeroRallyNintendo'
 
 // DEALS_URL: dominio propio de la marca de ofertas; su raíz sirve esta página
 // (rewrite en next.config.mjs), así que el canonical consolida todo ahí.
@@ -166,16 +167,18 @@ export default function HoyPage() {
     hasta: 2_000_000,
   })
   const accesorios = accesoriosNotebook(getOfertas(), slugPorId())
-  const tecno = vidrieraTecno({ cantidad: 6, excluir: [...verificadasIds, ...notebooks.map(o => o.id_ml)], solo: 'celular' })
+  // Plan 10M #5 (5/12): cada vidriera se muestra por ganancia esperada (precio × tasa, lib/prioridades).
+  // La elección (una por categoría, topes, exclusiones) no cambia; solo el orden dentro de la vidriera.
+  const tecno = porGanancia(vidrieraTecno({ cantidad: 6, excluir: [...verificadasIds, ...notebooks.map(o => o.id_ml)], solo: 'celular' }))
   const tecnoIds = new Set(tecno.map(o => o.id_ml))
   const premiumIds = [...verificadasIds, ...notebooks.map(o => o.id_ml), ...tecnoIds]
-  const top5 = elegirMezcla(ofertasLight, 5, premiumIds)
+  const top5 = porGanancia(elegirMezcla(ofertasLight, 5, premiumIds))
   const anclaHome = elegirAncla(top5, ofertasLight.filter(o => precioReciente(o.precio_visto)))
   const top3Ids = new Set(top5.map(o => o.id_ml))
-  const mezclaTendencia = elegirMezcla(ofertasLight, 6, [...top3Ids, ...premiumIds])
+  const mezclaTendencia = porGanancia(elegirMezcla(ofertasLight, 6, [...top3Ids, ...premiumIds]))
   const sacarIds = ofertasLight.filter(esExcluidaDeDestacados).map(o => o.id_ml)
   const usadosMezcla = new Set([...top3Ids, ...mezclaTendencia.map(o => o.id_ml), ...sacarIds, ...premiumIds])
-  const comprasGrandes = elegirMezcla(ofertasLight, 3, usadosMezcla)
+  const comprasGrandes = porGanancia(elegirMezcla(ofertasLight, 3, usadosMezcla))
   // 1/12: vidrieras de Navidad y Verano (lib/secciones-temporada), precio visto hace 7 días o menos.
   const navidad = enlaceNavidadVigente() ? seccionNavidad() : []
   const verano = esVerano(new Date()) ? seccionVerano() : []
@@ -378,6 +381,10 @@ export default function HoyPage() {
         </div>
         <AtajosCelular />
       </header>
+
+      {/* Rally Nintendo 5-19/12: lo primero que se ve. Se apaga solo después del 19/12.
+          Animación: variant="A" (entran de costado + brillo + estrellas) o "B" (carrusel + cuotas que laten). */}
+      <HeroRallyNintendo variant="A" />
 
       {/* Hero (rediseño 27/11): la idea central en 3 segundos + filtros a un pulgar.
           Contador honesto: sale del registro de la última pasada del bot (bot/state/scan_log.jsonl)

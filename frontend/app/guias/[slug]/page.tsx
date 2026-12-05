@@ -51,7 +51,7 @@ function getGuia(slug: string, modo: ModoBF = modoBF()) {
     ...(g.cta ? { cta: { ...g.cta, titulo: m(g.cta.titulo) } } : {}),
   }
 }
-import { DEALS_URL, MARCA, ORG_ID, TELEGRAM_URL, WEBSITE_ID, WHATSAPP_URL } from '@/lib/marca'
+import { DEALS_URL, MARCA, ORG_ID, TELEGRAM_URL, WEBSITE_ID, WHATSAPP_URL, X_URL } from '@/lib/marca'
 import { getComparativa, productosDe } from '@/lib/comparativas'
 import { getOfertas } from '@/lib/productos'
 import { landingsDeGuia } from '@/lib/landings'
@@ -138,7 +138,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: descripcion,
     alternates: { canonical: url },
     // Guía con equipos que hoy no llega al mínimo, o un rally fuera de ventana / sin fichas: noindex.
-    ...(guiaIndexable(g) && guiaRallyIndexable(g.slug, new Date(), slugsSeguidos())
+    ...(!g.borrador && guiaIndexable(g) && guiaRallyIndexable(g.slug, new Date(), slugsSeguidos())
       ? {}
       : { robots: { index: false, follow: true } }),
     openGraph: {
@@ -639,6 +639,14 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
               className="text-sm font-bold text-black bg-yellow-400 hover:bg-yellow-300 px-4 py-2 rounded-full transition-colors"
             >
               Unirme a Telegram ✈️
+            </a>
+            <a
+              href={X_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm font-bold text-black bg-white hover:bg-zinc-200 px-4 py-2 rounded-full transition-colors"
+            >
+              Seguirnos en X
             </a>
           </div>
         </section>

@@ -212,13 +212,15 @@ class TestModoBFEnNode(unittest.TestCase):
         for modo, t in p.items():
             self.assertLessEqual(len(t["titulo"]), 65, modo)
             self.assertLessEqual(len(t["descripcion"]), 158, modo)
-            self.assertIn("Black Friday", t["titulo"], modo)
+            if modo != "termino":
+                self.assertIn("Black Friday", t["titulo"], modo)
         for modo in ("hoy", "ultimas", "termino"):
             todo = " ".join(p[modo].values()) + " " + self.r["etiquetas"][modo] + " " + self.r["destacadosTitulo"][modo]
             self.assertNotRegex(todo, FUTURO, modo)
         self.assertIn("HOY", p["hoy"]["titulo"])
         self.assertIn("últimas horas", p["ultimas"]["titulo"])
-        self.assertIn("Terminó", p["termino"]["titulo"])
+        # 5/12 (plan 10M #4): pasado el BF, el title responde la búsqueda de diciembre/Navidad.
+        self.assertRegex(p["termino"]["titulo"], r"diciembre.*Navidad 2026")
 
     def test_landing_bf_del_rubro_por_ruta(self):
         for ruta, esperado in RUTAS.items():

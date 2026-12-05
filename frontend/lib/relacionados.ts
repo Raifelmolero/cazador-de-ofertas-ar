@@ -5,6 +5,7 @@
 import { COMPARATIVAS, indexable } from '@/lib/comparativas'
 import type { OfertaLight } from '@/components/OfertaCard'
 import { PRECIOS_HOY } from '@/lib/preciohoy'
+import { esExcluidaDeDestacados } from '@/lib/prioridades'
 import {
   categoriaDeSeguido,
   precioActual,
@@ -55,6 +56,40 @@ export function relacionadosDePrecio(s: Seguido, n = 4): ItemRelacionado[] {
     .slice(0, n)
     .map(aItem)
 }
+
+/**
+ * «Combinalo con»: categorías que se compran junto con esta. Solo slugs que existen en CATEGORIAS;
+ * auriculares, mouse, microSD y soundbars no tienen categoría propia (celulares y smart TV quedan sin mapa).
+ * Si la complementaria es la misma categoría (joystick de la consola, bomba de la pileta), se exige
+ * ticket de menos de la mitad para no recomendar otro equipo igual.
+ */
+const COMPLEMENTOS: Record<string, string[]> = {
+  gamer: ['gamer', 'monitores'],
+  notebooks: ['monitores'],
+  'aire-acondicionado': ['ventiladores'],
+  heladeras: ['freezers', 'electro-de-cocina'],
+  lavarropas: ['lavarropas'],
+  piletas: ['piletas', 'muebles-de-jardin'],
+}
+
+export function complementariosDeCategoria(catSlug: string | undefined, referencia: number, excluirIds: Set<string>, n = 4): ItemRelacionado[] {
+  const destinos = catSlug ? COMPLEMENTOS[catSlug] ?? [] : []
+  const candidatos = destinos.flatMap(d =>
+    seguidosDeCategoria(d).filter(x => {
+      const p = precioActual(x)
+      return (
+        !excluirIds.has(x.id) && p > 0 && !!x.img &&
+        (referencia <= 0 || p < (d === catSlug ? referencia / 2 : referencia)) &&
+        !esExcluidaDeDestacados({ titulo: x.titulo, id_ml: x.id })
+      )
+    }),
+  )
+  return ordenar(candidatos, referencia).slice(0, n).map(aItem)
+}
+
+/** Para una ficha /precio: productos de categorías complementarias, más baratos que el principal. */
+export const complementariosDePrecio = (s: Seguido, n = 4, excluirIds = new Set<string>()) =>
+  complementariosDeCategoria(categoriaDeSeguido(s)?.slug, precioActual(s), new Set([...excluirIds, s.id]), n)
 
 /** Links a páginas de decisión de la categoría: comparativa /mejores y /precio-hoy hermanas. */
 export function extrasDeCategoria(catSlug: string | undefined, excluirPrecioHoy?: string): EnlaceExtra[] {

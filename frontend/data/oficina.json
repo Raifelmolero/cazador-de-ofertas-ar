@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-06T14:23:13+00:00",
+  "generado": "2026-12-06T17:59:31+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -62,11 +62,11 @@
       "entregas": [
         {
           "fecha": "2026-09-25",
-          "titulo": "gastronomia hoteleria"
+          "titulo": "piloto fase1"
         },
         {
           "fecha": "2026-09-25",
-          "titulo": "piloto fase1"
+          "titulo": "gastronomia hoteleria"
         }
       ]
     },

@@ -15,6 +15,7 @@ import re
 import sys
 from pathlib import Path
 
+from marcas import chequear_publicable
 from cazador_bot import (
     FB_GRAPH,
     alert_admin,
@@ -56,6 +57,7 @@ def cargar(nombre: str) -> dict:
     for canal in ("threads", "facebook"):
         if re.search(r"\[[^\]]*\]", data.get(canal) or ""):
             raise ValueError(f"El texto de {canal} tiene [corchetes] sin completar")
+        chequear_publicable("", data.get(canal) or "")  # marca excluida / «mínimo histórico»
     return data
 
 

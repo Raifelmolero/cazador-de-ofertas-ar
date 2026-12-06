@@ -39,6 +39,21 @@ def marca_excluida(titulo: str) -> bool:
     return False
 
 
+# Regla 24/11/2026: «mínimo histórico» nunca en lo que ve el comprador en
+# redes (el flag interno hist_low sí sigue sirviendo para ordenar).
+MIN_HIST = re.compile(r"m[ií]nimo\s+hist[oó]rico", re.I)
+
+
+def chequear_publicable(titulo: str, texto: str = "") -> None:
+    """Red final de IG/FB/Threads: ValueError si el producto (o el texto
+    propio del post) es de una marca excluida o dice «mínimo histórico».
+    Los que llaman ya atrapan excepciones por canal (best-effort)."""
+    if marca_excluida(f"{titulo} {texto}"):
+        raise ValueError(f"marca excluida, no se publica: {(titulo or texto)[:60]}")
+    if MIN_HIST.search(f"{titulo} {texto}"):
+        raise ValueError("el texto dice «mínimo histórico», no se publica")
+
+
 def sin_marcas_excluidas(deals: list[dict], campo: str = "title") -> list[dict]:
     """Filtra una lista de ofertas por el título (campo `title` o `titulo`)."""
     return [d for d in deals if not marca_excluida(d.get(campo) or "")]

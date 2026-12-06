@@ -560,6 +560,9 @@ def resolver_producto(args) -> dict:
         nuevo = _producto(p["id"], p["titulo"], args.precio or p["precio"],
                           args.antes or p["precio_anterior"], p["imagen"], p["url"], p["minimo"])
         p.update({k: nuevo[k] for k in ("precio", "precio_anterior", "descuento")})
+    # --deal-id y --titulo no pasaban por elegir_producto (el único que filtraba marcas)
+    if marca_excluida(p["titulo"]):
+        sys.exit(f"«{p['titulo'][:60]}» es de una marca que no se publica (HP/OMEN/Victus/BGH/Vivobook…).")
     return p
 
 

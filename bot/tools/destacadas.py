@@ -112,7 +112,7 @@ if __name__ == "__main__":
          ["Suben el precio unos días antes y después le ponen \"50% OFF\".",
           "En la web te muestro qué descuentos están inflados."],
          escena(1), "cazadordeofertas.com.ar/descuentos-inflados"),
-        ("3-minimos", 12, "MÍNIMO HISTÓRICO",
+        ("3-minimos", 12, "PRECIO MÁS BAJO REGISTRADO",  # regla: nunca «mínimo histórico» en IG
          ["Cuando un producto llega a su precio más bajo registrado, lo marco así.",
           "Mirá el historial de cada producto antes de comprar."],
          escena(3), "cazadordeofertas.com.ar"),

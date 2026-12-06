@@ -1413,13 +1413,119 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
       { href: '/regalos-navidad', texto: 'Regalos de Navidad por presupuesto' },
     ],
   },
+  {
+    slug: 'que-auto-a-bateria-comprar-para-chicos',
+    titulo: '¿Qué auto a batería comprar para chicos? 6 V, 12 V o 24 V según la edad',
+    seoTitulo: 'Auto a batería para chicos: 6V, 12V o 24V, cuál comprar',
+    seoDescripcion:
+      'Qué auto o UTV a batería comprar para chicos: 6, 12 o 24 V según la edad, peso máximo, control remoto y precios vistos en Mercado Libre.',
+    descripcion:
+      'Cómo elegir un auto, moto o UTV a batería para chicos en Argentina: voltaje (6, 12 o 24 V), edad y peso máximo, velocidad, control remoto para los padres, autonomía de la batería, seguridad y cuánto sale.',
+    pregunta: '¿Qué auto a batería conviene comprar para un chico?',
+    respuestaCorta:
+      'Para chicos de 1 a 3 años, un auto de 6 V con control remoto para los padres; de 3 a 6 años, uno de 12 V; y para 6 años o más (o dos chicos), un UTV de 24 V. Fijate siempre en el peso máximo que banca, en que tenga cinturón y freno automático al soltar el acelerador, y en que la batería sea reemplazable. En Mercado Libre vimos un UTV Can Am 4x4 a batería a $1.071.233 (3/12); los autos a control remoto para chicos de 4x4 rondan los $50.000 a $53.000 (2 y 3/12). El precio cambia todos los días.',
+    tabla: {
+      titulo: 'Qué voltaje elegir según la edad del chico',
+      columnas: ['Edad orientativa', 'Voltaje', 'Velocidad típica', 'Para qué terreno', 'Qué mirar'],
+      filas: [
+        ['1 a 3 años', '6 V', 'Hasta 3 km/h', 'Piso liso, patio o vereda', 'Control remoto para los padres, cinturón, respaldo alto'],
+        ['3 a 6 años', '12 V', '3 a 6 km/h', 'Patio, pasto parejo, vereda', 'Marcha atrás, freno al soltar el pedal, ruedas de goma'],
+        ['6 años o más, o dos chicos', '24 V', '6 a 10 km/h', 'Tierra y pasto, 4x4', 'Peso máximo, suspensión, batería reemplazable'],
+        ['Cualquier edad, sin subirse', 'Auto a control remoto 4x4 (pilas o batería recargable)', 'Depende del modelo', 'Interior y exterior', 'Batería recargable incluida, edad recomendada'],
+      ],
+      nota: 'Voltajes, edades y velocidades son valores de referencia habituales en el rubro: la ficha de cada modelo manda (peso máximo, edad y velocidad). Precios vistos en nuestro catálogo de Mercado Libre: UTV Can Am 4x4 a batería $1.071.233 (3/12), auto a control remoto Gadnic 4x4 $52.997 (2/12) y otro auto a control remoto 4x4 con batería recargable $50.864 (3/12). Cambian todos los días: los botones de abajo llevan a la oferta con el precio de hoy. No elijas por el % de descuento.',
+    },
+    secciones: [
+      {
+        h: 'Voltaje: 6, 12 o 24 V',
+        p: [
+          'El voltaje define la potencia y la velocidad. Los de 6 V son los más lentos y para los más chicos; los de 12 V son los más comunes; los de 24 V son más potentes y suelen traer dos motores y tracción 4x4.',
+          'Más voltaje no es mejor para todos: un chico de 3 años en un UTV de 24 V puede ir más rápido de lo que controla. Elegí por edad y peso, no por lo grande que se ve.',
+        ],
+      },
+      {
+        h: 'Peso máximo y edad recomendada',
+        p: [
+          'Cada modelo indica el peso máximo que soporta y la edad recomendada. Si el chico se acerca al límite, el motor sufre y la batería dura menos. Si va a andar con un hermano, buscá uno biplaza o de 24 V.',
+          'Sentate al chico en una tienda o revisá las medidas de la cabina en la ficha: que llegue a los pedales sin estirarse.',
+        ],
+      },
+      {
+        h: 'Control remoto para los padres',
+        p: [
+          'En los modelos para menores de 4 años conviene que traiga control remoto: vos manejás o frenás desde afuera si hace falta. Muchos tienen un interruptor para pasar de control remoto a pedal cuando el chico crece.',
+        ],
+      },
+      {
+        h: 'Batería y autonomía',
+        p: [
+          'La autonomía real suele ser de 40 a 90 minutos según el peso, el terreno y la batería. Las baterías de plomo-ácido sellado tardan varias horas en cargar: dejá el cargador conectado solo el tiempo que indica el manual.',
+          'Fijate que la batería sea reemplazable y que haya repuesto en el país: es lo primero que se gasta, y un auto sin batería de repuesto queda inútil.',
+        ],
+      },
+      {
+        h: 'Seguridad',
+        p: [
+          'Buscá cinturón, puertas o respaldo alto y freno automático al soltar el acelerador. Usalo siempre con un adulto cerca, lejos de calles, piletas y escaleras, y con casco si el chico anda en moto o cuatriciclo.',
+          'Que el producto tenga la certificación de seguridad de juguetes vigente en Argentina.',
+        ],
+      },
+      {
+        h: 'Terreno y espacio',
+        p: [
+          'Las ruedas de plástico duro andan bien en piso liso; las de goma (EVA) y la suspensión sirven para pasto y tierra, pero igual no son un todoterreno de verdad. En pasto húmedo o barro pierden tracción.',
+          'Pensá dónde lo vas a guardar: son grandes y no se desarman fácil. Al guardarlo, desconectá la batería y mantenela cargada de vez en cuando.',
+        ],
+      },
+      {
+        h: 'Cuánto sale y cuándo comprar',
+        p: [
+          'En diciembre, juegos y juguetes es la categoría que más crece en Mercado Libre y los vehículos montables están entre las subcategorías en alza. Un UTV Can Am 4x4 a batería lo vimos a $1.071.233 el 3/12; los autos a control remoto 4x4 para chicos, a $50.000-$53.000.',
+          'Para que llegue antes de Navidad, mirá la fecha estimada de entrega antes de pagar: en diciembre los envíos tardan más.',
+        ],
+      },
+    ],
+    categoria: { slug: 'bebes-y-jugueteria', nombre: 'bebés y juguetería' },
+    cta: { href: '/regalos-navidad#para-chicos', titulo: 'Regalos para chicos en oferta hoy', boton: 'Ver regalos para chicos 🎁' },
+    faq: [
+      {
+        q: '¿De cuántos voltios tiene que ser el auto a batería?',
+        a: 'Para 1 a 3 años, de 6 V; de 3 a 6 años, de 12 V; de 6 años en adelante o dos chicos, de 24 V. Igual mirá la edad y el peso máximo que indica cada modelo.',
+      },
+      {
+        q: '¿Cuánto dura la batería de un auto a batería para chicos?',
+        a: 'Suele alcanzar para 40 a 90 minutos de uso, según el peso del chico, el terreno y el modelo. La carga completa lleva varias horas.',
+      },
+      {
+        q: '¿Conviene que tenga control remoto?',
+        a: 'Para menores de 4 años sí: los padres pueden manejarlo o frenarlo desde afuera. Muchos modelos permiten desactivarlo cuando el chico ya maneja solo.',
+      },
+      {
+        q: '¿Cuánto sale un auto a batería en diciembre de 2026?',
+        a: 'Un UTV Can Am 4x4 a batería lo vimos a $1.071.233 en Mercado Libre el 3/12, y autos a control remoto 4x4 para chicos entre $50.000 y $53.000 el 2 y 3/12. Los precios cambian todos los días.',
+      },
+      {
+        q: '¿Se puede usar en la vereda o en pasto?',
+        a: 'En vereda y piso liso andan bien. En pasto parejo andan los de goma y 12 V o más; en barro o pasto alto pierden tracción. Siempre con un adulto cerca y lejos de la calle.',
+      },
+    ],
+    enlaces: [
+      { href: '/regalos-navidad', texto: 'Regalos de Navidad por presupuesto' },
+      { href: '/guias/regalos-tecnologicos-para-chicos', texto: 'Regalos tecnológicos para chicos' },
+      { href: '/guias/regalos-de-navidad-por-presupuesto', texto: 'Regalos de Navidad según presupuesto' },
+      { href: '/bebes-y-jugueteria', texto: 'Bebés y juguetería en oferta' },
+      { href: '/hoy', texto: 'Ofertas de hoy' },
+    ],
+  },
 ]
 
 export const FECHAS_GUIAS_DICIEMBRE_2026: Record<string, { publicada: string; modificada: string }> = Object.fromEntries(
   GUIAS_DICIEMBRE_2026.map(g => [
     g.slug,
     // Las dos guías del 1/12 (presupuesto y tech), las de los rallies y la de iPhone (2/12) salen con fecha propia; el resto, 30/11.
-    ['regalos-gamer-navidad-2026', 'regalos-para-papa-navidad-2026', 'regalos-para-mama-navidad-2026', 'regalos-de-navidad-hasta-100000-pesos'].includes(g.slug)
+    ['que-auto-a-bateria-comprar-para-chicos'].includes(g.slug)
+      ? { publicada: '2026-12-06', modificada: '2026-12-06' }
+      : ['regalos-gamer-navidad-2026', 'regalos-para-papa-navidad-2026', 'regalos-para-mama-navidad-2026', 'regalos-de-navidad-hasta-100000-pesos'].includes(g.slug)
       ? { publicada: '2026-12-05', modificada: '2026-12-05' }
       : ['regalos-de-navidad-por-presupuesto', 'mejores-regalos-tech-para-navidad-2026'].includes(g.slug)
       ? { publicada: '2026-12-01', modificada: '2026-12-01' }

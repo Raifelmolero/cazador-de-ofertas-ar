@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-05T22:15:56+00:00",
+  "generado": "2026-12-06T05:38:32+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -10,33 +10,33 @@
       "frecuencia": "3 veces por día (12:00, 17:00 y 21:00)",
       "badge": "Automático · 3×/día",
       "ventana_horas": 18,
-      "ultima_actividad": "2026-12-05T22:15:56+00:00",
+      "ultima_actividad": "2026-12-06T05:38:30+00:00",
       "agentes": [
         {
           "nombre": "Cazador (bot)",
-          "tarea": "Revisó 6625 productos en la última corrida"
+          "tarea": "Revisó 5676 productos en la última corrida"
         }
       ],
       "metricas": [
-        {
-          "label": "Facebook",
-          "valor": 6
-        },
         {
           "label": "Telegram",
           "valor": 3
         },
         {
+          "label": "Facebook",
+          "valor": 3
+        },
+        {
           "label": "Instagram",
-          "valor": 2
+          "valor": 1
         },
         {
           "label": "Threads",
-          "valor": 2
+          "valor": 1
         }
       ],
       "metricas_titulo": "Publicaciones en las últimas 24 h",
-      "ultimo_trabajo": "Laptop Asus Zenbook 14 Pulgadas Oled Táctil Intel Core Ultra"
+      "ultimo_trabajo": "Apple iPhone 18 Pro Max (256 GB) - Borgoña"
     },
     {
       "id": "investigacion",

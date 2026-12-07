@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-07T14:26:01+00:00",
+  "generado": "2026-12-07T23:00:24+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -19,19 +19,7 @@
       ],
       "metricas": [
         {
-          "label": "Facebook",
-          "valor": 3
-        },
-        {
           "label": "Telegram",
-          "valor": 2
-        },
-        {
-          "label": "Instagram",
-          "valor": 1
-        },
-        {
-          "label": "Threads",
           "valor": 1
         }
       ],

@@ -314,7 +314,26 @@ export default async function PrecioHoyPage({ params }: { params: Promise<{ slug
           {titulo(p.nombre)}
         </h1>
         {/* Bloque citable (GEO): respuesta directa antes que todo lo demás. */}
-        <p className="text-base sm:text-lg text-zinc-200 leading-relaxed mb-4">{respuesta}</p>
+        <p className="text-base sm:text-lg text-zinc-200 leading-relaxed mb-4">
+          {/* Clarity 5-7/12: clics muertos en /precio-hoy/celular; el precio de la respuesta ahora lleva a ML. */}
+          {ofertas[0] ? (
+            <>
+              {respuesta.slice(0, respuesta.indexOf(precio(min)))}
+              <a
+                href={ofertas[0].url_producto}
+                data-seccion="preciohoy_respuesta"
+                target="_blank"
+                rel="sponsored nofollow noopener"
+                className="font-bold text-yellow-400 underline underline-offset-4"
+              >
+                {precio(min)} ↗
+              </a>
+              {respuesta.slice(respuesta.indexOf(precio(min)) + precio(min).length)}
+            </>
+          ) : (
+            respuesta
+          )}
+        </p>
         {urgencia && <p className="mb-1.5 text-sm font-semibold text-emerald-300">{urgencia}</p>}
         {destacado ? (
           <CtaOfertaDestacada cta={destacado} destacarPrimero className="mb-4" />

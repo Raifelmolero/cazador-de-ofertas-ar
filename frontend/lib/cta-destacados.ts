@@ -58,7 +58,8 @@ export const CTAS_DESTACADOS: Record<string, CtaDestacadoDef> = {
       { id: 'MLA68413833', nombre: 'Motorola Moto G67 5G', detalle: '256 GB · 8 GB de RAM · dual SIM · IP68', nota: 'Moto G de gama media, con 5G.' },
       // 24/11 (lote 2): la publicación del Edge 70 Fusion con el precio visto más reciente del catálogo.
       // 26/11: MLA74346728 (visto 26/11) en lugar de MLA79114940 (visto 22/11, sin precio desde el 30/11).
-      { id: 'MLA80106770', nombre: 'Motorola Edge 70 Fusion', detalle: '256 GB · Dual SIM', nota: 'La línea Edge: gama media-alta.' },
+      // 7/12: MLA65919756 (visto 7/12) en lugar de MLA80106770 (visto 29/11).
+      { id: 'MLA65919756', nombre: 'Motorola Edge 70 Fusion', detalle: '256 GB · 8 GB de RAM · verde', nota: 'La línea Edge: gama media-alta.' },
       { id: 'MLA76204388', nombre: 'Motorola Moto G17', detalle: '128 GB · 4 GB de RAM · azul', nota: 'Moto G de entrada.' },
     ],
     verMas: { href: '/mejores/black-friday-celulares-baratos', texto: 'Celulares baratos para el Black Friday' },
@@ -80,7 +81,7 @@ export const CTAS_DESTACADOS: Record<string, CtaDestacadoDef> = {
     evento: 'cta_guia_jugar',
     items: [
       { id: 'MLA69983500', nombre: 'Samsung Galaxy A57 5G', detalle: '256 GB · 8 GB de RAM', nota: 'Gama media alta de Samsung.' },
-      { id: 'MLA80106770', nombre: 'Motorola Edge 70 Fusion', detalle: '256 GB · Dual SIM', nota: 'El Edge Fusion que nombra la guía.' },
+      { id: 'MLA65919756', nombre: 'Motorola Edge 70 Fusion', detalle: '256 GB · 8 GB de RAM · verde', nota: 'El Edge Fusion que nombra la guía.' },
       { id: 'MLA66045214', nombre: 'Xiaomi Redmi Note 15 Pro+ 5G', detalle: '256 GB · 8 GB de RAM · negro', nota: 'La opción de Xiaomi.' },
     ],
     verMas: { href: '/mejores/black-friday-gaming', texto: 'PC gamer y monitores para el Black Friday' },

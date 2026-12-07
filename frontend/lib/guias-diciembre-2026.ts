@@ -1418,12 +1418,12 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
     titulo: '¿Qué auto a batería comprar para chicos? 6 V, 12 V o 24 V según la edad',
     seoTitulo: 'Auto a batería para chicos: 6V, 12V o 24V, cuál comprar',
     seoDescripcion:
-      'Qué auto o UTV a batería comprar para chicos: 6, 12 o 24 V según la edad, peso máximo, control remoto y precios vistos en Mercado Libre.',
+      'Qué auto o UTV a batería comprar para chicos: 6, 12 o 24 V según la edad, peso máximo, control remoto y dónde ver el precio de hoy.',
     descripcion:
       'Cómo elegir un auto, moto o UTV a batería para chicos en Argentina: voltaje (6, 12 o 24 V), edad y peso máximo, velocidad, control remoto para los padres, autonomía de la batería, seguridad y cuánto sale.',
     pregunta: '¿Qué auto a batería conviene comprar para un chico?',
     respuestaCorta:
-      'Para chicos de 1 a 3 años, un auto de 6 V con control remoto para los padres; de 3 a 6 años, uno de 12 V; y para 6 años o más (o dos chicos), un UTV de 24 V. Fijate siempre en el peso máximo que banca, en que tenga cinturón y freno automático al soltar el acelerador, y en que la batería sea reemplazable. En Mercado Libre vimos un UTV Can Am 4x4 a batería a $1.071.233 (3/12); los autos a control remoto para chicos de 4x4 rondan los $50.000 a $53.000 (2 y 3/12). El precio cambia todos los días.',
+      'Para chicos de 1 a 3 años, un auto de 6 V con control remoto para los padres; de 3 a 6 años, uno de 12 V; y para 6 años o más (o dos chicos), un UTV de 24 V. Fijate siempre en el peso máximo que banca, en que tenga cinturón y freno automático al soltar el acelerador, y en que la batería sea reemplazable. El precio cambia todos los días: miralo en la oferta antes de decidir.',
     tabla: {
       titulo: 'Qué voltaje elegir según la edad del chico',
       columnas: ['Edad orientativa', 'Voltaje', 'Velocidad típica', 'Para qué terreno', 'Qué mirar'],
@@ -1433,7 +1433,7 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
         ['6 años o más, o dos chicos', '24 V', '6 a 10 km/h', 'Tierra y pasto, 4x4', 'Peso máximo, suspensión, batería reemplazable'],
         ['Cualquier edad, sin subirse', 'Auto a control remoto 4x4 (pilas o batería recargable)', 'Depende del modelo', 'Interior y exterior', 'Batería recargable incluida, edad recomendada'],
       ],
-      nota: 'Voltajes, edades y velocidades son valores de referencia habituales en el rubro: la ficha de cada modelo manda (peso máximo, edad y velocidad). Precios vistos en nuestro catálogo de Mercado Libre: UTV Can Am 4x4 a batería $1.071.233 (3/12), auto a control remoto Gadnic 4x4 $52.997 (2/12) y otro auto a control remoto 4x4 con batería recargable $50.864 (3/12). Cambian todos los días: los botones de abajo llevan a la oferta con el precio de hoy. No elijas por el % de descuento.',
+      nota: 'Voltajes, edades y velocidades son valores de referencia habituales en el rubro: la ficha de cada modelo manda (peso máximo, edad y velocidad). Los precios cambian todos los días: los botones de abajo llevan a la oferta con el precio de hoy. No elijas por el % de descuento.',
     },
     secciones: [
       {
@@ -1480,7 +1480,7 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
       {
         h: 'Cuánto sale y cuándo comprar',
         p: [
-          'En diciembre, juegos y juguetes es la categoría que más crece en Mercado Libre y los vehículos montables están entre las subcategorías en alza. Un UTV Can Am 4x4 a batería lo vimos a $1.071.233 el 3/12; los autos a control remoto 4x4 para chicos, a $50.000-$53.000.',
+          'En diciembre, juegos y juguetes es la categoría que más crece en Mercado Libre y los vehículos montables están entre las subcategorías en alza. Un UTV a batería sale muchísimo más que un auto a control remoto: definí el presupuesto antes de mirar modelos y compará el precio del día.',
           'Para que llegue antes de Navidad, mirá la fecha estimada de entrega antes de pagar: en diciembre los envíos tardan más.',
         ],
       },
@@ -1502,7 +1502,7 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
       },
       {
         q: '¿Cuánto sale un auto a batería en diciembre de 2026?',
-        a: 'Un UTV Can Am 4x4 a batería lo vimos a $1.071.233 en Mercado Libre el 3/12, y autos a control remoto 4x4 para chicos entre $50.000 y $53.000 el 2 y 3/12. Los precios cambian todos los días.',
+        a: 'Depende del voltaje y el tamaño: un UTV de 24 V sale muchísimo más que un auto a control remoto para chicos. Los precios cambian todos los días, así que miralo en la oferta antes de comprar.',
       },
       {
         q: '¿Se puede usar en la vereda o en pasto?',

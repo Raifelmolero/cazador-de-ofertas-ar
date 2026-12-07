@@ -35,6 +35,7 @@ SLUGS_DICIEMBRE = [
     "regalos-para-papa-navidad-2026",
     "regalos-para-mama-navidad-2026",
     "regalos-de-navidad-hasta-100000-pesos",
+    "que-auto-a-bateria-comprar-para-chicos",
 ]
 EXCLUIDAS = re.compile(r"\b(hp|omen|victus|omnibook|bgh|vivobook|likon)\b", re.I)
 DESDE = " desde $1.234.567"
@@ -69,8 +70,8 @@ class TestGuiasDiciembre(unittest.TestCase):
     def test_seo_y_contenido_honesto(self):
         titulos = re.findall(r"seoTitulo: '([^']+)'", self.mod)
         descs = re.findall(r"seoDescripcion:\s*'([^']+)'", self.mod)
-        self.assertEqual(len(titulos), 21)
-        self.assertEqual(len(descs), 21)
+        self.assertEqual(len(titulos), 22)
+        self.assertEqual(len(descs), 22)
         for t in titulos:
             self.assertLessEqual(len(t), 60, t)
         for d in descs:

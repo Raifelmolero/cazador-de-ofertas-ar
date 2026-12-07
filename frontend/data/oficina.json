@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-07T05:59:03+00:00",
+  "generado": "2026-12-07T10:54:02+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -62,11 +62,11 @@
       "entregas": [
         {
           "fecha": "2026-09-25",
-          "titulo": "gastronomia hoteleria"
+          "titulo": "piloto fase1"
         },
         {
           "fecha": "2026-09-25",
-          "titulo": "piloto fase1"
+          "titulo": "gastronomia hoteleria"
         }
       ]
     },
@@ -158,7 +158,7 @@
       "automatico": true,
       "frecuencia": "Semanal (domingo)",
       "badge": "Semanal",
-      "ultima_actividad": "2026-11-30T10:56:33+00:00",
+      "ultima_actividad": "2026-12-07T10:53:58+00:00",
       "ventana_horas": 192,
       "agentes": [
         {
@@ -168,6 +168,11 @@
       ],
       "metricas": [
         {
+          "label": "Seguidores IG",
+          "valor": 1479,
+          "delta": 0
+        },
+        {
           "label": "Seguidores Threads",
           "valor": 110,
           "delta": 0
@@ -175,7 +180,7 @@
         {
           "label": "Suscriptores TG",
           "valor": 17,
-          "delta": 2
+          "delta": 0
         },
         {
           "label": "Seguidores FB",

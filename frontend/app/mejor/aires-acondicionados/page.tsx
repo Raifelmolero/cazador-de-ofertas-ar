@@ -15,7 +15,7 @@ const URL_PAGINA = `${DEALS_URL}/mejor/aires-acondicionados`
 const pesos = (n: number) => `$${n.toLocaleString('es-AR')}`
 const fechaAR = (iso: string) => iso.split('-').reverse().join('/')
 const verificado = fechaAR(AIRES_VERIFICADO)
-const ACTUALIZADO_ISO = '2026-12-03'
+const ACTUALIZADO_ISO = '2026-12-07'
 const actualizadoPagina = fechaAR(ACTUALIZADO_ISO)
 const masBarato = AIRES_HOY.reduce((a, b) => (b.precio < a.precio ? b : a))
 // Portátiles, de ventana y climatizadores: precios del feed/seguimiento del repo, vistos en los últimos 7 días.
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   openGraph: { title: TITULO, description: DESC, url: URL_PAGINA, type: 'article', locale: 'es_AR', siteName: 'Cazador de Ofertas AR' },
 }
 
-const RESUMEN = `Para un ambiente de hasta unos 20 m² alcanza un split de 2.500 a 3.000 frigorías; para 30 m², cerca de 4.500. Hoy (${verificado}) el más barato que verificamos es ${masBarato.titulo}, a ${pesos(masBarato.precio)}. Conviene que sea inverter: gasta menos luz que uno on/off y mantiene la temperatura más estable.${portatilODeVentana ? ` Si no podés instalar un split (alquilás o no hay lugar para la unidad exterior), un aire ${portatilODeVentana.tipo === 'Portátil' ? 'portátil' : 'de ventana'} arranca en ${pesos(portatilODeVentana.precio)} (visto el ${fechaAR(portatilODeVentana.visto)}), aunque gasta más y hace más ruido.` : ''} Ignorá el porcentaje anunciado: mirá el precio final y compará el mismo modelo entre vendedores. Los precios de los split son del ${verificado} y pueden haber cambiado.`
+const RESUMEN = `Para un ambiente de hasta unos 20 m² alcanza un split de 2.500 a 3.000 frigorías; para 30 m², cerca de 4.500. Hoy (${verificado}) el más barato que verificamos es ${masBarato.titulo}, a ${pesos(masBarato.precio)} (visto el ${fechaAR(masBarato.verificado)}). Conviene que sea inverter: gasta menos luz que uno on/off y mantiene la temperatura más estable.${portatilODeVentana ? ` Si no podés instalar un split (alquilás o no hay lugar para la unidad exterior), un aire ${portatilODeVentana.tipo === 'Portátil' ? 'portátil' : 'de ventana'} arranca en ${pesos(portatilODeVentana.precio)} (visto el ${fechaAR(portatilODeVentana.visto)}), aunque gasta más y hace más ruido.` : ''} Ignorá el porcentaje anunciado: mirá el precio final y compará el mismo modelo entre vendedores. Los precios de los split son del ${verificado} y pueden haber cambiado.`
 
 const FAQS = [
   { q: '¿Cuántas frigorías necesito según los m²?', a: 'Como regla práctica, unas 100 a 150 frigorías por m², según cuánto sol recibe el ambiente, la altura del techo, cuántas personas lo usan y si hay cocina o equipos que dan calor. Orientativamente: hasta 15 m², 2.000 a 2.500 frigorías; hasta 20 m², 2.500 a 3.000; hasta 30 m², cerca de 4.500; más grande, 6.000 o más. Si dudás, es mejor pasarse un poco que quedarse corto: uno justo trabaja al máximo todo el día.' },
@@ -50,7 +50,8 @@ const FAQS = [
   { q: '¿Un climatizador evaporativo reemplaza a un aire acondicionado?', a: 'No. El climatizador evaporativo refresca soplando aire a través de agua: baja unos grados y funciona mejor en clima seco, pero en días húmedos (como en Buenos Aires o el Litoral) rinde poco y suma humedad. Consume mucho menos que un aire y no necesita instalación, así que sirve como complemento barato para un ambiente chico, no para enfriar un living en una ola de calor.' },
   { q: '¿Cómo sé si el descuento de un aire es real?', a: 'Tres pasos: 1) anotá el precio final, no el porcentaje; 2) buscá el historial del modelo para ver cuánto costó antes del evento; 3) compará el mismo modelo con otros vendedores. En el sitio publicamos casos reales en la página de descuentos inflados. Un ejemplo: el 13/10 un Philco inverter 3750 W anunciaba 46 % de descuento sobre $1.499.999, pero ya había estado a $667.399 el 2 de agosto, así que el «antes» no reflejaba un precio que se hubiera cobrado en las semanas previas.' },
   { q: '¿Por qué no muestran el porcentaje de descuento?', a: 'Porque en varios aires el precio "antes" que muestra la publicación está inflado. Preferimos mostrar el precio real de hoy y compararlo entre vendedores. Los precios cambian todos los días: confirmalo en Mercado Libre antes de comprar.' },
-  { q: '¿De dónde salen los precios?', a: `Los de los split los verificamos a mano en Mercado Libre Argentina el ${verificado}. Los de portátiles, de ventana y climatizadores salen del seguimiento diario del sitio y cada uno muestra el día en que lo vimos. Pueden haber cambiado desde entonces.` },
+  { q: '¿Qué es un precio relámpago y cómo no caer?', a: 'Es una baja que dura un día o menos y después vuelve al valor normal. Caso real: un aire Hitachi inverter de 6400 W se vio a $849.999 el 5/12 y al día siguiente estaba otra vez en $1.514.460. Por eso mostramos el día en que vimos cada precio y no lo damos por vigente. Si ves una rebaja enorme, no esperes: confirmá el precio en la publicación, comprá solo si llegás a tiempo y fijate en las reseñas recientes del vendedor.' },
+  { q: '¿De dónde salen los precios?', a: `Los de los split los verificamos a mano en Mercado Libre Argentina entre el 5 y el 6/12 (cada aire indica su fecha). Los de portátiles, de ventana y climatizadores salen del seguimiento diario del sitio y cada uno muestra el día en que lo vimos. Pueden haber cambiado desde entonces.` },
 ]
 
 const jsonLd = [
@@ -179,7 +180,7 @@ export default function MejorAiresPage() {
 
         <section className="mb-10">
           <h2 className="font-display text-xl sm:text-2xl font-black mb-1">Aires en oferta hoy ({ordenados.length})</h2>
-          <p className="mb-3 text-xs text-zinc-500">Ordenados de menor a mayor precio. Verificados el {verificado}; la capacidad es la que dice cada publicación.</p>
+          <p className="mb-3 text-xs text-zinc-500">Ordenados de menor a mayor precio. Cada uno muestra el día en que lo verificamos (último control: {verificado}); la capacidad es la que dice cada publicación.</p>
           <ul className="grid gap-3 sm:grid-cols-2">
             {ordenados.map(a => (
               <li key={a.id} className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-3 text-sm">
@@ -189,7 +190,7 @@ export default function MejorAiresPage() {
                 <p className="text-xs text-zinc-400">{a.capacidad}</p>
                 <p>
                   <strong className="text-yellow-400">{pesos(a.precio)}</strong>
-                  <span className="ml-1 text-xs text-zinc-500">(visto el {verificado})</span>
+                  <span className="ml-1 text-xs text-zinc-500">(visto el {fechaAR(a.verificado)})</span>
                 </p>
                 {a.nota && <p className="text-xs text-zinc-500">{a.nota}</p>}
               </li>
@@ -214,7 +215,7 @@ export default function MejorAiresPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-zinc-900 text-zinc-200">
-                  <tr><td className="py-2 pr-4">Split inverter</td><td className="pr-4">Profesional (aparte)</td><td className="pr-4">Muy bien, el que menos gasta</td><td>{pesos(masBarato.precio)} <span className="text-xs text-zinc-500">({verificado})</span></td></tr>
+                  <tr><td className="py-2 pr-4">Split inverter</td><td className="pr-4">Profesional (aparte)</td><td className="pr-4">Muy bien, el que menos gasta</td><td>{pesos(masBarato.precio)} <span className="text-xs text-zinc-500">({fechaAR(masBarato.verificado)})</span></td></tr>
                   <tr><td className="py-2 pr-4">De ventana</td><td className="pr-4">Hueco en pared o ventana</td><td className="pr-4">Bien, más ruidoso</td><td>{DESDE['De ventana'] ? <>{pesos(DESDE['De ventana'].precio)} <span className="text-xs text-zinc-500">({fechaAR(DESDE['De ventana'].visto)})</span></> : '—'}</td></tr>
                   <tr><td className="py-2 pr-4">Portátil</td><td className="pr-4">Ninguna (manguera a la ventana)</td><td className="pr-4">Regular, gasta más</td><td>{DESDE['Portátil'] ? <>{pesos(DESDE['Portátil'].precio)} <span className="text-xs text-zinc-500">({fechaAR(DESDE['Portátil'].visto)})</span></> : '—'}</td></tr>
                   <tr><td className="py-2 pr-4">Climatizador evaporativo</td><td className="pr-4">Ninguna (se carga agua)</td><td className="pr-4">Refresca unos grados, mejor en clima seco</td><td>{DESDE['Climatizador evaporativo'] ? <>{pesos(DESDE['Climatizador evaporativo'].precio)} <span className="text-xs text-zinc-500">({fechaAR(DESDE['Climatizador evaporativo'].visto)})</span></> : '—'}</td></tr>

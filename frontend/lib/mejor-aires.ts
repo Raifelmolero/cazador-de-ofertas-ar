@@ -1,11 +1,11 @@
-// Datos de /mejor/aires-acondicionados (T-010). Precios verificados a mano el 18/11/2026
-// (informe de tendencias del día). Se actualizan editando este archivo; no se scrapea nada.
+// Datos de /mejor/aires-acondicionados (T-010). Precios verificados a mano el 5 y 6/12/2026
+// (informes de tendencias; cada aire lleva su fecha). Se actualizan editando este archivo; no se scrapea nada.
 // No se muestra el % de descuento anunciado: en varios aires el "antes" estaba inflado.
 import { getSeguidosPrincipales, precioActual } from '@/lib/seguimiento'
 import { getProductos } from '@/lib/productos'
 import { diasDesde, DIAS_PRECIO_VIEJO } from '@/lib/frescura'
 
-export const AIRES_VERIFICADO = '2026-11-18'
+export const AIRES_VERIFICADO = '2026-12-06'
 const TAG = 'matt_word=web&matt_tool=37267219'
 
 export interface AireHoy {
@@ -15,16 +15,20 @@ export interface AireHoy {
   capacidad: string
   precio: number
   url: string
+  /** Día en que se vio ese precio (AAAA-MM-DD). */
+  verificado: string
   nota?: string
 }
 
 const link = (id: string) => `https://www.mercadolibre.com.ar/p/${id}?${TAG}`
 
 export const AIRES_HOY: AireHoy[] = [
-  { id: 'MLA45670320', titulo: 'Aire Hyundai split inverter con wifi 3200W', capacidad: '3200 W', precio: 761779, url: link('MLA45670320') },
-  { id: 'MLA63226247', titulo: 'Aire Philco split inverter frío/calor 3225 fg', capacidad: '3225 frigorías', precio: 824754, url: link('MLA63226247') },
-  { id: 'MLA60932288', titulo: 'Aire Samsung split inverter frío/calor 2580F', capacidad: '2580 frigorías', precio: 883599, url: link('MLA60932288'), nota: 'Otro vendedor lo tiene a $1.055.999: comparar antes de comprar.' },
-  { id: 'MLA15316559', titulo: 'Aire LG DualCool 4500 frío/calor inverter', capacidad: '4500 frigorías', precio: 1458329, url: link('MLA15316559'), nota: 'El de mayor capacidad de la lista.' },
+  { id: 'MLA45670320', titulo: 'Aire Hyundai split inverter con wifi 3200W', capacidad: '3200 W', precio: 779999, url: link('MLA45670320'), verificado: '2026-12-05' },
+  { id: 'MLA63226247', titulo: 'Aire Philco split inverter frío/calor 3225 fg', capacidad: '3225 frigorías', precio: 799999, url: link('MLA63226247'), verificado: '2026-12-05' },
+  { id: 'MLA60932288', titulo: 'Aire Samsung split inverter frío/calor 2580F', capacidad: '2580 frigorías', precio: 869999, url: link('MLA60932288'), verificado: '2026-12-06' },
+  { id: 'MLA67586818', titulo: 'Aire Philco split inverter 4730F', capacidad: '4730 frigorías', precio: 1188831, url: link('MLA67586818'), verificado: '2026-12-05' },
+  { id: 'MLA77424204', titulo: 'Aire BGH split inverter 4600F con wifi', capacidad: '4600 frigorías', precio: 1327199, url: link('MLA77424204'), verificado: '2026-12-06', nota: 'El de mayor capacidad con precio verificado esta semana.' },
+  { id: 'MLA15316559', titulo: 'Aire LG DualCool 4500 frío/calor inverter', capacidad: '4500 frigorías', precio: 1458329, url: link('MLA15316559'), verificado: '2026-11-18', nota: 'Precio del 18/11, sin reverificar: confirmalo en la publicación.' },
 ]
 
 // ── Sin instalación de split (3/12): portátiles y de ventana salen de /precio (lib/seguimiento.ts) y

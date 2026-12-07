@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-06T22:20:35+00:00",
+  "generado": "2026-12-07T05:59:03+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -10,11 +10,11 @@
       "frecuencia": "3 veces por día (12:00, 17:00 y 21:00)",
       "badge": "Automático · 3×/día",
       "ventana_horas": 18,
-      "ultima_actividad": "2026-12-06T22:20:34+00:00",
+      "ultima_actividad": "2026-12-07T05:59:01+00:00",
       "agentes": [
         {
           "nombre": "Cazador (bot)",
-          "tarea": "Revisó 6442 productos en la última corrida"
+          "tarea": "Revisó 5940 productos en la última corrida"
         }
       ],
       "metricas": [
@@ -36,7 +36,7 @@
         }
       ],
       "metricas_titulo": "Publicaciones en las últimas 24 h",
-      "ultimo_trabajo": "Notebook Acer Nitro V 16 Anv16-i31-70wa Obsidian Black Obsidian Black"
+      "ultimo_trabajo": "Apple iPhone 18 Pro (256 GB) - Borgoña - Distribuidor Autorizado"
     },
     {
       "id": "investigacion",

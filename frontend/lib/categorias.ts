@@ -135,9 +135,9 @@ export const CATEGORIAS: Categoria[] = [
   {
     slug: 'heladeras',
     nombre: 'Heladeras',
-    titulo: 'Ofertas de heladeras en Mercado Libre Argentina',
+    titulo: 'Heladeras no frost e inverter: ofertas en Mercado Libre',
     descripcion:
-      'Heladeras en oferta en Mercado Libre Argentina con descuento verificado contra el historial de precios. Guía para elegir capacidad, no frost y eficiencia.',
+      'Heladera con freezer, no frost o inverter: ofertas en Mercado Libre Argentina con historial de precios y cuántos litros elegir.',
     intro:
       'Heladeras con descuento real en Mercado Libre Argentina hoy, verificado contra el historial de precios del producto.',
     keywords: ['heladera', 'refrigerador'],
@@ -269,9 +269,9 @@ export const CATEGORIAS: Categoria[] = [
     slug: 'aire-acondicionado',
     nombre: 'Aire acondicionado',
     enFrase: 'aires acondicionados',
-    titulo: 'Ofertas de aire acondicionado en Mercado Libre Argentina',
+    titulo: 'Aire acondicionado split inverter y frigorías: ofertas',
     descripcion:
-      'Aires acondicionados split en oferta en Mercado Libre Argentina con descuento verificado contra el historial de precios. Cómo elegir frigorías, inverter o no y qué revisar antes de comprar.',
+      'Aire acondicionado split inverter frío calor: ofertas en Mercado Libre Argentina con historial de precios y cuántas frigorías elegir.',
     intro:
       'Aires acondicionados split con descuento real hoy en Mercado Libre Argentina, verificado contra el historial de precios del producto.',
     keywords: ['aire acondicionado', 'acondicionado split', 'aire acond '],
@@ -423,9 +423,9 @@ export const CATEGORIAS: Categoria[] = [
     slug: 'smart-tv',
     nombre: 'Smart TV',
     enFrase: 'Smart TV',
-    titulo: 'Ofertas de Smart TV en Mercado Libre Argentina',
+    titulo: 'Smart TV 32, 43, 50, 55 y 65 pulgadas 4K: ofertas',
     descripcion:
-      'Smart TV en oferta en Mercado Libre Argentina con el descuento verificado contra el historial de precios. Qué tamaño, resolución y sistema elegir.',
+      'Smart TV de 32, 43, 50, 55 y 65 pulgadas, HD, Full HD y 4K: ofertas en Mercado Libre Argentina con historial de precios y qué sistema elegir.',
     intro:
       'Los televisores Smart TV que hoy tienen descuento real en Mercado Libre Argentina, verificado contra el historial de precios del producto.',
     keywords: ['smart tv', 'televisor', 'google tv'],
@@ -1123,9 +1123,9 @@ export const CATEGORIAS: Categoria[] = [
   {
     slug: 'notebooks',
     nombre: 'Notebooks',
-    titulo: 'Ofertas de notebooks en Mercado Libre Argentina',
+    titulo: 'Notebooks i5, i7 y Ryzen 16GB RAM: ofertas en Mercado Libre',
     descripcion:
-      'Notebooks y laptops en oferta en Mercado Libre Argentina con descuento verificado contra el historial de precios. Cómo elegir procesador, memoria RAM y disco SSD.',
+      'Notebook i3, i5, i7 o Ryzen con 8 o 16GB de RAM y SSD: ofertas en Mercado Libre Argentina con historial de precios y cómo elegir.',
     intro:
       'Notebooks y laptops que hoy tienen descuento real en Mercado Libre Argentina, verificado contra el historial de precios del producto.',
     keywords: ['notebook', 'laptop', 'macbook', 'chromebook', 'ultrabook'],
@@ -1175,9 +1175,9 @@ export const CATEGORIAS: Categoria[] = [
   {
     slug: 'celulares',
     nombre: 'Celulares',
-    titulo: 'Ofertas de celulares en Mercado Libre Argentina',
+    titulo: 'Celulares Samsung, Motorola y iPhone 128 y 256GB en oferta',
     descripcion:
-      'Celulares Samsung, Motorola, Xiaomi e iPhone en oferta en Mercado Libre Argentina con descuento verificado contra el historial de precios. Qué mirar antes de comprar.',
+      'Celular Samsung Galaxy, Motorola, Xiaomi o iPhone de 128 y 256GB: ofertas en Mercado Libre Argentina con historial de precios y qué mirar.',
     intro:
       'Celulares con descuento real hoy en Mercado Libre Argentina, verificado contra el historial de precios del producto.',
     keywords: [

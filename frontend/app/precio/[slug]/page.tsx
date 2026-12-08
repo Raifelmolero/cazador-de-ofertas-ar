@@ -10,6 +10,7 @@ import Footer from '@/components/Footer'
 import { getOfertas, getProductoById } from '@/lib/productos'
 import { disponibilidadLD } from '@/lib/bf-jsonld'
 import { seoManual } from '@/lib/seguidos-manuales'
+import { nombreBusqueda } from '@/lib/nombrebusqueda'
 import { CALC_URL } from '@/lib/vender'
 import { COMPARATIVAS } from '@/lib/comparativas'
 import { ofertasDeCategoria } from '@/lib/categorias'
@@ -69,9 +70,9 @@ function nombreCorto(s: Seguido) {
 }
 
 const FORMATOS_TITULO = [
-  (n: string) => `Precio ${n}: historial y mínimo — Cazador de Ofertas AR`,
-  (n: string) => `Precio ${n}: historial y precio más bajo`,
-  (n: string) => `Precio ${n}: historial y mínimo`,
+  (n: string) => `Precio ${n} hoy e historial — Cazador de Ofertas AR`,
+  (n: string) => `Precio ${n} hoy e historial de precios`,
+  (n: string) => `Precio ${n}: hoy e historial`,
   (n: string) => `Precio ${n}: historial`,
 ]
 
@@ -85,10 +86,26 @@ function diferenciaDe(s: Seguido) {
   return difs.get(s.id)
 }
 
-/** Nombre para title/GEO de las fichas top: el corto de la ficha manual (antes de «:») o el título de ML. */
+/** Nombre «como se busca» (lib/nombrebusqueda). Cada uno se usa en una sola ficha: dos iguales
+ *  (mismo equipo en otro color) darían titles repetidos, así que las demás conservan su título de ML. */
+let busquedas: Map<string, string> | null = null
+function busquedaDe(s: Seguido) {
+  if (!busquedas) {
+    busquedas = new Map()
+    const usados = new Set<string>()
+    for (const x of getSeguidosPrincipales()) {
+      const n = nombreBusqueda(x.titulo)
+      if (n && !usados.has(n)) busquedas.set(x.id, n)
+      if (n) usados.add(n)
+    }
+  }
+  return busquedas.get(s.id)
+}
+
+/** Nombre para title/GEO de las fichas top: el de la ficha manual (antes de «:»), el de búsqueda o el título de ML. */
 function nombreTop(s: Seguido, dif?: string) {
   const m = seoManual(s.id)
-  return m ? m.seoTitulo.split(':')[0] : dif ? `${s.titulo} ${dif}` : s.titulo
+  return m ? m.seoTitulo.split(':')[0] : busquedaDe(s) ?? (dif ? `${s.titulo} ${dif}` : s.titulo)
 }
 
 /** Foto de la ficha; sin foto, la imagen que ya genera /hoy (no hay generador por ficha: inflaría el build). */

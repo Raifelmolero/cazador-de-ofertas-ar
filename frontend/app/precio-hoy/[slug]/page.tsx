@@ -77,11 +77,11 @@ const SEO_CTR: Record<string, { titulo: (desde: string, cuando: string) => ((n: 
   },
   // 24/11: 7.207 impresiones en 28 días, posición 8,4 y 0 clics. 30/11: 9.599 impresiones y 0,05 % de CTR
   // con «iPhone: precio hoy…». Terminado el BF, el título responde la pregunta de compra («cuánto sale»,
-  // «más barato») con el precio real del más barato de hoy; sin variantes de Black Friday.
+  // «precio hoy») con el menor precio real de hoy; sin variantes de Black Friday.
   iphone: {
     titulo: (desde, cuando) => [
       () => `Cuánto sale un iPhone hoy${desde} (${mesCorto(cuando)})`,
-      () => `iPhone más barato hoy${desde}`,
+      () => `iPhone nuevo: precio hoy${desde}`,
       () => 'Cuánto sale un iPhone nuevo hoy en Argentina',
     ],
     // 24/11 (ctr-cta): «nuevo» porque la lista ya no suma reacondicionados (lib/preciohoy, excluirTodo).
@@ -152,7 +152,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const especial = precios.length ? SEO_CTR[p.slug] : undefined
   const t = especial
     ? tituloSeo('', especial.titulo(desde, cuando), MAX_TITULO_CTR)
-    : tituloSeo(p.nombre, [
+    : tituloSeo(p.seoNombre ?? p.nombre, [
         n => `Precio de ${n} hoy${desde} en Argentina (${cuando})`,
         n => `${n}${desde}: precio hoy (${cuando})`,
         n => `Precio de ${n} hoy (${cuando})`,
@@ -160,8 +160,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const description = descripcionSeo(especial
     ? especial.descripcion(precio(precios[0]), precios.length)
     : precios.length
-    ? `Desde ${precio(precios[0])}: ${art(p, true)} ${p.nombre} más barat${p.fem ? 'a' : 'o'} hoy en Mercado Libre (${precios.length} ofertas con descuento real, ${cuando}). Rango, mediana e historial para comprar sin pagar de más.`
-    : `Cuánto sale ${art(p, false)} ${p.nombre} hoy en Mercado Libre Argentina: precio más bajo, rango y mediana de ofertas con descuento real e historial de precios.`)
+    ? `${p.seoNombre ?? p.nombre} desde ${precio(precios[0])} en Mercado Libre (${precios.length} ${precios.length === 1 ? 'oferta' : 'ofertas'}, ${cuando}). Rango, mediana e historial para comprar sin pagar de más.`
+    : `Cuánto sale ${art(p, false)} ${p.nombre} hoy en Mercado Libre Argentina: precios, rango y mediana de ofertas con descuento real e historial de precios.`)
   return {
     title: t,
     description,
@@ -209,18 +209,18 @@ export default async function PrecioHoyPage({ params }: { params: Promise<{ slug
   // GEO (plan 10M, 5/12): la primera oración trae producto, precio y fecha, para que una IA la cite sola.
   const articulo = art(p, true)
   const respuesta = ofertas.length
-    ? `${articulo[0].toUpperCase() + articulo.slice(1)} ${p.nombre} más barat${p.fem ? "a" : "o"} en oferta en Mercado Libre Argentina cuesta ${precio(min)} (${sinRecientes ? `último precio visto el ${fecha(ofertas[0].precio_visto ?? scrapedAt)}` : `precio actualizado al ${hoy}`}). ` +
+    ? `${articulo[0].toUpperCase() + articulo.slice(1)} ${p.nombre} de menor precio en oferta en Mercado Libre Argentina cuesta ${precio(min)} (${sinRecientes ? `último precio visto el ${fecha(ofertas[0].precio_visto ?? scrapedAt)}` : `precio actualizado al ${hoy}`}). ` +
       (ofertas.length > 1
         ? `Entre las ${ofertas.length} ofertas que relevamos, el precio va de ${precio(min)} a ${precio(max)}, con una mediana de ${precio(med)}.`
         : 'Es la única oferta de este producto que relevamos.')
     : seguidos.length
-      ? `Hoy (${hoy}) no tenemos ${p.nombre} en oferta. El último precio que registramos del más barato que seguimos fue ${precio(precioActual(seguidos[0]))}.`
+      ? `Hoy (${hoy}) no tenemos ${p.nombre} en oferta. El último precio que registramos del modelo de menor precio que seguimos fue ${precio(precioActual(seguidos[0]))}.`
       : `Hoy (${hoy}) no tenemos ${p.nombre} en oferta.`
 
   const faqs = [
     { q: `¿Cuánto sale ${art(p, false)} ${p.nombre} hoy en Argentina?`, a: respuesta },
     ...(ofertas[0]
-      ? [{ q: `¿Cuál es ${art(p, true)} ${p.nombre} más barat${p.fem ? 'a' : 'o'} hoy?`, a: `${nombreCorto(ofertas[0].titulo)}, a ${precio(min)} en Mercado Libre (precio visto el ${fecha(ofertas[0].precio_visto ?? scrapedAt)}).` }]
+      ? [{ q: `¿Cuál es ${art(p, true)} ${p.nombre} de menor precio hoy?`, a: `${nombreCorto(ofertas[0].titulo)}, a ${precio(min)} en Mercado Libre (precio visto el ${fecha(ofertas[0].precio_visto ?? scrapedAt)}).` }]
       : []),
     { q: `¿Qué mirar antes de comprar ${art(p, false)} ${p.nombre}?`, a: p.consejo },
     {

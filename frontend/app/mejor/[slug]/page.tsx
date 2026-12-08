@@ -37,6 +37,12 @@ const COMO_ELEGIMOS: Record<PresupuestoArmado['p']['comparador'], string> = {
   'smart-tv':
     'Sumamos lo que dice el título de cada publicación: las pulgadas (pesan más), la resolución (4K suma mucho más que Full HD o HD) y el tipo de panel (QLED, Mini LED u OLED suman sobre un LED común). Si el título no lo dice, no suma. Recomendamos solo marcas conocidas.',
 }
+// Cómo se busca cada rubro, para la meta description.
+const BUSCAN: Record<PresupuestoArmado['p']['comparador'], string> = {
+  celulares: 'por memoria y RAM',
+  notebooks: 'por procesador, RAM y SSD',
+  'smart-tv': 'por pulgadas y 4K',
+}
 const titulo = (x: PresupuestoArmado) => `Mejor ${nombre(x)} hasta $${x.p.texto} hoy en Mercado Libre`
 const specsDe = (e: Equipo) => Object.values(e.specs).join(' · ')
 
@@ -77,7 +83,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const corto = r.titulo.split(' ').slice(0, 5).join(' ')
   // Hasta Reyes, la búsqueda de regalo («… para Navidad 2026») también entra; el año queda igual.
   const navidad = enlaceNavidadVigente()
-  const desc = `¿Qué ${nombre(x)} comprar${navidad ? ' o regalar en Navidad' : ''} con hasta $${x.p.texto}? Comparamos ${x.equipos.length} ${plural(x)} de Mercado Libre. Hoy recomendamos: ${corto}, a ${pesos(r.precio)}.`
+  const desc = `¿Qué ${nombre(x)} comprar${navidad ? ' o regalar en Navidad' : ''} con hasta $${x.p.texto}? Comparamos ${x.equipos.length} ${plural(x)} de Mercado Libre ${BUSCAN[x.p.comparador]}. Hoy: ${corto}, a ${pesos(r.precio)}.`
   const anio = new Date().getFullYear()
   return {
     // Con el año y «ranking»: así se busca («mejor celular hasta 300 mil 2026»). El sitio se arma todos los días.

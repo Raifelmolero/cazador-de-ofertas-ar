@@ -27,11 +27,11 @@ const portatilODeVentana = [DESDE['Portátil'], DESDE['De ventana']]
 const TITULO = 'Mejor aire acondicionado split inverter: cuál comprar y ofertas de hoy'
 
 const DESC = descripcionSeo(
-  `Cómo elegir un aire acondicionado: frigorías según los m², inverter vs on/off, consumo y cuándo conviene comprar. Ofertas verificadas el ${verificado}, desde ${pesos(masBarato.precio)}.`
+  `Aire acondicionado split inverter: cuántas frigorías según los m², inverter vs on/off y consumo. Precios vistos el ${verificado}, desde ${pesos(masBarato.precio)}.`
 )
 
 export const metadata: Metadata = {
-  title: tituloSeo(`Mejor aire acondicionado (${new Date().getFullYear()}): cuál comprar`, [s => `${s} y ofertas`, s => s]),
+  title: tituloSeo(`Mejor aire acondicionado split inverter (${new Date().getFullYear()})`, [s => `${s}: ofertas`, s => s]),
   description: DESC,
   metadataBase: new globalThis.URL(DEALS_URL),
   alternates: { canonical: URL_PAGINA },

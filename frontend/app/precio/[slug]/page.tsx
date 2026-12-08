@@ -233,9 +233,9 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
   const veredicto = historialCorto
     ? enOferta
       ? `El último precio que vimos es ${precio(hoy)} (${fecha(s.ultimo_visto)}).`
-      : `Hoy no lo vemos en oferta en Mercado Libre. El último precio que registramos fue ${precio(hoy)} (${fecha(s.ultimo_visto)}).`
+      : `El último precio que registramos fue ${precio(hoy)} (${fecha(s.ultimo_visto)}). Mirá el precio de hoy en la publicación de Mercado Libre.`
     : !enOferta
-      ? `Hoy no lo vemos en oferta en Mercado Libre. El último precio que registramos fue ${precio(hoy)} (${fecha(s.ultimo_visto)}); el más bajo, ${precio(piso.min)} el ${fecha(piso.min_ts)}.`
+      ? `El último precio que registramos fue ${precio(hoy)} (${fecha(s.ultimo_visto)}); el más bajo, ${precio(piso.min)} el ${fecha(piso.min_ts)}. Mirá el precio de hoy en la publicación de Mercado Libre.`
       : enMinimo
         ? `El último precio que vimos, ${precio(hoy)}, es el más bajo que registramos desde que lo seguimos (${fecha(s.desde)}).`
         : `El último precio que vimos, ${precio(hoy)}, está por encima del más bajo que registramos (${precio(piso.min)} el ${fecha(piso.min_ts)}).`
@@ -439,10 +439,21 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
               className="h-14 w-14 shrink-0 object-contain"
             />
             <p className="font-bold text-zinc-100">
-              {enMinimo ? '📉 El más bajo que registramos' : enOferta ? '¿Es buen precio?' : 'Hoy no está en oferta'}
+              {enMinimo ? '📉 El más bajo que registramos' : enOferta ? '¿Es buen precio?' : 'Precio en Mercado Libre'}
             </p>
           </div>
           <p className="text-zinc-300 leading-relaxed">{veredicto}</p>
+          {!enOferta && (
+            <a
+              href={s.url}
+              data-seccion="precio_veredicto_ml"
+              target="_blank"
+              rel="sponsored nofollow noopener"
+              className={`${BOTON_ML} min-h-11 mt-3 sm:max-w-sm`}
+            >
+              Ver precio en Mercado Libre
+            </a>
+          )}
           {s.relampago && enOferta && (
             <p className="text-sm font-bold text-blue-400 mt-2">⚡ Es una oferta relámpago: dura pocas horas o hasta agotar stock.</p>
           )}
@@ -452,7 +463,7 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
 
         {alternativas.length > 0 && (
           <section className="mb-8" aria-label="En oferta hoy">
-            <p className="text-xs font-bold tracking-widest text-yellow-400 mb-2">🔥 PARECIDOS QUE SÍ ESTÁN EN OFERTA HOY</p>
+            <p className="text-xs font-bold tracking-widest text-yellow-400 mb-2">🔥 OTROS DE ESTA CATEGORÍA</p>
             <ul className="grid grid-cols-2 gap-3">
               {alternativas.map(p => (
                 <li key={p.id_ml} className="min-w-0 rounded-2xl border border-zinc-800 bg-zinc-900 p-2">
@@ -583,7 +594,7 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
         cta={
           enOferta
             ? { url: s.url, texto: 'Ver precio y cuotas en Mercado Libre', seccion: 'precio_sticky_mobile' }
-            : { url: s.url, precio: precio(hoy), texto: precioViejo ? 'Confirmar en Mercado Libre' : 'Ver en Mercado Libre', seccion: 'precio_barra_fija' }
+            : { url: s.url, precio: precio(hoy), texto: 'Ver precio en Mercado Libre', seccion: 'precio_barra_fija' }
         }
       />
       <AvisoSeguir />

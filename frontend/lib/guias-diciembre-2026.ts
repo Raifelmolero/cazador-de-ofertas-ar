@@ -1162,7 +1162,7 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
     titulo: 'Regalos gamer para Navidad 2026: Switch 2, juegos y más',
     seoTitulo: 'Regalos gamer para Navidad 2026: Switch 2, juegos y más',
     seoDescripcion:
-      'Regalos gamer para Navidad 2026: Switch 2 con FC 27 o Mario Kart World, Switch OLED, joystick, auriculares y monitor. Precio de hoy en cada ficha.',
+      'Regalos gamer para Navidad 2026: Switch 2 con FC 27 o Mario Kart World, Switch OLED, PlayStation 5, joystick y auriculares. Precio de hoy en cada ficha.',
     descripcion:
       'Qué regalarle a alguien que juega en Navidad 2026: Nintendo Switch 2 con EA Sports FC 27 o Mario Kart World, Switch OLED, juegos y accesorios gamer, con la ficha de precio de cada uno.',
     pregunta: '¿Qué regalo gamer conviene para Navidad 2026?',
@@ -1187,6 +1187,13 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
         h: 'Switch OLED: la opción de la generación anterior',
         p: [
           'La Switch OLED con Super Mario Bros. Wonder sirve para jugar en la tele y como portátil, con pantalla OLED de 7 pulgadas. No corre los juegos hechos para Switch 2, pero tiene el catálogo más grande de Switch.',
+        ],
+      },
+      {
+        h: 'PlayStation 5: la consola para el living',
+        p: [
+          'La PlayStation 5 Slim de 1 TB Standard es la opción para quien quiere sumar la consola de Sony a la tele de casa: corre los juegos de PS5 y la mayoría de los de PS4.',
+          'Si la persona ya tiene una PS5, lo más práctico es un segundo joystick DualSense para jugar de a dos o unos auriculares inalámbricos. Antes de pagar, revisá en la publicación qué incluye el pack, porque algunos suman juegos y otros no.',
         ],
       },
       {
@@ -1221,6 +1228,7 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
       { href: '/precio/consola-nintendo-switch-2-juego-descargable-mario-kart-world-mla80242025', texto: 'Nintendo Switch 2 + Mario Kart World: precio hoy' },
       { href: '/precio/mario-kart-world-nintendo-switch-2-fisico-mla51929491', texto: 'Mario Kart World para Switch 2: precio hoy' },
       { href: '/precio/consola-nintendo-switch-oled-juego-descargable-super-mario-bros-mla31000132', texto: 'Nintendo Switch OLED + Mario Wonder: precio hoy' },
+      { href: '/precio/sony-playstation-5-slim-1tb-standard-color-blanco-mla28616777', texto: 'Sony PlayStation 5 Slim 1 TB: precio hoy' },
       { href: '/precio/joystick-inalambrico-sony-dualsense-para-playstation-5-color-mla33997846', texto: 'Joystick DualSense para PS5: precio hoy' },
       { href: '/precio/auriculares-jbl-quantum-520-violeta-mla81609539', texto: 'Auriculares gamer JBL Quantum 520: precio hoy' },
       { href: '/precio/monitor-gamer-lg-ultragear-24gs60f-b-con-pantalla-de-mla43957281', texto: 'Monitor gamer LG UltraGear 24": precio hoy' },

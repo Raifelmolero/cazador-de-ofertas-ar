@@ -19,11 +19,11 @@ def sin_comentarios(src: str) -> str:
 class TestCarruselRegalos(unittest.TestCase):
     def test_orden_y_cantidad(self):
         nombres = re.findall(r"nombre: '([^']+)'", LIB)
-        self.assertEqual(len(nombres), 17)
+        self.assertEqual(len(nombres), 18)
         self.assertTrue(nombres[0].startswith("iPhone 17 Pro Max"))
-        # celulares y notebooks primero; después TV, aire, bici, Switch y colchón
+        # celulares y notebooks primero; después TV, aire, bici, Switch, PlayStation y colchón
         cola = [n.split()[0] for n in nombres[12:]]
-        self.assertEqual(cola, ["Smart", "Aire", "Bicicleta", "Nintendo", "Colchón"])
+        self.assertEqual(cola, ["Smart", "Aire", "Bicicleta", "Nintendo", "Sony", "Colchón"])
         self.assertTrue(all(re.search(r"iPhone|Galaxy S|Notebook", n) for n in nombres[:12]))
 
     def test_fichas_existen(self):

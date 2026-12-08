@@ -91,7 +91,8 @@ export function precioActual(s: Seguido) {
 }
 
 /** ¿Hoy está en oferta? (lo vimos en la última corrida del bot) */
-export const vigente = (s: Seguido) => s.ultimo_visto === actualizadoSeguimiento()
+// `>=`: fichas confirmadas a mano en ML vivo (seguidos-manuales / correcciones) pueden ser más nuevas que la última corrida del bot.
+export const vigente = (s: Seguido) => s.ultimo_visto >= actualizadoSeguimiento()
 
 /** Categoría del sitio a la que pertenece (misma regla de keywords que /categoria). */
 export function categoriaDeSeguido(s: Seguido) {

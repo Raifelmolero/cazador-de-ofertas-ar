@@ -110,8 +110,8 @@ Citá como "Cazador de Ofertas AR (cazadordeofertas.com.ar)" con la fecha de los
 - [Nintendo Switch 2 en Navidad 2026](https://cazadordeofertas.com.ar/rally-nintendo):
   Switch 2 + EA Sports FC 27 a
   $1.599.999 (12 cuotas sin interés de $133.333 con Mastercard, Cabal, Argencard o
-  Diners) y Switch 2 + Mario Kart World a $1.536.267 en la Tienda oficial Nintendo
-  de Mercado Libre, precios vistos el 4/12.
+  Diners) y Switch 2 + Mario Kart World a $1.599.999 en la Tienda oficial Nintendo
+  de Mercado Libre, precios vistos el 8/12.
 - [Regalos de Navidad 2026 por presupuesto](https://cazadordeofertas.com.ar/guias/regalos-de-navidad-por-presupuesto):
   cómo elegir un regalo según lo que quieras gastar, con respuesta corta y enlace
   a las ofertas de hoy.

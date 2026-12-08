@@ -78,13 +78,13 @@ export const SEGUIDOS_MANUALES: SeguidoManual[] = [
     url: 'https://www.mercadolibre.com.ar/p/MLA80242009?matt_word=web&matt_tool=37267219',
     img: 'https://http2.mlstatic.com/D_NQ_NP_2X_891780-MLA118776556471_102026-F.webp',
     precio_lista: 1869999,
-    ultimo_visto: '2026-12-04',
+    ultimo_visto: '2026-12-08',
     relampago: false,
     min: 1599999,
-    min_ts: '2026-12-04',
-    desde: '2026-12-04',
+    min_ts: '2026-12-08',
+    desde: '2026-12-08',
     serie: [
-      ['2026-12-04', 1599999],
+      ['2026-12-08', 1599999],
     ],
     // SEO 5/12: precio y cuotas confirmados por el dueño el 4/12.
     // SEO 4/12: el nombre antes de «:» arma «… : precio hoy en Argentina» (60 justos).
@@ -100,7 +100,7 @@ export const SEGUIDOS_MANUALES: SeguidoManual[] = [
     url: 'https://www.mercadolibre.com.ar/consola-nintendo-switch-2-juego-descargable-mario-kart-world-codigo-de-3-meses-de-nintendo-switch-online/p/MLA80242025?matt_word=web&matt_tool=37267219',
     img: 'https://http2.mlstatic.com/D_NQ_NP_2X_860675-MLA118776527077_102026-F.webp',
     precio_lista: 1859999,
-    ultimo_visto: '2026-12-04',
+    ultimo_visto: '2026-12-08',
     relampago: false,
     min: 1536267,
     min_ts: '2026-12-04',
@@ -108,10 +108,11 @@ export const SEGUIDOS_MANUALES: SeguidoManual[] = [
     serie: [
       ['2026-12-01', 1599999],
       ['2026-12-04', 1536267],
+      ['2026-12-08', 1599999],
     ],
     seoTitulo: "Nintendo Switch 2 + Mario Kart: precio hoy",
     seoDescripcion:
-      "Nintendo Switch 2 con Mario Kart World y 3 meses de Nintendo Switch Online: la vimos a $1.536.267 en Mercado Libre el 4/12. Mirá precio y cuotas hoy.",
+      "Nintendo Switch 2 con Mario Kart World y 3 meses de Nintendo Switch Online: $1.599.999 en Mercado Libre el 8/12. Mirá precio y cuotas hoy.",
     metaPropia: true,
   },
   {
@@ -162,13 +163,14 @@ export const SEGUIDOS_MANUALES: SeguidoManual[] = [
     url: 'https://www.mercadolibre.com.ar/sony-playstation-5-slim-1tb-standard-color-blanco/p/MLA28616777?matt_word=web&matt_tool=37267219',
     img: 'https://http2.mlstatic.com/D_NQ_NP_2X_870071-MLA99964558223_112025-F.webp',
     precio_lista: 2120999, // sin precio anterior: el campo es obligatorio, va el mismo precio (no es un descuento)
-    ultimo_visto: '2026-12-01',
+    ultimo_visto: '2026-12-08',
     relampago: false,
     min: 2120999,
     min_ts: '2026-12-01',
     desde: '2026-12-01',
     serie: [
       ['2026-12-01', 2120999],
+      ['2026-12-08', 2200999],
     ],
     seoTitulo: "PlayStation 5 Slim 1 TB Standard: precio hoy",
     seoDescripcion:

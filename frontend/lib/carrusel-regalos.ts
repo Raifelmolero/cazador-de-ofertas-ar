@@ -39,6 +39,7 @@ export const CARRUSEL_REGALOS: Regalo[] = [
   { nombre: 'Bicicleta MTB rodado 29 Mint Roscoe', slug: 'bicicleta-mint-roscoe-r29-aluminio-monoplato-10-velocidades-ltwoo-mla80167891', respaldo: '/categoria/bicicletas' },
   // La ficha de la Switch 2 sola no tiene foto: va la de Switch 2 + Mario Kart World, que sí.
   { nombre: 'Nintendo Switch 2 + Mario Kart World', slug: 'consola-nintendo-switch-2-juego-descargable-mario-kart-world-mla80242025', respaldo: buscar('nintendo switch 2') },
+  { nombre: 'Sony PlayStation 5 Slim 1 TB', slug: 'sony-playstation-5-slim-1tb-standard-color-blanco-mla28616777', respaldo: buscar('playstation 5') },
   { nombre: 'Colchón 2 plazas resortes pocket', slug: 'colchon-2-plazas-resortes-pocket-140x190-fika-20cm-mla63646365', respaldo: '/categoria/colchones' },
 ]
 

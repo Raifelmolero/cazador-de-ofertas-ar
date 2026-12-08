@@ -1888,15 +1888,15 @@
    "id_ml": "MLA28616777",
    "titulo": "Sony PlayStation 5 Slim 1TB Standard color blanco",
    "categoria_principal": "ofertas del día",
-   "precio_actual": 2120999,
-   "precio_anterior": 2120999,
+   "precio_actual": 2200999,
+   "precio_anterior": 2200999,
    "descuento_pct": null,
    "minimo_historico": false,
    "relampago": false,
    "prioridad": 200000,
    "precio_minimo_registrado": 2120999,
    "seguimiento_desde": "2026-12-01",
-   "precio_visto": "2026-12-01",
+   "precio_visto": "2026-12-08",
    "tienda_oficial": false,
    "moneda": "ARS",
    "ventas_estimadas": null,
@@ -1906,8 +1906,8 @@
    "comision_premium_pct": 0.2809,
    "retencion_iibb_pct": 0.0,
    "costo_envio_base_ars": 0.0,
-   "margen_neto_clasico_ars": 388160.5,
-   "margen_neto_premium_ars": 327190.5
+   "margen_neto_clasico_ars": 456408.5,
+   "margen_neto_premium_ars": 384718.5
   }
  ]
 }

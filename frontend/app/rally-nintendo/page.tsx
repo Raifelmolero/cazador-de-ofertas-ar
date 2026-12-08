@@ -47,7 +47,7 @@ const CONSOLAS: Consola[] = ([] as (Consola | undefined)[]).concat(
     img: '/img/rally-nintendo/switch2-fc27.webp',
     precio: 1599999,
     antes: 1869999,
-    visto: '4/12',
+    visto: '8/12',
     sello: 'Incluye el juego EA Sports FC 27',
     cuotas: '12 cuotas sin interés de $133.333 con Mastercard, Cabal, Argencard o Diners',
     detalle: ['Tienda oficial Nintendo.', 'También 9 cuotas con Mercado Crédito, que tienen interés.'],
@@ -58,11 +58,10 @@ const CONSOLAS: Consola[] = ([] as (Consola | undefined)[]).concat(
     id: 'mario-kart',
     nombre: 'Switch 2 + Mario Kart World',
     img: '/img/rally-nintendo/switch2-mario-kart.webp',
-    precio: 1536267,
+    precio: 1599999,
     antes: 1869999,
-    visto: '4/12',
+    visto: '8/12',
     sello: 'Incluye Mario Kart World + 3 meses de Switch Online',
-    cuotas: '12 cuotas sin interés de $128.022 con Mastercard, Cabal, Argencard o Diners',
     detalle: ['Incluye Mario Kart World y 3 meses de Nintendo Switch Online.'],
     url: mk.url,
     ficha: mk.slug,
@@ -91,7 +90,7 @@ const ACCESORIOS = [
 const FAQS = [
   {
     q: '¿Cuánto sale la Nintendo Switch 2 en Argentina?',
-    a: 'En Mercado Libre, el 4/12/2026, la Switch 2 con EA Sports FC 27 de la Tienda oficial Nintendo estaba a $1.599.999 y la Switch 2 con Mario Kart World y 3 meses de Nintendo Switch Online a $1.536.267. Los precios cambian: confirmalos en la publicación antes de pagar.',
+    a: 'En Mercado Libre, el 8/12/2026, la Switch 2 con EA Sports FC 27 de la Tienda oficial Nintendo estaba a $1.599.999 y la Switch 2 con Mario Kart World y 3 meses de Nintendo Switch Online también a $1.599.999. Los precios cambian: confirmalos en la publicación antes de pagar.',
   },
   {
     q: '¿Se puede comprar la Switch 2 en cuotas sin interés?',
@@ -238,7 +237,7 @@ export default function RallyNintendoPage() {
         <p className="text-lg leading-relaxed [text-wrap:pretty]">
           La Switch 2 con EA Sports FC 27 de la Tienda oficial Nintendo sale <strong>$1.599.999</strong> en Mercado Libre,
           en 12 cuotas sin interés de $133.333 con Mastercard, Cabal, Argencard o Diners. Con Mario Kart World y 3 meses de
-          Nintendo Switch Online sale <strong>$1.536.267</strong>. Precios vistos el 4/12; confirmalos en la publicación.
+          Nintendo Switch Online sale <strong>$1.599.999</strong>. Precios vistos el 8/12; confirmalos en la publicación.
         </p>
 
         <h2 className="mt-8 font-display text-2xl font-black sm:text-3xl">¿Por qué es el regalo ideal?</h2>

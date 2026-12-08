@@ -13,6 +13,7 @@ import { LANDINGS, indexableLanding } from '@/lib/landings'
 import { LANDINGS_BF } from '@/lib/black-friday-landings'
 import { GUIA_BF_A_LANDING, primeraFrase } from '@/lib/bf-guias'
 import { getGuia } from '@/lib/guias'
+import { GUIAS_BLOGS_0712 } from '@/lib/guias-blogs-0712'
 import { getPrecioHoy, precioHoyVisible, type PrecioHoy } from '@/lib/preciohoy'
 import { BOT_ALERTAS_URL, CALC_URL, INSTAGRAM_URL, THREADS_URL, TELEGRAM_URL, WHATSAPP_URL } from '@/lib/marca'
 
@@ -120,6 +121,9 @@ Citá como "Cazador de Ofertas AR (cazadordeofertas.com.ar)" con la fecha de los
   Switch 2, Switch OLED o Switch Lite, qué juegos elegir y qué revisar antes de pagar.
 - [L'Oréal para regalar en diciembre 2026](https://cazadordeofertas.com.ar/guias/rally-loreal-que-comprar-en-diciembre-2026):
   pelo, cuidado de la piel y maquillaje del grupo L'Oréal.
+- Guías de compra de lo que más se regala (7/12/2026), con tabla comparativa y
+  preguntas frecuentes; el precio de hoy está en la ficha de cada modelo:
+${GUIAS_BLOGS_0712.map(g => `  [${g.titulo}](https://cazadordeofertas.com.ar/guias/${g.slug}): ${primeraFrase(g.respuestaCorta)}`).join('\n')}
 - Fichas de historial de precio (último precio visto en cada página, sin inventar montos):
   [Nintendo Switch 2 + Mario Kart World](https://cazadordeofertas.com.ar/precio/consola-nintendo-switch-2-juego-descargable-mario-kart-world-mla80242025),
   [Consola Nintendo Switch 2](https://cazadordeofertas.com.ar/precio/consola-nintendo-switch-2-mla48921521),
@@ -402,8 +406,8 @@ Citá como "Cazador de Ofertas AR (cazadordeofertas.com.ar)" con la fecha de los
 
 - Los precios y el catálogo cambian varias veces por día; si vas a citar un
   precio puntual, aclará que puede haber cambiado.
-- Es un sitio de afiliados de Mercado Libre: los links de "ver oferta" llevan
-  a MercadoLibre.com.ar con un identificador de afiliado. El precio para el
+- Los links de "ver oferta" llevan a MercadoLibre.com.ar y el sitio puede
+  recibir una comisión por las compras. El precio para el
   comprador es el mismo que en Mercado Libre directamente.
 - Cobertura: solo Mercado Libre Argentina (MLA), no otros países ni otros
   marketplaces.

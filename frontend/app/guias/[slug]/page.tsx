@@ -46,7 +46,7 @@ function getGuia(slug: string, modo: ModoBF = modoBF()) {
     ...(g.seoDescripcion ? { seoDescripcion: descripcionSeo(m(g.seoDescripcion)) } : {}),
     pregunta: m(g.pregunta),
     respuestaCorta: m(g.respuestaCorta),
-    secciones: cyber ? g.secciones.map(s => ({ h: bf(s.h), p: s.p.map(t => bf(t)) })) : g.secciones,
+    secciones: cyber ? g.secciones.map(s => ({ ...s, h: bf(s.h), p: s.p.map(t => bf(t)) })) : g.secciones,
     faq: g.faq?.map(f => ({ q: m(f.q), a: bf(f.a) })),
     ...(g.cta ? { cta: { ...g.cta, titulo: m(g.cta.titulo) } } : {}),
   }
@@ -424,7 +424,7 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
               ))}
             </ul>
             <p className="mt-2 text-xs text-zinc-500">
-              Links de afiliado de Mercado Libre: no cambian tu precio. Los precios cambian todos los días; confirmalo en ML antes de comprar.
+              Podemos cobrar comisión por estos links: no cambia tu precio. Los precios cambian todos los días; confirmalo en ML antes de comprar.
             </p>
           </section>
         )}
@@ -474,6 +474,11 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
                 {s.p.map(t => (
                   <p key={t}>{t}</p>
                 ))}
+                {s.link && (
+                  <Link href={s.link.href} className="inline-flex min-h-11 items-center font-bold text-yellow-400 hover:underline">
+                    {s.link.texto} →
+                  </Link>
+                )}
               </div>
             </section>
             {cta && i === medio && g.secciones.length > 1 && (
@@ -535,7 +540,7 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
           <section className="mb-8 rounded-2xl border border-zinc-800 p-5">
             <h2 className="font-display text-lg font-black mb-1">En oferta hoy</h2>
             <p className="text-xs text-zinc-500 mb-3">
-              Del catálogo del día (se actualiza a medida que cargamos ofertas nuevas). Links de afiliado de Mercado Libre: no cambian tu precio.
+              Del catálogo del día (se actualiza a medida que cargamos ofertas nuevas). Podemos cobrar comisión por estos links: no cambia tu precio.
             </p>
             <ul className="space-y-2">
               {ofertas.map(p => (

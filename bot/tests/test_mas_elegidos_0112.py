@@ -36,8 +36,9 @@ class TestMasElegidos0112(unittest.TestCase):
     def test_home_y_fichas_lo_muestran(self):
         hoy = _leer("app", "hoy", "page.tsx")
         precio = _leer("app", "precio", "[slug]", "page.tsx")
-        self.assertIn("MasElegidosParaRegalar", hoy)
-        self.assertIn('seccion="mas_elegidos_home"', hoy)
+        # 7/12: en el inicio lo reemplaza el carrusel con fotos (test_carrusel_regalos_0712.py).
+        self.assertIn("<CarruselRegalos", hoy)
+        self.assertNotIn("MasElegidosParaRegalar", hoy)
         self.assertIn("MasElegidosParaRegalar", precio)
         self.assertIn("mostrarMasElegidosEnFicha", precio)
 

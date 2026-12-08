@@ -57,9 +57,7 @@ import { diaMes, getInfladas, pesos } from '@/lib/infladas'
 import { conEtiqueta, ETIQUETA_JSONLD } from '@/lib/afiliado'
 import { sinOmen } from '@/lib/prioridades'
 import { DEALS_URL, MARCA, ORG_ID, SAME_AS, TELEGRAM_URL, WEBSITE_ID } from '@/lib/marca'
-import MasElegidosParaRegalar from '@/components/MasElegidosParaRegalar'
-import HeroRallyNintendo from '@/components/HeroRallyNintendo'
-
+import CarruselRegalos from '@/components/CarruselRegalos'
 // DEALS_URL: dominio propio de la marca de ofertas; su raíz sirve esta página
 // (rewrite en next.config.mjs), así que el canonical consolida todo ahí.
 
@@ -325,7 +323,7 @@ export default function HoyPage() {
     },
     {
       q: '¿Cazador de Ofertas AR cobra algo o hay que registrarse?',
-      a: 'No, es gratis y no requiere registro. El sitio se sostiene con links de afiliado de Mercado Libre: el precio para quien compra es el mismo que comprando directo en Mercado Libre.',
+      a: 'No, es gratis y no requiere registro. El sitio se sostiene con la comisión que podemos recibir si comprás desde nuestros links: el precio para quien compra es el mismo que comprando directo en Mercado Libre.',
     },
   ]
   const faqJsonLd = {
@@ -381,10 +379,6 @@ export default function HoyPage() {
         </div>
         <AtajosCelular />
       </header>
-
-      {/* Rally Nintendo 5-19/12: lo primero que se ve. Se apaga solo después del 19/12.
-          Animación: variant="A" (entran de costado + brillo + estrellas) o "B" (carrusel + cuotas que laten). */}
-      <HeroRallyNintendo variant="A" />
 
       {/* Hero (rediseño 27/11): la idea central en 3 segundos + filtros a un pulgar.
           Contador honesto: sale del registro de la última pasada del bot (bot/state/scan_log.jsonl)
@@ -489,6 +483,8 @@ export default function HoyPage() {
       />
       {/* 30/11: bundle de prueba para subir el ticket de la notebook (lib/bundles-notebook). */}
       <CompletaTuCompra items={accesorios} />
+      {/* 7/12: lo que más ventas generó, con foto; reemplaza a la lista «Más elegidos» de más abajo. */}
+      <CarruselRegalos />
       <VidrieraTecno
         items={tecno}
         titulo="📱 Celulares destacados"
@@ -524,7 +520,6 @@ export default function HoyPage() {
         seccion="navidad_vidriera_home"
         verMas={{ href: '/regalos-navidad', texto: 'Ver regalos' }}
       />
-      <MasElegidosParaRegalar seccion="mas_elegidos_home" />
       <SeccionTemporada
         grupos={verano}
         id="verano-hoy"

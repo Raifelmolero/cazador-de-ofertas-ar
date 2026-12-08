@@ -338,7 +338,7 @@ export default async function PrecioHoyPage({ params }: { params: Promise<{ slug
         {destacado ? (
           <CtaOfertaDestacada cta={destacado} destacarPrimero className="mb-4" />
         ) : (
-          ofertas[0] && <DestacadoML producto={ofertas[0]} lista={ofertas} rotulo="El más barato que vimos" />
+          ofertas[0] && <DestacadoML producto={ofertas[0]} lista={ofertas} rotulo="El de menor precio que vimos" />
         )}
         {/* Banner BF debajo del CTA para que producto y botón queden en la primera pantalla. */}
         <AvisoBFRubro ruta={`/precio-hoy/${p.slug}`} />
@@ -359,7 +359,7 @@ export default async function PrecioHoyPage({ params }: { params: Promise<{ slug
               className="rounded-xl border border-yellow-400/30 bg-yellow-400/10 hover:border-yellow-400/60 p-3 transition-colors"
             >
               <p className="text-xl sm:text-2xl font-black text-yellow-300">{precio(min)}</p>
-              <p className="text-xs text-zinc-400 mt-1">{sinRecientes ? 'el más barato que vimos ↗' : 'el más barato de la semana ↗'}</p>
+              <p className="text-xs text-zinc-400 mt-1">{sinRecientes ? 'el de menor precio que vimos ↗' : 'el de menor precio de la semana ↗'}</p>
             </a>
             {/* Clarity 16-18/11: 7 clics muertos en /precio-hoy/smart-tv-55-pulgadas,
                 se tocaban estos recuadros como botones. Ahora llevan a ML / a la tabla. */}
@@ -402,7 +402,7 @@ export default async function PrecioHoyPage({ params }: { params: Promise<{ slug
 
         {ofertas.length > 0 && (
           <section id="los-mas-baratos" data-seccion="preciohoy_tabla" className="mb-8 scroll-mt-4">
-            <h2 className="font-display text-xl sm:text-2xl font-black mb-3">Los más baratos</h2>
+            <h2 className="font-display text-xl sm:text-2xl font-black mb-3">Los de menor precio</h2>
             {/* Tarjetas en vez de tabla: en el celular el botón quedaba fuera de pantalla */}
             <ul className="grid gap-3 sm:grid-cols-2">
               {filasTabla.map(o => (

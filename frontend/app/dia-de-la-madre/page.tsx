@@ -677,7 +677,7 @@ export default function DiaDeLaMadrePage() {
             En las {estudio.revisadas.toLocaleString('es-AR')} ofertas de mercadolibre.com.ar/ofertas que revisamos desde el{' '}
             {fechaAR(estudio.desde)}, el <strong className="text-zinc-100">{pct}%</strong> tenía el precio tachado inflado:
             el producto ya se había vendido al menos 5% más barato antes. En fechas de regalo, con más carteles de
-            &quot;% OFF&quot;, vale la pena mirar dos veces.
+            &quot;% de descuento&quot;, vale la pena mirar dos veces.
           </p>
           <ol className="list-decimal pl-5 space-y-2 text-zinc-400 leading-relaxed mb-5">
             <li>
@@ -755,7 +755,7 @@ export default function DiaDeLaMadrePage() {
 
         <section className="rounded-2xl border border-zinc-800 bg-zinc-900 px-6 py-8 text-center mb-10">
           <h2 className="font-display text-xl font-black mb-2">¿Querés los regalos que bajan de verdad?</h2>
-          <p className="text-sm text-zinc-400 mb-5">Publicamos las ofertas verificadas a diario, con alerta de mínimos históricos.</p>
+          <p className="text-sm text-zinc-400 mb-5">Publicamos las ofertas verificadas a diario, con alerta de precios más bajos registrados.</p>
           <div className="flex flex-wrap justify-center gap-3">
             <a
               href={WHATSAPP_URL}

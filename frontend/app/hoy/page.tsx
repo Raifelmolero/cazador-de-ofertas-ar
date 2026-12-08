@@ -70,7 +70,7 @@ export const metadata: Metadata = {
     'descuentos mercadolibre hoy',
     'promociones mercado libre',
     'ofertas del día argentina',
-    'mínimo histórico mercado libre',
+    'precio más bajo registrado mercado libre',
   ],
   metadataBase: new globalThis.URL(DEALS_URL),
   alternates: {
@@ -265,7 +265,7 @@ export default function HoyPage() {
         areaServed: { '@type': 'Country', name: 'Argentina' },
         knowsAbout: [
           'Ofertas de Mercado Libre Argentina',
-          'Descuentos reales y mínimos históricos de precios',
+          'Descuentos reales y precios más bajos registrados',
           'Descuentos inflados',
           'Historial de precios',
         ],
@@ -300,7 +300,7 @@ export default function HoyPage() {
     },
     {
       q: '¿Cómo sé si un descuento de Mercado Libre es real o está inflado?',
-      a: 'Registramos el historial de precios de cada producto. Si el precio "anterior" que muestra la oferta nunca se cobró de verdad (el precio venía más bajo en días anteriores), la descartamos. Las que quedan tienen la baja verificada, y marcamos con el sello de mínimo histórico las que están al precio más bajo que registramos. El criterio completo (umbral del 5%, qué páginas revisamos y limitaciones) está en la página de metodología.',
+      a: 'Registramos el historial de precios de cada producto. Si el precio "anterior" que muestra la oferta nunca se cobró de verdad (el precio venía más bajo en días anteriores), la descartamos. Las que quedan tienen la baja verificada, y marcamos las que están al precio más bajo que registramos. El criterio completo (umbral del 5%, qué páginas revisamos y limitaciones) está en la página de metodología.',
       link: { href: '/metodologia', texto: 'Ver la metodología completa →' },
     },
     {
@@ -314,7 +314,7 @@ export default function HoyPage() {
     {
       // 27/11: la home se rebuildea cada ~3 días; el texto vale antes y después del fin de semana del BF.
       q: '¿Cuándo fue el Black Friday y qué conviene ahora para Navidad?',
-      a: 'El Black Friday 2026 cayó el viernes 27 de noviembre y muchas tiendas lo estiraron el fin de semana. Ahora vienen las compras de Navidad: como en cualquier evento, muchos descuentos se calculan sobre un precio de lista inflado, así que lo más seguro es comparar contra el historial de precios. Si el regalo ya está en su mínimo histórico, esperar no aporta; para que llegue antes del 24/12, revisá la fecha de entrega en la publicación.',
+      a: 'El Black Friday 2026 cayó el viernes 27 de noviembre y muchas tiendas lo estiraron el fin de semana. Ahora vienen las compras de Navidad: como en cualquier evento, muchos descuentos se calculan sobre un precio de lista inflado, así que lo más seguro es comparar contra el historial de precios. Si el regalo ya está en su precio más bajo registrado, esperar no aporta; para que llegue antes del 24/12, revisá la fecha de entrega en la publicación.',
       link: { href: '/regalos-navidad', texto: 'Ver los regalos de Navidad por presupuesto →' },
     },
     {
@@ -605,7 +605,7 @@ export default function HoyPage() {
             [estudio.revisadas.toLocaleString('es-AR'), 'ofertas revisadas', `desde el ${estudio.desde.split('-').reverse().join('/')}`],
             [estudio.infladas.toLocaleString('es-AR'), 'descuentos inflados', 'detectados y descartados'],
             [conHistorial.toLocaleString('es-AR'), 'productos con historial', 'precio registrado en cada revisión'],
-            [ofertas.length.toLocaleString('es-AR'), 'ofertas reales hoy', minimos > 0 ? `${minimos} en su mínimo histórico` : 'verificadas contra el historial'],
+            [ofertas.length.toLocaleString('es-AR'), 'ofertas reales hoy', minimos > 0 ? `${minimos} en su precio más bajo registrado` : 'verificadas contra el historial'],
           ].map(([n, t, d]) => (
             <div key={t} className="px-4 py-4 sm:py-5">
               <dt className="sr-only">{t}</dt>

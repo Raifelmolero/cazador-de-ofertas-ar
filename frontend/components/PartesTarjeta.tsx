@@ -18,7 +18,7 @@ export function BadgeVeracidad({ minimo, vsPromedio, className = '' }: { minimo?
   if (minimo)
     return (
       <span className={`brillo-minimo inline-flex items-center gap-1 rounded-md bg-emerald-400 px-1.5 py-0.5 text-[13px] font-black leading-tight text-emerald-950 ${className}`}>
-        Mínimo histórico
+        Más bajo registrado
       </span>
     )
   if (vsPromedio)

@@ -1265,7 +1265,7 @@ export const GUIAS_TECNO: Guia[] = [
       {
         h: 'Cómo no caer en un descuento inflado',
         p: [
-          'Mirá el historial del producto: si estuvo igual o más barato hace unas semanas, el "40 % OFF" no es real. En cada equipo de la lista ves el precio más bajo que registramos.',
+          'Mirá el historial del producto: si estuvo igual o más barato hace unas semanas, el "40 % de descuento" no es real. En cada equipo de la lista ves el precio más bajo que registramos.',
           'Compará a igual memoria y procesador: muchas "ofertas" son la versión con menos memoria al precio de la otra.',
           'Calculá el costo final con cuotas y envío. El Black Friday ya pasó (fue el 27 de noviembre): si no encontrás lo que buscás, ahora las ofertas siguen todos los días y en Navidad y verano se suman más.',
         ],
@@ -1315,7 +1315,7 @@ export const GUIAS_TECNO: Guia[] = [
       titulo: 'LED, QLED, Mini LED u OLED en 55 pulgadas',
       columnas: ['Panel', 'Qué mejora', 'Conviene si…', 'Precio'],
       filas: [
-        ['LED 4K', 'Imagen 4K correcta para streaming y TV', 'mirás series y fútbol, sobre todo de noche', 'El más barato'],
+        ['LED 4K', 'Imagen 4K correcta para streaming y TV', 'mirás series y fútbol, sobre todo de noche', 'El de menor precio'],
         ['QLED', 'Más color y más brillo que un LED', 'el living tiene ventanas o mucha luz', 'Intermedio'],
         ['Mini LED', 'Mucho más contraste y brillo (negros más profundos)', 'jugás con consola o querés HDR que se note', 'Alto'],
         ['OLED', 'Negro perfecto y el mejor contraste', 'mirás películas con poca luz y buscás lo mejor', 'El más caro'],
@@ -1622,7 +1622,7 @@ export const GUIAS_TECNO: Guia[] = [
         h: '¿Conviene esperar al Black Friday?',
         p: [
           'El Black Friday 2026 es el viernes 27 de noviembre y el Cyber Monday el lunes 30. Los joysticks suelen entrar en promoción junto con las consolas, y algunos combos de PS5 traen un segundo DualSense: si vas a comprar consola, compará el combo contra la consola sola más el joystick aparte.',
-          'Si el joystick es un regalo de fin de año, comprarlo en el Black Friday te deja margen para el envío. Mirá el historial de precios: un «40 % OFF» sobre un precio que nunca se cobró no es ahorro real.',
+          'Si el joystick es un regalo de fin de año, comprarlo en el Black Friday te deja margen para el envío. Mirá el historial de precios: un «40 % de descuento» sobre un precio que nunca se cobró no es ahorro real.',
         ],
       },
     ],
@@ -1685,7 +1685,7 @@ export const GUIAS_TECNO: Guia[] = [
         h: 'Conviene comprar el aire en el Black Friday o esperar',
         p: [
           'El Black Friday 2026 cae el viernes 27 de noviembre, justo cuando en Argentina ya se siente el calor y mucha gente se acuerda del aire. Eso tiene dos caras. De un lado, hay más publicaciones en oferta, más cuotas y más atención sobre el rubro. Del otro, sube la demanda: los instaladores se empiezan a llenar y, si dejás todo para diciembre o enero, podés terminar con el equipo comprado y sin fecha de instalación para los días de más calor.',
-          'La fecha sola no alcanza para decidir. En climatización es bastante común ver un precio tachado alto y un “30 % OFF” que no se sostiene cuando lo comparás con lo que ese mismo producto venía saliendo en las semanas anteriores. El dato útil no es el porcentaje de la ficha: es si el precio de hoy está cerca del mínimo registrado para ese modelo, o si está más caro que hace diez días con un cartel de descuento.',
+          'La fecha sola no alcanza para decidir. En climatización es bastante común ver un precio tachado alto y un “30 % de descuento” que no se sostiene cuando lo comparás con lo que ese mismo producto venía saliendo en las semanas anteriores. El dato útil no es el porcentaje de la ficha: es si el precio de hoy está cerca del mínimo registrado para ese modelo, o si está más caro que hace diez días con un cartel de descuento.',
           'Una forma simple de resolverlo: elegí el equipo (frigorías, inverter, frío-calor), anotá el precio actual y mirá el historial. Si ya está en el mínimo registrado y el resto te cierra (envío, garantía, instalación), conviene comprarlo ahora, aunque falten días para el 27/11. Esperar solo tiene sentido cuando el precio de hoy está claramente por encima de ese mínimo y no te urge instalarlo esta semana. En la página de Black Friday están las ofertas del evento; el precio de los inverter, en la página de precio de aire inverter.',
           'A veces el evento suma cuotas sin interés o un cupón que baja el costo final sin que el precio de lista se mueva. Eso puede mejorar la compra, pero no convierte en ofertón a un equipo que ya se vendía a ese valor. El Black Friday es un buen momento para mirar aires, no una fecha en la que todo baja. La decisión correcta es modelo, frigorías, historial e instalación, no el calendario solo.',
         ],
@@ -1711,9 +1711,9 @@ export const GUIAS_TECNO: Guia[] = [
       {
         h: 'Qué modelos calidad-precio mirar este 27/11',
         p: [
-          '“Calidad-precio” en un aire no es el más barato del listado. Es el que tiene las frigorías correctas, inverter si lo vas a usar seguido, frío-calor si el ambiente se usa todo el año, garantía y servicio técnico en el país, y un precio de hoy que se sostiene contra el historial. Un equipo sin garantía clara o con una publicación que no detalla frigorías ni si es inverter puede ser barato en la tarjeta y caro después, cuando hay que instalarlo o reclamar.',
+          '“Calidad-precio” en un aire no es el de menor precio del listado. Es el que tiene las frigorías correctas, inverter si lo vas a usar seguido, frío-calor si el ambiente se usa todo el año, garantía y servicio técnico en el país, y un precio de hoy que se sostiene contra el historial. Un equipo sin garantía clara o con una publicación que no detalla frigorías ni si es inverter puede ser barato en la tarjeta y caro después, cuando hay que instalarlo o reclamar.',
           'No tiene sentido copiar acá un ranking fijo de modelos: los precios y el stock cambian varias veces por semana, y esa foto ya está en la comparativa de aires y en la categoría, que se actualizan con el catálogo del día. Lo que sí conviene llevar al Black Friday es una lista corta según el ambiente, y chequear ese día (o antes, si ya están en mínimo) estos perfiles:',
-          'Dormitorio chico (hasta unos 15 m²): split inverter frío-calor de alrededor de 2.250 frigorías, de una marca con garantía oficial en Argentina. Mirá abajo los aires con mejor precio hoy y priorizá el que esté en oferta o en su mínimo histórico.',
+          'Dormitorio chico (hasta unos 15 m²): split inverter frío-calor de alrededor de 2.250 frigorías, de una marca con garantía oficial en Argentina. Mirá abajo los aires con mejor precio hoy y priorizá el que esté en oferta o en su precio más bajo registrado.',
           'Dormitorio grande o living chico: split inverter frío-calor de 3.000 a 3.200 frigorías, que es el corte más buscado para departamentos. En la tira de ofertas de aires de abajo vas a ver cuáles están más baratos hoy.',
           'Living comedor: split inverter frío-calor de alrededor de 4.500 frigorías. Antes de comprar fijate que la publicación aclare las frigorías, si es inverter y si incluye la instalación o no.',
           'Ambiente integrado de más de 40 m²: split inverter de unas 6.000 frigorías, o dos equipos más chicos. Revisá abajo los aires con mejor precio del día y compará contra el historial antes de decidir.',
@@ -1724,7 +1724,7 @@ export const GUIAS_TECNO: Guia[] = [
         h: 'El truco del precio “de lista” en climatización',
         p: [
           'En los meses previos al verano, los aires son de los rubros donde más se ve el descuento de cartelería: un precio “anterior” alto, un porcentaje llamativo y un precio actual que, en realidad, ya se venía cobrando o incluso estaba más barato la semana pasada. No hace falta discutir si todos los descuentos son falsos. Alcanza con no creerle al tachado y contrastar cada modelo con su historial.',
-          'El criterio que usamos en Cazador de Ofertas AR es ese: si el precio anterior que muestra la oferta nunca se sostuvo (o el producto ya se había vendido al menos un 5 % más barato antes), el descuento está inflado y no entra en el listado de ofertas reales. Cuando hay historial suficiente y el precio de hoy es el más bajo que registramos, lo marcamos como mínimo histórico. El detalle está en la página de metodología, y los casos del día aparecen en descuentos inflados.',
+          'El criterio que usamos en Cazador de Ofertas AR es ese: si el precio anterior que muestra la oferta nunca se sostuvo (o el producto ya se había vendido al menos un 5 % más barato antes), el descuento está inflado y no entra en el listado de ofertas reales. Cuando hay historial suficiente y el precio de hoy es el más bajo que registramos, lo marcamos como precio más bajo registrado. El detalle está en la página de metodología, y los casos del día aparecen en descuentos inflados.',
           'Antes de pagar, hacé este recorrido corto. Confirmá frigorías, inverter y frío-calor. Sumá instalación, envío y si hay que subir el equipo al piso. Compará el precio de hoy con el historial, no con el “antes” de la ficha. Si hace falta, pegá el link de la publicación en el verificador de la home. Si el 27/11 el número no es mejor que el de esta semana, no es un mal negocio perderte el Black Friday: es evitar pagar un cartel. Las ofertas del evento están en la página de Black Friday; las de este rubro, en la categoría de aires.',
         ],
       },
@@ -1839,7 +1839,7 @@ export const GUIAS_TECNO: Guia[] = [
       {
         h: 'Qué modelos calidad-precio mirar este 27/11',
         p: [
-          '“Calidad-precio” en un lavarropas no es el más barato del listado. Es el que tiene los kilos correctos para la casa, el tipo de carga que te sirve, inverter si lavás seguido, garantía y servicio técnico en el país, y un precio de hoy que se sostiene contra el historial. Una publicación que no aclara kilos, rpm o si es automático puede ser barata en la tarjeta y cara después, cuando no entra en el lugar o no hace lo que esperabas.',
+          '“Calidad-precio” en un lavarropas no es el de menor precio del listado. Es el que tiene los kilos correctos para la casa, el tipo de carga que te sirve, inverter si lavás seguido, garantía y servicio técnico en el país, y un precio de hoy que se sostiene contra el historial. Una publicación que no aclara kilos, rpm o si es automático puede ser barata en la tarjeta y cara después, cuando no entra en el lugar o no hace lo que esperabas.',
           'No tiene sentido copiar acá un ranking fijo: los precios y el stock cambian seguido, y esa foto ya está en la comparativa y en la categoría. Lo que sí conviene llevar al Black Friday es una lista corta según el hogar, y chequear ese día —o antes, si ya están en su mínimo— estos perfiles, en la tira de ofertas de abajo:',
           'Si son 1 a 3 personas, empezá por automáticos de 6 a 7 kg. Con poco espacio o si preferís no agacharte, carga superior; si priorizás menos agua y un centrifugado más fuerte, carga frontal.',
           'Si son 3 o 4 personas, o si lavás acolchados, subí a 8 kg o más. Confirmá medidas y rpm (1.000 o más ayudan a que la ropa salga más seca).',
@@ -1851,7 +1851,7 @@ export const GUIAS_TECNO: Guia[] = [
         h: 'Cómo verificar el descuento contra el historial',
         p: [
           'En electrodomésticos grandes es habitual el descuento de cartelería: un precio “anterior” alto, un porcentaje llamativo y un precio actual que ya se venía cobrando, o que incluso estaba más barato la semana pasada. No hace falta discutir si todos los descuentos son falsos. Alcanza con no creerle al tachado y contrastar cada equipo con su historial.',
-          'El criterio que usamos en Cazador de Ofertas AR es ese: si el precio anterior que muestra la oferta nunca se sostuvo (o el producto ya se había vendido al menos un 5 % más barato antes), el descuento está inflado y no entra en el listado de ofertas reales. Cuando hay historial suficiente y el precio de hoy es el más bajo que registramos, lo marcamos como mínimo histórico. El detalle está en la página de metodología, y los casos del día aparecen en descuentos inflados.',
+          'El criterio que usamos en Cazador de Ofertas AR es ese: si el precio anterior que muestra la oferta nunca se sostuvo (o el producto ya se había vendido al menos un 5 % más barato antes), el descuento está inflado y no entra en el listado de ofertas reales. Cuando hay historial suficiente y el precio de hoy es el más bajo que registramos, lo marcamos como precio más bajo registrado. El detalle está en la página de metodología, y los casos del día aparecen en descuentos inflados.',
           'Antes de pagar, confirmá kilos, tipo de carga, si es automático y, en un lavasecarropas, la capacidad de secado. Medí el lugar y preguntá si el envío incluye subirlo al piso. Compará el precio de hoy con el historial, no con el “antes” de la ficha. Si hace falta, pegá el link en el verificador de la home. Si el 27/11 el número no es mejor que el de esta semana, no es un mal negocio perderte el Black Friday: es evitar pagar un cartel. Las ofertas del evento están en la página de Black Friday; las de este rubro, en la categoría de lavarropas.',
         ],
       },
@@ -1878,7 +1878,7 @@ export const GUIAS_TECNO: Guia[] = [
       },
       {
         q: '¿Cómo sé si el precio de hoy es el mínimo que registraron?',
-        a: 'En Cazador de Ofertas AR comparamos cada oferta contra el historial del producto. Si el precio de hoy es el más bajo que registramos, lo marcamos como mínimo histórico. Si el tachado anuncia un descuento pero el producto ya estuvo más barato, lo consideramos inflado. También podés pegar el link en el verificador de la home.',
+        a: 'En Cazador de Ofertas AR comparamos cada oferta contra el historial del producto. Si el precio de hoy es el más bajo que registramos, lo marcamos como precio más bajo registrado. Si el tachado anuncia un descuento pero el producto ya estuvo más barato, lo consideramos inflado. También podés pegar el link en el verificador de la home.',
       },
       {
         q: '¿Conviene un lavasecarropas o un lavarropas solo?',

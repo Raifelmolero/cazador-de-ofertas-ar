@@ -28,7 +28,7 @@ export const CONTENIDO: Record<string, ContenidoComparativa> = {
       {
         titulo: 'Estructural, inflable o de lona con tubos: cuál conviene',
         parrafos: [
-          'Las inflables son las más baratas y se guardan fácil, pero se pinchan y duran poco. Las de lona con estructura de caños de acero (tipo Pelopincho, Tiburoncito o Intex) resisten varias temporadas si se las cuida. Las estructurales con paneles son las más duraderas y también las más caras.',
+          'Las inflables son las de menor precio y se guardan fácil, pero se pinchan y duran poco. Las de lona con estructura de caños de acero (tipo Pelopincho, Tiburoncito o Intex) resisten varias temporadas si se las cuida. Las estructurales con paneles son las más duraderas y también las más caras.',
           'Si vas a usarla todo el verano, comprá una estructural o de lona con caños: la diferencia de precio se recupera en la segunda temporada.',
         ],
       },
@@ -82,7 +82,7 @@ export const CONTENIDO: Record<string, ContenidoComparativa> = {
       {
         titulo: 'Carbón, gas o eléctrica',
         parrafos: [
-          'La de carbón o leña da el sabor clásico del asado y es la más barata, pero lleva más tiempo y limpieza. La de gas enciende rápido y se controla mejor la temperatura, ideal para el día a día. La eléctrica es la opción para balcones y departamentos donde no se puede hacer fuego.',
+          'La de carbón o leña da el sabor clásico del asado y es la de menor precio, pero lleva más tiempo y limpieza. La de gas enciende rápido y se controla mejor la temperatura, ideal para el día a día. La eléctrica es la opción para balcones y departamentos donde no se puede hacer fuego.',
           'Si tu consorcio no permite brasas, consultá el reglamento antes de comprar una de carbón.',
         ],
       },
@@ -454,7 +454,7 @@ export const CONTENIDO: Record<string, ContenidoComparativa> = {
       },
       {
         q: '¿Qué freidora de aire tiene mejor relación calidad precio?',
-        a: 'La que tenga la capacidad justa para tu familia (3 a 4 litros para 1-2 personas, 5 a 7 para una familia), potencia de 1.400 W o más y cesta antiadherente desmontable. Las más baratas funcionan, pero suelen tener menos control de temperatura y más ruido; comparalas contra el precio mínimo que registramos.',
+        a: 'La que tenga la capacidad justa para tu familia (3 a 4 litros para 1-2 personas, 5 a 7 para una familia), potencia de 1.400 W o más y cesta antiadherente desmontable. Las de menor precio funcionan, pero suelen tener menos control de temperatura y más ruido; comparalas contra el precio mínimo que registramos.',
       },
     ],
   },
@@ -1516,7 +1516,7 @@ export const CONTENIDO: Record<string, ContenidoComparativa> = {
       {
         titulo: 'Las herramientas del sitio para verificar',
         parrafos: [
-          'En /precio buscás un producto y ves su evolución y su mínimo registrado. En /descuentos-inflados listamos las ofertas cuyo precio de referencia no se sostiene. Con esas dos páginas armás una lista corta: producto, precio de hoy y mínimo histórico. Si el precio del evento no mejora ese mínimo, no hay apuro.',
+          'En /precio buscás un producto y ves su evolución y su mínimo registrado. En /descuentos-inflados listamos las ofertas cuyo precio de referencia no se sostiene. Con esas dos páginas armás una lista corta: producto, precio de hoy y precio más bajo registrado. Si el precio del evento no mejora ese mínimo, no hay apuro.',
         ],
       },
       {
@@ -1546,7 +1546,7 @@ export const CONTENIDO: Record<string, ContenidoComparativa> = {
       {
         titulo: 'Smart TV en el Cyber Monday: cómo juzgar el precio',
         parrafos: [
-          'Los televisores son de lo más buscado del Cyber Monday (lunes 2 al miércoles 4 de noviembre) y también donde más se ven precios de referencia armados. Un mismo modelo puede aparecer con distintos descuentos según la publicación, y un equipo con "50% OFF" puede costar lo mismo que hace un mes. Antes de decidir, mirá el historial del modelo exacto: el nombre comercial no alcanza, hay que comparar la sigla completa porque marcas iguales tienen versiones distintas año tras año.',
+          'Los televisores son de lo más buscado del Cyber Monday (lunes 2 al miércoles 4 de noviembre) y también donde más se ven precios de referencia armados. Un mismo modelo puede aparecer con distintos descuentos según la publicación, y un equipo con "50% de descuento" puede costar lo mismo que hace un mes. Antes de decidir, mirá el historial del modelo exacto: el nombre comercial no alcanza, hay que comparar la sigla completa porque marcas iguales tienen versiones distintas año tras año.',
           'Anotá hoy el valor de los dos o tres modelos que te interesan; el día del evento sabés al instante si hubo baja real.',
         ],
       },

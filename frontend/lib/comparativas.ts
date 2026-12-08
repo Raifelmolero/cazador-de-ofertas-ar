@@ -317,9 +317,9 @@ const TODAS: Comparativa[] = [
     presupuestos: [100000, 400000],
     criterios: [
       'Armá tu lista antes del lunes 2 y anotá cuánto sale cada cosa hoy: así, cuando arranque el evento, sabés en dos segundos si bajó o si solo le cambiaron el cartel.',
-      'El "% OFF" no dice nada si el precio de referencia subió las semanas previas. Lo que cuenta es el precio de hoy contra el mínimo registrado de ese mismo producto.',
+      'El "% de descuento" no dice nada si el precio de referencia subió las semanas previas. Lo que cuenta es el precio de hoy contra el mínimo registrado de ese mismo producto.',
       'Hacé la cuenta del precio final: envío, cuotas sin interés de verdad (no con recargo escondido) y reintegros o cupones del banco, que muchas veces tienen tope y fecha de acreditación.',
-      'Si lo que buscás ya está en su mínimo histórico, no hace falta esperar al evento. Y si se te pasa, el Black Friday (viernes 27 de noviembre) es otra oportunidad, aunque ahí cada tienda arma sus promos por su cuenta.',
+      'Si lo que buscás ya está en su precio más bajo registrado, no hace falta esperar al evento. Y si se te pasa, el Black Friday (viernes 27 de noviembre) es otra oportunidad, aunque ahí cada tienda arma sus promos por su cuenta.',
       'En compras grandes, priorizá tiendas oficiales o vendedores con reputación verde, y fijate que la garantía sea oficial en Argentina.',
     ],
     guia: 'hot-sale-cyber-monday-o-dia-comun-cuando-comprar-en-mercado-libre',
@@ -336,7 +336,7 @@ const TODAS: Comparativa[] = [
     categoria: 'smart-tv',
     excluir: ['monitor', 'proyector', 'barra de sonido', 'barra sonido', 'convertidor', 'fire tv stick', 'tv box'],
     criterios: [
-      'Compará el precio del evento contra el mínimo registrado de la tabla: si el "antes" subió las semanas previas, el % OFF es de cartel.',
+      'Compará el precio del evento contra el mínimo registrado de la tabla: si el "antes" subió las semanas previas, el % de descuento es de cartel.',
       'Tamaño según la distancia: a 2 metros va bien uno de 50 a 55 pulgadas; 4K desde 43.',
       'Mirá el sistema operativo (Google TV, Tizen, webOS) y que tenga las apps que usás.',
       'Cuotas sin interés: verificá que el precio en cuotas sea el mismo que en un pago.',
@@ -353,7 +353,7 @@ const TODAS: Comparativa[] = [
       'El Cyber Monday 2026 de la CACE fue del 2 al 4 de noviembre, y el Black Friday, el viernes 27/11; ahora vienen Navidad y el verano.Cae justo antes del verano, cuando los aires suben: comprarlo en noviembre suele salir más barato que en diciembre. Cada equipo se compara contra el precio más bajo que registramos.',
     categoria: 'aire-acondicionado',
     criterios: [
-      'Compará el precio del evento contra el mínimo registrado de la tabla: si el "antes" subió las semanas previas, el % OFF es de cartel.',
+      'Compará el precio del evento contra el mínimo registrado de la tabla: si el "antes" subió las semanas previas, el % de descuento es de cartel.',
       'Frigorías según el ambiente: m² × altura × 50 (un cuarto de 20 m² necesita unas 2.600).',
       'Inverter si lo vas a usar muchas horas: consume menos.',
       'La instalación casi nunca está incluida: sumala al presupuesto y pedí turno con tiempo, en diciembre se satura.',
@@ -371,7 +371,7 @@ const TODAS: Comparativa[] = [
     keywords: ['notebook', 'laptop', 'macbook'],
     excluir: ['monitor', 'mochila', 'cargador'],
     criterios: [
-      'Compará el precio del evento contra el mínimo registrado de la tabla: si el "antes" subió las semanas previas, el % OFF es de cartel.',
+      'Compará el precio del evento contra el mínimo registrado de la tabla: si el "antes" subió las semanas previas, el % de descuento es de cartel.',
       'Para uso diario: 8 GB de RAM como mínimo (mejor 16) y disco SSD.',
       'Procesador: Ryzen 5 / Core i5 o superior si vas a trabajar o estudiar con varias cosas abiertas.',
       'Revisá que la garantía sea oficial en Argentina y que el teclado sea en español si te importa la ñ.',
@@ -389,7 +389,7 @@ const TODAS: Comparativa[] = [
     keywords: ['celular', 'smartphone', 'iphone', 'samsung galaxy', 'motorola moto'],
     excluir: ['funda', 'cargador para', 'soporte', 'smartwatch', 'reloj', 'tablet', ...NO_CELULAR],
     criterios: [
-      'Compará el precio del evento contra el mínimo registrado de la tabla: si el "antes" subió las semanas previas, el % OFF es de cartel.',
+      'Compará el precio del evento contra el mínimo registrado de la tabla: si el "antes" subió las semanas previas, el % de descuento es de cartel.',
       'Mirá la memoria: 128 GB de almacenamiento y 6 GB de RAM alcanzan para la mayoría.',
       'Preferí equipos liberados con garantía oficial; evitá los "importados" sin garantía local.',
       'Compará el mismo modelo en tiendas oficiales: a veces la diferencia está en las cuotas, no en el precio.',
@@ -408,7 +408,7 @@ const TODAS: Comparativa[] = [
     categoria: 'lavarropas',
     keywords: ['lavarropas'],
     criterios: [
-      'Compará el precio del evento contra el mínimo registrado de la tabla: si el "antes" subió las semanas previas, el % OFF es de cartel.',
+      'Compará el precio del evento contra el mínimo registrado de la tabla: si el "antes" subió las semanas previas, el % de descuento es de cartel.',
       'Capacidad: 6 a 7 kg para 2 o 3 personas; 8 kg o más para familias.',
       'Carga frontal: lava mejor y gasta menos agua; carga superior: más barato y más rápido.',
       'Revisá las medidas del lugar y si incluye instalación o envío a domicilio.',
@@ -426,7 +426,7 @@ const TODAS: Comparativa[] = [
     keywords: ['auriculares', 'auricular'],
     excluir: ['smartphone', 'celular', 'telefono', 'parlante'],
     criterios: [
-      'Compará el precio del evento contra el mínimo registrado de la tabla: si el "antes" subió las semanas previas, el % OFF es de cartel.',
+      'Compará el precio del evento contra el mínimo registrado de la tabla: si el "antes" subió las semanas previas, el % de descuento es de cartel.',
       'Cancelación de ruido activa (ANC) si viajás o trabajás en lugares ruidosos.',
       'Mirá la autonomía de batería y si el estuche carga por USB-C.',
       'Desconfiá de las marcas famosas muy por debajo de su precio: preferí tiendas oficiales.',
@@ -444,7 +444,7 @@ const TODAS: Comparativa[] = [
     keywords: ['cafetera', 'espresso', 'nespresso', 'dolce gusto'],
     excluir: ['capsulas de cafe', 'cápsulas de café', 'filtro de papel', 'molinillo'],
     criterios: [
-      'Compará el precio del evento contra el mínimo registrado de la tabla: si el "antes" subió las semanas previas, el % OFF es de cartel.',
+      'Compará el precio del evento contra el mínimo registrado de la tabla: si el "antes" subió las semanas previas, el % de descuento es de cartel.',
       'Elegí el tipo según cómo tomás café: de filtro (jarra), espresso (con presión) o de cápsulas (más práctica, con costo por taza mayor).',
       'Si es espresso, mirá la presión en bares y si tiene vaporizador para leche.',
       'Confirmá qué cápsulas usa antes de comprar: no todas son compatibles.',
@@ -463,7 +463,7 @@ const TODAS: Comparativa[] = [
     categoria: 'heladeras',
     keywords: ['heladera'],
     criterios: [
-      'Compará el precio del evento contra el mínimo registrado de la tabla: si el "antes" subió las semanas previas, el % OFF es de cartel.',
+      'Compará el precio del evento contra el mínimo registrado de la tabla: si el "antes" subió las semanas previas, el % de descuento es de cartel.',
       'No frost: no junta hielo; cíclica: más barata y gasta menos.',
       'Litros: unos 100 a 150 L por persona como referencia.',
       'Medí el hueco y la apertura de la puerta, y confirmá si el envío llega hasta tu casa.',
@@ -477,11 +477,11 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Colchones y sommiers en oferta en diciembre 2026, de cara a Navidad: espuma, resortes pocket y viscoelástico en Mercado Libre Argentina, con el precio comparado con su historial.',
     intro:
-      'El Cyber Monday 2026 de la CACE fue del 2 al 4 de noviembre, y el Black Friday, el viernes 27/11; ahora vienen Navidad y el verano.En colchones el precio de lista sube y baja mucho, así que el % OFF solo no alcanza: cada modelo se compara contra el precio más bajo que registramos.',
+      'El Cyber Monday 2026 de la CACE fue del 2 al 4 de noviembre, y el Black Friday, el viernes 27/11; ahora vienen Navidad y el verano.En colchones el precio de lista sube y baja mucho, así que el % de descuento solo no alcanza: cada modelo se compara contra el precio más bajo que registramos.',
     categoria: 'colchones',
     keywords: ['colchon', 'colchón', 'sommier'],
     criterios: [
-      'Compará el precio del evento contra el mínimo registrado de la tabla: si el "antes" subió las semanas previas, el % OFF es de cartel.',
+      'Compará el precio del evento contra el mínimo registrado de la tabla: si el "antes" subió las semanas previas, el % de descuento es de cartel.',
       'Firmeza según tu peso y postura: de costado, algo menos firme.',
       'Medida exacta: 1 plaza, 2 plazas, queen o king, y si el sommier incluye la base.',
       'Garantía del fabricante y tienda oficial: un colchón no se devuelve fácil.',
@@ -523,7 +523,7 @@ const TODAS: Comparativa[] = [
     keywords: ['celular', 'smartphone', 'iphone', 'samsung galaxy', 'motorola moto', 'moto g'],
     excluir: ['vidrio templado', 'protector', 'cargador', 'soporte', 'reloj', 'smartwatch', 'auricular inalambrico', ...NO_CELULAR],
     criterios: [
-      'Compará el precio de hoy contra el mínimo registrado de la tabla: si el "antes" subió en noviembre, el % OFF es de cartel.',
+      'Compará el precio de hoy contra el mínimo registrado de la tabla: si el "antes" subió en noviembre, el % de descuento es de cartel.',
       'Mirá la memoria: 128 GB de almacenamiento y 6 GB de RAM alcanzan para la mayoría.',
       'Preferí equipos liberados con garantía oficial; evitá los "importados" sin garantía local.',
     ],
@@ -542,7 +542,7 @@ const TODAS: Comparativa[] = [
     keywords: ['notebook', 'laptop', 'macbook'],
     excluir: ['monitor', 'mochila', 'cargador', 'funda', 'soporte', 'base para'],
     criterios: [
-      'Compará el precio de hoy contra el mínimo registrado de la tabla: si el "antes" subió en noviembre, el % OFF es de cartel.',
+      'Compará el precio de hoy contra el mínimo registrado de la tabla: si el "antes" subió en noviembre, el % de descuento es de cartel.',
       'Para uso general: 8 GB de RAM como mínimo (mejor 16 GB) y disco SSD.',
       'Mirá el procesador completo (Ryzen 5 / Core i5 o superior para trabajar cómodo) y si trae Windows.',
     ],
@@ -560,7 +560,7 @@ const TODAS: Comparativa[] = [
       'El Black Friday fue el viernes 27/11; ahora, de cara a Navidad, conviene mirar el historial: cada smart TV se compara contra el precio más bajo que registramos. La tabla se actualiza con cada carga de ofertas.',
     categoria: 'smart-tv',
     criterios: [
-      'Compará el precio de hoy contra el mínimo registrado de la tabla: si el "antes" subió en noviembre, el % OFF es de cartel.',
+      'Compará el precio de hoy contra el mínimo registrado de la tabla: si el "antes" subió en noviembre, el % de descuento es de cartel.',
       'Pulgadas según la distancia: 50" a unos 2 m, 55"-65" para livings grandes.',
       '4K y sistema operativo (Google TV, webOS, Tizen) con las apps que usás.',
     ],
@@ -579,7 +579,7 @@ const TODAS: Comparativa[] = [
     categoria: 'heladeras',
     keywords: ['heladera'],
     criterios: [
-      'Compará el precio de hoy contra el mínimo registrado de la tabla: si el "antes" subió en noviembre, el % OFF es de cartel.',
+      'Compará el precio de hoy contra el mínimo registrado de la tabla: si el "antes" subió en noviembre, el % de descuento es de cartel.',
       'No frost: no junta hielo; cíclica: más barata y gasta menos.',
       'Medí el hueco y la apertura de la puerta, y confirmá si el envío llega hasta tu casa.',
     ],

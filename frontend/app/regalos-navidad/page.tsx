@@ -551,7 +551,7 @@ export default function RegalosNavidadPage() {
             En las {estudio.revisadas.toLocaleString('es-AR')} ofertas de mercadolibre.com.ar/ofertas que revisamos desde el{' '}
             {fechaAR(estudio.desde)}, el <strong className="text-zinc-100">{pct}%</strong> tenía el precio tachado inflado:
             el producto ya se había vendido al menos 5% más barato antes. En las fiestas, con más carteles de
-            &quot;% OFF&quot;, vale la pena mirar dos veces.
+            &quot;% de descuento&quot;, vale la pena mirar dos veces.
           </p>
           <ol className="list-decimal pl-5 space-y-2 text-zinc-400 leading-relaxed mb-5">
             <li>

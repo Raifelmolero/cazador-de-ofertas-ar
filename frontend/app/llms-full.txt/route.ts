@@ -68,8 +68,8 @@ Detalle: ${DEALS_URL}/descuentos-inflados
   const lineas = ofertas.map(o => {
     const partes = [`${ars(o.precio_actual)}`]
     if (o.precio_anterior) partes.push(`antes ${ars(o.precio_anterior)}`)
-    if (o.descuento_pct != null) partes.push(`${o.descuento_pct}% OFF`)
-    if (o.minimo_historico) partes.push('mínimo histórico registrado')
+    if (o.descuento_pct != null) partes.push(`−${o.descuento_pct}%`)
+    if (o.minimo_historico) partes.push('precio más bajo registrado')
     return `- ${o.titulo}: ${partes.join(' · ')}`
   })
 
@@ -97,7 +97,7 @@ Ofertas verificadas de hoy: ${DEALS_URL}${ofertas}`
 Sitio: ${DEALS_URL}
 Cobertura: solo Mercado Libre Argentina. Actualización: a medida que se cargan ofertas nuevas.
 Los links de "ver oferta" del sitio pueden dejarnos una comisión; el precio para quien compra es el mismo.
-Metodología (fuentes, umbral del 5%, mínimo histórico, limitaciones): ${DEALS_URL}/metodologia
+Metodología (fuentes, umbral del 5%, precio más bajo registrado, limitaciones): ${DEALS_URL}/metodologia
 Descuentos inflados de hoy: ${DEALS_URL}/descuentos-inflados
 
 ## Ofertas de hoy (${ofertas.length} destacadas)

@@ -33,7 +33,7 @@ export async function GET() {
       const hoy = precioActual(s)
       const off = s.precio_lista > hoy ? Math.round((1 - hoy / s.precio_lista) * 100) : 0
       // Pinterest corta el título en 100 caracteres: el precio va siempre entero
-      const cola = ` — ${precio(hoy)}${off ? ` (${off}% OFF)` : ''}`
+      const cola = ` — ${precio(hoy)}${off ? ` (−${off}%)` : ''}`
       const max = 100 - cola.length
       const nombre = s.titulo.length <= max ? s.titulo : s.titulo.slice(0, max - 1).replace(/\s+\S*$/, '') + '…'
       const titulo = nombre + cola

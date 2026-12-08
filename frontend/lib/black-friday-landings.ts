@@ -563,7 +563,7 @@ export const LANDINGS_BF: LandingBF[] = [
       { id: 'MLA58012436', nombre: 'Samsung Galaxy Buds3 FE', detalle: 'In-ear · cancelación activa de ruido', nota: 'Para celulares Samsung.' },
       { id: 'MLA29041007', nombre: 'Soundcore Space One', detalle: 'Vincha (over-ear) · cancelación de ruido · LDAC', nota: 'De vincha, para viajar.' },
       { id: 'MLA23138487', nombre: 'Sony WH-CH520', detalle: 'Vincha (on-ear) · bluetooth · negros', nota: 'De vincha, simples y livianos.' },
-      { id: 'MLA73944450', nombre: 'Xiaomi Redmi Buds 8', detalle: 'In-ear · bluetooth · negros', nota: 'Los más baratos de la lista.' },
+      { id: 'MLA73944450', nombre: 'Xiaomi Redmi Buds 8', detalle: 'In-ear · bluetooth · negros', nota: 'Los de menor precio de la lista.' },
     ],
     criterios: [
       'Formato: in-ear para salir y entrenar; de vincha para viajar y trabajar muchas horas.',

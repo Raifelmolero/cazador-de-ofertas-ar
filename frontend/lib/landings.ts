@@ -53,11 +53,11 @@ function esAire(p: ProductWithMargins) {
 export const LANDINGS: Landing[] = [
   {
     slug: 'ofertas-mas-de-30-off',
-    nombre: 'ofertas de más de 30% OFF',
-    titulo: 'Ofertas de más de 30% OFF hoy en Mercado Libre',
+    nombre: 'ofertas de más de 30% de descuento',
+    titulo: 'Ofertas de más de 30% de descuento hoy en Mercado Libre',
     descripcion:
       'Productos con más de 30% de descuento hoy en Mercado Libre Argentina, de mayor a menor descuento y con historial de precios propio para detectar inflados.',
-    h1: 'Ofertas de más de 30% OFF en Mercado Libre',
+    h1: 'Ofertas de más de 30% de descuento en Mercado Libre',
     intro:
       'Los productos que hoy tienen 30% o más de descuento en Mercado Libre Argentina, de mayor a menor descuento. Un porcentaje alto no garantiza un buen precio: revisamos cada precio y marcamos los que están en su mínimo registrado.',
     tipo: 'ofertas',
@@ -69,7 +69,7 @@ export const LANDINGS: Landing[] = [
       'Mirá la reputación del vendedor, el costo de envío y si hay cuotas sin interés.',
     ],
     faq: [
-      { q: '¿Un 30% OFF es siempre una buena oferta?', a: 'No. El porcentaje se mide contra el precio anterior que publica el vendedor, que a veces está inflado. Por eso mostramos el precio mínimo que registramos y el historial de cada producto.' },
+      { q: '¿Un 30% de descuento es siempre una buena oferta?', a: 'No. El porcentaje se mide contra el precio anterior que publica el vendedor, que a veces está inflado. Por eso mostramos el precio mínimo que registramos y el historial de cada producto.' },
       { q: '¿Cada cuánto se actualiza esta lista?', a: 'Revisamos a mano las ofertas de Mercado Libre y la lista cambia con cada corrida.' },
     ],
   },
@@ -93,29 +93,29 @@ export const LANDINGS: Landing[] = [
     ],
     faq: [
       { q: '¿Desde qué monto consideramos "ticket alto"?', a: 'Desde $250.000. Son las compras donde más importa comparar precios y mirar el historial.' },
-      { q: '¿Cómo sé si el precio es bueno?', a: 'Mirá si figura como mínimo histórico y abrí el historial de precios del producto cuando esté disponible.' },
+      { q: '¿Cómo sé si el precio es bueno?', a: 'Mirá si figura como precio más bajo registrado y abrí el historial de precios del producto cuando esté disponible.' },
     ],
   },
   {
     slug: 'minimos-historicos-hoy',
-    nombre: 'productos en su precio mínimo histórico',
-    titulo: 'Productos en su precio mínimo histórico hoy — Mercado Libre',
+    nombre: 'productos en su precio más bajo registrado',
+    titulo: 'Productos en su precio más bajo registrado hoy — Mercado Libre',
     descripcion:
       'Productos de Mercado Libre Argentina que hoy están en el precio más bajo que registramos, con descuento y link directo a la oferta.',
-    h1: 'Productos en su mínimo histórico hoy',
+    h1: 'Productos en su precio más bajo registrado hoy',
     intro:
       'Estos productos están hoy en el precio más bajo que registramos desde que los seguimos (revisamos cada precio). Es el mejor momento que vimos para comprarlos, aunque no sabemos qué pasó antes de empezar a seguirlos.',
     tipo: 'ofertas',
     filtrar: p => !!p.minimo_historico,
     ordenar: porDescuento,
     criterios: [
-      '"Mínimo histórico" significa el precio más bajo desde que empezamos a seguir ese producto, no desde que existe.',
+      '"Precio más bajo registrado" significa el precio más bajo desde que empezamos a seguir ese producto, no desde que existe.',
       'Un mínimo reciente puede durar horas: los precios cambian varias veces por día.',
       'Confirmá en la publicación el precio final con envío y cuotas.',
     ],
     faq: [
-      { q: '¿Qué significa mínimo histórico?', a: 'Que el precio de hoy es igual o menor al más bajo que registramos para ese producto desde que lo seguimos.' },
-      { q: '¿Cuánto dura un mínimo histórico?', a: 'Puede ser de horas o de días. La lista se actualiza a medida que cargamos ofertas nuevas.' },
+      { q: '¿Qué significa precio más bajo registrado?', a: 'Que el precio de hoy es igual o menor al más bajo que registramos para ese producto desde que lo seguimos.' },
+      { q: '¿Cuánto dura un mínimo registrado?', a: 'Puede ser de horas o de días. La lista se actualiza a medida que cargamos ofertas nuevas.' },
     ],
   },
   {
@@ -286,7 +286,7 @@ export const LANDINGS: Landing[] = [
       'Smart TV de 55, 58, 65 y 75 pulgadas en oferta hoy en Mercado Libre Argentina: precio, descuento y mínimo registrado.',
     h1: 'Smart TV de 55 pulgadas o más en oferta',
     intro:
-      'Televisores smart de 55 pulgadas o más en oferta hoy en Mercado Libre Argentina, del más barato al más caro. En esta franja el precio cambia seguido: comparalo con el mínimo registrado.',
+      'Televisores smart de 55 pulgadas o más en oferta hoy en Mercado Libre Argentina, de menor a mayor precio. En esta franja el precio cambia seguido: comparalo con el mínimo registrado.',
     tipo: 'ofertas',
     // Tamaño suelto: ML suele escribir «Smart Tv Samsung 65 Qled» sin «"» ni
     // «pulgadas». Los códigos de modelo (qn65q6) no matchean por el \b.
@@ -393,7 +393,7 @@ export const LANDINGS: Landing[] = [
       'Notebooks y laptops en oferta hoy en Mercado Libre Argentina: precio, descuento y mínimo registrado para comparar antes de comprar.',
     h1: 'Notebooks en oferta',
     intro:
-      'Notebooks y laptops en oferta hoy en Mercado Libre Argentina, del más barato al más caro. Es una compra de ticket alto: comparalas con su mínimo registrado y fijate qué memoria y disco trae cada una.',
+      'Notebooks y laptops en oferta hoy en Mercado Libre Argentina, de menor a mayor precio. Es una compra de ticket alto: comparalas con su mínimo registrado y fijate qué memoria y disco trae cada una.',
     tipo: 'ofertas',
     filtrar: p => !!getCategoria('notebooks') && enCategoria(getCategoria('notebooks')!, p.titulo),
     ordenar: porPrecio,
@@ -405,7 +405,7 @@ export const LANDINGS: Landing[] = [
     ],
     faq: [
       { q: '¿Cuánta RAM necesito?', a: 'Para estudiar y navegar, 8 GB alcanzan. Para trabajo con muchos programas, edición o programación, conviene 16 GB.' },
-      { q: '¿Cómo sé si el precio es bueno?', a: 'Mirá si figura como mínimo histórico y abrí el historial de precios del producto cuando esté disponible.' },
+      { q: '¿Cómo sé si el precio es bueno?', a: 'Mirá si figura como precio más bajo registrado y abrí el historial de precios del producto cuando esté disponible.' },
     ],
   },
   {
@@ -417,7 +417,7 @@ export const LANDINGS: Landing[] = [
       'Celulares Samsung, Motorola, Xiaomi e iPhone en oferta hoy en Mercado Libre Argentina: precio, descuento y mínimo registrado.',
     h1: 'Celulares en oferta',
     intro:
-      'Celulares en oferta hoy en Mercado Libre Argentina, del más barato al más caro. Comparalos con su mínimo registrado y revisá almacenamiento, versión para Argentina y garantía antes de pagar.',
+      'Celulares en oferta hoy en Mercado Libre Argentina, de menor a mayor precio. Comparalos con su mínimo registrado y revisá almacenamiento, versión para Argentina y garantía antes de pagar.',
     tipo: 'ofertas',
     filtrar: p => !!getCategoria('celulares') && enCategoria(getCategoria('celulares')!, p.titulo),
     ordenar: porPrecio,
@@ -429,7 +429,7 @@ export const LANDINGS: Landing[] = [
     ],
     faq: [
       { q: '¿Cuántos GB conviene?', a: 'Desde 128 GB: la mayoría de los equipos actuales no acepta tarjeta microSD y 64 GB se llenan rápido.' },
-      { q: '¿Cómo sé si el descuento es real?', a: 'Mirá si figura como mínimo histórico y abrí el historial de precios del producto cuando esté disponible.' },
+      { q: '¿Cómo sé si el descuento es real?', a: 'Mirá si figura como precio más bajo registrado y abrí el historial de precios del producto cuando esté disponible.' },
     ],
   },
   {
@@ -440,7 +440,7 @@ export const LANDINGS: Landing[] = [
       'Celulares, TV y electro Samsung en oferta hoy en Mercado Libre Argentina: precio, descuento y mínimo registrado para comparar antes de comprar.',
     h1: 'Productos Samsung en oferta',
     intro:
-      'Productos Samsung en oferta hoy en Mercado Libre Argentina, del más barato al más caro, con su descuento y el mínimo registrado. Compará el precio contra el historial antes de pagar y confirmá que sea la versión con garantía oficial en Argentina.',
+      'Productos Samsung en oferta hoy en Mercado Libre Argentina, de menor a mayor precio, con su descuento y el mínimo registrado. Compará el precio contra el historial antes de pagar y confirmá que sea la versión con garantía oficial en Argentina.',
     tipo: 'ofertas',
     filtrar: p => ['samsung', 'galaxy'].some(k => normalizar(p.titulo).includes(k)),
     ordenar: porPrecio,
@@ -448,10 +448,10 @@ export const LANDINGS: Landing[] = [
     criterios: [
       'Confirmá que sea el modelo exacto: Samsung vende variantes parecidas con distinta memoria y año.',
       'Verificá que figure la garantía oficial en Argentina.',
-      'Mirá si el precio es mínimo histórico antes de decidir.',
+      'Mirá si el precio es precio más bajo registrado antes de decidir.',
     ],
     faq: [
-      { q: '¿Cómo sé si una oferta de Samsung es real?', a: 'Mirá si figura como mínimo histórico y compará con el historial de precios del producto.' },
+      { q: '¿Cómo sé si una oferta de Samsung es real?', a: 'Mirá si figura como precio más bajo registrado y compará con el historial de precios del producto.' },
       { q: '¿Los Samsung de Mercado Libre tienen garantía?', a: 'Depende del vendedor: priorizá los que indican garantía oficial en Argentina y revisá la ficha.' },
     ],
   },
@@ -463,7 +463,7 @@ export const LANDINGS: Landing[] = [
       'Celulares Motorola (Moto G, Moto E, Edge) en oferta hoy en Mercado Libre Argentina con precio, descuento y mínimo registrado.',
     h1: 'Celulares Motorola en oferta',
     intro:
-      'Celulares Motorola en oferta hoy en Mercado Libre Argentina, del más barato al más caro, con su descuento y el mínimo registrado. Compará el precio contra el historial antes de pagar y confirmá que sea la versión con garantía oficial en Argentina.',
+      'Celulares Motorola en oferta hoy en Mercado Libre Argentina, de menor a mayor precio, con su descuento y el mínimo registrado. Compará el precio contra el historial antes de pagar y confirmá que sea la versión con garantía oficial en Argentina.',
     tipo: 'ofertas',
     filtrar: p => ['motorola', 'moto g', 'moto e', 'moto edge'].some(k => normalizar(p.titulo).includes(k)),
     ordenar: porPrecio,
@@ -475,7 +475,7 @@ export const LANDINGS: Landing[] = [
     ],
     faq: [
       { q: '¿Qué Motorola conviene?', a: 'Depende del presupuesto: los Moto G cubren la gama media y los Edge la alta. Compará RAM, almacenamiento y cámara entre las ofertas de hoy.' },
-      { q: '¿Cómo sé si el precio es bueno?', a: 'Mirá si figura como mínimo histórico y abrí el historial de precios cuando esté disponible.' },
+      { q: '¿Cómo sé si el precio es bueno?', a: 'Mirá si figura como precio más bajo registrado y abrí el historial de precios cuando esté disponible.' },
     ],
   },
   {
@@ -486,7 +486,7 @@ export const LANDINGS: Landing[] = [
       'iPhone y productos Apple en oferta hoy en Mercado Libre Argentina: precio, descuento y mínimo registrado para comparar antes de comprar.',
     h1: 'iPhone y productos Apple en oferta',
     intro:
-      'iPhone y productos Apple en oferta hoy en Mercado Libre Argentina, del más barato al más caro, con su descuento y el mínimo registrado. Compará el precio contra el historial antes de pagar y confirmá que sea la versión con garantía oficial en Argentina.',
+      'iPhone y productos Apple en oferta hoy en Mercado Libre Argentina, de menor a mayor precio, con su descuento y el mínimo registrado. Compará el precio contra el historial antes de pagar y confirmá que sea la versión con garantía oficial en Argentina.',
     tipo: 'ofertas',
     filtrar: p => ['iphone', 'apple', 'macbook', 'ipad', 'airpods'].some(k => normalizar(p.titulo).includes(k)),
     ordenar: porPrecio,
@@ -509,7 +509,7 @@ export const LANDINGS: Landing[] = [
       'Aires acondicionados, TV y electro Philco en oferta hoy en Mercado Libre Argentina: precio, descuento y mínimo registrado.',
     h1: 'Productos Philco en oferta',
     intro:
-      'Productos Philco en oferta hoy en Mercado Libre Argentina, del más barato al más caro, con su descuento y el mínimo registrado. Compará el precio contra el historial antes de pagar y confirmá que sea la versión con garantía oficial en Argentina.',
+      'Productos Philco en oferta hoy en Mercado Libre Argentina, de menor a mayor precio, con su descuento y el mínimo registrado. Compará el precio contra el historial antes de pagar y confirmá que sea la versión con garantía oficial en Argentina.',
     tipo: 'ofertas',
     filtrar: p => ['philco'].some(k => normalizar(p.titulo).includes(k)),
     ordenar: porPrecio,
@@ -521,7 +521,7 @@ export const LANDINGS: Landing[] = [
     ],
     faq: [
       { q: '¿Cómo elijo un aire Philco?', a: 'Calculá las frigorías según los metros cuadrados y el sol del ambiente; la calculadora de frigorías del sitio lo hace por vos.' },
-      { q: '¿Cómo sé si el descuento es real?', a: 'Mirá si figura como mínimo histórico en el historial de precios del producto.' },
+      { q: '¿Cómo sé si el descuento es real?', a: 'Mirá si figura como precio más bajo registrado en el historial de precios del producto.' },
     ],
   },
   {
@@ -532,7 +532,7 @@ export const LANDINGS: Landing[] = [
       'Smart TV, aires y electro Noblex en oferta hoy en Mercado Libre Argentina: precio, descuento y mínimo registrado.',
     h1: 'Productos Noblex en oferta',
     intro:
-      'Productos Noblex en oferta hoy en Mercado Libre Argentina, del más barato al más caro, con su descuento y el mínimo registrado. Compará el precio contra el historial antes de pagar y confirmá que sea la versión con garantía oficial en Argentina.',
+      'Productos Noblex en oferta hoy en Mercado Libre Argentina, de menor a mayor precio, con su descuento y el mínimo registrado. Compará el precio contra el historial antes de pagar y confirmá que sea la versión con garantía oficial en Argentina.',
     tipo: 'ofertas',
     filtrar: p => ['noblex'].some(k => normalizar(p.titulo).includes(k)),
     ordenar: porPrecio,
@@ -544,7 +544,7 @@ export const LANDINGS: Landing[] = [
     ],
     faq: [
       { q: '¿Qué pulgadas necesito?', a: 'Depende de la distancia de visión; la guía de smart TV del sitio tiene la regla práctica.' },
-      { q: '¿Cómo sé si el precio es bueno?', a: 'Mirá si figura como mínimo histórico y compará con otros modelos similares.' },
+      { q: '¿Cómo sé si el precio es bueno?', a: 'Mirá si figura como precio más bajo registrado y compará con otros modelos similares.' },
     ],
   },
   {
@@ -569,7 +569,7 @@ export const LANDINGS: Landing[] = [
     faq: [
       { q: '¿Cuándo es el Día de la Madre en Argentina?', a: 'El tercer domingo de octubre: en 2026 es el domingo 18 de octubre.' },
       { q: '¿Qué regalar si el presupuesto es de más de $150.000?', a: 'Algo durable y de uso diario: un electrodoméstico, un celular, una TV o un colchón. Compará siempre con el mínimo registrado.' },
-      { q: '¿Cómo sé si el descuento es real?', a: 'Fijate si figura como mínimo histórico y abrí el historial de precios del producto cuando esté disponible.' },
+      { q: '¿Cómo sé si el descuento es real?', a: 'Fijate si figura como precio más bajo registrado y abrí el historial de precios del producto cuando esté disponible.' },
       { q: '¿Llega a tiempo si pido la semana anterior?', a: 'Depende del vendedor y de tu zona. Priorizá publicaciones con envío Full o con fecha de entrega confirmada en la ficha.' },
     ],
     enlaces: [
@@ -638,7 +638,7 @@ export const LANDINGS: Landing[] = [
     faq: [
       { q: '¿Qué electrodoméstico es buen regalo para mamá?', a: 'Los que usa a diario: cafetera, freidora de aire, licuadora o aspiradora. Evitá lo que ya tiene salvo que lo quiera mejorar.' },
       { q: '¿Freidora de aire o horno eléctrico?', a: 'La freidora cocina más rápido y consume menos; el horno eléctrico tiene más capacidad. Depende de cuántas personas cocinen.' },
-      { q: '¿Cómo sé si el precio es bueno?', a: 'Mirá si figura como mínimo histórico y abrí el historial de precios del producto cuando esté disponible.' },
+      { q: '¿Cómo sé si el precio es bueno?', a: 'Mirá si figura como precio más bajo registrado y abrí el historial de precios del producto cuando esté disponible.' },
       { q: '¿Cuándo es el Día de la Madre?', a: 'El domingo 18 de octubre de 2026.' },
     ],
     enlaces: [
@@ -649,11 +649,11 @@ export const LANDINGS: Landing[] = [
   },
   {
     slug: 'descuentos-reales-cyber-monday-mas-de-100000',
-    nombre: 'productos en mínimo histórico de más de $100.000',
-    titulo: 'Productos en mínimo histórico de más de $100.000 para el Cyber Monday',
+    nombre: 'productos en su precio más bajo registrado de más de $100.000',
+    titulo: 'Productos en su precio más bajo registrado de más de $100.000 para el Cyber Monday',
     descripcion:
       'Productos de más de $100.000 que hoy están en su precio más bajo registrado en Mercado Libre Argentina: referencia para saber qué es un descuento real en el próximo evento de ofertas (Navidad, Reyes o Hot Sale).',
-    h1: 'Mínimos históricos de más de $100.000: la vara para el Cyber Monday',
+    h1: 'Precios más bajos registrados de más de $100.000: la vara para el Cyber Monday',
     intro:
       'Antes de cualquier evento de ofertas (Navidad, Reyes, Hot Sale) conviene saber cuánto cuestan hoy las cosas. Estos productos de más de $100.000 están en su precio más bajo registrado desde que los seguimos: si en el Cyber cuestan más que esto, no es una oferta.',
     tipo: 'ofertas',
@@ -663,13 +663,13 @@ export const LANDINGS: Landing[] = [
     criterios: [
       'Anotá el precio de hoy de lo que querés comprar y usalo de vara cuando llegue el Cyber.',
       'Si en el Cyber el precio es igual o mayor al mínimo registrado, el descuento es solo un porcentaje contra un precio inflado.',
-      '"Mínimo histórico" es el más bajo desde que seguimos ese producto, no desde que existe.',
+      '"Precio más bajo registrado" es el más bajo desde que seguimos ese producto, no desde que existe.',
       'Si hoy está en mínimo y lo necesitás, no hace falta esperar al Cyber.',
     ],
     faq: [
       { q: '¿Conviene esperar al Cyber Monday?', a: 'Solo si el precio del Cyber baja del mínimo registrado. Si hoy ya está en su mínimo, esperar no garantiza mejorar.' },
       { q: '¿Cuándo es el próximo evento de ofertas en Mercado Libre?', a: 'El Cyber de la CACE fue del 2 al 4 de noviembre y el Black Friday 2026 cayó el viernes 27 de noviembre. Lo que sigue son las compras de Navidad (25/12) y Reyes (6/1): mirá los regalos de Navidad por presupuesto.' },
-      { q: '¿Qué es un mínimo histórico?', a: 'El precio más bajo que registramos para ese producto desde que lo seguimos (3 revisiones por día).' },
+      { q: '¿Qué es un mínimo registrado?', a: 'El precio más bajo que registramos para ese producto desde que lo seguimos (3 revisiones por día).' },
       { q: '¿Se infla el precio antes del Cyber?', a: 'A veces sube el precio "anterior" para que el porcentaje de descuento se vea mayor. Por eso comparamos con nuestro propio historial.' },
     ],
     enlaces: [
@@ -681,11 +681,11 @@ export const LANDINGS: Landing[] = [
   },
   {
     slug: 'descuentos-moderados-ticket-alto-sin-inflar',
-    nombre: 'ofertas de 10% a 40% OFF en productos de más de $100.000',
-    titulo: 'Ofertas de 10% a 40% OFF en productos de más de $100.000',
+    nombre: 'ofertas de 10% a 40% de descuento en productos de más de $100.000',
+    titulo: 'Ofertas de 10% a 40% de descuento en productos de más de $100.000',
     descripcion:
       'Productos de más de $100.000 con descuentos moderados (10% a 40%) hoy en Mercado Libre Argentina: menos propensos a precios inflados, con historial para verificarlos.',
-    h1: 'Ofertas moderadas (10% a 40% OFF) en productos de más de $100.000',
+    h1: 'Ofertas moderadas (10% a 40% de descuento) en productos de más de $100.000',
     intro:
       'Los descuentos del 70% u 80% son los que más se inflan. Esta lista junta productos caros con descuentos moderados, de 10% a 40%, que suelen ser más creíbles. Igual verificalos con el historial de cada uno antes del Cyber Monday.',
     tipo: 'ofertas',
@@ -700,7 +700,7 @@ export const LANDINGS: Landing[] = [
     ],
     faq: [
       { q: '¿Por qué descuentos de hasta 40%?', a: 'Porque los descuentos extremos se inflan con más frecuencia. Un 10% a 40% sobre un precio estable suele ser más real.' },
-      { q: '¿Un 40% OFF puede ser falso?', a: 'Sí. El porcentaje se mide contra el precio anterior que pone el vendedor. Verificá el historial.' },
+      { q: '¿Un 40% de descuento puede ser falso?', a: 'Sí. El porcentaje se mide contra el precio anterior que pone el vendedor. Verificá el historial.' },
       { q: '¿Cómo detectan precios inflados?', a: 'Registramos cada precio y comparamos contra nuestro historial, no contra el precio declarado.' },
       { q: '¿Sirve para el Cyber Monday?', a: 'Sí: te da una referencia de cómo se ve un descuento razonable antes del 2 de noviembre.' },
     ],

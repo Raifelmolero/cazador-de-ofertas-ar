@@ -252,7 +252,7 @@ export default function ComparadorEquipos({
                 )}
                 <p className="mt-1.5 text-sm">
                   <strong className="text-zinc-50">{pesos(e.precio)}</strong>
-                  {e.enOferta && e.descuento ? <span className="ml-1.5 text-emerald-300 font-semibold">{e.descuento}% OFF</span> : null}
+                  {e.enOferta && e.descuento ? <span className="ml-1.5 text-emerald-300 font-semibold">−{e.descuento}%</span> : null}
                   {!e.enOferta && <span className="ml-1.5 text-zinc-500 text-xs">visto el {diaMes(e.visto)}</span>}
                 </p>
                 {e.enOferta && etiquetaEdad(e.dias) && <p className="text-xs text-amber-300/90">{etiquetaEdad(e.dias)}</p>}

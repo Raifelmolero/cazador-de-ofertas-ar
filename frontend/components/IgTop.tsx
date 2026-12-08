@@ -41,7 +41,7 @@ export default function IgTop({ top }: { top: OfertaLight[] }) {
                     )}
                     {o.descuento_pct != null && (
                       <span className="absolute top-0 left-0 rounded-br-lg bg-red-600 px-1.5 text-[11px] font-extrabold text-white">
-                        {o.descuento_pct}% OFF
+                        −{o.descuento_pct}%
                       </span>
                     )}
                   </div>

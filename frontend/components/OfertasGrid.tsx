@@ -101,7 +101,7 @@ const CHIPS = [
   { id: 'all', label: 'Todas' },
   ...RUBROS_FILTRO.map(r => ({ id: r.slug, label: r.label })),
   { id: 'flash', label: '⚡ Relámpago' },
-  { id: 'low', label: '📉 Mínimo histórico' },
+  { id: 'low', label: '📉 Más bajo registrado' },
 ] as const
 
 // Cada cuántas ofertas va la tarjeta de «Seguinos» (rediseño 27/11).

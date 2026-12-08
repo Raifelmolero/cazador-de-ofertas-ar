@@ -64,7 +64,7 @@ export default async function Image() {
                       alignSelf: 'flex-start',
                     }}
                   >
-                    {top.descuento_pct}% OFF
+                    −{top.descuento_pct}%
                   </div>
                 ) : null}
                 <div style={{ display: 'flex', fontSize: 34, fontWeight: 700, lineHeight: 1.25 }}>

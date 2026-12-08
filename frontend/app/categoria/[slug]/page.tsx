@@ -157,7 +157,7 @@ export default async function CategoriaPage({ params }: { params: Promise<{ slug
               item: {
                 '@type': 'Product',
                 name: o.titulo,
-                description: `${o.titulo} en oferta en Mercado Libre Argentina${o.descuento_pct ? ` con ${o.descuento_pct}% OFF` : ''}${o.minimo_historico ? ', en su precio más bajo registrado' : ''}.`,
+                description: `${o.titulo} en oferta en Mercado Libre Argentina${o.descuento_pct ? ` con ${o.descuento_pct}% de descuento` : ''}${o.minimo_historico ? ', en su precio más bajo registrado' : ''}.`,
                 ...(o.url_imagen ? { image: o.url_imagen } : {}),
                 offers: {
                   '@type': 'Offer',
@@ -237,7 +237,7 @@ export default async function CategoriaPage({ params }: { params: Promise<{ slug
             className="mt-4 inline-flex flex-wrap items-center gap-x-2 text-[11px] sm:text-xs font-semibold text-yellow-400 bg-yellow-400/10 border border-yellow-400/20 hover:border-yellow-400/60 rounded-full px-4 py-1.5 transition-colors"
           >
             <LastUpdated scrapedAt={scrapedAt} /> · {ofertas.length} {ofertas.length === 1 ? 'oferta' : 'ofertas'}
-            {minimos > 0 && <> · {minimos} en mínimo histórico</>}
+            {minimos > 0 && <> · {minimos} en su precio más bajo registrado</>}
             {ofertas.length > 0 && <span aria-hidden="true">· Ver ↓</span>}
           </a>
           {COMPARATIVAS.some(x => x.categoria === c.slug && indexable(x)) && (
@@ -303,7 +303,7 @@ export default async function CategoriaPage({ params }: { params: Promise<{ slug
                     </a>
                     <span className="shrink-0 font-semibold text-zinc-100">
                       {precio(o.precio_actual)}
-                      {o.descuento_pct ? <span className="ml-1 text-emerald-400 text-xs">{o.descuento_pct}% OFF</span> : null}
+                      {o.descuento_pct ? <span className="ml-1 text-emerald-400 text-xs">−{o.descuento_pct}%</span> : null}
                     </span>
                   </li>
                 ))}
@@ -397,7 +397,7 @@ export default async function CategoriaPage({ params }: { params: Promise<{ slug
             Cómo lo medimos: <Link href="/metodologia" className="text-yellow-400/80 hover:text-yellow-400">metodología</Link>
             {' · '}
             <Link href="/guias/que-es-el-minimo-historico-en-mercado-libre" className="text-yellow-400/80 hover:text-yellow-400">
-              qué es el mínimo histórico
+              qué es el más bajo registrado
             </Link>
             {' · '}
             <Link href="/descuentos-inflados" className="text-yellow-400/80 hover:text-yellow-400">descuentos inflados de hoy</Link>

@@ -44,7 +44,7 @@ function resumen(x: PresupuestoArmado, hoy: string): string {
   const r = x.recomendado
   const fem = esFem(x)
   const s = specsDe(r)
-  return `Hoy (${hoy}), con hasta $${x.p.texto} ${fem ? 'la' : 'el'} ${nombre(x)} que más trae por su precio es ${r.titulo} (${s ? s + ', ' : ''}${pesos(r.precio)}). ${fem ? 'La más barata' : 'El más barato'} que entra es ${x.masBarato.titulo}, a ${pesos(x.masBarato.precio)}.`
+  return `Hoy (${hoy}), con hasta $${x.p.texto} ${fem ? 'la' : 'el'} ${nombre(x)} que más trae por su precio es ${r.titulo} (${s ? s + ', ' : ''}${pesos(r.precio)}). ${fem ? 'La de menor precio' : 'El de menor precio'} que entra es ${x.masBarato.titulo}, a ${pesos(x.masBarato.precio)}.`
 }
 
 /** Misma respuesta que resumen(), con los nombres de los equipos como link a ML
@@ -61,7 +61,7 @@ function ResumenConLinks({ x, hoy }: { x: PresupuestoArmado; hoy: string }) {
   )
   return (
     <>
-      Hoy ({hoy}), con hasta ${x.p.texto} {fem ? 'la' : 'el'} {nombre(x)} que más trae por su precio es {link(r, 'mejor_resumen_recomendado')} ({s ? s + ', ' : ''}{pesos(r.precio)}). {fem ? 'La más barata' : 'El más barato'} que entra es {link(x.masBarato, 'mejor_resumen_barato')}, a {pesos(x.masBarato.precio)}.
+      Hoy ({hoy}), con hasta ${x.p.texto} {fem ? 'la' : 'el'} {nombre(x)} que más trae por su precio es {link(r, 'mejor_resumen_recomendado')} ({s ? s + ', ' : ''}{pesos(r.precio)}). {fem ? 'La de menor precio' : 'El de menor precio'} que entra es {link(x.masBarato, 'mejor_resumen_barato')}, a {pesos(x.masBarato.precio)}.
     </>
   )
 }
@@ -105,7 +105,7 @@ function Tarjeta({ e, destacado }: { e: Equipo; destacado?: string }) {
         {e.tienda_oficial === true && <p><span className="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[11px] text-emerald-300">Tienda oficial</span></p>}
         <p>
           <strong className="text-yellow-400">{pesos(e.precio)}</strong>
-          {e.descuento ? <span className="ml-1 text-emerald-400">{e.descuento}% OFF</span> : null}
+          {e.descuento ? <span className="ml-1 text-emerald-400">−{e.descuento}%</span> : null}
         </p>
         {etiquetaEdad(e.dias) && <p className="text-xs text-amber-300/90">{etiquetaEdad(e.dias)}</p>}
         {e.minimo ? (
@@ -233,7 +233,7 @@ export default async function PresupuestoPage({ params }: { params: Promise<{ sl
         <section className="mb-8">
           <ul className="grid gap-3 sm:grid-cols-2">
             <Tarjeta e={x.recomendado} destacado={fem ? 'La que más trae' : 'El que más trae'} />
-            {x.masBarato !== x.recomendado && <Tarjeta e={x.masBarato} destacado={fem ? 'La más barata' : 'El más barato'} />}
+            {x.masBarato !== x.recomendado && <Tarjeta e={x.masBarato} destacado="Menor precio de la lista" />}
           </ul>
         </section>
 

@@ -43,33 +43,33 @@ const masBarato = (xs: Equipo[], f: (e: Equipo) => boolean) => xs.find(f)
 function respuestas(c: Comparador, equipos: Equipo[]): { q: string; e: Equipo }[] {
   const uno = c.fem ? 'la' : 'el'
   const tv = [
-    { q: `el smart TV 4K más barato`, e: masBarato(equipos, e => e.orden.resolucion >= 3) },
-    { q: `el smart TV de 50" o más más barato`, e: masBarato(equipos, e => e.orden.pulgadas >= 50) },
-    { q: `el smart TV de 55" 4K más barato`, e: masBarato(equipos, e => e.orden.pulgadas >= 55 && e.orden.resolucion >= 3) },
-    { q: `el smart TV de 65" o más más barato`, e: masBarato(equipos, e => e.orden.pulgadas >= 65) },
-    { q: `el smart TV QLED (o mejor) más barato`, e: masBarato(equipos, e => e.orden.panel >= 2) },
-    { q: `el Samsung más barato`, e: masBarato(equipos, e => e.marca === 'Samsung') },
-    { q: `el LG más barato`, e: masBarato(equipos, e => e.marca === 'LG') },
+    { q: `el smart TV 4K de menor precio`, e: masBarato(equipos, e => e.orden.resolucion >= 3) },
+    { q: `el smart TV de 50" o más de menor precio`, e: masBarato(equipos, e => e.orden.pulgadas >= 50) },
+    { q: `el smart TV de 55" 4K de menor precio`, e: masBarato(equipos, e => e.orden.pulgadas >= 55 && e.orden.resolucion >= 3) },
+    { q: `el smart TV de 65" o más de menor precio`, e: masBarato(equipos, e => e.orden.pulgadas >= 65) },
+    { q: `el smart TV QLED (o mejor) de menor precio`, e: masBarato(equipos, e => e.orden.panel >= 2) },
+    { q: `el Samsung de menor precio`, e: masBarato(equipos, e => e.marca === 'Samsung') },
+    { q: `el LG de menor precio`, e: masBarato(equipos, e => e.marca === 'LG') },
   ]
   const out: { q: string; e: Equipo | undefined }[] =
     c.slug === 'smart-tv'
       ? tv
       : c.slug === 'celulares'
       ? [
-          { q: `${uno} ${c.nombre} más barato con 128 GB`, e: masBarato(equipos, e => e.orden.memoria >= 128) },
-          { q: `${uno} ${c.nombre} más barato con 256 GB`, e: masBarato(equipos, e => e.orden.memoria >= 256) },
-          { q: `${uno} ${c.nombre} 5G más barato`, e: masBarato(equipos, e => e.orden.g5 === 1) },
-          { q: `el iPhone más barato`, e: masBarato(equipos, e => e.marca === 'Apple') },
-          { q: `el Samsung más barato`, e: masBarato(equipos, e => e.marca === 'Samsung') },
-          { q: `el Motorola más barato`, e: masBarato(equipos, e => e.marca === 'Motorola') },
+          { q: `${uno} ${c.nombre} de menor precio con 128 GB`, e: masBarato(equipos, e => e.orden.memoria >= 128) },
+          { q: `${uno} ${c.nombre} de menor precio con 256 GB`, e: masBarato(equipos, e => e.orden.memoria >= 256) },
+          { q: `${uno} ${c.nombre} 5G de menor precio`, e: masBarato(equipos, e => e.orden.g5 === 1) },
+          { q: `el iPhone de menor precio`, e: masBarato(equipos, e => e.marca === 'Apple') },
+          { q: `el Samsung de menor precio`, e: masBarato(equipos, e => e.marca === 'Samsung') },
+          { q: `el Motorola de menor precio`, e: masBarato(equipos, e => e.marca === 'Motorola') },
         ]
       : [
-          { q: `${uno} ${c.nombre} más barata con 8 GB de RAM y SSD`, e: masBarato(equipos, e => e.orden.ram >= 8 && e.orden.disco >= 128) },
-          { q: `${uno} ${c.nombre} más barata con i5 o Ryzen 5`, e: masBarato(equipos, e => e.orden.cpu >= 3) },
-          { q: `${uno} ${c.nombre} más barata con 16 GB de RAM`, e: masBarato(equipos, e => e.orden.ram >= 16) },
-          { q: `${uno} ${c.nombre} más barata con i7 o Ryzen 7`, e: masBarato(equipos, e => e.orden.cpu >= 4) },
-          { q: `${uno} ${c.nombre} gamer más barata`, e: masBarato(equipos, e => e.orden.gamer === 1) },
-          { q: `la MacBook más barata`, e: masBarato(equipos, e => e.marca === 'Apple') },
+          { q: `${uno} ${c.nombre} de menor precio con 8 GB de RAM y SSD`, e: masBarato(equipos, e => e.orden.ram >= 8 && e.orden.disco >= 128) },
+          { q: `${uno} ${c.nombre} de menor precio con i5 o Ryzen 5`, e: masBarato(equipos, e => e.orden.cpu >= 3) },
+          { q: `${uno} ${c.nombre} de menor precio con 16 GB de RAM`, e: masBarato(equipos, e => e.orden.ram >= 16) },
+          { q: `${uno} ${c.nombre} de menor precio con i7 o Ryzen 7`, e: masBarato(equipos, e => e.orden.cpu >= 4) },
+          { q: `${uno} ${c.nombre} gamer de menor precio`, e: masBarato(equipos, e => e.orden.gamer === 1) },
+          { q: `la MacBook de menor precio`, e: masBarato(equipos, e => e.marca === 'Apple') },
         ]
   return out.filter((x): x is { q: string; e: Equipo } => !!x.e)
 }

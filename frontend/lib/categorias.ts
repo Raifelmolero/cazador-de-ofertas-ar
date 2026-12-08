@@ -72,7 +72,7 @@ export const CATEGORIAS: Categoria[] = [
         p: [
           'Conexiones: fijate que el monitor tenga una entrada que tu equipo pueda usar (HDMI, DisplayPort o USB-C) y que el cable venga incluido o lo consigas.',
           'Soporte: si querés regular la altura o montarlo en la pared, buscá que sea compatible con VESA. Muchos monitores económicos solo se inclinan.',
-          'Precio: comprobá que el descuento sea real. Un monitor puede figurar con "40% OFF" sobre un precio de lista que nunca se cobró; por eso marcamos los que están en su mínimo histórico.',
+          'Precio: comprobá que el descuento sea real. Un monitor puede figurar con "40% de descuento" sobre un precio de lista que nunca se cobró; por eso marcamos los que están en su precio más bajo registrado.',
         ],
       },
     ],
@@ -87,7 +87,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento de un monitor es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto más baratas antes y marcamos las que están en su precio más bajo registrado.',
       },
     ],
   },
@@ -128,7 +128,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento de una freidora es real?',
-        a: 'Mirando el historial de precios. En Cazador de Ofertas AR descartamos las ofertas cuyo precio ya se había visto igual o más bajo antes, y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Mirando el historial de precios. En Cazador de Ofertas AR descartamos las ofertas cuyo precio ya se había visto igual o más bajo antes, y marcamos las que están en su precio más bajo registrado.',
       },
     ],
   },
@@ -174,7 +174,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento de una heladera es real?',
-        a: 'Comparando con el historial de precios del producto. Descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. Descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
       },
     ],
   },
@@ -215,7 +215,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento de una aspiradora es real?',
-        a: 'Mirando el historial de precios. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Mirando el historial de precios. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
       },
     ],
   },
@@ -261,7 +261,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento de un ventilador es real?',
-        a: 'Comparando con el historial de precios. Descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios. Descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
       },
     ],
   },
@@ -319,7 +319,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento de un aire acondicionado es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
       },
     ],
   },
@@ -370,7 +370,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento de una herramienta eléctrica es real?',
-        a: 'Mirando el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Mirando el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
       },
     ],
   },
@@ -412,7 +412,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento de un colchón es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
       },
     ],
   },
@@ -446,7 +446,7 @@ export const CATEGORIAS: Categoria[] = [
         p: [
           'Sistema operativo: Google TV, webOS (LG), Tizen (Samsung) y otros traen las apps principales de streaming; fijate que tenga las que usás y que el fabricante lo siga actualizando.',
           'Conexiones: cantidad de entradas HDMI (dos o más si conectás consola o decodificador), wifi y bluetooth para auriculares o barra de sonido.',
-          'Precio: los televisores son de los productos con más "descuentos" inflados sobre un precio de lista que nunca se cobró. Por eso marcamos los que están en su mínimo histórico registrado.',
+          'Precio: los televisores son de los productos con más "descuentos" inflados sobre un precio de lista que nunca se cobró. Por eso marcamos los que están en su precio más bajo registrado.',
         ],
       },
     ],
@@ -461,7 +461,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento de un Smart TV es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
       },
     ],
   },
@@ -506,7 +506,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento de un lavarropas es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
       },
     ],
   },
@@ -548,7 +548,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento de un freezer es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
       },
     ],
   },
@@ -593,7 +593,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento de un termotanque es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
       },
     ],
   },
@@ -633,7 +633,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
       },
     ],
   },
@@ -675,7 +675,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
       },
     ],
   },
@@ -693,7 +693,7 @@ export const CATEGORIAS: Categoria[] = [
       {
         h: 'Qué pileta elegir',
         p: [
-          'Las inflables son las más baratas y fáciles de guardar, pero duran menos y se pinchan. Las de lona con estructura (tipo Pelopincho) aguantan varias temporadas y son las más elegidas para patio. Las estructurales grandes necesitan bomba con filtro y un terreno bien nivelado.',
+          'Las inflables son las de menor precio y fáciles de guardar, pero duran menos y se pinchan. Las de lona con estructura (tipo Pelopincho) aguantan varias temporadas y son las más elegidas para patio. Las estructurales grandes necesitan bomba con filtro y un terreno bien nivelado.',
           'Antes de comprar, medí el espacio y fijate la capacidad en litros: cuanta más agua, más cloro y más tiempo de llenado.',
         ],
       },
@@ -716,7 +716,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
       },
     ],
   },
@@ -734,7 +734,7 @@ export const CATEGORIAS: Categoria[] = [
       {
         h: 'Qué muebles de jardín elegir',
         p: [
-          'El material define cuánto duran afuera: el aluminio y el ratán sintético aguantan sol y lluvia con poco mantenimiento; la madera es linda pero pide tratamiento cada temporada; el plástico es el más barato y liviano.',
+          'El material define cuánto duran afuera: el aluminio y el ratán sintético aguantan sol y lluvia con poco mantenimiento; la madera es linda pero pide tratamiento cada temporada; el plástico es el de menor precio y liviano.',
           'Medí el espacio antes de comprar y pensá si los muebles van a quedar a la intemperie o bajo techo.',
         ],
       },
@@ -753,7 +753,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
       },
     ],
   },
@@ -795,7 +795,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
       },
     ],
   },
@@ -837,7 +837,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
       },
     ],
   },
@@ -893,7 +893,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
       },
     ],
   },
@@ -946,7 +946,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
       },
     ],
   },
@@ -998,7 +998,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
       },
     ],
   },
@@ -1055,7 +1055,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
       },
     ],
   },
@@ -1116,7 +1116,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
       },
     ],
   },
@@ -1168,7 +1168,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento de una notebook es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
       },
     ],
   },
@@ -1226,7 +1226,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento de un celular es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
       },
     ],
   },

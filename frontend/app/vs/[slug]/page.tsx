@@ -36,12 +36,12 @@ function resumen(x: DueloArmado, hoy: string): string {
   // Si se comparó a igual pero el más barato de alguno es otra versión, se avisa: el "a igual" solo no cuenta todo.
   const otros =
     d.igual && (d.eBarato !== d.barato.equipos[0] || d.eCaro !== d.caro.equipos[0])
-      ? ` Sin mirar ${x.duelo.comparador === 'notebooks' ? 'el procesador' : 'la memoria'}, el más barato de cada uno sale ${pesos(x.a.desde)} (${x.a.modelo.nombre}) y ${pesos(x.b.desde)} (${x.b.modelo.nombre}).`
+      ? ` Sin mirar ${x.duelo.comparador === 'notebooks' ? 'el procesador' : 'la memoria'}, el de menor precio de cada uno sale ${pesos(x.a.desde)} (${x.a.modelo.nombre}) y ${pesos(x.b.desde)} (${x.b.modelo.nombre}).`
       : ''
   if (d.pct <= 2) {
     return `Hoy (${hoy}) el ${x.a.modelo.nombre}${ma} y el ${x.b.modelo.nombre}${mb} cuestan prácticamente lo mismo en Mercado Libre: ${pesos(ea.precio)} contra ${pesos(eb.precio)}.${otros}`
   }
-  return `Hoy (${hoy}) el ${d.barato.modelo.nombre}${memoDe(d.eBarato)} más barato sale ${pesos(d.eBarato.precio)} y el ${d.caro.modelo.nombre}${memoDe(d.eCaro)} ${pesos(d.eCaro.precio)}: el ${d.caro.modelo.nombre} cuesta ${pesos(d.pesos)} más (${d.pct} %).${otros}`
+  return `Hoy (${hoy}) el ${d.barato.modelo.nombre}${memoDe(d.eBarato)} de menor precio sale ${pesos(d.eBarato.precio)} y el ${d.caro.modelo.nombre}${memoDe(d.eCaro)} ${pesos(d.eCaro.precio)}: el ${d.caro.modelo.nombre} cuesta ${pesos(d.pesos)} más (${d.pct} %).${otros}`
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -90,7 +90,7 @@ function Columna({ l }: { l: Lado }) {
               </a>
               <p>
                 <strong className="text-yellow-400">{pesos(e.precio)}</strong>
-                {e.descuento ? <span className="ml-1 text-emerald-400">{e.descuento}% OFF</span> : null}
+                {e.descuento ? <span className="ml-1 text-emerald-400">−{e.descuento}%</span> : null}
               </p>
               {e.minimo ? (
                 <p className="text-xs text-zinc-500">
@@ -123,7 +123,7 @@ export default async function DueloPage({ params }: { params: Promise<{ slug: st
   const notebook = x.duelo.comparador === 'notebooks'
   const nada = 'No figura en el título'
   const filas: [string, (l: Lado) => string][] = [
-    [notebook ? 'La más barata hoy' : 'Más barato hoy', l => pesos(l.desde)],
+    [notebook ? 'Menor precio hoy' : 'Menor precio hoy', l => pesos(l.desde)],
     ['Más bajo que registramos', l => (l.minimo ? pesos(l.minimo) : 'Sin historial todavía')],
     ...(notebook ? ([['Procesadores a la venta', (l: Lado) => l.procesadores.join(', ') || nada]] as [string, (l: Lado) => string][]) : []),
     [notebook ? 'Discos a la venta' : 'Memorias a la venta', l => l.memorias.join(', ') || nada],

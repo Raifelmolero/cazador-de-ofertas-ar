@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   openGraph: { title: TITULO, description: DESC, url: URL_PAGINA, type: 'article', locale: 'es_AR', siteName: 'Cazador de Ofertas AR' },
 }
 
-const RESUMEN = `Para 1 o 2 personas alcanzan 5 a 6 kg; para una familia de 3 o 4, entre 8 y 10 kg; si lavás frazadas y acolchados seguido, 11 kg o más. Conviene que sea automático e inverter (consume menos luz y hace menos ruido); el semiautomático es el más barato pero hay que pasar la ropa a mano a la centrifugadora.${
+const RESUMEN = `Para 1 o 2 personas alcanzan 5 a 6 kg; para una familia de 3 o 4, entre 8 y 10 kg; si lavás frazadas y acolchados seguido, 11 kg o más. Conviene que sea automático e inverter (consume menos luz y hace menos ruido); el semiautomático es el de menor precio pero hay que pasar la ropa a mano a la centrifugadora.${
   masBarato ? ` Hoy el modelo más barato del listado es ${masBarato.titulo}, a ${pesos(masBarato.precio)}${actualizado ? ` (visto el ${actualizado})` : ''}.` : ''
 } Si comprás en Cyber Monday o justo después, ignorá el porcentaje anunciado: mirá el precio final y compará el mismo modelo entre vendedores.`
 

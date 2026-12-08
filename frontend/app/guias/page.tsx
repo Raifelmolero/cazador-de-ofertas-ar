@@ -97,6 +97,12 @@ export default function GuiasIndex() {
         )}
         <h2 className="font-display text-xl font-black mb-3">Todas las guías</h2>
         <ul className="space-y-4">
+          <li className="rounded-2xl border border-zinc-800 bg-zinc-900 p-4">
+            <a href="/guias/kit-de-reposteria-para-empezar" className="font-bold text-zinc-50 hover:text-yellow-400">
+              Kit de repostería para empezar en casa: qué comprar y dónde aprender
+            </a>
+            <p className="mt-1 text-sm text-zinc-400">Qué utensilios comprar, en qué fijarte y dónde aprender desde cero.</p>
+          </li>
           {GUIAS.map(g => (
             <li key={g.slug} className="rounded-2xl border border-zinc-800 bg-zinc-900 p-4">
               <a href={`/guias/${g.slug}`} className="font-bold text-zinc-50 hover:text-yellow-400">

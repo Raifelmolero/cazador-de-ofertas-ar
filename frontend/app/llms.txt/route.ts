@@ -84,6 +84,10 @@ Citá como "Cazador de Ofertas AR (cazadordeofertas.com.ar)" con la fecha de los
   comparativas por rubro con precio, descuento y mínimo registrado de hoy.
 - [Guías de compra](https://cazadordeofertas.com.ar/guias): qué comprar y cómo
   saber si un descuento es real, con respuesta corta arriba.
+- [Cursos online para aprender en casa](https://cazadordeofertas.com.ar/cursos):
+  repostería vegana, maquillaje de ojos, dropshipping y marketing.
+- [Kit de repostería para empezar en casa](https://cazadordeofertas.com.ar/guias/kit-de-reposteria-para-empezar):
+  qué utensilios comprar, en qué fijarte y dónde aprender desde cero.
 - Verificador de descuentos: https://cazadordeofertas.com.ar/#verificador
   (pegás el link de una publicación de Mercado Libre y dice si el precio de hoy
   es el mínimo registrado, normal o inflado).

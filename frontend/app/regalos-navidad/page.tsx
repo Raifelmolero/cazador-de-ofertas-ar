@@ -35,6 +35,7 @@ import VentanaRally from '@/components/VentanaRally'
 import CtaAncla from '@/components/CtaAncla'
 import CtaFijoML from '@/components/CtaFijoML'
 import PuentesNavidad from '@/components/PuentesNavidad'
+import RegalosPorPrecio from '@/components/RegalosPorPrecio'
 import { elegirAncla } from '@/lib/ancla-oferta'
 import { busquedaML } from '@/lib/afiliado'
 import { BOTON_ML } from '@/components/PartesTarjeta'
@@ -310,6 +311,7 @@ export default function RegalosNavidadPage() {
               Ver regalos en Mercado Libre
             </a>
           )}
+          <RegalosPorPrecio seccion="regalos_por_precio_navidad" className="mt-5" />
           <div className="mt-4 flex flex-wrap gap-2" data-seccion="navidad_botones_rally">
             {ralliesNoTerminados().map(r => (
               <VentanaRally key={r.id} {...ventanaRally(r)} visibleAlBuild={ralliesVigentes().some(v => v.id === r.id)}>

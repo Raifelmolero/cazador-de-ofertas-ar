@@ -14,3 +14,12 @@ class TestConversion0812f(unittest.TestCase):
     def test_boton_de_guia_antes_de_la_respuesta(self):
         p = leer("app/guias/[slug]/page.tsx")
         self.assertLess(p.index("href={ctaHref}"), p.index("RESPUESTA CORTA</p>"))
+
+    def test_regalos_por_precio(self):
+        comp = leer("components/RegalosPorPrecio.tsx")
+        self.assertEqual(len(re.findall(r"href: '", comp)), 3)
+        self.assertIn("regalos-de-navidad-hasta-100000-pesos", leer("lib/guias-diciembre-2026.ts"))
+        self.assertIn("slug: 'hasta-300000'", leer("app/regalos-navidad/[presupuesto]/page.tsx"))
+        self.assertIn("slug: 'hasta-1000000'", leer("lib/rubros-filtro.ts"))
+        for pagina in ("app/hoy/page.tsx", "app/regalos-navidad/page.tsx"):
+            self.assertIn("<RegalosPorPrecio", leer(pagina))

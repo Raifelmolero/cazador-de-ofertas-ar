@@ -59,6 +59,7 @@ import { sinOmen } from '@/lib/prioridades'
 import { DEALS_URL, MARCA, ORG_ID, SAME_AS, TELEGRAM_URL, WEBSITE_ID } from '@/lib/marca'
 import CarruselRegalos from '@/components/CarruselRegalos'
 import LoMasVendido from '@/components/LoMasVendido'
+import RegalosPorPrecio from '@/components/RegalosPorPrecio'
 // DEALS_URL: dominio propio de la marca de ofertas; su raíz sirve esta página
 // (rewrite en next.config.mjs), así que el canonical consolida todo ahí.
 
@@ -485,6 +486,7 @@ export default function HoyPage() {
       {/* 30/11: bundle de prueba para subir el ticket de la notebook (lib/bundles-notebook). */}
       <CompletaTuCompra items={accesorios} />
       {/* 7/12: lo que más ventas generó, con foto; reemplaza a la lista «Más elegidos» de más abajo. */}
+      <RegalosPorPrecio seccion="regalos_por_precio_home" className="max-w-7xl mx-auto px-4 sm:px-6 pt-6" />
       <CarruselRegalos />
       <LoMasVendido />
       <VidrieraTecno

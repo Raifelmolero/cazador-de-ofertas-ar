@@ -53,23 +53,23 @@ function esAire(p: ProductWithMargins) {
 export const LANDINGS: Landing[] = [
   {
     slug: 'ofertas-mas-de-30-off',
-    nombre: 'ofertas de más de 30% de descuento',
-    titulo: 'Ofertas de más de 30% de descuento hoy en Mercado Libre',
+    nombre: 'ofertas con rebaja grande publicada',
+    titulo: 'Ofertas con rebaja grande hoy en Mercado Libre',
     descripcion:
-      'Productos con más de 30% de descuento hoy en Mercado Libre Argentina, de mayor a menor descuento y con historial de precios propio para detectar inflados.',
-    h1: 'Ofertas de más de 30% de descuento en Mercado Libre',
+      'Productos con una rebaja grande publicada hoy en Mercado Libre Argentina, de mayor a menor rebaja y con historial de precios propio para detectar inflados.',
+    h1: 'Ofertas con rebaja grande en Mercado Libre',
     intro:
-      'Los productos que hoy tienen 30% o más de descuento en Mercado Libre Argentina, de mayor a menor descuento. Un porcentaje alto no garantiza un buen precio: revisamos cada precio.',
+      'Los productos que hoy publican una rebaja grande en Mercado Libre Argentina, de mayor a menor rebaja. Una rebaja grande no garantiza un buen precio: revisamos cada precio.',
     tipo: 'ofertas',
     filtrar: p => (p.descuento_pct ?? 0) >= 30,
     ordenar: porDescuento,
     criterios: [
       'El descuento se calcula contra un precio "anterior" que pone el vendedor: comparalo con el historial de precios.',
-      'Descuentos de 60% o más sobre productos de ticket alto merecen una segunda mirada antes de comprar.',
+      'Las rebajas muy grandes sobre productos de ticket alto merecen una segunda mirada antes de comprar.',
       'Mirá la reputación del vendedor, el costo de envío y si hay cuotas sin interés.',
     ],
     faq: [
-      { q: '¿Un 30% de descuento es siempre una buena oferta?', a: 'No. El porcentaje se mide contra el precio anterior que publica el vendedor, que a veces está inflado. Por eso mostramos el historial de precios que registramos y el historial de cada producto.' },
+      { q: '¿Una rebaja grande es siempre una buena oferta?', a: 'No. La rebaja se mide contra el precio anterior que publica el vendedor, que a veces está inflado. Por eso mostramos el historial de precios que registramos y el historial de cada producto.' },
       { q: '¿Cada cuánto se actualiza esta lista?', a: 'Revisamos a mano las ofertas de Mercado Libre y la lista cambia con cada corrida.' },
     ],
   },
@@ -681,13 +681,13 @@ export const LANDINGS: Landing[] = [
   },
   {
     slug: 'descuentos-moderados-ticket-alto-sin-inflar',
-    nombre: 'ofertas de 10% a 40% de descuento en productos de más de $100.000',
-    titulo: 'Ofertas de 10% a 40% de descuento en productos de más de $100.000',
+    nombre: 'ofertas con rebaja moderada en productos de más de $100.000',
+    titulo: 'Ofertas con rebaja moderada en productos de más de $100.000',
     descripcion:
-      'Productos de más de $100.000 con descuentos moderados (10% a 40%) hoy en Mercado Libre Argentina: menos propensos a precios inflados, con historial para verificarlos.',
-    h1: 'Ofertas moderadas (10% a 40% de descuento) en productos de más de $100.000',
+      'Productos de más de $100.000 con rebajas moderadas hoy en Mercado Libre Argentina: menos propensos a precios inflados, con historial para verificarlos.',
+    h1: 'Ofertas con rebaja moderada en productos de más de $100.000',
     intro:
-      'Los descuentos del 70% u 80% son los que más se inflan. Esta lista junta productos caros con descuentos moderados, de 10% a 40%, que suelen ser más creíbles. Igual verificalos con el historial de cada uno antes del Cyber Monday.',
+      'Las rebajas enormes son las que más se inflan. Esta lista junta productos caros con rebajas moderadas, que suelen ser más creíbles. Igual verificalos con el historial de cada uno antes del Cyber Monday.',
     tipo: 'ofertas',
     filtrar: p => p.precio_actual >= 100000 && (p.descuento_pct ?? 0) >= 10 && (p.descuento_pct ?? 0) <= 40,
     ordenar: porDescuento,
@@ -699,8 +699,8 @@ export const LANDINGS: Landing[] = [
       'En compras de ticket alto, sumá cuotas sin interés y garantía al análisis.',
     ],
     faq: [
-      { q: '¿Por qué descuentos de hasta 40%?', a: 'Porque los descuentos extremos se inflan con más frecuencia. Un 10% a 40% sobre un precio estable suele ser más real.' },
-      { q: '¿Un 40% de descuento puede ser falso?', a: 'Sí. El porcentaje se mide contra el precio anterior que pone el vendedor. Verificá el historial.' },
+      { q: '¿Por qué solo rebajas moderadas?', a: 'Porque las rebajas extremas se inflan con más frecuencia. Una moderada sobre un precio estable suele ser más real.' },
+      { q: '¿Una rebaja moderada puede ser falsa?', a: 'Sí. La rebaja se mide contra el precio anterior que pone el vendedor. Verificá el historial.' },
       { q: '¿Cómo detectan precios inflados?', a: 'Registramos cada precio y comparamos contra nuestro historial, no contra el precio declarado.' },
       { q: '¿Sirve para el Cyber Monday?', a: 'Sí: te da una referencia de cómo se ve un descuento razonable antes del 2 de noviembre.' },
     ],

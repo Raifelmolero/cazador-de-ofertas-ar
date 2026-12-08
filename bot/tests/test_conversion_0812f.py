@@ -23,3 +23,14 @@ class TestConversion0812f(unittest.TestCase):
         self.assertIn("slug: 'hasta-1000000'", leer("lib/rubros-filtro.ts"))
         for pagina in ("app/hoy/page.tsx", "app/regalos-navidad/page.tsx"):
             self.assertIn("<RegalosPorPrecio", leer(pagina))
+
+    def test_home_enlaza_guias_de_regalos(self):
+        hoy, guias = leer("app/hoy/page.tsx"), leer("lib/guias-diciembre-2026.ts")
+        slugs = re.findall(r"'/guias/(regalos-[a-z0-9-]+)'", hoy)
+        self.assertEqual(len(slugs), 4)
+        for slug in slugs:
+            self.assertIn(f"slug: '{slug}'", guias)
+
+
+if __name__ == "__main__":
+    unittest.main()

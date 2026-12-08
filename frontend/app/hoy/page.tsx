@@ -142,9 +142,17 @@ export default function HoyPage() {
     ['para-verano', '☀️ Verano'],
     ['decoracion-navidad', '🎄 Decoración'],
   ] as const
+  const guiasRegalos = [
+    ['/guias/regalos-para-papa-navidad-2026', 'Para papá'],
+    ['/guias/regalos-para-mama-navidad-2026', 'Para mamá'],
+    ['/guias/regalos-gamer-navidad-2026', 'Gamer'],
+    ['/guias/regalos-de-navidad-por-presupuesto', 'Por presupuesto'],
+    ['#lo-mas-vendido', '🛒 Lo más vendido'],
+  ] as const
   const buscadorRegalos = [
     { titulo: '¿Para quién es?', chips: regalosPorDestinatario.map(([ancla, texto]) => ({ href: `/regalos-navidad#${ancla}`, texto })) },
     { titulo: '¿Cuánto querés gastar?', chips: regalosPorPresupuesto.map(([slug, texto]) => ({ href: `/regalos-navidad/${slug}`, texto })) },
+    { titulo: 'Guías de regalos', chips: guiasRegalos.map(([href, texto]) => ({ href, texto })) },
   ]
   // Mezcla de categorías (data/categorias-prioritarias.json, se actualiza cada día
   // desde tendencias-hoy.md): aires, consolas, heladeras, TV, lavarropas, celulares

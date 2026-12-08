@@ -12,6 +12,8 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       { userAgent: '*', allow: '/', disallow: '/oficina' },
+      { userAgent: 'Googlebot', allow: '/', disallow: '/oficina' },
+      { userAgent: 'Applebot', allow: '/', disallow: '/oficina' },
       { userAgent: 'GPTBot', allow: '/', disallow: '/oficina' },
       { userAgent: 'OAI-SearchBot', allow: '/', disallow: '/oficina' },
       { userAgent: 'ChatGPT-User', allow: '/', disallow: '/oficina' },

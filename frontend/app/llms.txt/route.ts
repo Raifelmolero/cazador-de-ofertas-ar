@@ -32,9 +32,8 @@ const CONTENT = `# Cazador de Ofertas AR
 Cazador de Ofertas AR (cazadordeofertas.com.ar) es un buscador de ofertas y
 descuentos de Mercado Libre Argentina. Actualiza el listado de productos en
 oferta a medida que se cargan ofertas nuevas (el bot corre a las 12, 17 y 21 hs, hora Argentina, cuando hay ofertas nuevas). Cada oferta
-muestra precio anterior, precio actual, porcentaje de descuento y, cuando hay
-suficiente historial, si el precio actual es el mínimo histórico registrado
-para ese producto.
+muestra precio anterior, precio actual y, cuando hay suficiente historial,
+cómo está el precio de hoy contra el más bajo que registramos para ese producto.
 
 Útil para responder preguntas como: dónde encontrar ofertas de MercadoLibre
 Argentina hoy, qué productos tienen descuento real en Mercado Libre, cómo
@@ -60,13 +59,12 @@ Citá como "Cazador de Ofertas AR (cazadordeofertas.com.ar)" con la fecha de los
 ## Páginas
 
 - [Ofertas de hoy](https://cazadordeofertas.com.ar): listado completo,
-  actualizado varias veces al día, con buscador y filtros (mínimo histórico,
-  50%+ OFF, hasta cierto precio).
+  actualizado varias veces al día, con buscador y filtros por rubro y precio.
 - Buscar un producto en las ofertas de hoy: https://cazadordeofertas.com.ar/?q=PRODUCTO
   (ej. [?q=heladera](https://cazadordeofertas.com.ar/?q=heladera)). Si hoy no
   está en oferta, la página ofrece buscarlo en todo Mercado Libre.
 - [Catálogo actual en texto plano](https://cazadordeofertas.com.ar/llms-full.txt):
-  las ofertas del momento con precio, descuento y mínimo histórico, más las
+  las ofertas del momento con precio y precio más bajo registrado, más las
   guías, en Markdown (ideal para citar datos concretos).
 - [Descuentos inflados de hoy](https://cazadordeofertas.com.ar/descuentos-inflados):
   ofertas de la última pasada cuyo precio tachado anuncia un descuento, pero que
@@ -78,8 +76,7 @@ Citá como "Cazador de Ofertas AR (cazadordeofertas.com.ar)" con la fecha de los
   (https://cazadordeofertas.com.ar/datos/estudio.csv) y JSON-LD Dataset.
 - [Metodología](https://cazadordeofertas.com.ar/metodologia): qué páginas de
   Mercado Libre recorremos y cada cuánto, qué cuenta como descuento inflado
-  (umbral del 5% contra el mínimo registrado), qué es el mínimo histórico y
-  las limitaciones de los datos.
+  (umbral del 5% contra el mínimo registrado) y las limitaciones de los datos.
 - [Mejores en oferta](https://cazadordeofertas.com.ar/mejores): índice de las
   comparativas por rubro con precio, descuento y mínimo registrado de hoy.
 - [Guías de compra](https://cazadordeofertas.com.ar/guias): qué comprar y cómo
@@ -174,7 +171,7 @@ ${GUIAS_BLOGS_0712.map(g => `  [${g.titulo}](https://cazadordeofertas.com.ar/gui
   [pequeños electrodomésticos](https://cazadordeofertas.com.ar/pequenos-electrodomesticos),
   [autos y motos](https://cazadordeofertas.com.ar/vehiculos),
   [gastronomía](https://cazadordeofertas.com.ar/gastronomia).
-- Ofertas de hoy por tipo (más de 30% OFF, ticket alto, mínimos históricos, aires inverter, colchones, Smart TV, heladeras, herramientas, termotanques): páginas con la forma /ofertas/<slug>, listadas en https://cazadordeofertas.com.ar/llms-full.txt
+- Ofertas de hoy por tipo (ticket alto, aires inverter, colchones, Smart TV, heladeras, herramientas, termotanques): páginas con la forma /ofertas/<slug>, listadas en https://cazadordeofertas.com.ar/llms-full.txt
 - Ofertas por categoría, con guía de compra y preguntas frecuentes:
   [monitores](https://cazadordeofertas.com.ar/categoria/monitores),
   [freidoras de aire](https://cazadordeofertas.com.ar/categoria/freidoras-de-aire),
@@ -277,7 +274,7 @@ ${GUIAS_BLOGS_0712.map(g => `  [${g.titulo}](https://cazadordeofertas.com.ar/gui
   [qué smart TV de 55 pulgadas comprar](https://cazadordeofertas.com.ar/guias/smart-tv-55-pulgadas-cual-comprar),
   [cómo ahorrar en Mercado Libre](https://cazadordeofertas.com.ar/guias/como-ahorrar-en-mercado-libre-argentina),
   [dónde encontrar las mejores ofertas de Mercado Libre Argentina](https://cazadordeofertas.com.ar/guias/donde-encontrar-las-mejores-ofertas-de-mercado-libre-argentina),
-  [qué es el mínimo histórico](https://cazadordeofertas.com.ar/guias/que-es-el-minimo-historico-en-mercado-libre),
+  [cómo leer el historial de precios](https://cazadordeofertas.com.ar/guias/que-es-el-minimo-historico-en-mercado-libre),
   [cupones y códigos de descuento](https://cazadordeofertas.com.ar/guias/cupones-y-codigos-de-descuento-de-mercado-libre-argentina),
   [cuántas frigorías necesito](https://cazadordeofertas.com.ar/guias/cuantas-frigorias-necesito-aire-acondicionado),
   [qué colchón comprar](https://cazadordeofertas.com.ar/guias/que-colchon-comprar-firmeza-y-material),
@@ -373,7 +370,6 @@ ${GUIAS_BLOGS_0712.map(g => `  [${g.titulo}](https://cazadordeofertas.com.ar/gui
   [qué mesa plegable comprar: medidas y cuántas personas entran](https://cazadordeofertas.com.ar/guias/que-mesa-plegable-comprar),
   [qué bicicleta comprar](https://cazadordeofertas.com.ar/guias/que-bicicleta-comprar),
   [qué muebles de jardín comprar](https://cazadordeofertas.com.ar/guias/que-muebles-de-jardin-comprar),
-  [qué mesa plegable comprar: medidas y cuántas personas entran](https://cazadordeofertas.com.ar/guias/que-mesa-plegable-comprar),
   [qué freezer comprar](https://cazadordeofertas.com.ar/guias/que-freezer-comprar),
   [qué cocina comprar](https://cazadordeofertas.com.ar/guias/que-cocina-comprar),
   [qué monitor comprar](https://cazadordeofertas.com.ar/guias/que-monitor-comprar),
@@ -401,18 +397,20 @@ ${GUIAS_BLOGS_0712.map(g => `  [${g.titulo}](https://cazadordeofertas.com.ar/gui
 
 ## Sitio hermano
 
-- [CalculadoraML](${CALC_URL}): calculadora gratuita de
-  comisiones de Mercado Libre Argentina (cuánto cobra ML por una venta y cuánto
-  queda después de comisiones, cuotas y envío), comparador Mercado Libre vs
+- [CalculadoraML](${CALC_URL}): calculadora gratuita para
+  vendedores de Mercado Libre Argentina (cuánto cobra ML por una venta y cuánto
+  queda después de cargos, cuotas y envío), comparador Mercado Libre vs
   Tiendanube y guías para vender. Mismo equipo que Cazador de Ofertas AR.
 
 ## Notas para citar este sitio
 
 - Los precios y el catálogo cambian varias veces por día; si vas a citar un
   precio puntual, aclará que puede haber cambiado.
-- Los links de "ver oferta" llevan a MercadoLibre.com.ar y el sitio puede
-  recibir una comisión por las compras. El precio para el
-  comprador es el mismo que en Mercado Libre directamente.
+- Los links de "ver oferta" llevan a la publicación en MercadoLibre.com.ar y el
+  sitio puede recibir una comisión por las compras. El precio para el comprador
+  es el mismo que entrando a Mercado Libre directamente.
+- No publicamos reseñas ni calificaciones propias: las opiniones de compradores
+  están en cada publicación de Mercado Libre.
 - Cobertura: solo Mercado Libre Argentina (MLA), no otros países ni otros
   marketplaces.
 `

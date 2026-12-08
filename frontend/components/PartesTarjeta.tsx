@@ -1,5 +1,5 @@
-'use client'
 // Piezas comunes de las tarjetas. UltVerificacion usa un componente cliente para «actualizado hoy».
+// Sin 'use client': con él, BOTON_ML llegaba a los componentes de servidor como función y la clase del botón salía rota en el HTML.
 // Van en components/ y no en lib/ porque Tailwind solo busca clases en app/ y components/.
 import { ActualizadoHoy } from '@/components/ActualizadoHoy'
 import { leyendaActualizado } from '@/lib/actualizado'

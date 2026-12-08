@@ -389,6 +389,14 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
         >
           Ver en Mercado Libre
         </a>
+        {/* Sin reseñas ni estrellas propias (ni en schema): remitimos a las opiniones reales de la publicación. */}
+        <p className="mb-4 text-sm text-zinc-400">
+          ¿Qué dicen quienes ya lo compraron?{' '}
+          <a href={s.url} target="_blank" rel="sponsored nofollow noopener" data-seccion="precio_opiniones" className="font-semibold text-yellow-400 hover:underline">
+            Leé las opiniones en Mercado Libre
+          </a>
+          . No escribimos reseñas propias.
+        </p>
         {enlaceNavidadVigente() && (
           <p className="mb-4 text-sm text-zinc-400">
             ¿Para Navidad?{' '}

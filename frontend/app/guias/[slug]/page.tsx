@@ -199,6 +199,11 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
   const ya = new Set(propios.map(e => e.href))
   const enlaces = [...propios, ...puentesDeGuia(g.slug).filter(e => !ya.has(e.href))]
   const fechas = fechasGuia(g.slug)
+  // 3 guías relacionadas: primero las del mismo rubro, después las vecinas en la lista (nunca borradores).
+  const otras = GUIAS.filter(x => x.slug !== g.slug && !x.borrador && !x.slug.includes('rally') && !esMarcaExcluida(x.titulo))
+  const i0 = Math.max(0, GUIAS.findIndex(x => x.slug === g.slug))
+  const vecinas = [...otras.slice(i0), ...otras.slice(0, i0)]
+  const relacionadas = [...vecinas.filter(x => g.categoria && x.categoria?.slug === g.categoria.slug), ...vecinas].filter((x, i, a) => a.indexOf(x) === i).slice(0, 3)
   // Guías de alto impresiones y bajo CTR en Search Console (lote 24/11, lib/cta-destacados.ts):
   // bloque de productos elegidos con botón arriba. Si está, reemplaza a la caja «qué conviene».
   const destacadoGuia = ctaDestacado(`/guias/${g.slug}`)
@@ -324,11 +329,9 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
         <div className="rounded-2xl border border-yellow-400/30 bg-yellow-400/5 px-5 py-4 mb-8">
           <p className="text-xs font-bold text-yellow-400 mb-1">RESPUESTA CORTA</p>
           <p className="text-zinc-200 leading-relaxed">{g.respuestaCorta}</p>
-          {guiaBF && (
-            <p className="mt-2 text-xs text-zinc-500">
-              Actualizado el <time dateTime={fechas.modificada}>{fechaAR(fechas.modificada)}</time>
-            </p>
-          )}
+          <p className="mt-2 text-xs text-zinc-500">
+            Actualizado el <time dateTime={fechas.modificada}>{fechaAR(fechas.modificada)}</time>
+          </p>
           <a
             href={ctaHref}
             className="mt-4 flex items-center justify-center rounded-xl bg-yellow-400 px-4 py-3 text-center font-black text-black hover:bg-yellow-300 transition-colors"
@@ -655,6 +658,18 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
             </a>
           </div>
         </section>
+        <nav aria-label="Guías relacionadas" className="mt-10">
+          <p className="font-bold text-zinc-100 mb-2">Guías relacionadas</p>
+          <ul className="grid gap-2 sm:grid-cols-3">
+            {relacionadas.map(x => (
+              <li key={x.slug}>
+                <a href={`/guias/${x.slug}`} className="flex min-h-11 items-center rounded-xl border border-zinc-700 px-4 py-2 text-sm font-bold text-zinc-200 hover:border-yellow-400">
+                  {x.titulo}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <nav className="mt-10 text-sm">
           <p className="font-bold text-zinc-300 mb-2">Más guías</p>
           <ul className="space-y-1.5">

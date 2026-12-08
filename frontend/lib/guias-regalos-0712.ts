@@ -31,6 +31,11 @@ export const GUIAS_REGALOS_0712: Guia[] = [
       producto('Auriculares JBL Tune 730BT', 'Inalámbricos, para la radio, el partido o la música mientras trabaja en el taller.', 'Ver los JBL Tune 730BT', '/precio/auriculares-inalambricos-bluetooth-negros-jbl-tune-730bt-mla63948159'),
     ],
     cta: { href: '/mejores/regalos-de-navidad?utm_source=blog', titulo: '¿Todavía no te decidís?', boton: 'Ver más ideas de regalos de Navidad 🎄' },
+    faq: [
+      { q: '¿Qué le regalo si ya tiene herramientas?', a: 'Algo de otra parte de su tiempo libre: una parrilla si hace asado, o un reloj o auriculares si sale a caminar o escucha música.' },
+      { q: '¿Qué reviso antes de comprar una herramienta a batería?', a: 'Qué incluye la publicación (baterías, cargador, caja), el voltaje y la garantía.' },
+      { q: '¿Cómo me aseguro de que llegue antes de Navidad?', a: 'Mirá la fecha de entrega que muestra la publicación para tu dirección antes de pagar.' },
+    ],
   },
   {
     slug: 'regalos-tecnologicos-grandes-navidad',
@@ -53,6 +58,11 @@ export const GUIAS_REGALOS_0712: Guia[] = [
       producto('Notebook: ASUS TUF Gaming A15 con RTX 3050 y 16 GB', 'Para estudiar o trabajar de día y jugar a la noche, con placa de video dedicada.', 'Ver la TUF A15', '/precio/notebook-asus-gamer-tuf-gaming-a15-rtx-3050-16gb-mla68728717'),
     ],
     cta: { href: '/mejores/regalos-de-navidad?utm_source=blog', titulo: 'Más opciones por presupuesto', boton: 'Ver regalos de Navidad 🎄' },
+    faq: [
+      { q: '¿Qué tengo que medir antes de regalar un televisor?', a: 'El ancho del mueble o la pared y la distancia desde el sillón. Compará con las medidas que informa la publicación.' },
+      { q: '¿El aire acondicionado incluye la instalación?', a: 'No lo des por hecho: confirmalo en la publicación y, si no la incluye, sumá un instalador al presupuesto.' },
+      { q: '¿Qué reviso antes de regalar una consola o un celular?', a: 'Que sea compatible con lo que la persona ya usa, qué trae la caja, la garantía y la reputación del vendedor.' },
+    ],
   },
   {
     slug: 'regalos-de-verano-piletas-aires-ventiladores',
@@ -74,6 +84,11 @@ export const GUIAS_REGALOS_0712: Guia[] = [
       producto('Heladera portátil: conservadora termoeléctrica Black+Decker 33 litros', 'Enfría sin hielo mientras está enchufada, a 220V en casa o 12V en el auto. Va para el camping, la ruta o el quincho.', 'Ver la conservadora', '/precio/heladera-conservadora-black-decker-termoelectrica-portatil-33-litros-frio-mla33998382'),
     ],
     cta: { href: '/verano?utm_source=blog', titulo: 'Todo lo de la temporada', boton: 'Ver la página de verano ☀️' },
+    faq: [
+      { q: '¿Qué necesito además de la pileta?', a: 'Un piso nivelado y, si no vienen incluidos, filtro y productos para cuidar el agua.' },
+      { q: '¿Aire acondicionado o ventilador?', a: 'El aire baja la temperatura del ambiente y necesita una instalación eléctrica adecuada. El ventilador mueve el aire, consume menos y se usa enseguida.' },
+      { q: '¿La conservadora termoeléctrica enfría sin electricidad?', a: 'No: enfría mientras está enchufada, en casa o en el auto.' },
+    ],
   },
 ]
 

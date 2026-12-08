@@ -323,6 +323,13 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
         {/* Propuesta 1 (19/11): guías que más entran de Google, producto con botón en la primera pantalla. */}
         <CajaQueConviene items={queConviene} seccion="queconviene_guia" className="mb-6" />
         <CtaOfertaDestacada cta={destacadoGuia} className="mb-6" />
+        {/* 8/12: el botón de la guía va antes del texto, para que se vea sin scrollear en celular. */}
+        <a
+          href={ctaHref}
+          className="mb-6 flex min-h-12 items-center justify-center rounded-xl bg-yellow-400 px-4 py-3 text-center font-black text-black hover:bg-yellow-300 transition-colors"
+        >
+          {ctaBoton}
+        </a>
         {/* Guías de rubros que se regalan (notebooks, celulares, TV, juguetes…): link a /regalos-navidad */}
         {(guiaLlevaNavidad(g.slug) || conModoBF) && <EnlaceNavidad seccion={`navidad_guia_${g.slug}`} className="mb-6" />}
 
@@ -332,12 +339,6 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
           <p className="mt-2 text-xs text-zinc-500">
             Actualizado el <time dateTime={fechas.modificada}>{fechaAR(fechas.modificada)}</time>
           </p>
-          <a
-            href={ctaHref}
-            className="mt-4 flex items-center justify-center rounded-xl bg-yellow-400 px-4 py-3 text-center font-black text-black hover:bg-yellow-300 transition-colors"
-          >
-            {ctaBoton}
-          </a>
           {conModoBF && (
             <a href="/black-friday" data-seccion="guia_link_black_friday" className="mt-2 flex min-h-11 items-center justify-center text-sm font-bold text-yellow-400 underline underline-offset-2 hover:text-yellow-300">
               Todo el Black Friday 2026 →

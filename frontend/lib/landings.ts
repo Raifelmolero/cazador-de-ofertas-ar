@@ -59,17 +59,17 @@ export const LANDINGS: Landing[] = [
       'Productos con más de 30% de descuento hoy en Mercado Libre Argentina, de mayor a menor descuento y con historial de precios propio para detectar inflados.',
     h1: 'Ofertas de más de 30% de descuento en Mercado Libre',
     intro:
-      'Los productos que hoy tienen 30% o más de descuento en Mercado Libre Argentina, de mayor a menor descuento. Un porcentaje alto no garantiza un buen precio: revisamos cada precio y marcamos los que están en su mínimo registrado.',
+      'Los productos que hoy tienen 30% o más de descuento en Mercado Libre Argentina, de mayor a menor descuento. Un porcentaje alto no garantiza un buen precio: revisamos cada precio.',
     tipo: 'ofertas',
     filtrar: p => (p.descuento_pct ?? 0) >= 30,
     ordenar: porDescuento,
     criterios: [
-      'El descuento se calcula contra un precio "anterior" que pone el vendedor: comparalo con el mínimo registrado y el historial de precios.',
+      'El descuento se calcula contra un precio "anterior" que pone el vendedor: comparalo con el historial de precios.',
       'Descuentos de 60% o más sobre productos de ticket alto merecen una segunda mirada antes de comprar.',
       'Mirá la reputación del vendedor, el costo de envío y si hay cuotas sin interés.',
     ],
     faq: [
-      { q: '¿Un 30% de descuento es siempre una buena oferta?', a: 'No. El porcentaje se mide contra el precio anterior que publica el vendedor, que a veces está inflado. Por eso mostramos el precio mínimo que registramos y el historial de cada producto.' },
+      { q: '¿Un 30% de descuento es siempre una buena oferta?', a: 'No. El porcentaje se mide contra el precio anterior que publica el vendedor, que a veces está inflado. Por eso mostramos el historial de precios que registramos y el historial de cada producto.' },
       { q: '¿Cada cuánto se actualiza esta lista?', a: 'Revisamos a mano las ofertas de Mercado Libre y la lista cambia con cada corrida.' },
     ],
   },
@@ -78,7 +78,7 @@ export const LANDINGS: Landing[] = [
     nombre: 'ofertas de más de $250.000',
     titulo: 'Ofertas de más de $250.000 hoy en Mercado Libre',
     descripcion:
-      'Electrodomésticos, tecnología y muebles de más de $250.000 en oferta hoy en Mercado Libre Argentina, con descuento, mínimo registrado e historial de precio.',
+      'Electrodomésticos, tecnología y muebles de más de $250.000 en oferta hoy en Mercado Libre Argentina, con descuento, historial de precios e historial de precio.',
     h1: 'Ofertas de ticket alto (más de $250.000) en Mercado Libre',
     intro:
       'Compras grandes con descuento hoy: productos de $250.000 o más en Mercado Libre Argentina. En importes altos conviene comparar el historial antes de pagar, por eso cada uno enlaza a su evolución de precio cuando la tenemos.',
@@ -110,12 +110,12 @@ export const LANDINGS: Landing[] = [
     ordenar: porDescuento,
     criterios: [
       '"Precio más bajo registrado" significa el precio más bajo desde que empezamos a seguir ese producto, no desde que existe.',
-      'Un mínimo reciente puede durar horas: los precios cambian varias veces por día.',
+      'Un precio puede durar horas: los precios cambian varias veces por día.',
       'Confirmá en la publicación el precio final con envío y cuotas.',
     ],
     faq: [
       { q: '¿Qué significa precio más bajo registrado?', a: 'Que el precio de hoy es igual o menor al más bajo que registramos para ese producto desde que lo seguimos.' },
-      { q: '¿Cuánto dura un mínimo registrado?', a: 'Puede ser de horas o de días. La lista se actualiza a medida que cargamos ofertas nuevas.' },
+      { q: '¿Cuánto dura ese precio?', a: 'Puede ser de horas o de días. La lista se actualiza a medida que cargamos ofertas nuevas.' },
     ],
   },
   {
@@ -131,7 +131,7 @@ export const LANDINGS: Landing[] = [
     criterios: [
       'Comparamos el precio de hoy con el máximo de los 7 días anteriores en nuestro registro.',
       'Una baja de 5% o más sobre un producto caro ya son miles de pesos.',
-      'Abrí el historial de cada producto para ver si hoy está cerca de su mínimo.',
+      'Abrí el historial de cada producto para comparar el precio de hoy.',
     ],
     faq: [
       { q: '¿Cómo detectan que un precio bajó?', a: 'Registramos el precio de cada producto que revisamos. Si el de hoy es al menos 5% menor al máximo de los 7 días anteriores, entra en esta lista.' },
@@ -175,7 +175,7 @@ export const LANDINGS: Landing[] = [
       'Aires de más de 3000 frigorías en oferta en Mercado Libre: split para livings y ambientes grandes, con precio y descuento real.',
     h1: 'Aires acondicionados de más de 3.000 frigorías en oferta',
     intro:
-      'Equipos de más de 3.000 frigorías (declaradas en el título) para ambientes grandes, en oferta hoy en Mercado Libre. Compará precio, descuento y mínimo registrado.',
+      'Equipos de más de 3.000 frigorías (declaradas en el título) para ambientes grandes, en oferta hoy en Mercado Libre. Compará precio, descuento y historial de precios.',
     tipo: 'ofertas',
     filtrar: p => esAire(p) && (frigoriasDelTitulo(p.titulo) ?? 0) > 3000,
     ordenar: porPrecio,
@@ -196,7 +196,7 @@ export const LANDINGS: Landing[] = [
     nombre: 'colchones de 1 plaza y 1 plaza y media',
     titulo: 'Colchones y sommiers de 1 plaza y media en oferta hoy',
     descripcion:
-      'Colchones y sommiers de 1 plaza y de 1 plaza y media en oferta hoy en Mercado Libre Argentina: medida, precio, descuento y mínimo registrado.',
+      'Colchones y sommiers de 1 plaza y de 1 plaza y media en oferta hoy en Mercado Libre Argentina: medida, precio, descuento y historial de precios.',
     h1: 'Colchones de 1 plaza y 1 plaza y media en oferta',
     intro:
       'Colchones y sommiers para camas de 1 plaza o 1 plaza y media (90x190 o 100x190) en oferta hoy en Mercado Libre Argentina.',
@@ -228,10 +228,10 @@ export const LANDINGS: Landing[] = [
     titulo: 'Aires acondicionados inverter en oferta hoy',
     seoTitulo: 'Aires acondicionados inverter en oferta: precio y descuento',
     descripcion:
-      'Aires acondicionados inverter en oferta hoy en Mercado Libre Argentina: precio, descuento y mínimo registrado para comparar antes de comprar.',
+      'Aires acondicionados inverter en oferta hoy en Mercado Libre Argentina: precio, descuento y historial de precios para comparar antes de comprar.',
     h1: 'Aires acondicionados inverter en oferta',
     intro:
-      'Equipos inverter (compresor de velocidad variable) en oferta hoy en Mercado Libre Argentina. Cuestan más al inicio pero consumen menos si los usás muchas horas; comparalos con su mínimo registrado.',
+      'Equipos inverter (compresor de velocidad variable) en oferta hoy en Mercado Libre Argentina. Cuestan más al inicio pero consumen menos si los usás muchas horas; comparalos con su historial de precios.',
     tipo: 'ofertas',
     filtrar: p => esAire(p) && normalizar(p.titulo).includes('inverter'),
     ordenar: porPrecio,
@@ -252,10 +252,10 @@ export const LANDINGS: Landing[] = [
     nombre: 'colchones de 2 plazas, queen y king',
     titulo: 'Colchones de 2 plazas, queen y king en oferta hoy',
     descripcion:
-      'Colchones y sommiers de 2 plazas, queen y king en oferta hoy en Mercado Libre Argentina: medida, precio, descuento y mínimo registrado.',
+      'Colchones y sommiers de 2 plazas, queen y king en oferta hoy en Mercado Libre Argentina: medida, precio, descuento y historial de precios.',
     h1: 'Colchones de 2 plazas, queen y king en oferta',
     intro:
-      'Colchones y sommiers para cama matrimonial (140x190), queen (160x200) y king (180x200) en oferta hoy en Mercado Libre Argentina. Es una compra grande: mirá el mínimo registrado antes de pagar.',
+      'Colchones y sommiers para cama matrimonial (140x190), queen (160x200) y king (180x200) en oferta hoy en Mercado Libre Argentina. Es una compra grande: mirá el historial de precios antes de pagar.',
     tipo: 'ofertas',
     filtrar: p => {
       const t = normalizar(p.titulo)
@@ -283,10 +283,10 @@ export const LANDINGS: Landing[] = [
     nombre: 'Smart TV de 55 pulgadas o más',
     titulo: 'Smart TV de 55 pulgadas o más en oferta hoy',
     descripcion:
-      'Smart TV de 55, 58, 65 y 75 pulgadas en oferta hoy en Mercado Libre Argentina: precio, descuento y mínimo registrado.',
+      'Smart TV de 55, 58, 65 y 75 pulgadas en oferta hoy en Mercado Libre Argentina: precio, descuento y historial de precios.',
     h1: 'Smart TV de 55 pulgadas o más en oferta',
     intro:
-      'Televisores smart de 55 pulgadas o más en oferta hoy en Mercado Libre Argentina, de menor a mayor precio. En esta franja el precio cambia seguido: comparalo con el mínimo registrado.',
+      'Televisores smart de 55 pulgadas o más en oferta hoy en Mercado Libre Argentina, de menor a mayor precio. En esta franja el precio cambia seguido: comparalo con el historial de precios.',
     tipo: 'ofertas',
     // Tamaño suelto: ML suele escribir «Smart Tv Samsung 65 Qled» sin «"» ni
     // «pulgadas». Los códigos de modelo (qn65q6) no matchean por el \b.
@@ -312,10 +312,10 @@ export const LANDINGS: Landing[] = [
     nombre: 'heladeras en oferta',
     titulo: 'Heladeras en oferta hoy en Mercado Libre',
     descripcion:
-      'Heladeras con freezer, no frost y side by side en oferta hoy en Mercado Libre Argentina: precio, descuento y mínimo registrado.',
+      'Heladeras con freezer, no frost y side by side en oferta hoy en Mercado Libre Argentina: precio, descuento y historial de precios.',
     h1: 'Heladeras en oferta',
     intro:
-      'Heladeras en oferta hoy en Mercado Libre Argentina. Es de las compras más caras del hogar: revisá el mínimo registrado y las cuotas antes de decidir.',
+      'Heladeras en oferta hoy en Mercado Libre Argentina. Es de las compras más caras del hogar: revisá el historial de precios y las cuotas antes de decidir.',
     tipo: 'ofertas',
     filtrar: p => /heladera/.test(normalizar(p.titulo)) && !/(portatil|camping|conservadora|vitrina)/.test(normalizar(p.titulo)),
     ordenar: porPrecio,
@@ -336,10 +336,10 @@ export const LANDINGS: Landing[] = [
     nombre: 'taladros, amoladoras y herramientas eléctricas',
     titulo: 'Taladros, amoladoras y herramientas eléctricas en oferta hoy',
     descripcion:
-      'Taladros, atornilladores, amoladoras y sierras en oferta hoy en Mercado Libre Argentina: precio, descuento y mínimo registrado.',
+      'Taladros, atornilladores, amoladoras y sierras en oferta hoy en Mercado Libre Argentina: precio, descuento y historial de precios.',
     h1: 'Taladros, amoladoras y herramientas eléctricas en oferta',
     intro:
-      'Herramientas eléctricas en oferta hoy en Mercado Libre Argentina: taladros, atornilladores, amoladoras y sierras. Comparalas con su mínimo registrado y fijate qué incluye cada kit.',
+      'Herramientas eléctricas en oferta hoy en Mercado Libre Argentina: taladros, atornilladores, amoladoras y sierras. Comparalas con su historial de precios y fijate qué incluye cada kit.',
     tipo: 'ofertas',
     filtrar: p => /(taladro|atornillador|amoladora|sierra circular|caladora|rotomartillo|lijadora|esmeril|martillo demoledor|llave (de )?impacto)/.test(normalizar(p.titulo)),
     ordenar: porDescuento,
@@ -366,10 +366,10 @@ export const LANDINGS: Landing[] = [
     nombre: 'termotanques y calefones',
     titulo: 'Termotanques y calefones en oferta hoy',
     descripcion:
-      'Termotanques eléctricos, a gas y calefones en oferta hoy en Mercado Libre Argentina: precio, descuento y mínimo registrado.',
+      'Termotanques eléctricos, a gas y calefones en oferta hoy en Mercado Libre Argentina: precio, descuento y historial de precios.',
     h1: 'Termotanques y calefones en oferta',
     intro:
-      'Termotanques y calefones en oferta hoy en Mercado Libre Argentina. Antes del invierno suben las ventas y el precio: comparalos con el mínimo registrado.',
+      'Termotanques y calefones en oferta hoy en Mercado Libre Argentina. Antes del invierno suben las ventas y el precio: comparalos con el historial de precios.',
     tipo: 'ofertas',
     filtrar: p => /(termotanque|calefon)/.test(normalizar(p.titulo)),
     ordenar: porPrecio,
@@ -390,10 +390,10 @@ export const LANDINGS: Landing[] = [
     nombre: 'notebooks en oferta',
     titulo: 'Notebooks en oferta hoy en Mercado Libre',
     descripcion:
-      'Notebooks y laptops en oferta hoy en Mercado Libre Argentina: precio, descuento y mínimo registrado para comparar antes de comprar.',
+      'Notebooks y laptops en oferta hoy en Mercado Libre Argentina: precio, descuento y historial de precios para comparar antes de comprar.',
     h1: 'Notebooks en oferta',
     intro:
-      'Notebooks y laptops en oferta hoy en Mercado Libre Argentina, de menor a mayor precio. Es una compra de ticket alto: comparalas con su mínimo registrado y fijate qué memoria y disco trae cada una.',
+      'Notebooks y laptops en oferta hoy en Mercado Libre Argentina, de menor a mayor precio. Es una compra de ticket alto: comparalas con su historial de precios y fijate qué memoria y disco trae cada una.',
     tipo: 'ofertas',
     filtrar: p => !!getCategoria('notebooks') && enCategoria(getCategoria('notebooks')!, p.titulo),
     ordenar: porPrecio,
@@ -414,10 +414,10 @@ export const LANDINGS: Landing[] = [
     nombre: 'celulares en oferta',
     titulo: 'Celulares en oferta hoy en Mercado Libre',
     descripcion:
-      'Celulares Samsung, Motorola, Xiaomi e iPhone en oferta hoy en Mercado Libre Argentina: precio, descuento y mínimo registrado.',
+      'Celulares Samsung, Motorola, Xiaomi e iPhone en oferta hoy en Mercado Libre Argentina: precio, descuento y historial de precios.',
     h1: 'Celulares en oferta',
     intro:
-      'Celulares en oferta hoy en Mercado Libre Argentina, de menor a mayor precio. Comparalos con su mínimo registrado y revisá almacenamiento, versión para Argentina y garantía antes de pagar.',
+      'Celulares en oferta hoy en Mercado Libre Argentina, de menor a mayor precio. Comparalos con su historial de precios y revisá almacenamiento, versión para Argentina y garantía antes de pagar.',
     tipo: 'ofertas',
     filtrar: p => !!getCategoria('celulares') && enCategoria(getCategoria('celulares')!, p.titulo),
     ordenar: porPrecio,
@@ -437,10 +437,10 @@ export const LANDINGS: Landing[] = [
     nombre: 'Samsung en oferta',
     titulo: 'Productos Samsung en oferta hoy en Mercado Libre',
     descripcion:
-      'Celulares, TV y electro Samsung en oferta hoy en Mercado Libre Argentina: precio, descuento y mínimo registrado para comparar antes de comprar.',
+      'Celulares, TV y electro Samsung en oferta hoy en Mercado Libre Argentina: precio, descuento y historial de precios para comparar antes de comprar.',
     h1: 'Productos Samsung en oferta',
     intro:
-      'Productos Samsung en oferta hoy en Mercado Libre Argentina, de menor a mayor precio, con su descuento y el mínimo registrado. Compará el precio contra el historial antes de pagar y confirmá que sea la versión con garantía oficial en Argentina.',
+      'Productos Samsung en oferta hoy en Mercado Libre Argentina, de menor a mayor precio, con su descuento y el historial de precios. Compará el precio contra el historial antes de pagar y confirmá que sea la versión con garantía oficial en Argentina.',
     tipo: 'ofertas',
     filtrar: p => ['samsung', 'galaxy'].some(k => normalizar(p.titulo).includes(k)),
     ordenar: porPrecio,
@@ -460,10 +460,10 @@ export const LANDINGS: Landing[] = [
     nombre: 'Motorola en oferta',
     titulo: 'Celulares Motorola en oferta hoy en Mercado Libre',
     descripcion:
-      'Celulares Motorola (Moto G, Moto E, Edge) en oferta hoy en Mercado Libre Argentina con precio, descuento y mínimo registrado.',
+      'Celulares Motorola (Moto G, Moto E, Edge) en oferta hoy en Mercado Libre Argentina con precio, descuento y historial de precios.',
     h1: 'Celulares Motorola en oferta',
     intro:
-      'Celulares Motorola en oferta hoy en Mercado Libre Argentina, de menor a mayor precio, con su descuento y el mínimo registrado. Compará el precio contra el historial antes de pagar y confirmá que sea la versión con garantía oficial en Argentina.',
+      'Celulares Motorola en oferta hoy en Mercado Libre Argentina, de menor a mayor precio, con su descuento y el historial de precios. Compará el precio contra el historial antes de pagar y confirmá que sea la versión con garantía oficial en Argentina.',
     tipo: 'ofertas',
     filtrar: p => ['motorola', 'moto g', 'moto e', 'moto edge'].some(k => normalizar(p.titulo).includes(k)),
     ordenar: porPrecio,
@@ -483,10 +483,10 @@ export const LANDINGS: Landing[] = [
     nombre: 'iPhone y Apple en oferta',
     titulo: 'iPhone y productos Apple en oferta hoy en Mercado Libre',
     descripcion:
-      'iPhone y productos Apple en oferta hoy en Mercado Libre Argentina: precio, descuento y mínimo registrado para comparar antes de comprar.',
+      'iPhone y productos Apple en oferta hoy en Mercado Libre Argentina: precio, descuento y historial de precios para comparar antes de comprar.',
     h1: 'iPhone y productos Apple en oferta',
     intro:
-      'iPhone y productos Apple en oferta hoy en Mercado Libre Argentina, de menor a mayor precio, con su descuento y el mínimo registrado. Compará el precio contra el historial antes de pagar y confirmá que sea la versión con garantía oficial en Argentina.',
+      'iPhone y productos Apple en oferta hoy en Mercado Libre Argentina, de menor a mayor precio, con su descuento y el historial de precios. Compará el precio contra el historial antes de pagar y confirmá que sea la versión con garantía oficial en Argentina.',
     tipo: 'ofertas',
     filtrar: p => ['iphone', 'apple', 'macbook', 'ipad', 'airpods'].some(k => normalizar(p.titulo).includes(k)),
     ordenar: porPrecio,
@@ -506,10 +506,10 @@ export const LANDINGS: Landing[] = [
     nombre: 'Philco en oferta',
     titulo: 'Productos Philco en oferta hoy en Mercado Libre',
     descripcion:
-      'Aires acondicionados, TV y electro Philco en oferta hoy en Mercado Libre Argentina: precio, descuento y mínimo registrado.',
+      'Aires acondicionados, TV y electro Philco en oferta hoy en Mercado Libre Argentina: precio, descuento y historial de precios.',
     h1: 'Productos Philco en oferta',
     intro:
-      'Productos Philco en oferta hoy en Mercado Libre Argentina, de menor a mayor precio, con su descuento y el mínimo registrado. Compará el precio contra el historial antes de pagar y confirmá que sea la versión con garantía oficial en Argentina.',
+      'Productos Philco en oferta hoy en Mercado Libre Argentina, de menor a mayor precio, con su descuento y el historial de precios. Compará el precio contra el historial antes de pagar y confirmá que sea la versión con garantía oficial en Argentina.',
     tipo: 'ofertas',
     filtrar: p => ['philco'].some(k => normalizar(p.titulo).includes(k)),
     ordenar: porPrecio,
@@ -529,10 +529,10 @@ export const LANDINGS: Landing[] = [
     nombre: 'Noblex en oferta',
     titulo: 'Productos Noblex en oferta hoy en Mercado Libre',
     descripcion:
-      'Smart TV, aires y electro Noblex en oferta hoy en Mercado Libre Argentina: precio, descuento y mínimo registrado.',
+      'Smart TV, aires y electro Noblex en oferta hoy en Mercado Libre Argentina: precio, descuento y historial de precios.',
     h1: 'Productos Noblex en oferta',
     intro:
-      'Productos Noblex en oferta hoy en Mercado Libre Argentina, de menor a mayor precio, con su descuento y el mínimo registrado. Compará el precio contra el historial antes de pagar y confirmá que sea la versión con garantía oficial en Argentina.',
+      'Productos Noblex en oferta hoy en Mercado Libre Argentina, de menor a mayor precio, con su descuento y el historial de precios. Compará el precio contra el historial antes de pagar y confirmá que sea la versión con garantía oficial en Argentina.',
     tipo: 'ofertas',
     filtrar: p => ['noblex'].some(k => normalizar(p.titulo).includes(k)),
     ordenar: porPrecio,
@@ -555,27 +555,27 @@ export const LANDINGS: Landing[] = [
       'Regalos de más de $150.000 para el Día de la Madre (domingo 18/10) en oferta hoy en Mercado Libre Argentina: tecnología, electro y hogar con descuento e historial de precio.',
     h1: 'Regalos para mamá de más de $150.000',
     intro:
-      'Si el presupuesto para mamá pasa los $150.000, lo que más rinde es un producto durable que use todos los días. Estos son los que hoy están en oferta en Mercado Libre Argentina, con su descuento y mínimo registrado. El Día de la Madre es el domingo 18 de octubre: en compras grandes conviene pedir con tiempo por el envío.',
+      'Si el presupuesto para mamá pasa los $150.000, lo que más rinde es un producto durable que use todos los días. Estos son los que hoy están en oferta en Mercado Libre Argentina, con su descuento y historial de precios. El Día de la Madre es el domingo 18 de octubre: en compras grandes conviene pedir con tiempo por el envío.',
     tipo: 'ofertas',
     filtrar: p => p.precio_actual >= 150000 && !/(repuesto|funda|cable|soporte|cargador|protector)/.test(normalizar(p.titulo)),
     ordenar: porDescuento,
     min: 4,
     criterios: [
       'Elegí algo de uso diario (electro, celular, TV, colchón) antes que un regalo de una sola vez: se agradece más.',
-      'Comparalo con el mínimo registrado: en compras de más de $150.000 una diferencia de 10% son varios miles de pesos.',
+      'Comparalo con el historial de precios: en compras de más de $150.000 una diferencia de 10% son varios miles de pesos.',
       'Confirmá la fecha de entrega: pedí con al menos una semana de margen antes del 18 de octubre y fijate si el envío es Full.',
       'Revisá cuotas sin interés y garantía oficial en Argentina.',
     ],
     faq: [
       { q: '¿Cuándo es el Día de la Madre en Argentina?', a: 'El tercer domingo de octubre: en 2026 es el domingo 18 de octubre.' },
-      { q: '¿Qué regalar si el presupuesto es de más de $150.000?', a: 'Algo durable y de uso diario: un electrodoméstico, un celular, una TV o un colchón. Compará siempre con el mínimo registrado.' },
+      { q: '¿Qué regalar si el presupuesto es de más de $150.000?', a: 'Algo durable y de uso diario: un electrodoméstico, un celular, una TV o un colchón. Compará siempre con el historial de precios.' },
       { q: '¿Cómo sé si el descuento es real?', a: 'Fijate si figura como precio más bajo registrado y abrí el historial de precios del producto cuando esté disponible.' },
       { q: '¿Llega a tiempo si pido la semana anterior?', a: 'Depende del vendedor y de tu zona. Priorizá publicaciones con envío Full o con fecha de entrega confirmada en la ficha.' },
     ],
     enlaces: [
       { href: '/dia-de-la-madre', label: 'Guía del Día de la Madre' },
       { href: '/mejores', label: 'Comparativas de los mejores productos' },
-      { href: '/precio-hoy', label: 'Precio hoy: mínimos y bajas' },
+      { href: '/precio-hoy', label: 'Precio de hoy en Mercado Libre' },
     ],
   },
   {
@@ -583,7 +583,7 @@ export const LANDINGS: Landing[] = [
     nombre: 'regalos para mamá de $50.000 a $150.000',
     titulo: 'Regalos para mamá de $50.000 a $150.000 — ofertas hoy en Mercado Libre',
     descripcion:
-      'Regalos para el Día de la Madre entre $50.000 y $150.000 en oferta hoy en Mercado Libre Argentina: electro, belleza y hogar con descuento y mínimo registrado.',
+      'Regalos para el Día de la Madre entre $50.000 y $150.000 en oferta hoy en Mercado Libre Argentina: electro, belleza y hogar con descuento y historial de precios.',
     h1: 'Regalos para mamá de $50.000 a $150.000',
     intro:
       'Un presupuesto medio alcanza para buenos regalos: electro de cocina, cuidado personal y hogar. Estos son los productos de entre $50.000 y $150.000 que hoy están en oferta en Mercado Libre Argentina, del que más descuento tiene al que menos.',
@@ -597,12 +597,12 @@ export const LANDINGS: Landing[] = [
     min: 5,
     criterios: [
       'Pensá en lo que mamá usa o pidió: un regalo útil le gana a uno vistoso.',
-      'En este rango el descuento real importa: compará con el mínimo registrado antes de pagar.',
+      'En este rango el descuento real importa: compará con el historial de precios antes de pagar.',
       'Sumá el envío al precio final y fijate si se puede pagar en cuotas sin interés.',
       'Si dudás entre dos, elegí el de mejor reputación del vendedor y garantía oficial.',
     ],
     faq: [
-      { q: '¿Qué regalar a mamá con $100.000?', a: 'Electro de cocina (cafetera, freidora de aire, batidora), cuidado personal (secador, planchita) o algo para el hogar. Compará el precio con el mínimo registrado.' },
+      { q: '¿Qué regalar a mamá con $100.000?', a: 'Electro de cocina (cafetera, freidora de aire, batidora), cuidado personal (secador, planchita) o algo para el hogar. Compará el precio con el historial de precios.' },
       { q: '¿Y si el presupuesto es mayor?', a: 'Mirá los regalos de más de $150.000, con tecnología y electrodomésticos grandes.' },
       { q: '¿Los precios cambian antes del Día de la Madre?', a: 'Sí, se mueven varias veces por día. Revisamos a mano las ofertas de Mercado Libre y la lista se actualiza con cada corrida.' },
       { q: '¿Los links tienen costo extra?', a: 'No. Podemos cobrar una comisión, pero el precio para vos es el mismo.' },
@@ -610,7 +610,7 @@ export const LANDINGS: Landing[] = [
     enlaces: [
       { href: '/dia-de-la-madre', label: 'Guía del Día de la Madre' },
       { href: '/mejores', label: 'Comparativas de los mejores productos' },
-      { href: '/precio-hoy', label: 'Precio hoy: mínimos y bajas' },
+      { href: '/precio-hoy', label: 'Precio de hoy en Mercado Libre' },
     ],
   },
   {
@@ -632,7 +632,7 @@ export const LANDINGS: Landing[] = [
     criterios: [
       'Fijate la potencia (W) y la capacidad: una freidora de 4 litros alcanza para 2 o 3 personas, 6 litros o más para una familia.',
       'Verificá que haya service y repuestos en Argentina para la marca.',
-      'Desconfiá de descuentos de 60% o más: compará con el mínimo registrado.',
+      'Desconfiá de descuentos de 60% o más: compará con el historial de precios.',
       'Revisá si trae accesorios y la garantía.',
     ],
     faq: [
@@ -644,7 +644,7 @@ export const LANDINGS: Landing[] = [
     enlaces: [
       { href: '/dia-de-la-madre', label: 'Guía del Día de la Madre' },
       { href: '/mejores', label: 'Comparativas de los mejores productos' },
-      { href: '/precio-hoy', label: 'Precio hoy: mínimos y bajas' },
+      { href: '/precio-hoy', label: 'Precio de hoy en Mercado Libre' },
     ],
   },
   {
@@ -662,12 +662,12 @@ export const LANDINGS: Landing[] = [
     min: 3,
     criterios: [
       'Anotá el precio de hoy de lo que querés comprar y usalo de vara cuando llegue el Cyber.',
-      'Si en el Cyber el precio es igual o mayor al mínimo registrado, el descuento es solo un porcentaje contra un precio inflado.',
+      'Si en el Cyber el precio es igual o mayor al que venía teniendo, el descuento es solo un porcentaje contra un precio inflado.',
       '"Precio más bajo registrado" es el más bajo desde que seguimos ese producto, no desde que existe.',
-      'Si hoy está en mínimo y lo necesitás, no hace falta esperar al Cyber.',
+      'Si el precio de hoy te cierra y lo necesitás, no hace falta esperar al Cyber.',
     ],
     faq: [
-      { q: '¿Conviene esperar al Cyber Monday?', a: 'Solo si el precio del Cyber baja del mínimo registrado. Si hoy ya está en su mínimo, esperar no garantiza mejorar.' },
+      { q: '¿Conviene esperar al Cyber Monday?', a: 'Solo si el precio del Cyber mejora el de hoy. Si el precio de hoy te cierra, esperar no garantiza mejorar.' },
       { q: '¿Cuándo es el próximo evento de ofertas en Mercado Libre?', a: 'El Cyber de la CACE fue del 2 al 4 de noviembre y el Black Friday 2026 cayó el viernes 27 de noviembre. Lo que sigue son las compras de Navidad (25/12) y Reyes (6/1): mirá los regalos de Navidad por presupuesto.' },
       { q: '¿Qué es un mínimo registrado?', a: 'El precio más bajo que registramos para ese producto desde que lo seguimos (3 revisiones por día).' },
       { q: '¿Se infla el precio antes del Cyber?', a: 'A veces sube el precio "anterior" para que el porcentaje de descuento se vea mayor. Por eso comparamos con nuestro propio historial.' },
@@ -676,7 +676,7 @@ export const LANDINGS: Landing[] = [
       { href: '/black-friday', label: 'Black Friday 2026' },
       { href: '/descuentos-inflados', label: 'Cómo detectar descuentos inflados' },
       { href: '/mejores', label: 'Comparativas de los mejores productos' },
-      { href: '/precio-hoy', label: 'Precio hoy: mínimos y bajas' },
+      { href: '/precio-hoy', label: 'Precio de hoy en Mercado Libre' },
     ],
   },
   {
@@ -708,7 +708,7 @@ export const LANDINGS: Landing[] = [
       { href: '/descuentos-inflados', label: 'Cómo detectar descuentos inflados' },
       { href: '/black-friday', label: 'Black Friday 2026' },
       { href: '/mejores', label: 'Comparativas de los mejores productos' },
-      { href: '/precio-hoy', label: 'Precio hoy: mínimos y bajas' },
+      { href: '/precio-hoy', label: 'Precio de hoy en Mercado Libre' },
     ],
   },
   {
@@ -716,7 +716,7 @@ export const LANDINGS: Landing[] = [
     nombre: 'tecnología para el Cyber Monday',
     titulo: 'Tecnología para el Cyber Monday: tablets, consolas, auriculares y monitores',
     descripcion:
-      'Tablets, consolas, auriculares, monitores y smartwatches en oferta hoy en Mercado Libre Argentina, con mínimo registrado para comparar antes del Cyber Monday (2 al 4/11).',
+      'Tablets, consolas, auriculares, monitores y smartwatches en oferta hoy en Mercado Libre Argentina, con historial de precios para comparar antes del Cyber Monday (2 al 4/11).',
     h1: 'Tecnología para el Cyber Monday: tablets, consolas, auriculares y monitores',
     intro:
       'Tablets, consolas, auriculares, monitores, parlantes y smartwatches en oferta hoy en Mercado Libre Argentina. Son de los rubros que más se compran en los eventos de ofertas y en Navidad: conocé hoy el precio base para saber si la oferta es real.',
@@ -727,12 +727,12 @@ export const LANDINGS: Landing[] = [
     min: 4,
     criterios: [
       'Definí el uso: estudiar, jugar o consumir contenido cambia por completo qué especificaciones importan.',
-      'Comparalo con el mínimo registrado: en tecnología el precio se mueve seguido.',
+      'Comparalo con el historial de precios: en tecnología el precio se mueve seguido.',
       'Confirmá compatibilidad y garantía oficial en Argentina (consolas y tablets, sobre todo).',
       'Evitá accesorios genéricos sin marca ni reputación de vendedor.',
     ],
     faq: [
-      { q: '¿Conviene comprar tecnología en el Cyber?', a: 'Si el precio baja del mínimo registrado, sí. Si no, puede que hoy ya esté igual o mejor.' },
+      { q: '¿Conviene comprar tecnología en el Cyber?', a: 'Si el precio mejora el que venía teniendo, sí. Si no, puede que hoy ya esté igual o mejor.' },
       { q: '¿Qué mirar en una tablet?', a: 'Memoria (4 GB de RAM mínimo), almacenamiento (64 GB o más) y la versión del sistema operativo.' },
       { q: '¿Cómo comparar monitores?', a: 'Tamaño, resolución, frecuencia (Hz) y tipo de panel. Para oficina, 24 pulgadas Full HD alcanza.' },
       { q: '¿Cuándo es el próximo evento de ofertas?', a: 'El Cyber de la CACE fue del 2 al 4 de noviembre y el Black Friday 2026 cayó el viernes 27 de noviembre. Lo que sigue son las compras de Navidad (25/12) y Reyes (6/1): mirá los regalos de Navidad por presupuesto.' },
@@ -740,7 +740,7 @@ export const LANDINGS: Landing[] = [
     enlaces: [
       { href: '/black-friday', label: 'Black Friday 2026' },
       { href: '/mejores', label: 'Comparativas de los mejores productos' },
-      { href: '/precio-hoy', label: 'Precio hoy: mínimos y bajas' },
+      { href: '/precio-hoy', label: 'Precio de hoy en Mercado Libre' },
     ],
   },
   {
@@ -767,14 +767,14 @@ export const LANDINGS: Landing[] = [
     ],
     faq: [
       { q: '¿Qué capacidad de lavarropas necesito?', a: 'Para 1 o 2 personas, 5 a 6 kg; para una familia de 4, entre 7 y 8 kg.' },
-      { q: '¿Conviene esperar al Cyber para electro grande?', a: 'Solo si el precio del Cyber baja del mínimo registrado. Con el historial del producto podés verificarlo.' },
+      { q: '¿Conviene esperar al Cyber para electro grande?', a: 'Solo si el precio del Cyber mejora el de hoy. Con el historial del producto podés verificarlo.' },
       { q: '¿Lavarropas de carga frontal o superior?', a: 'La frontal gasta menos agua y lava mejor; la superior ocupa menos y es más barata.' },
       { q: '¿Cuánto tarda el envío de electro grande?', a: 'Entre 2 y 7 días hábiles según la zona; fijate la fecha estimada en la publicación.' },
     ],
     enlaces: [
       { href: '/black-friday', label: 'Black Friday 2026' },
       { href: '/mejores', label: 'Comparativas de los mejores productos' },
-      { href: '/precio-hoy', label: 'Precio hoy: mínimos y bajas' },
+      { href: '/precio-hoy', label: 'Precio de hoy en Mercado Libre' },
     ],
   },
 ]

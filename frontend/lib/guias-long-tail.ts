@@ -2712,7 +2712,7 @@ export const GUIAS_LONG_TAIL: Guia[] = [
       {
         h: 'Cómo saber si el precio es bueno',
         p: [
-          'Mirá el historial de precio y el mínimo registrado en nuestras páginas de producto. Si el precio del Black Friday está cerca del mínimo, es una buena compra.',
+          'Mirá el historial de precios en nuestras páginas de producto. Si el precio del Black Friday es bueno frente al historial, es una buena compra.',
           'Revisá si las cuotas son sin interés y el total financiado.',
         ],
       },
@@ -2723,7 +2723,7 @@ export const GUIAS_LONG_TAIL: Guia[] = [
     faq: [
       {
         q: '¿Conviene comprar el celular en el Black Friday?',
-        a: 'Si el precio está cerca del mínimo que registramos, sí. Si no, compará con el Cyber Monday o esperá una baja.',
+        a: 'Si el precio es bueno frente a su historial, sí. Si no, compará con el Cyber Monday o esperá una baja.',
       },
       {
         q: '¿Cuántos GB conviene?',
@@ -2766,7 +2766,7 @@ export const GUIAS_LONG_TAIL: Guia[] = [
       {
         h: 'Precio y garantía',
         p: [
-          'Compará con el historial de precio y el mínimo registrado.',
+          'Compará con el historial de precios.',
           'Preferí tiendas oficiales o vendedores con factura y garantía en Argentina, y confirmá si trae Windows con licencia.',
         ],
       },
@@ -2821,7 +2821,7 @@ export const GUIAS_LONG_TAIL: Guia[] = [
       {
         h: 'Precio y garantía',
         p: [
-          'Compará con el historial de precio y el mínimo registrado: si el descuento es real, el precio tiene que estar por debajo del de las semanas anteriores.',
+          'Compará con el historial de precios: si el descuento es real, el precio tiene que estar por debajo del de las semanas anteriores.',
           'Preferí tiendas oficiales o vendedores con factura y garantía. Revisá si viene armada o hay que terminar de armarla, y si el envío es gratis: una bici voluminosa puede tener un envío caro.',
         ],
       },
@@ -2879,7 +2879,7 @@ export const GUIAS_LONG_TAIL: Guia[] = [
         h: 'Sistema y precio',
         p: [
           'Google TV, webOS o Tizen: confirmá que tenga las apps que usás.',
-          'Compará el precio final con el historial y el mínimo registrado, y revisá las cuotas sin interés.',
+          'Compará el precio final con el historial de precios, y revisá las cuotas sin interés.',
         ],
       },
     ],

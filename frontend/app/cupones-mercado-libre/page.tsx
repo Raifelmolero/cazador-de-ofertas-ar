@@ -186,7 +186,7 @@ export default function CuponesPage() {
         <VidrieraTecno
           items={tecno}
           titulo={cupon ? `🎟️ Usá el cupón ${cupon.codigo} en estos` : '📱💻 Celulares y notebooks en su precio más bajo'}
-          bajada={cupon ? `Celulares y notebooks que superan la compra mínima del cupón ($${cupon.minimo.toLocaleString('es-AR')}), en su mínimo o con descuento real.` : undefined}
+          bajada={cupon ? `Celulares y notebooks que superan la compra mínima del cupón ($${cupon.minimo.toLocaleString('es-AR')}), con su precio de hoy en Mercado Libre.` : undefined}
           seccion="cupones-ticket-alto"
           id="cupones-tecno"
           cupon={cupon}
@@ -315,7 +315,7 @@ export default function CuponesPage() {
             <ul className="mt-3 space-y-2 list-disc pl-5">
               <li>
                 <Link href="/#verificador" className={a}>El verificador</Link>: pegás el link de la publicación y te dice si el
-                precio de hoy es el mínimo que registramos, uno normal o un descuento inflado.
+                precio de hoy es el más bajo que registramos, uno normal o un descuento inflado.
               </li>
               <li>
                 <Link href="/descuentos-inflados" className={a}>Descuentos inflados de hoy</Link>: las ofertas de
@@ -360,7 +360,7 @@ export default function CuponesPage() {
             <h2 className="font-display text-xl sm:text-2xl font-black mb-2">Donde un cupón rinde más: compras grandes</h2>
             <p className="text-sm text-zinc-400 leading-relaxed mb-3">
               Los cupones suelen tener un tope de descuento, así que conviene comparar bien el precio base de las compras
-              caras. Estas comparativas muestran el precio de hoy contra el mínimo que registramos:
+              caras. Estas comparativas muestran el precio de hoy contra el historial de precios que registramos:
             </p>
             <ul className="text-sm space-y-1 list-disc pl-5 text-zinc-400">
               {comparativas.map(c => (

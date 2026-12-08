@@ -123,7 +123,7 @@ export const NICHOS: Nicho[] = [
     descripcion:
       'Cochecitos, butacas, cunas, sillitas, juguetes y juegos de exterior en oferta hoy en Mercado Libre Argentina, con el descuento verificado contra el historial de precios.',
     intro:
-      'Lo de bebés y chicos en un solo lugar: cochecitos, butacas, cunas, juguetes y juegos que hoy tienen descuento real en Mercado Libre (lo verificamos contra el historial de precios). Se pone más movido antes de Navidad y Reyes: fijate el mínimo registrado antes de comprar.',
+      'Lo de bebés y chicos en un solo lugar: cochecitos, butacas, cunas, juguetes y juegos que hoy tienen descuento real en Mercado Libre (lo verificamos contra el historial de precios). Se pone más movido antes de Navidad y Reyes: fijate el historial de precios antes de comprar.',
     etiqueta: 'bebes',
     categorias: ['bebes-y-jugueteria'],
     busquedas: [

@@ -30,12 +30,12 @@ export function BadgeVeracidad({ minimo, vsPromedio, className = '' }: { minimo?
   return null
 }
 
-/** «−12 % vs. su promedio»: el único % que muestra la tarjeta (el tachado de ML no se usa). */
+/** Aviso de precio por debajo de nuestro promedio, sin porcentaje. */
 export function VsPromedio({ pct }: { pct?: number }) {
   if (!pct) return null
   return (
     <span className="block text-sm font-bold leading-snug text-emerald-300 tabular-nums">
-      −{pct}% vs. su promedio
+      Abajo de su promedio
     </span>
   )
 }

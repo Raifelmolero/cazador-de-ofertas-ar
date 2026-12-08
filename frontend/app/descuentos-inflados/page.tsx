@@ -44,7 +44,7 @@ const FAQS = [
   },
   {
     q: '¿De dónde salen estos casos?',
-    a: 'De las ofertas de Mercado Libre que revisamos: guardamos el precio de cada producto. En cada pasada comparamos el precio de hoy contra el mínimo que registramos antes, y acá listamos las ofertas con más diferencia. El detalle completo está en la página de metodología.',
+    a: 'De las ofertas de Mercado Libre que revisamos: guardamos el precio de cada producto. En cada pasada comparamos el precio de hoy contra el historial de precios que registramos antes, y acá listamos las ofertas con más diferencia. El detalle completo está en la página de metodología.',
   },
   {
     q: '¿Cómo reviso una oferta que no está en esta lista?',

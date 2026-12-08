@@ -33,7 +33,6 @@ export default function OfertasMinimoHoy({
               <p className="mt-2 text-xs text-zinc-300 line-clamp-2">{p.titulo}</p>
               <p className="mt-1 flex items-baseline gap-1.5">
                 <span className="font-black text-zinc-50">${p.precio_actual.toLocaleString('es-AR')}</span>
-                {p.descuento_pct != null && <span className="text-[11px] font-bold text-red-400">-{p.descuento_pct}%</span>}
               </p>
               <span className="mt-2 block rounded-lg bg-yellow-400 py-1.5 text-center text-xs font-black text-black">Ver en ML ↗</span>
             </a>

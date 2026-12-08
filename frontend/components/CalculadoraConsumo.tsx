@@ -164,7 +164,6 @@ export default function CalculadoraConsumo({
                   </a>
                   <span className="whitespace-nowrap font-semibold text-zinc-100">
                     {ars(a.precio)}
-                    {a.descuento != null && <span className="ml-2 text-red-400">-{a.descuento}%</span>}
                   </span>
                 </li>
               ))}

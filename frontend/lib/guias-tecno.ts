@@ -232,7 +232,7 @@ export const GUIAS_TECNO: Guia[] = [
     slug: 'conviene-celular-5g-en-argentina',
     titulo: '¿Conviene comprar un celular 5G en Argentina?',
     descripcion:
-      '¿Vale la pena pagar más por 5G en Argentina? Cobertura real, para quién conviene y cuándo alcanza el 4G. Con los celulares 5G de hoy y su precio mínimo.',
+      '¿Vale la pena pagar más por 5G en Argentina? Cobertura real, para quién conviene y cuándo alcanza el 4G. Con los celulares 5G y su precio de hoy en Mercado Libre.',
     pregunta: '¿Vale la pena un celular 5G en Argentina?',
     respuestaCorta:
       'Conviene si vivís en una ciudad grande con cobertura 5G de tu compañía y pensás usar el celular varios años: la red va a seguir creciendo y el 5G suele venir junto con mejores procesadores. Si vivís en una zona sin 5G o usás el celular para WhatsApp y redes, un buen 4G alcanza y ahorrás plata. No pagues de más solo por la sigla.',
@@ -1096,7 +1096,7 @@ export const GUIAS_TECNO: Guia[] = [
       },
     ],
     comparativa: 'mejores-auriculares',
-    cta: { href: '/mejores/mejores-auriculares', titulo: 'Auriculares en oferta hoy, comparados con su mínimo', boton: 'Ver la comparativa de auriculares 🎧' },
+    cta: { href: '/mejores/mejores-auriculares', titulo: 'Auriculares en oferta: precio de hoy en Mercado Libre', boton: 'Ver la comparativa de auriculares 🎧' },
     faq: [
       {
         q: '¿La cancelación de ruido hace mal a los oídos?',
@@ -1159,7 +1159,7 @@ export const GUIAS_TECNO: Guia[] = [
       },
     ],
     comparativa: 'mejores-auriculares',
-    cta: { href: '/mejores/mejores-auriculares', titulo: 'Auriculares en oferta hoy, comparados con su mínimo', boton: 'Ver la comparativa de auriculares 🎧' },
+    cta: { href: '/mejores/mejores-auriculares', titulo: 'Auriculares en oferta: precio de hoy en Mercado Libre', boton: 'Ver la comparativa de auriculares 🎧' },
     faq: [
       {
         q: '¿El Sony WH-CH520 tiene cancelación de ruido?',
@@ -1216,7 +1216,7 @@ export const GUIAS_TECNO: Guia[] = [
       },
     ],
     comparativa: 'mejores-auriculares',
-    cta: { href: '/mejores/mejores-auriculares', titulo: 'Auriculares en oferta hoy, comparados con su mínimo', boton: 'Ver la comparativa de auriculares 🎧' },
+    cta: { href: '/mejores/mejores-auriculares', titulo: 'Auriculares en oferta: precio de hoy en Mercado Libre', boton: 'Ver la comparativa de auriculares 🎧' },
     faq: [
       {
         q: '¿Los auriculares open ear se escuchan bien?',
@@ -1242,10 +1242,10 @@ export const GUIAS_TECNO: Guia[] = [
     slug: 'conviene-esperar-al-cyber-monday-para-comprar-tecnologia',
     titulo: 'Cyber Monday 2026: ¿esperar o comprar tecnología ahora?',
     descripcion:
-      '¿Esperar a la próxima fecha de ofertas o comprar ya celular, notebook o TV? Cuotas, descuentos inflados y qué está hoy en su mínimo.',
+      '¿Esperar a la próxima fecha de ofertas o comprar ya celular, notebook o TV? Cuotas, descuentos inflados y cómo mirar el precio de hoy.',
     pregunta: '¿Conviene esperar al Cyber Monday para comprar tecnología?',
     respuestaCorta:
-      'Conviene esperar si lo que querés no está hoy en su precio más bajo registrado y no lo necesitás ya: en el Cyber Monday 2026 (del 2 al 4 de noviembre) suelen sumarse cuotas sin interés y cupones que bajan el costo final de celulares, notebooks y TV. Si el equipo ya está en su mínimo, comprarlo ahora no te hace perder nada y evitás el riesgo de que se agote o de un "descuento" inflado. Antes de pagar, compará el precio contra el historial, no contra el "antes".',
+      'Conviene esperar si lo que querés no está hoy en su precio más bajo registrado y no lo necesitás ya: en el Cyber Monday 2026 (del 2 al 4 de noviembre) suelen sumarse cuotas sin interés y cupones que bajan el costo final de celulares, notebooks y TV. Si el precio de hoy te cierra, comprarlo ahora no te hace perder nada y evitás el riesgo de que se agote o de un "descuento" inflado. Antes de pagar, compará el precio contra el historial, no contra el "antes".',
     secciones: [
       {
         h: 'Qué cambia en el Cyber Monday para la tecnología',
@@ -1258,7 +1258,7 @@ export const GUIAS_TECNO: Guia[] = [
         h: 'Cuándo esperar y cuándo comprar ya',
         p: [
           'Esperá si el equipo hoy está lejos de su precio más bajo registrado, si no te urge y si vas a pagar en cuotas (es cuando más se notan las promos).',
-          'Comprá ya si está en su mínimo registrado (la lista de abajo muestra los que hoy lo están), si lo necesitás para trabajar o estudiar, o si es un modelo que suele agotarse.',
+          'Comprá ya si el precio de hoy te cierra, si lo necesitás para trabajar o estudiar, o si es un modelo que suele agotarse.',
           'Si sale un modelo nuevo (por ejemplo una generación nueva de iPhone o Galaxy), el anterior suele bajar: los duelos /vs muestran la diferencia de precio de hoy entre generaciones.',
         ],
       },
@@ -1290,7 +1290,7 @@ export const GUIAS_TECNO: Guia[] = [
       },
       {
         q: '¿Qué conviene más, Cyber Monday o Black Friday para tecnología?',
-        a: 'Depende del producto y de las promociones bancarias de cada evento. Lo seguro es mirar si el precio está en su mínimo registrado: si lo está, cualquiera de las dos fechas sirve.',
+        a: 'Depende del producto y de las promociones bancarias de cada evento. Lo seguro es mirar el historial: si el precio de hoy te cierra, no hace falta esperar a ninguna de las dos fechas.',
       },
     ],
     enlaces: [
@@ -1310,7 +1310,7 @@ export const GUIAS_TECNO: Guia[] = [
       'Qué smart TV de 55 pulgadas comprar: LED, QLED, Mini LED u OLED, distancia, medidas y HDMI. Con los 55" 4K de hoy en Mercado Libre y su precio más bajo registrado.',
     pregunta: '¿Qué smart TV de 55 pulgadas conviene comprar?',
     respuestaCorta:
-      'Un smart TV de 55 pulgadas tiene que ser 4K con HDR, y es el tamaño justo para ver a entre 2,2 y 3 metros del sillón. Si el ambiente tiene mucha luz o vas a jugar con consola, conviene un QLED o Mini LED; para series y fútbol de noche alcanza un buen LED 4K. Antes del Black Friday (viernes 27 de noviembre de 2026), compará el precio de hoy con el más bajo registrado: si ya está en su mínimo, no hace falta esperar.',
+      'Un smart TV de 55 pulgadas tiene que ser 4K con HDR, y es el tamaño justo para ver a entre 2,2 y 3 metros del sillón. Si el ambiente tiene mucha luz o vas a jugar con consola, conviene un QLED o Mini LED; para series y fútbol de noche alcanza un buen LED 4K. Antes del Black Friday (viernes 27 de noviembre de 2026), compará el precio de hoy con su historial: si te cierra, no hace falta esperar.',
     tabla: {
       titulo: 'LED, QLED, Mini LED u OLED en 55 pulgadas',
       columnas: ['Panel', 'Qué mejora', 'Conviene si…', 'Precio'],
@@ -1371,7 +1371,7 @@ export const GUIAS_TECNO: Guia[] = [
       },
       {
         q: '¿Conviene esperar al Black Friday para comprar un TV de 55"?',
-        a: 'Si el modelo que querés ya está en su precio más bajo registrado, no hace falta esperar. Si está lejos de su mínimo y no te urge, el Black Friday (27 de noviembre de 2026) suele sumar cuotas y promociones.',
+        a: 'Si el modelo que querés ya está en su precio más bajo registrado, no hace falta esperar. Si está caro frente a su historial y no te urge, el Black Friday (27 de noviembre de 2026) suele sumar cuotas y promociones.',
       },
     ],
     enlaces: [
@@ -1428,7 +1428,7 @@ export const GUIAS_TECNO: Guia[] = [
         h: 'Cuándo baja el precio',
         p: [
           'En noviembre las ventas de aires crecen fuerte y varios modelos ya subieron de precio en los días previos al Black Friday. El tachado de "antes" muchas veces está inflado: compará siempre el precio de hoy con el más bajo que registramos, no con el porcentaje.',
-          'Si el modelo que querés está en su mínimo registrado, comprá. Si está lejos y no te urge, el Black Friday suele sumar cuotas sin interés; el pico de calor de diciembre, en cambio, suele empujar los precios para arriba.',
+          'Si el precio del modelo que querés te cierra, comprá. Si está lejos y no te urge, el Black Friday suele sumar cuotas sin interés; el pico de calor de diciembre, en cambio, suele empujar los precios para arriba.',
         ],
       },
     ],
@@ -1545,7 +1545,7 @@ export const GUIAS_TECNO: Guia[] = [
       },
       {
         q: '¿Conviene esperar al Black Friday para comprar la consola?',
-        a: 'Si la versión que querés ya está en su precio más bajo registrado, no hace falta esperar. Si está lejos de su mínimo, el Black Friday suele sumar cuotas sin interés y combos con juegos.',
+        a: 'Si la versión que querés ya está en su precio más bajo registrado, no hace falta esperar. Si está caro frente a su historial, el Black Friday suele sumar cuotas sin interés y combos con juegos.',
       },
     ],
     enlaces: [
@@ -1685,8 +1685,8 @@ export const GUIAS_TECNO: Guia[] = [
         h: 'Conviene comprar el aire en el Black Friday o esperar',
         p: [
           'El Black Friday 2026 cae el viernes 27 de noviembre, justo cuando en Argentina ya se siente el calor y mucha gente se acuerda del aire. Eso tiene dos caras. De un lado, hay más publicaciones en oferta, más cuotas y más atención sobre el rubro. Del otro, sube la demanda: los instaladores se empiezan a llenar y, si dejás todo para diciembre o enero, podés terminar con el equipo comprado y sin fecha de instalación para los días de más calor.',
-          'La fecha sola no alcanza para decidir. En climatización es bastante común ver un precio tachado alto y un “30 % de descuento” que no se sostiene cuando lo comparás con lo que ese mismo producto venía saliendo en las semanas anteriores. El dato útil no es el porcentaje de la ficha: es si el precio de hoy está cerca del mínimo registrado para ese modelo, o si está más caro que hace diez días con un cartel de descuento.',
-          'Una forma simple de resolverlo: elegí el equipo (frigorías, inverter, frío-calor), anotá el precio actual y mirá el historial. Si ya está en el mínimo registrado y el resto te cierra (envío, garantía, instalación), conviene comprarlo ahora, aunque falten días para el 27/11. Esperar solo tiene sentido cuando el precio de hoy está claramente por encima de ese mínimo y no te urge instalarlo esta semana. En la página de Black Friday están las ofertas del evento; el precio de los inverter, en la página de precio de aire inverter.',
+          'La fecha sola no alcanza para decidir. En climatización es bastante común ver un precio tachado alto y un “30 % de descuento” que no se sostiene cuando lo comparás con lo que ese mismo producto venía saliendo en las semanas anteriores. El dato útil no es el porcentaje de la ficha: es cómo se compara el precio de hoy con el historial de ese modelo, o si está más caro que hace diez días con un cartel de descuento.',
+          'Una forma simple de resolverlo: elegí el equipo (frigorías, inverter, frío-calor), anotá el precio actual y mirá el historial. Si el precio de hoy te cierra y el resto te cierra (envío, garantía, instalación), conviene comprarlo ahora, aunque falten días para el 27/11. Esperar solo tiene sentido cuando el precio de hoy está claramente por encima de lo que venía saliendo y no te urge instalarlo esta semana. En la página de Black Friday están las ofertas del evento; el precio de los inverter, en la página de precio de aire inverter.',
           'A veces el evento suma cuotas sin interés o un cupón que baja el costo final sin que el precio de lista se mueva. Eso puede mejorar la compra, pero no convierte en ofertón a un equipo que ya se vendía a ese valor. El Black Friday es un buen momento para mirar aires, no una fecha en la que todo baja. La decisión correcta es modelo, frigorías, historial e instalación, no el calendario solo.',
         ],
       },
@@ -1712,7 +1712,7 @@ export const GUIAS_TECNO: Guia[] = [
         h: 'Qué modelos calidad-precio mirar este 27/11',
         p: [
           '“Calidad-precio” en un aire no es el de menor precio del listado. Es el que tiene las frigorías correctas, inverter si lo vas a usar seguido, frío-calor si el ambiente se usa todo el año, garantía y servicio técnico en el país, y un precio de hoy que se sostiene contra el historial. Un equipo sin garantía clara o con una publicación que no detalla frigorías ni si es inverter puede ser barato en la tarjeta y caro después, cuando hay que instalarlo o reclamar.',
-          'No tiene sentido copiar acá un ranking fijo de modelos: los precios y el stock cambian varias veces por semana, y esa foto ya está en la comparativa de aires y en la categoría, que se actualizan con el catálogo del día. Lo que sí conviene llevar al Black Friday es una lista corta según el ambiente, y chequear ese día (o antes, si ya están en mínimo) estos perfiles:',
+          'No tiene sentido copiar acá un ranking fijo de modelos: los precios y el stock cambian varias veces por semana, y esa foto ya está en la comparativa de aires y en la categoría, que se actualizan con el catálogo del día. Lo que sí conviene llevar al Black Friday es una lista corta según el ambiente, y chequear ese día (o antes, si el precio te cierra) estos perfiles:',
           'Dormitorio chico (hasta unos 15 m²): split inverter frío-calor de alrededor de 2.250 frigorías, de una marca con garantía oficial en Argentina. Mirá abajo los aires con mejor precio hoy y priorizá el que esté en oferta o en su precio más bajo registrado.',
           'Dormitorio grande o living chico: split inverter frío-calor de 3.000 a 3.200 frigorías, que es el corte más buscado para departamentos. En la tira de ofertas de aires de abajo vas a ver cuáles están más baratos hoy.',
           'Living comedor: split inverter frío-calor de alrededor de 4.500 frigorías. Antes de comprar fijate que la publicación aclare las frigorías, si es inverter y si incluye la instalación o no.',
@@ -1739,7 +1739,7 @@ export const GUIAS_TECNO: Guia[] = [
     faq: [
       {
         q: '¿El Black Friday baja de verdad los aires acondicionados en Argentina?',
-        a: 'A veces sí, a veces no. El 27 de noviembre de 2026 puede haber mejor precio, cuotas o cupones, pero en climatización también es habitual un tachado inflado. Lo que decide es el historial: si ya está en el mínimo registrado, no hace falta esperar; si está más caro que en días previos, conviene seguirlo y compararlo ese día.',
+        a: 'A veces sí, a veces no. El 27 de noviembre de 2026 puede haber mejor precio, cuotas o cupones, pero en climatización también es habitual un tachado inflado. Lo que decide es el historial: si el precio de hoy es bueno frente a días previos, no hace falta esperar; si está más caro que en días previos, conviene seguirlo y compararlo ese día.',
       },
       {
         q: '¿Cuántas frigorías necesito para un depto de 40 m²?',
@@ -1806,7 +1806,7 @@ export const GUIAS_TECNO: Guia[] = [
         h: 'Vale la pena comprar el lavarropas en el Black Friday',
         p: [
           'El Black Friday 2026 cae el viernes 27 de noviembre. Es una fecha en la que suelen aparecer más publicaciones en oferta, a veces con cuotas o cupones. Eso no significa que todo baje. En electrodomésticos grandes también se ve un precio tachado alto y un porcentaje llamativo, cuando el valor de hoy es el mismo —o incluso más caro— que el de las semanas anteriores.',
-          'La forma útil de decidir no es el calendario solo. Elegí primero el tipo de equipo (kilos, carga frontal o superior, inverter, lavarropas o lavasecarropas), anotá el precio actual y comparalo con el historial. Si ya está en el mínimo que registramos y el resto te cierra (medidas, envío, garantía, instalación de las mangueras), conviene comprarlo ahora, aunque falten días para el 27/11. Esperar solo tiene sentido cuando el precio de hoy está claramente por encima de ese mínimo y no te urge tenerlo esta semana.',
+          'La forma útil de decidir no es el calendario solo. Elegí primero el tipo de equipo (kilos, carga frontal o superior, inverter, lavarropas o lavasecarropas), anotá el precio actual y comparalo con el historial. Si el precio de hoy te cierra y el resto te cierra (medidas, envío, garantía, instalación de las mangueras), conviene comprarlo ahora, aunque falten días para el 27/11. Esperar solo tiene sentido cuando el precio de hoy está claramente por encima de lo que venía saliendo y no te urge tenerlo esta semana.',
           'Un lavarropas no se elige el mismo día en cinco minutos si no mediste el lugar. Antes del evento, confirmá ancho, profundidad y alto, el paso por la puerta y si el envío incluye subirlo al piso y retirar el usado. En la página de Black Friday están las ofertas del evento; las de este rubro, en la categoría de lavarropas y en el precio de lavarropas automático de hoy. Abajo va una tira con lavarropas y lavasecarropas en oferta, actualizada con el catálogo del día.',
         ],
       },
@@ -1840,7 +1840,7 @@ export const GUIAS_TECNO: Guia[] = [
         h: 'Qué modelos calidad-precio mirar este 27/11',
         p: [
           '“Calidad-precio” en un lavarropas no es el de menor precio del listado. Es el que tiene los kilos correctos para la casa, el tipo de carga que te sirve, inverter si lavás seguido, garantía y servicio técnico en el país, y un precio de hoy que se sostiene contra el historial. Una publicación que no aclara kilos, rpm o si es automático puede ser barata en la tarjeta y cara después, cuando no entra en el lugar o no hace lo que esperabas.',
-          'No tiene sentido copiar acá un ranking fijo: los precios y el stock cambian seguido, y esa foto ya está en la comparativa y en la categoría. Lo que sí conviene llevar al Black Friday es una lista corta según el hogar, y chequear ese día —o antes, si ya están en su mínimo— estos perfiles, en la tira de ofertas de abajo:',
+          'No tiene sentido copiar acá un ranking fijo: los precios y el stock cambian seguido, y esa foto ya está en la comparativa y en la categoría. Lo que sí conviene llevar al Black Friday es una lista corta según el hogar, y chequear ese día —o antes, si el precio te cierra— estos perfiles, en la tira de ofertas de abajo:',
           'Si son 1 a 3 personas, empezá por automáticos de 6 a 7 kg. Con poco espacio o si preferís no agacharte, carga superior; si priorizás menos agua y un centrifugado más fuerte, carga frontal.',
           'Si son 3 o 4 personas, o si lavás acolchados, subí a 8 kg o más. Confirmá medidas y rpm (1.000 o más ayudan a que la ropa salga más seca).',
           'Si el volumen de ropa es alto, o querés menos cargas por semana, mirá 10 a 11 kg. Tiene sentido solo si vas a usar esa capacidad; si no, un 8 kg bien elegido puede ser mejor compra.',
@@ -1866,7 +1866,7 @@ export const GUIAS_TECNO: Guia[] = [
     faq: [
       {
         q: '¿El Black Friday tiene buenos precios de lavarropas en Argentina?',
-        a: 'A veces sí, a veces no. El 27 de noviembre de 2026 puede haber mejor precio, cuotas o cupones, pero en electrodomésticos grandes también es habitual un tachado inflado. Lo que decide es el historial: si ya está en el mínimo registrado, no hace falta esperar; si está más caro que en días previos, conviene seguirlo y compararlo ese día.',
+        a: 'A veces sí, a veces no. El 27 de noviembre de 2026 puede haber mejor precio, cuotas o cupones, pero en electrodomésticos grandes también es habitual un tachado inflado. Lo que decide es el historial: si el precio de hoy es bueno frente a días previos, no hace falta esperar; si está más caro que en días previos, conviene seguirlo y compararlo ese día.',
       },
       {
         q: '¿Carga frontal o superior en 2026?',

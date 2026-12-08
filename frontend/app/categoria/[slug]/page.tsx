@@ -74,7 +74,6 @@ export default async function CategoriaPage({ params }: { params: Promise<{ slug
   const url = `${DEALS_URL}/categoria/${c.slug}`
   const ofertas = ofertasDeCategoria(c)
   const scrapedAt = getScrapedAt().toISOString()
-  const minimos = ofertas.filter(o => o.minimo_historico).length
   // Datos propios del rubro (ver lib/datoscategoria): el resumen y la pregunta
   // calculada cambian en cada corrida del bot; el resto del texto es fijo.
   const datos = getDatosCategoria(c)
@@ -157,7 +156,7 @@ export default async function CategoriaPage({ params }: { params: Promise<{ slug
               item: {
                 '@type': 'Product',
                 name: o.titulo,
-                description: `${o.titulo} en oferta en Mercado Libre Argentina${o.descuento_pct ? ` con ${o.descuento_pct}% de descuento` : ''}${o.minimo_historico ? ', en su precio más bajo registrado' : ''}.`,
+                description: `${o.titulo} en oferta en Mercado Libre Argentina.`,
                 ...(o.url_imagen ? { image: o.url_imagen } : {}),
                 offers: {
                   '@type': 'Offer',
@@ -237,7 +236,6 @@ export default async function CategoriaPage({ params }: { params: Promise<{ slug
             className="mt-4 inline-flex flex-wrap items-center gap-x-2 text-[11px] sm:text-xs font-semibold text-yellow-400 bg-yellow-400/10 border border-yellow-400/20 hover:border-yellow-400/60 rounded-full px-4 py-1.5 transition-colors"
           >
             <LastUpdated scrapedAt={scrapedAt} /> · {ofertas.length} {ofertas.length === 1 ? 'oferta' : 'ofertas'}
-            {minimos > 0 && <> · {minimos} en su precio más bajo registrado</>}
             {ofertas.length > 0 && <span aria-hidden="true">· Ver ↓</span>}
           </a>
           {COMPARATIVAS.some(x => x.categoria === c.slug && indexable(x)) && (
@@ -303,7 +301,6 @@ export default async function CategoriaPage({ params }: { params: Promise<{ slug
                     </a>
                     <span className="shrink-0 font-semibold text-zinc-100">
                       {precio(o.precio_actual)}
-                      {o.descuento_pct ? <span className="ml-1 text-emerald-400 text-xs">−{o.descuento_pct}%</span> : null}
                     </span>
                   </li>
                 ))}
@@ -372,13 +369,8 @@ export default async function CategoriaPage({ params }: { params: Promise<{ slug
           <h2 id="datos-historial" className="font-display text-xl sm:text-2xl font-black mb-4">
             Datos del historial: {c.nombre.toLowerCase()}
           </h2>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+          <div className="grid grid-cols-2 gap-3 mb-4">
             <Dato valor={String(datos.ofertas)} texto="ofertas hoy, sin descuentos inflados" />
-            <Dato valor={String(datos.minimos)} texto="en su precio más bajo registrado" destacado />
-            <Dato
-              valor={datos.descuentoPromedio != null ? `${datos.descuentoPromedio}%` : '—'}
-              texto="descuento promedio que anuncian hoy"
-            />
             <Dato
               valor={String(datos.seguidos)}
               texto={
@@ -411,8 +403,8 @@ export default async function CategoriaPage({ params }: { params: Promise<{ slug
             </h2>
             <p className="text-sm text-zinc-500 mb-4">
               Precio de hoy contra el más bajo que registramos desde que seguimos cada producto
-              (revisamos a mano las ofertas de Mercado Libre). Si el precio de hoy es igual al mínimo, es
-              el mejor momento que vimos para comprarlo.
+              (revisamos a mano las ofertas de Mercado Libre). Los precios pueden
+              cambiar en cualquier momento.
             </p>
             <div className="overflow-x-auto rounded-xl border border-zinc-800">
               <table className="w-full text-sm">
@@ -420,7 +412,7 @@ export default async function CategoriaPage({ params }: { params: Promise<{ slug
                   <tr>
                     <th className="px-3 py-2 font-semibold">Producto</th>
                     <th className="px-3 py-2 font-semibold whitespace-nowrap">Hoy</th>
-                    <th className="px-3 py-2 font-semibold whitespace-nowrap">Mínimo registrado</th>
+                    <th className="px-3 py-2 font-semibold whitespace-nowrap">Más bajo registrado</th>
                     <th className="px-3 py-2 font-semibold whitespace-nowrap">Seguido desde</th>
                   </tr>
                 </thead>

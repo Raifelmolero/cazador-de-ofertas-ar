@@ -186,7 +186,7 @@ function Veredicto({ url, fila, precio, ingresado }: { url: string; fila: Fila; 
     )
   }
   return (
-    <Resultado sello="NORMAL" tono="yellow" titulo="Precio normal: ni inflado ni mínimo">
+    <Resultado sello="NORMAL" tono="yellow" titulo="Precio normal: ni inflado ni el más bajo">
       {base}. {historia}
       <Comprar url={url} tipo={tipo} />
     </Resultado>

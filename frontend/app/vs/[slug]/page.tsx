@@ -57,7 +57,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     dif.pct <= 2
       ? `${x.a.modelo.nombre} vs ${x.b.modelo.nombre}: hoy cuestan casi lo mismo, ${pesos(dif.eBarato.precio)} y ${pesos(dif.eCaro.precio)}.`
       : `${x.a.modelo.nombre} vs ${x.b.modelo.nombre}: hoy el ${nb} sale ${pesos(dif.eBarato.precio)} y el ${nc} ${pesos(dif.eCaro.precio)} (${dif.pct} % más).`
-  const cola = ' Precios de Mercado Libre y el mínimo que registramos.'
+  const cola = ' Precios de Mercado Libre y el historial de precios que registramos.'
   const desc = (base + cola).length <= MAX_DESCRIPCION ? base + cola : base
   return {
     // "X vs Y" siempre entero al principio: con nombres largos se acorta la cola fija,
@@ -90,14 +90,8 @@ function Columna({ l }: { l: Lado }) {
               </a>
               <p>
                 <strong className="text-yellow-400">{pesos(e.precio)}</strong>
-                {e.descuento ? <span className="ml-1 text-emerald-400">−{e.descuento}%</span> : null}
               </p>
-              {e.minimo ? (
-                <p className="text-xs text-zinc-500">
-                  Más bajo registrado: {pesos(e.minimo)}
-                  {e.precio <= e.minimo ? <span className="text-cyan-300"> · está en su mínimo</span> : null}
-                </p>
-              ) : null}
+              {e.minimo ? <p className="text-xs text-zinc-500">Más bajo registrado: {pesos(e.minimo)}</p> : null}
             </div>
           </li>
         ))}

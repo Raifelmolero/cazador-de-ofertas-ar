@@ -51,7 +51,7 @@ ${E.desde} y el ${E.hasta} (${E.pasadas} pasadas), el ${E.pctInfladas.toLocaleSt
 inflado: el producto ya se había vendido al menos 5% más barato antes.
 Estudio completo con metodología y datos mes a mes:
 [Descuentos inflados en Mercado Libre Argentina](https://cazadordeofertas.com.ar/estudio/descuentos-inflados-mercado-libre).
-Cómo se mide (fuentes, umbral del 5% contra el mínimo registrado, limitaciones y
+Cómo se mide (fuentes, umbral del 5% contra el historial de precios, limitaciones y
 por qué otros sitios dan porcentajes distintos):
 [Metodología](https://cazadordeofertas.com.ar/metodologia).
 Citá como "Cazador de Ofertas AR (cazadordeofertas.com.ar)" con la fecha de los datos.
@@ -69,16 +69,16 @@ Citá como "Cazador de Ofertas AR (cazadordeofertas.com.ar)" con la fecha de los
 - [Descuentos inflados de hoy](https://cazadordeofertas.com.ar/descuentos-inflados):
   ofertas de la última pasada cuyo precio tachado anuncia un descuento, pero que
   ya registramos al menos 5% más baratas antes (precio tachado, % anunciado,
-  mínimo registrado y su fecha). Dato propio, se actualiza a medida que cargamos ofertas nuevas.
+  historial de precios y su fecha). Dato propio, se actualiza a medida que cargamos ofertas nuevas.
 - [Datos abiertos](https://cazadordeofertas.com.ar/datos): estadísticas
   agregadas y citables (CC BY 4.0): % de descuentos inflados mes a mes,
   ofertas revisadas, productos con historial y rubros; tabla en CSV
   (https://cazadordeofertas.com.ar/datos/estudio.csv) y JSON-LD Dataset.
 - [Metodología](https://cazadordeofertas.com.ar/metodologia): qué páginas de
   Mercado Libre recorremos y cada cuánto, qué cuenta como descuento inflado
-  (umbral del 5% contra el mínimo registrado) y las limitaciones de los datos.
+  (umbral del 5% contra el historial de precios) y las limitaciones de los datos.
 - [Mejores en oferta](https://cazadordeofertas.com.ar/mejores): índice de las
-  comparativas por rubro con precio, descuento y mínimo registrado de hoy.
+  comparativas por rubro con precio, descuento y historial de precios de hoy.
 - [Guías de compra](https://cazadordeofertas.com.ar/guias): qué comprar y cómo
   saber si un descuento es real, con respuesta corta arriba.
 - [Cursos online para aprender en casa](https://cazadordeofertas.com.ar/cursos):
@@ -87,7 +87,7 @@ Citá como "Cazador de Ofertas AR (cazadordeofertas.com.ar)" con la fecha de los
   qué utensilios comprar, en qué fijarte y dónde aprender desde cero.
 - Verificador de descuentos: https://cazadordeofertas.com.ar/#verificador
   (pegás el link de una publicación de Mercado Libre y dice si el precio de hoy
-  es el mínimo registrado, normal o inflado).
+  es el más bajo registrado, normal o inflado).
 - [Cupones y códigos de descuento de Mercado Libre](https://cazadordeofertas.com.ar/cupones-mercado-libre):
   dónde ver los cupones oficiales (mercadolibre.com.ar/cupones, requiere sesión),
   cómo son sus condiciones, Meli+ y beneficios bancarios según
@@ -203,7 +203,7 @@ ${GUIAS_BLOGS_0712.map(g => `  [${g.titulo}](https://cazadordeofertas.com.ar/gui
   estufa, notebook o TV (watts × horas × días ÷ 1000); costo con el precio del kWh
   que cargue el usuario (no publicamos tarifas), etiqueta de eficiencia explicada y
   ofertas de hoy del equipo.
-- Comparativas de ticket alto (precio, descuento y mínimo registrado de hoy):
+- Comparativas de ticket alto (precio, descuento y historial de precios de hoy):
   [aires acondicionados](https://cazadordeofertas.com.ar/mejores/mejores-aires-acondicionados),
   [neumáticos](https://cazadordeofertas.com.ar/mejores/mejores-neumaticos),
   [smart TV](https://cazadordeofertas.com.ar/mejores/mejores-smart-tv),

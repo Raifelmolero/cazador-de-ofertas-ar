@@ -69,7 +69,7 @@ export default function MejoresIndex() {
           Mejores en oferta: comparativas
         </h1>
         <p className="text-zinc-400 mb-8">
-          Comparamos precio, descuento y el mínimo que registramos de cada producto en Mercado Libre Argentina. No son
+          Comparamos precio, descuento y el historial de precios que registramos de cada producto en Mercado Libre Argentina. No son
           reseñas. Antes de decidir, mirá las{' '}
           <Link href="/guias" className="underline text-yellow-400">
             guías de compra

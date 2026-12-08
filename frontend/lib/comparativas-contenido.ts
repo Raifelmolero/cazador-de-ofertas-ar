@@ -357,7 +357,7 @@ export const CONTENIDO: Record<string, ContenidoComparativa> = {
       },
       {
         q: '¿Cuánto sale un aire acondicionado en Argentina?',
-        a: 'El precio varía mucho según frigorías, marca y si es inverter o frío/calor, y cambia seguido en Mercado Libre. Por eso mostramos el precio de hoy junto al más bajo que registramos: si el de hoy está cerca del mínimo, es un buen momento; si está muy arriba, conviene esperar o poner una alerta.',
+        a: 'El precio varía mucho según frigorías, marca y si es inverter o frío/calor, y cambia seguido en Mercado Libre. Por eso mostramos el precio de hoy junto al más bajo que registramos: si el de hoy está cerca, es un buen momento; si está muy arriba, conviene esperar o poner una alerta.',
       },
     ],
   },
@@ -454,7 +454,7 @@ export const CONTENIDO: Record<string, ContenidoComparativa> = {
       },
       {
         q: '¿Qué freidora de aire tiene mejor relación calidad precio?',
-        a: 'La que tenga la capacidad justa para tu familia (3 a 4 litros para 1-2 personas, 5 a 7 para una familia), potencia de 1.400 W o más y cesta antiadherente desmontable. Las de menor precio funcionan, pero suelen tener menos control de temperatura y más ruido; comparalas contra el precio mínimo que registramos.',
+        a: 'La que tenga la capacidad justa para tu familia (3 a 4 litros para 1-2 personas, 5 a 7 para una familia), potencia de 1.400 W o más y cesta antiadherente desmontable. Las de menor precio funcionan, pero suelen tener menos control de temperatura y más ruido; comparalas contra el historial de precios que registramos.',
       },
     ],
   },
@@ -501,7 +501,7 @@ export const CONTENIDO: Record<string, ContenidoComparativa> = {
       },
       {
         q: '¿Cuánto sale un smart TV de 55 pulgadas en Argentina?',
-        a: 'El precio de un 55" cambia según la tecnología (LED, QLED, OLED) y la marca, y varía seguido en Mercado Libre. Mirá el precio de hoy contra el mínimo que registramos para saber si el descuento es real, y comparalo también con el de 50" y el de 65" de la misma línea.',
+        a: 'El precio de un 55" cambia según la tecnología (LED, QLED, OLED) y la marca, y varía seguido en Mercado Libre. Mirá el precio de hoy contra el historial de precios que registramos para saber si el descuento es real, y comparalo también con el de 50" y el de 65" de la misma línea.',
       },
       {
         q: '¿Qué tamaño de smart TV conviene según la distancia?',
@@ -1478,7 +1478,7 @@ export const CONTENIDO: Record<string, ContenidoComparativa> = {
       {
         titulo: 'Ofertas reales y plazos de entrega',
         parrafos: [
-          'Antes de una fecha fuerte es común ver precios de referencia inflados. Para no caer, buscá el producto en la herramienta de precios del sitio (/precio) y compará el valor de hoy contra el mínimo que registramos; si el descuento es mayor al que tuvo históricamente, es sospechoso. También podés revisar /descuentos-inflados para ver cuáles dicen bajar y no bajaron.',
+          'Antes de una fecha fuerte es común ver precios de referencia inflados. Para no caer, buscá el producto en la herramienta de precios del sitio (/precio) y compará el valor de hoy contra el historial de precios que registramos; si el descuento es mayor al que tuvo históricamente, es sospechoso. También podés revisar /descuentos-inflados para ver cuáles dicen bajar y no bajaron.',
           'Sumá siempre la fecha de entrega que muestra la publicación: si la promesa pasa del sábado, no sirve aunque el precio sea bueno.',
         ],
       },
@@ -1496,7 +1496,7 @@ export const CONTENIDO: Record<string, ContenidoComparativa> = {
       },
       {
         q: '¿Cómo sé si el descuento es de verdad?',
-        a: 'Comparando el precio actual contra el mínimo registrado del mismo producto. Si el producto ya estuvo más barato, el cartel de oferta no significa tanto.',
+        a: 'Comparando el precio actual contra el historial de precios del mismo producto. Si el producto ya estuvo más barato, el cartel de oferta no significa tanto.',
       },
       {
         q: '¿Qué regalo conviene si no sé qué elegir?',
@@ -1516,7 +1516,7 @@ export const CONTENIDO: Record<string, ContenidoComparativa> = {
       {
         titulo: 'Las herramientas del sitio para verificar',
         parrafos: [
-          'En /precio buscás un producto y ves su evolución y su mínimo registrado. En /descuentos-inflados listamos las ofertas cuyo precio de referencia no se sostiene. Con esas dos páginas armás una lista corta: producto, precio de hoy y precio más bajo registrado. Si el precio del evento no mejora ese mínimo, no hay apuro.',
+          'En /precio buscás un producto y ves su evolución y su historial de precios. En /descuentos-inflados listamos las ofertas cuyo precio de referencia no se sostiene. Con esas dos páginas armás una lista corta: producto, precio de hoy y precio más bajo registrado. Si el precio del evento no mejora el de hoy, no hay apuro.',
         ],
       },
       {
@@ -1533,7 +1533,7 @@ export const CONTENIDO: Record<string, ContenidoComparativa> = {
       },
       {
         q: '¿Conviene esperar al Cyber Monday para comprar?',
-        a: 'Depende del producto: si ya está en su mínimo registrado, no hace falta esperar. Si está caro respecto de su historial, tiene sentido aguardar al evento y comparar.',
+        a: 'Depende del producto: si el precio de hoy está en línea con su historial, no hace falta esperar. Si está caro respecto de su historial, tiene sentido aguardar al evento y comparar.',
       },
       {
         q: '¿Cómo detecto una oferta falsa?',
@@ -1566,7 +1566,7 @@ export const CONTENIDO: Record<string, ContenidoComparativa> = {
     faq: [
       {
         q: '¿Cuál es el mejor momento para comprar un smart TV?',
-        a: 'Cuando el precio actual iguala o se acerca al mínimo registrado del modelo. Los eventos como el Black Friday, el Cyber Monday, Navidad o el Hot Sale son una buena ocasión, pero no garantizan el mínimo.',
+        a: 'Cuando el precio actual es bueno frente al historial del modelo. Los eventos como el Black Friday, el Cyber Monday, Navidad o el Hot Sale son una buena ocasión, pero no garantizan el mínimo.',
       },
       {
         q: '¿Qué tamaño de pantalla me conviene?',
@@ -1603,7 +1603,7 @@ export const CONTENIDO: Record<string, ContenidoComparativa> = {
     faq: [
       {
         q: '¿Conviene comprar el aire en el Cyber Monday?',
-        a: 'Suele ser una buena ventana porque el verano empuja los precios hacia arriba después. Igual conviene comparar con el historial: si el precio no mejora su mínimo, podés esperar.',
+        a: 'Suele ser una buena ventana porque el verano empuja los precios hacia arriba después. Igual conviene comparar con el historial: si el precio no mejora lo que viste antes, podés esperar.',
       },
       {
         q: '¿Cuántas frigorías necesito?',
@@ -1648,7 +1648,7 @@ export const CONTENIDO: Record<string, ContenidoComparativa> = {
       },
       {
         q: '¿Vale la pena esperar al Cyber Monday?',
-        a: 'Si el modelo que querés está lejos de su mínimo registrado, sí puede valer la pena. Si ya está cerca, comprá sin esperar.',
+        a: 'Si el modelo que querés está caro frente a su historial, sí puede valer la pena. Si ya está cerca, comprá sin esperar.',
       },
     ],
   },
@@ -1677,7 +1677,7 @@ export const CONTENIDO: Record<string, ContenidoComparativa> = {
     faq: [
       {
         q: '¿Cómo sé si un celular está en su mejor precio?',
-        a: 'Compará el precio actual contra el mínimo registrado del mismo modelo y la misma capacidad en /precio. Si no lo supera, probablemente haya otra oportunidad.',
+        a: 'Compará el precio actual contra el historial de precios del mismo modelo y la misma capacidad en /precio. Si no lo supera, probablemente haya otra oportunidad.',
       },
       {
         q: '¿Qué almacenamiento conviene elegir?',
@@ -1839,7 +1839,7 @@ export const CONTENIDO: Record<string, ContenidoComparativa> = {
       },
       {
         q: '¿Conviene esperar al Cyber Monday?',
-        a: 'Solo si el precio del evento queda por debajo del mínimo registrado. Si no, la oferta de hoy puede ser igual o mejor.',
+        a: 'Solo si el precio del evento mejora el de hoy. Si no, la oferta de hoy puede ser igual o mejor.',
       },
     ],
   },
@@ -1855,7 +1855,7 @@ export const CONTENIDO: Record<string, ContenidoComparativa> = {
       {
         titulo: 'Cómo verificar una oferta',
         parrafos: [
-          'Antes de pagar, buscá el producto en /precio y mirá su precio mínimo registrado y cómo se movió las semanas previas. Si subió justo antes del evento, el descuento no es tal. En /descuentos-inflados juntamos los casos más claros. Si el producto ya estuvo más barato hace poco, esperar al próximo evento o a una oferta puntual puede salir mejor.',
+          'Antes de pagar, buscá el producto en /precio y mirá su historial de precios y cómo se movió las semanas previas. Si subió justo antes del evento, el descuento no es tal. En /descuentos-inflados juntamos los casos más claros. Si el producto ya estuvo más barato hace poco, esperar al próximo evento o a una oferta puntual puede salir mejor.',
         ],
       },
       {
@@ -1876,7 +1876,7 @@ export const CONTENIDO: Record<string, ContenidoComparativa> = {
       },
       {
         q: '¿Cómo sé si el descuento es real?',
-        a: 'Comparando el precio actual con el mínimo registrado del producto. Si el "antes" subió en las semanas previas, el porcentaje no significa una baja de verdad.',
+        a: 'Comparando el precio actual con el historial de precios del producto. Si el "antes" subió en las semanas previas, el porcentaje no significa una baja de verdad.',
       },
     ],
   },
@@ -1892,7 +1892,7 @@ export const CONTENIDO: Record<string, ContenidoComparativa> = {
       {
         titulo: 'Presupuesto y descuentos verificados',
         parrafos: [
-          'Definí un tope total y repartilo; la tabla de esta página agrupa regalos por rango de presupuesto para que veas qué entra en cada uno. Para cada candidato, consultá /precio y revisá su mínimo registrado: en diciembre los precios de referencia suelen estar inflados por la temporada. /descuentos-inflados te ayuda a descartar los que solo cambiaron el cartel.',
+          'Definí un tope total y repartilo; la tabla de esta página agrupa regalos por rango de presupuesto para que veas qué entra en cada uno. Para cada candidato, consultá /precio y revisá su historial de precios: en diciembre los precios de referencia suelen estar inflados por la temporada. /descuentos-inflados te ayuda a descartar los que solo cambiaron el cartel.',
         ],
       },
       {
@@ -1939,7 +1939,7 @@ export const CONTENIDO: Record<string, ContenidoComparativa> = {
         titulo: 'Cómo comprarlo bien en Argentina',
         parrafos: [
           'Comprá siempre a una tienda oficial o a un distribuidor autorizado: es la única forma de tener garantía de Apple en el país y factura. Desconfiá de equipos "importados" muy baratos, reacondicionados o sin caja sellada.',
-          'En equipos de varios millones, las cuotas sin interés pueden pesar más que un pequeño descuento en un pago. Comparalas siempre, y fijate en la tabla el precio mínimo que registramos para saber si el descuento es real.',
+          'En equipos de varios millones, las cuotas sin interés pueden pesar más que un pequeño descuento en un pago. Comparalas siempre, y fijate en la tabla el historial de precios que registramos para saber si el descuento es real.',
         ],
       },
     ],
@@ -1962,7 +1962,7 @@ export const CONTENIDO: Record<string, ContenidoComparativa> = {
       },
       {
         q: '¿Cómo sé si el descuento es real?',
-        a: 'Comparalo con el precio mínimo registrado que mostramos en cada oferta: si el precio actual está cerca de ese piso, es una buena oportunidad.',
+        a: 'Comparalo con el historial de precios que mostramos en cada oferta: si el precio actual está cerca de ese piso, es una buena oportunidad.',
       },
     ],
   },
@@ -1987,7 +1987,7 @@ export const CONTENIDO: Record<string, ContenidoComparativa> = {
       {
         titulo: 'Comprar sin sorpresas',
         parrafos: [
-          'Verificá que sea la versión oficial para Argentina (con las bandas de 4G y 5G de las compañías locales) y que el vendedor sea tienda oficial o tenga buena reputación. Un mismo modelo aparece con varios colores y vendedores; el precio puede variar bastante entre ellos, por eso conviene mirar el mínimo registrado.',
+          'Verificá que sea la versión oficial para Argentina (con las bandas de 4G y 5G de las compañías locales) y que el vendedor sea tienda oficial o tenga buena reputación. Un mismo modelo aparece con varios colores y vendedores; el precio puede variar bastante entre ellos, por eso conviene mirar el historial de precios.',
         ],
       },
     ],
@@ -2010,7 +2010,7 @@ export const CONTENIDO: Record<string, ContenidoComparativa> = {
       },
       {
         q: '¿Cómo detecto una oferta real?',
-        a: 'Compará el precio actual con el mínimo registrado que mostramos en cada producto, y con el de otros vendedores del mismo modelo.',
+        a: 'Compará el precio actual con el historial de precios que mostramos en cada producto, y con el de otros vendedores del mismo modelo.',
       },
     ],
   },
@@ -2058,7 +2058,7 @@ export const CONTENIDO: Record<string, ContenidoComparativa> = {
       },
       {
         q: '¿Cómo sé si está en su precio más bajo?',
-        a: 'En cada oferta mostramos el precio mínimo que registramos para ese producto: si el actual está cerca, es un buen momento.',
+        a: 'En cada oferta mostramos el historial de precios que registramos para ese producto: si el actual está cerca, es un buen momento.',
       },
     ],
   },
@@ -2155,7 +2155,7 @@ export const CONTENIDO: Record<string, ContenidoComparativa> = {
       },
       {
         q: '¿Cómo sé si el descuento es real?',
-        a: 'En cada oferta mostramos el precio mínimo que registramos; si el actual está cerca, es un buen momento. Los eventos como Cyber Monday suelen traer los mejores precios del año.',
+        a: 'En cada oferta mostramos el historial de precios que registramos; si el actual está cerca, es un buen momento. Los eventos como Cyber Monday suelen traer los mejores precios del año.',
       },
     ],
   },
@@ -2180,7 +2180,7 @@ export const CONTENIDO: Record<string, ContenidoComparativa> = {
       {
         titulo: 'Antes de comprarla, medí',
         parrafos: [
-          'Medí el hueco, la puerta de entrada y los pasillos. Dejá unos centímetros libres a los costados y atrás para que ventile. Revisá si las puertas son reversibles y la etiqueta de eficiencia energética: A o superior baja el consumo año tras año. Fijate en la tabla el precio mínimo que registramos para no comprar en un pico.',
+          'Medí el hueco, la puerta de entrada y los pasillos. Dejá unos centímetros libres a los costados y atrás para que ventile. Revisá si las puertas son reversibles y la etiqueta de eficiencia energética: A o superior baja el consumo año tras año. Fijate en la tabla el historial de precios que registramos para no comprar en un pico.',
         ],
       },
     ],

@@ -41,7 +41,7 @@ const FAQS = [
   },
   {
     q: '¿Cómo sé si una oferta puntual es real?',
-    a: 'Mirá el historial de precio del producto: si en las últimas semanas ya estuvo igual o más barato sin promoción, el descuento no es real. En cazadordeofertas.com.ar solo mostramos ofertas que pasan ese control y marcamos las que están en su precio mínimo registrado.',
+    a: 'Mirá el historial de precio del producto: si en las últimas semanas ya estuvo igual o más barato sin promoción, el descuento no es real. En cazadordeofertas.com.ar solo mostramos ofertas que pasan ese control.',
   },
 ]
 

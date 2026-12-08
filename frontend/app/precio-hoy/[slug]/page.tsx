@@ -442,7 +442,7 @@ export default async function PrecioHoyPage({ params }: { params: Promise<{ slug
                   <tr>
                     <th className="px-3 py-2 font-semibold">Producto</th>
                     <th className="px-3 py-2 font-semibold whitespace-nowrap">Último precio</th>
-                    <th className="px-3 py-2 font-semibold whitespace-nowrap">Mínimo registrado</th>
+                    <th className="px-3 py-2 font-semibold whitespace-nowrap">Más bajo registrado</th>
                   </tr>
                 </thead>
                 <tbody>

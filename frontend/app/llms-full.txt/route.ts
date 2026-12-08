@@ -68,7 +68,6 @@ Detalle: ${DEALS_URL}/descuentos-inflados
   const lineas = ofertas.map(o => {
     const partes = [`${ars(o.precio_actual)}`]
     if (o.precio_anterior) partes.push(`antes ${ars(o.precio_anterior)}`)
-    if (o.descuento_pct != null) partes.push(`−${o.descuento_pct}%`)
     if (o.minimo_historico) partes.push('precio más bajo registrado')
     return `- ${o.titulo}: ${partes.join(' · ')}`
   })
@@ -129,7 +128,7 @@ ${LANDINGS.filter(indexableLanding)
 - [Estudio: descuentos inflados en Mercado Libre](${DEALS_URL}/estudio/descuentos-inflados-mercado-libre): dato propio, con CSV en ${DEALS_URL}/datos/estudio.csv
 - [Datos abiertos](${DEALS_URL}/datos)
 - [Precio hoy](${DEALS_URL}/precio-hoy): cuánto sale hoy cada tipo de producto
-- [Historial de precios por producto](${DEALS_URL}/precio): mínimo registrado y evolución
+- [Historial de precios por producto](${DEALS_URL}/precio): historial de precios y evolución
 - [Cupones de Mercado Libre](${DEALS_URL}/cupones-mercado-libre)
 - [Calculadora de frigorías](${DEALS_URL}/calculadora-frigorias)
 - [Calculadora de consumo eléctrico](${DEALS_URL}/calculadora-consumo-electrico)

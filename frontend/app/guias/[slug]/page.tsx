@@ -409,15 +409,9 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
                     {Object.values(e.specs).length > 0 && <p className="text-xs text-zinc-400">{Object.values(e.specs).join(' · ')}</p>}
                     <p>
                       <strong className="text-yellow-400">${e.precio.toLocaleString('es-AR')}</strong>
-                      {e.descuento ? <span className="ml-1 text-emerald-400">−{e.descuento}%</span> : null}
                     </p>
                     {etiquetaEdad(e.dias) && <p className="text-xs text-amber-300/90">{etiquetaEdad(e.dias)}</p>}
-                    {e.minimo ? (
-                      <p className="text-xs text-zinc-500">
-                        Más bajo registrado: ${e.minimo.toLocaleString('es-AR')}
-                        {e.precio <= e.minimo ? <span className="text-cyan-300"> · está en su mínimo</span> : null}
-                      </p>
-                    ) : null}
+                    {e.minimo ? <p className="text-xs text-zinc-500">Más bajo registrado: ${e.minimo.toLocaleString('es-AR')}</p> : null}
                   </div>
                   <span className="self-center shrink-0 rounded-lg bg-yellow-400 px-3 py-2 text-xs font-black text-black group-hover:bg-yellow-300">
                     Ver en ML ↗
@@ -488,7 +482,7 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
               <CtaCalculadora
                 className="mb-8"
                 titulo={`¿Ya sabés qué buscás? Mirá ${cta.nombre} en oferta hoy`}
-                texto="Comparamos precio, descuento y el mínimo registrado de cada uno. Se actualiza a medida que cargamos ofertas nuevas."
+                texto="Comparamos precio, descuento y el historial de precios de cada uno. Se actualiza a medida que cargamos ofertas nuevas."
                 ml={cta.ml}
                 internos={cta.internos}
               />
@@ -553,7 +547,6 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
                   </a>
                   <span className="whitespace-nowrap text-zinc-100 font-semibold">
                     ${p.precio_actual.toLocaleString('es-AR')}
-                    {p.descuento_pct != null && <span className="ml-2 text-red-400">-{p.descuento_pct}%</span>}
                   </span>
                 </li>
               ))}

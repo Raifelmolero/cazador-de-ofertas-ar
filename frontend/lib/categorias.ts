@@ -87,7 +87,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento de un monitor es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto más baratas antes y marcamos las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya habíamos visto a un precio menor.',
       },
     ],
   },
@@ -128,7 +128,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento de una freidora es real?',
-        a: 'Mirando el historial de precios. En Cazador de Ofertas AR descartamos las ofertas cuyo precio ya se había visto igual o más bajo antes, y marcamos las que están en su precio más bajo registrado.',
+        a: 'Mirando el historial de precios. En Cazador de Ofertas AR descartamos las ofertas cuyo precio ya se había visto igual o más bajo antes,.',
       },
     ],
   },
@@ -174,7 +174,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento de una heladera es real?',
-        a: 'Comparando con el historial de precios del producto. Descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. Descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },
@@ -215,7 +215,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento de una aspiradora es real?',
-        a: 'Mirando el historial de precios. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
+        a: 'Mirando el historial de precios. En Cazador de Ofertas AR descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },
@@ -261,7 +261,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento de un ventilador es real?',
-        a: 'Comparando con el historial de precios. Descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios. Descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },
@@ -319,7 +319,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento de un aire acondicionado es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },
@@ -370,7 +370,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento de una herramienta eléctrica es real?',
-        a: 'Mirando el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
+        a: 'Mirando el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },
@@ -412,7 +412,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento de un colchón es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },
@@ -461,7 +461,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento de un Smart TV es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },
@@ -506,7 +506,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento de un lavarropas es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },
@@ -548,7 +548,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento de un freezer es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },
@@ -593,7 +593,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento de un termotanque es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },
@@ -633,7 +633,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },
@@ -675,7 +675,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },
@@ -716,7 +716,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },
@@ -753,7 +753,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },
@@ -795,7 +795,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },
@@ -837,7 +837,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },
@@ -893,7 +893,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },
@@ -931,7 +931,7 @@ export const CATEGORIAS: Categoria[] = [
           'Auriculares: para jugar en línea importa que tengan micrófono; los inalámbricos son más cómodos, pero revisá la autonomía y cómo se conectan (receptor USB o Bluetooth).',
           'Teclado y mouse: los teclados mecánicos suelen durar más y sentirse más precisos; en el mouse mirá el peso y que la sensibilidad (DPI) se pueda ajustar.',
           'Silla gamer: revisá el peso máximo que soporta, que la altura sea regulable y que tenga apoyo lumbar. Si pasás muchas horas sentado, la ergonomía importa más que las luces.',
-          'Precio: comprobá que el descuento sea real. Comparamos contra el historial de precios y marcamos los que están en su mínimo registrado.',
+          'Precio: comprobá que el descuento sea real. Comparamos contra el historial de precios.',
         ],
       },
     ],
@@ -946,7 +946,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },
@@ -983,7 +983,7 @@ export const CATEGORIAS: Categoria[] = [
         p: [
           'Respetá la edad recomendada del envase: las piezas chicas son un riesgo de asfixia para menores de 3 años.',
           'En camas elásticas y toboganes, revisá el peso máximo y que la cama elástica tenga red de protección.',
-          'Precio: comprobá que el descuento sea real. Comparamos contra el historial de precios y marcamos los que están en su mínimo registrado; en Navidad y Reyes muchos juguetes suben antes de "bajar".',
+          'Precio: comprobá que el descuento sea real. Comparamos contra el historial de precios; en Navidad y Reyes muchos juguetes suben antes de "bajar".',
         ],
       },
     ],
@@ -998,7 +998,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },
@@ -1040,7 +1040,7 @@ export const CATEGORIAS: Categoria[] = [
         p: [
           'Tensión: que funcione con 220 V y 50 Hz, que es la red de Argentina. Algunos productos importados vienen con otra ficha o para otra frecuencia; revisalo en la publicación.',
           'Garantía y service: preferí marcas con servicio técnico en el país y mirá qué garantía ofrece el vendedor, sobre todo en cafeteras espresso, que tienen más piezas que se gastan.',
-          'Precio: comprobá que el descuento sea real. Comparamos contra el historial de precios y marcamos los que están en su mínimo registrado.',
+          'Precio: comprobá que el descuento sea real. Comparamos contra el historial de precios.',
         ],
       },
     ],
@@ -1055,7 +1055,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },
@@ -1101,7 +1101,7 @@ export const CATEGORIAS: Categoria[] = [
         p: [
           'Compatibilidad: medida, modelo y año del vehículo. Si dudás, preguntale al vendedor con el modelo exacto antes de comprar.',
           'Colocación: en neumáticos y llantas sumá al presupuesto la colocación, el alineado y el balanceo, que casi nunca están incluidos.',
-          'Precio: comprobá que el descuento sea real. Comparamos contra el historial de precios y marcamos los que están en su mínimo registrado.',
+          'Precio: comprobá que el descuento sea real. Comparamos contra el historial de precios.',
         ],
       },
     ],
@@ -1116,7 +1116,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },
@@ -1153,7 +1153,7 @@ export const CATEGORIAS: Categoria[] = [
         p: [
           'Pantalla: Full HD (1920×1080) es lo normal; un panel IPS tiene mejores colores y ángulos que uno TN. El tamaño más práctico para moverse es de 14 a 15,6 pulgadas.',
           'Garantía y sistema: confirmá que la garantía sea oficial en Argentina y si trae sistema operativo instalado; algunos equipos vienen "sin sistema" (FreeDOS) y hay que sumar la licencia.',
-          'Precio: comprobá que el descuento sea real. Comparamos contra el historial de precios y marcamos los que están en su mínimo registrado.',
+          'Precio: comprobá que el descuento sea real. Comparamos contra el historial de precios.',
         ],
       },
     ],
@@ -1168,7 +1168,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento de una notebook es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },
@@ -1211,7 +1211,7 @@ export const CATEGORIAS: Categoria[] = [
           'Versión y garantía: que sea la versión para Argentina (con las bandas de 4G/5G de las compañías locales) y que tenga garantía oficial. Un equipo importado puede tener peor señal o quedar fuera de servicio técnico.',
           'Actualizaciones: fijate cuántos años de parches de seguridad promete el fabricante; un equipo que se actualiza más tiempo dura más.',
           'Batería y carga: además de los mAh, mirá si trae cargador en la caja y qué potencia de carga rápida admite.',
-          'Precio: comprobá que el descuento sea real. Comparamos contra el historial de precios y marcamos los que están en su mínimo registrado.',
+          'Precio: comprobá que el descuento sea real. Comparamos contra el historial de precios.',
         ],
       },
     ],
@@ -1226,7 +1226,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento de un celular es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },

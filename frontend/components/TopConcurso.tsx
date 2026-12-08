@@ -35,7 +35,6 @@ export default function TopConcurso({ seccion, id }: { seccion: string; id: stri
                   <span className="line-clamp-2 text-base font-medium leading-snug text-zinc-100">{o.titulo}</span>
                   <span className="mt-1 flex flex-wrap items-baseline gap-x-2 tabular-nums">
                     <span className="font-display text-xl font-black text-[#FACC15]">{precio(o.precio_actual)}</span>
-                    {o.descuento_pct != null && <span className="text-base font-bold text-green-400">{o.descuento_pct}% real</span>}
                   </span>
                   {o.precio_visto && <span className="text-base text-zinc-300">verificado {diaMes(o.precio_visto)}</span>}
                 </span>

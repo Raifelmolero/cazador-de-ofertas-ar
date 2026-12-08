@@ -227,7 +227,7 @@ export const GUIAS: Guia[] = [
       {
         h: 'Qué hacer cuando un producto está en su precio más bajo registrado',
         p: [
-          'Si necesitás el producto y no hay una razón para esperar (como un evento con cupones adicionales a la vista), un mínimo registrado es un buen momento para comprar: es el precio más bajo que se vio hasta ahora. Eso no garantiza que no vuelva a bajar más adelante, pero sí que no es un descuento inflado.',
+          'Si necesitás el producto y no hay una razón para esperar (como un evento con cupones adicionales a la vista), conviene mirar el historial y comprar si el precio de hoy te cierra. Eso no garantiza que no vuelva a bajar más adelante, pero sí que no es un descuento inflado.',
         ],
       },
     ],
@@ -383,7 +383,7 @@ export const GUIAS: Guia[] = [
         h: 'Comprar la heladera en el Black Friday 2026',
         p: [
           'El Black Friday 2026 fue el viernes 27 de noviembre y el Cyber Monday de la CACE, del 2 al 4 de noviembre; ahora vienen Navidad y el verano. Los eventos son una buena fecha para electrodomésticos grandes por las cuotas y los envíos, pero algunas tiendas suben el precio de lista las semanas previas para mostrar un % de descuento más grande.',
-          'Antes de comprar, definí la capacidad y el sistema que querés, y compará el precio del día contra el mínimo registrado en nuestra comparativa de heladeras del Black Friday: si ya estuvo igual de barata en un día común, el descuento es de cartel. Sumá el costo del envío y revisá la garantía del fabricante.',
+          'Antes de comprar, definí la capacidad y el sistema que querés, y compará el precio del día contra el historial de precios en nuestra comparativa de heladeras del Black Friday: si ya estuvo igual de barata en un día común, el descuento es de cartel. Sumá el costo del envío y revisá la garantía del fabricante.',
         ],
       },
     ],
@@ -405,7 +405,7 @@ export const GUIAS: Guia[] = [
       },
       {
         q: '¿Conviene comprar la heladera en el Black Friday?',
-        a: 'Puede convenir por las cuotas y los envíos, pero no por el % de descuento de cartel: algunas tiendas suben el precio de lista antes del 27 de noviembre. Compará el precio del día con el mínimo registrado; si ya estuvo igual de barata antes, esperar no te ahorra nada.',
+        a: 'Puede convenir por las cuotas y los envíos, pero no por el % de descuento de cartel: algunas tiendas suben el precio de lista antes del 27 de noviembre. Compará el precio del día con el historial de precios; si ya estuvo igual de barata antes, esperar no te ahorra nada.',
       },
       {
         q: '¿Cómo leo la etiqueta de eficiencia energética de una heladera?',
@@ -413,7 +413,7 @@ export const GUIAS: Guia[] = [
       },
       {
         q: '¿Cómo sé si el descuento de una heladera es real?',
-        a: 'Comparando con el historial de precios. En Cazador de Ofertas AR descartamos las ofertas cuyo precio ya se había visto igual o más bajo antes y marcamos las que están en su mínimo registrado.',
+        a: 'Comparando con el historial de precios. En Cazador de Ofertas AR descartamos las ofertas cuyo precio ya se había visto igual o más bajo antes.',
       },
     ],
     enlaces: [
@@ -530,7 +530,7 @@ export const GUIAS: Guia[] = [
         h: 'Qué más mirar y cuánto sale',
         p: [
           'Programas útiles: eco, rápido, intensivo para ollas y media carga. Canasto de cubiertos o tercera bandeja, canastos regulables en altura, nivel de ruido (dB) si la cocina está integrada al living, y garantía oficial en Argentina.',
-          'Es un electrodoméstico de ticket alto y los precios cambian mucho entre modelos, tamaños y semanas. Por eso no damos un precio fijo: en la comparativa de lavavajillas tenés los que están en oferta hoy, con el precio actual y el mínimo que registramos para cada uno.',
+          'Es un electrodoméstico de ticket alto y los precios cambian mucho entre modelos, tamaños y semanas. Por eso no damos un precio fijo: en la comparativa de lavavajillas tenés los que están en oferta hoy, con el precio actual y el historial de precios que registramos para cada uno.',
         ],
       },
     ],
@@ -662,7 +662,7 @@ export const GUIAS: Guia[] = [
       {
         h: 'Cuándo conviene comprar',
         p: [
-          'Los colchones tienen descuentos frecuentes, pero muchos se calculan sobre un precio de lista inflado. Compará contra el historial de precios del producto: si hoy está en su mínimo registrado, es un buen momento.',
+          'Los colchones tienen descuentos frecuentes, pero muchos se calculan sobre un precio de lista inflado. Compará contra el historial de precios del producto: mirá cómo se compara el precio de hoy.',
         ],
       },
     ],
@@ -1195,7 +1195,7 @@ export const GUIAS: Guia[] = [
         h: '¿Comprar ahora o esperar al Cyber Monday o al Black Friday?',
         p: [
           'El Cyber Monday 2026 en Argentina va del lunes 2 al miércoles 4 de noviembre (fechas de la CACE) y el Black Friday es a fines de noviembre. Los celulares están entre los productos más promocionados en esos eventos.',
-          'Si no te urge, esperar puede convenir. Si lo necesitás ahora, mirá si el precio de hoy ya está cerca del mínimo que registramos: si lo está, esperar no garantiza un precio mejor.',
+          'Si no te urge, esperar puede convenir. Si lo necesitás ahora, mirá cómo se compara el precio de hoy con su historial: si te cierra, esperar no garantiza un precio mejor.',
           'Ojo con los descuentos de cartel: anotá el precio de hoy del modelo que te interesa y compará el día del evento. En cazadordeofertas.com.ar cada oferta se muestra contra el precio más bajo que registramos.',
         ],
       },
@@ -1211,7 +1211,7 @@ export const GUIAS: Guia[] = [
       },
       {
         q: '¿Conviene esperar al Cyber Monday para comprar un celular caro?',
-        a: 'Si no te urge, puede convenir: es de los rubros con más promociones. Pero compará el precio contra su historial: si hoy ya está cerca del mínimo registrado, esperar no garantiza un precio mejor.',
+        a: 'Si no te urge, puede convenir: es de los rubros con más promociones. Pero compará el precio contra su historial: si el precio de hoy te cierra, esperar no garantiza un precio mejor.',
       },
       {
         q: '¿Las cuotas sin interés convienen para un celular de gama alta?',
@@ -1331,7 +1331,7 @@ export const GUIAS: Guia[] = [
         h: 'Cómo aprovechar el Cyber Monday sin caer en descuentos inflados',
         p: [
           'Antes del evento anotá el precio de hoy del modelo que te interesa: si el lunes 2 aparece con un "40% de descuento" pero cuesta lo mismo que ahora, el descuento es de cartel. En cazadordeofertas.com.ar cada oferta se compara contra el precio más bajo que registramos.',
-          'Compará el precio final en cuotas sin interés contra el precio en un pago y sumá el envío. Si el modelo ya está en su mínimo registrado antes del evento, no hace falta esperar.',
+          'Compará el precio final en cuotas sin interés contra el precio en un pago y sumá el envío. Si el precio del modelo te cierra antes del evento, no hace falta esperar.',
         ],
       },
     ],
@@ -1370,7 +1370,7 @@ export const GUIAS: Guia[] = [
         h: 'Cómo aprovechar el Cyber Monday',
         p: [
           'Antes del evento anotá el precio de hoy del modelo que te interesa: si el lunes 2 aparece con un "40% de descuento" pero cuesta lo mismo que ahora, el descuento es de cartel. En cazadordeofertas.com.ar cada oferta se compara contra el precio más bajo que registramos.',
-          'En los televisores de 32 y 43 pulgadas es común ver porcentajes de descuento grandes: mirá siempre el mínimo registrado antes de comprar.',
+          'En los televisores de 32 y 43 pulgadas es común ver porcentajes de descuento grandes: mirá siempre el historial de precios antes de comprar.',
         ],
       },
     ],
@@ -1435,7 +1435,7 @@ export const GUIAS: Guia[] = [
         h: 'Por qué noviembre es buen momento',
         p: [
           'En diciembre y enero sube la demanda de aires y los tiempos de instalación se alargan. Comprar en noviembre te da margen para conseguir instalador antes del calor.',
-          'Aun así, no todos los descuentos del evento son reales: mirá el mínimo registrado del modelo.',
+          'Aun así, no todos los descuentos del evento son reales: mirá el historial de precios del modelo.',
         ],
       },
       {
@@ -1585,7 +1585,7 @@ export const GUIAS: Guia[] = [
         h: 'Rangos de precio y cómo no pagar de más',
         p: [
           'Las sillas económicas suelen tener base de plástico, apoyabrazos fijos y cuero sintético básico. A medida que sube el precio aparecen la base metálica, los apoyabrazos 3D/4D, el soporte lumbar regulable y las marcas con garantía oficial en Argentina. Como los precios cambian todo el tiempo, compará las sillas que están en oferta hoy en la tabla de la comparativa, con el precio más bajo que registramos para cada una.',
-          'Preferí tiendas oficiales o vendedores con buena reputación, revisá la garantía y si llega armada o hay que armarla. Y fijate que el descuento sea real: comparamos el precio contra el historial y marcamos las que están en su mínimo registrado.',
+          'Preferí tiendas oficiales o vendedores con buena reputación, revisá la garantía y si llega armada o hay que armarla. Y fijate que el descuento sea real: comparamos el precio contra el historial.',
         ],
       },
     ],
@@ -1656,7 +1656,7 @@ export const GUIAS: Guia[] = [
       {
         h: 'Cuánto sale',
         p: [
-          'Es un equipo de ticket alto y el precio cambia mucho según litros, tipo y marca. No damos un precio fijo: en la comparativa de termotanques están los que están en oferta hoy, con el precio actual y el mínimo que registramos para cada uno.',
+          'Es un equipo de ticket alto y el precio cambia mucho según litros, tipo y marca. No damos un precio fijo: en la comparativa de termotanques están los que están en oferta hoy, con el precio actual y el historial de precios que registramos para cada uno.',
         ],
       },
     ],
@@ -1729,7 +1729,7 @@ export const GUIAS: Guia[] = [
       {
         h: 'Cuánto sale',
         p: [
-          'El precio cambia mucho entre marcas, tamaños y memorias, y entre semanas. No damos un precio fijo: en la comparativa de tablets tenés las que están en oferta hoy, con el precio actual y el mínimo que registramos para cada una. Preferí tienda oficial o vendedor con garantía en Argentina.',
+          'El precio cambia mucho entre marcas, tamaños y memorias, y entre semanas. No damos un precio fijo: en la comparativa de tablets tenés las que están en oferta hoy, con el precio actual y el historial de precios que registramos para cada una. Preferí tienda oficial o vendedor con garantía en Argentina.',
         ],
       },
     ],
@@ -1796,7 +1796,7 @@ export const GUIAS: Guia[] = [
       {
         h: 'Cuánto sale',
         p: [
-          'Hay de todos los precios: las de filtro son las de menor precio y las superautomáticas son de ticket alto. No damos un precio fijo: en la comparativa de cafeteras tenés las que están en oferta hoy, con el precio actual y el mínimo que registramos para cada una.',
+          'Hay de todos los precios: las de filtro son las de menor precio y las superautomáticas son de ticket alto. No damos un precio fijo: en la comparativa de cafeteras tenés las que están en oferta hoy, con el precio actual y el historial de precios que registramos para cada una.',
         ],
       },
     ],
@@ -1867,7 +1867,7 @@ export const GUIAS: Guia[] = [
       {
         h: 'Cuánto sale',
         p: [
-          'El precio cambia mucho según tipo de gas, tamaño, horno y marca. No damos un precio fijo: en la comparativa de cocinas y hornos tenés los que están en oferta hoy, con el precio actual y el mínimo que registramos para cada uno. Sumá al presupuesto la instalación del gasista.',
+          'El precio cambia mucho según tipo de gas, tamaño, horno y marca. No damos un precio fijo: en la comparativa de cocinas y hornos tenés los que están en oferta hoy, con el precio actual y el historial de precios que registramos para cada uno. Sumá al presupuesto la instalación del gasista.',
         ],
       },
     ],
@@ -1940,7 +1940,7 @@ export const GUIAS: Guia[] = [
         p: [
           'Conexiones: HDMI es lo universal; DisplayPort suele hacer falta para los Hz altos en PC; USB-C con video (y carga) es cómodo para notebooks con un solo cable. Fijate qué cable viene en la caja.',
           'Ergonomía: un pie con altura e inclinación regulables o compatibilidad VESA para brazo ayuda a la postura si pasás muchas horas. Modo de luz azul baja y sin parpadeo (flicker free) cuidan la vista.',
-          'Precio: cambia mucho entre tamaños, paneles y Hz, y entre semanas. No damos un precio fijo: en la comparativa de monitores tenés los que están en oferta hoy, con el precio actual y el mínimo que registramos para cada uno.',
+          'Precio: cambia mucho entre tamaños, paneles y Hz, y entre semanas. No damos un precio fijo: en la comparativa de monitores tenés los que están en oferta hoy, con el precio actual y el historial de precios que registramos para cada uno.',
         ],
       },
     ],
@@ -2011,7 +2011,7 @@ export const GUIAS: Guia[] = [
         h: 'Mantenimiento y cuánto sale',
         p: [
           'Con bolsa o sin bolsa: las sin bolsa (depósito) no tienen gasto en bolsas, pero hay que vaciarlas y limpiar el filtro seguido. Revisá que haya repuestos de filtros, cepillos y batería en el país, y la garantía.',
-          'El precio cambia mucho según el tipo y la marca, así que no damos un precio fijo: en la comparativa de aspiradoras están las que están en oferta hoy, con el precio actual y el mínimo que registramos para cada una.',
+          'El precio cambia mucho según el tipo y la marca, así que no damos un precio fijo: en la comparativa de aspiradoras están las que están en oferta hoy, con el precio actual y el historial de precios que registramos para cada una.',
         ],
       },
     ],
@@ -2082,7 +2082,7 @@ export const GUIAS: Guia[] = [
         p: [
           'Pantalla: las AMOLED se ven mejor y con más brillo; las LCD gastan distinto y suelen estar en los de menor precio. Fijate que se lea bien al sol.',
           'Garantía: preferí tienda oficial o vendedor con garantía en Argentina; los importados sin respaldo complican cualquier reclamo.',
-          'Precio: cambia mucho entre marcas y semanas. No damos un precio fijo: en la comparativa de smartwatch tenés los que están en oferta hoy, con el precio actual y el mínimo que registramos para cada uno.',
+          'Precio: cambia mucho entre marcas y semanas. No damos un precio fijo: en la comparativa de smartwatch tenés los que están en oferta hoy, con el precio actual y el historial de precios que registramos para cada uno.',
         ],
       },
     ],
@@ -2148,7 +2148,7 @@ export const GUIAS: Guia[] = [
       {
         h: 'Cuánto sale',
         p: [
-          'Es un electrodoméstico de ticket alto y el precio cambia mucho según litros, tipo y marca. No damos un precio fijo: en la comparativa de freezers están los que están en oferta hoy, con el precio actual y el mínimo que registramos para cada uno.',
+          'Es un electrodoméstico de ticket alto y el precio cambia mucho según litros, tipo y marca. No damos un precio fijo: en la comparativa de freezers están los que están en oferta hoy, con el precio actual y el historial de precios que registramos para cada uno.',
         ],
       },
     ],
@@ -2270,7 +2270,7 @@ export const GUIAS: Guia[] = [
         p: [
           'El precio cambia mucho según tipo, litros y si trae filtro. Como referencia, entre fines de noviembre y principios de diciembre de 2026 vimos en Mercado Libre inflables y estructurales chicas (hasta 1.000 L) de $55.000 a $110.000, lonas estructurales familiares (2.500 a 6.000 L) de $165.000 a $260.000 y estructurales grandes (10.000 L o más) desde $1.060.000.',
           'En diciembre la categoría de piletas y juegos de agua es de las que más crece en Mercado Libre, y los precios suben a medida que se acerca el calor: si ya sabés qué medida querés, conviene no dejarlo para enero.',
-          'En la comparativa de piletas están las que están en oferta hoy, con el precio actual y el mínimo que registramos para cada una.',
+          'En la comparativa de piletas están las que están en oferta hoy, con el precio actual y el historial de precios que registramos para cada una.',
         ],
       },
     ],
@@ -2361,7 +2361,7 @@ export const GUIAS: Guia[] = [
       {
         h: 'Cuándo comprar y cuánto sale',
         p: [
-          'Conviene comprar antes de la ola de calor: en pleno verano la demanda sube y aparecen menos ofertas. No damos un precio fijo porque cambia según tipo, tamaño y marca: en la comparativa de ventiladores están los que están en oferta hoy, con el precio actual y el mínimo que registramos.',
+          'Conviene comprar antes de la ola de calor: en pleno verano la demanda sube y aparecen menos ofertas. No damos un precio fijo porque cambia según tipo, tamaño y marca: en la comparativa de ventiladores están los que están en oferta hoy, con el precio actual y el historial de precios que registramos.',
         ],
       },
     ],
@@ -2520,7 +2520,7 @@ export const GUIAS: Guia[] = [
       {
         h: 'Cuánto sale',
         p: [
-          'El precio cambia muchísimo según material, cantidad de piezas y marca, y en primavera y verano suben las ofertas. No damos un precio fijo: en la comparativa de muebles de jardín y gazebos están los que están en oferta hoy, con el precio actual y el mínimo que registramos para cada uno.',
+          'El precio cambia muchísimo según material, cantidad de piezas y marca, y en primavera y verano suben las ofertas. No damos un precio fijo: en la comparativa de muebles de jardín y gazebos están los que están en oferta hoy, con el precio actual y el historial de precios que registramos para cada uno.',
         ],
       },
     ],
@@ -2813,7 +2813,7 @@ export const GUIAS: Guia[] = [
       {
         h: 'Cuánto sale',
         p: [
-          'El precio varía mucho según tipo, material y tamaño. No damos un precio fijo: en la comparativa de parrillas están las que están en oferta hoy, con el precio actual y el mínimo que registramos para cada una.',
+          'El precio varía mucho según tipo, material y tamaño. No damos un precio fijo: en la comparativa de parrillas están las que están en oferta hoy, con el precio actual y el historial de precios que registramos para cada una.',
         ],
       },
     ],

@@ -111,15 +111,9 @@ function Tarjeta({ e, destacado }: { e: Equipo; destacado?: string }) {
         {e.tienda_oficial === true && <p><span className="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[11px] text-emerald-300">Tienda oficial</span></p>}
         <p>
           <strong className="text-yellow-400">{pesos(e.precio)}</strong>
-          {e.descuento ? <span className="ml-1 text-emerald-400">−{e.descuento}%</span> : null}
         </p>
         {etiquetaEdad(e.dias) && <p className="text-xs text-amber-300/90">{etiquetaEdad(e.dias)}</p>}
-        {e.minimo ? (
-          <p className="text-xs text-zinc-500">
-            Más bajo registrado: {pesos(e.minimo)}
-            {e.precio <= e.minimo ? <span className="text-cyan-300"> · está en su mínimo</span> : null}
-          </p>
-        ) : null}
+        {e.minimo ? <p className="text-xs text-zinc-500">Más bajo registrado: {pesos(e.minimo)}</p> : null}
         <span className="mt-2 inline-block rounded-lg bg-yellow-400 px-3 py-1.5 text-xs font-black text-black group-hover:bg-yellow-300">Ver en Mercado Libre ↗</span>
       </div>
       </a>
@@ -248,17 +242,6 @@ export default async function PresupuestoPage({ params }: { params: Promise<{ sl
             <h2 className="font-display text-xl sm:text-2xl font-black mb-3">Si querés aprovechar todo el presupuesto</h2>
             <ul className="grid gap-3 sm:grid-cols-2">
               {alta.map(e => (
-                <Tarjeta key={e.id} e={e} />
-              ))}
-            </ul>
-          </section>
-        )}
-
-        {x.enMinimo.length > 0 && (
-          <section className="mb-8">
-            <h2 className="font-display text-xl sm:text-2xl font-black mb-3">Hoy en su precio más bajo</h2>
-            <ul className="grid gap-3 sm:grid-cols-2">
-              {x.enMinimo.map(e => (
                 <Tarjeta key={e.id} e={e} />
               ))}
             </ul>

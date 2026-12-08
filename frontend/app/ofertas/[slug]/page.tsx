@@ -171,7 +171,7 @@ export default async function LandingPage({ params }: { params: Promise<{ slug: 
                     </td>
                     <td className="px-3 py-2 whitespace-nowrap text-zinc-500">{precio(b.antes)}</td>
                     <td className="px-3 py-2 whitespace-nowrap text-zinc-100 font-semibold">{precio(b.hoy)}</td>
-                    <td className="px-3 py-2 whitespace-nowrap text-emerald-400 font-bold">-{b.pct}%</td>
+                    <td className="px-3 py-2 whitespace-nowrap text-emerald-400 font-bold">{precio(b.antes - b.hoy)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -209,7 +209,7 @@ export default async function LandingPage({ params }: { params: Promise<{ slug: 
                   <tr>
                     <th className="px-3 py-2 font-semibold">Producto</th>
                     <th className="px-3 py-2 font-semibold whitespace-nowrap">Último precio</th>
-                    <th className="px-3 py-2 font-semibold whitespace-nowrap">Mínimo registrado</th>
+                    <th className="px-3 py-2 font-semibold whitespace-nowrap">Más bajo registrado</th>
                     <th className="px-3 py-2 font-semibold whitespace-nowrap">Visto por última vez</th>
                   </tr>
                 </thead>

@@ -157,7 +157,7 @@ export default function BlackFridayPage() {
     },
     {
       q: '¿Conviene esperar al 27 o comprar ahora?',
-      a: 'Si lo que querés ya está hoy en su precio más bajo registrado, esperar no te suma nada y corrés el riesgo de que se agote. Si no está en su mínimo y no lo necesitás ya, esperar puede convenir. Mirá el historial del producto antes de decidir.',
+      a: 'Si lo que querés ya está hoy en su precio más bajo registrado, esperar no te suma nada y corrés el riesgo de que se agote. Si el precio de hoy no te cierra y no lo necesitás ya, esperar puede convenir. Mirá el historial del producto antes de decidir.',
     },
   ]
   const faqsDurante = [

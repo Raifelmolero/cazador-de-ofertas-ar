@@ -165,7 +165,7 @@ export default function MejorAiresPage() {
               </thead>
               <tbody className="divide-y divide-zinc-900 text-zinc-200">
                 <tr><td className="py-2 pr-4">Precio final</td><td>El que pagás con envío y cuotas, no el porcentaje anunciado.</td></tr>
-                <tr><td className="py-2 pr-4">Mínimo registrado</td><td>Si hoy está cerca del más bajo que registramos, es buena señal; si está muy arriba, no es un piso.</td></tr>
+                <tr><td className="py-2 pr-4">Más bajo registrado</td><td>Si hoy está cerca del más bajo que registramos, es buena señal; si está muy arriba, no es un piso.</td></tr>
                 <tr><td className="py-2 pr-4">Mismo modelo, otro vendedor</td><td>Con el código del modelo (por ejemplo, 2580F) y no con la marca; a veces hay 20 % de diferencia.</td></tr>
                 <tr><td className="py-2 pr-4">Instalación</td><td>Se paga aparte: pedí presupuesto antes de decidir.</td></tr>
                 <tr><td className="py-2 pr-4">Frigorías</td><td>Que alcance para tus m² (tabla de arriba); un aire corto trabaja al máximo todo el día.</td></tr>
@@ -252,7 +252,7 @@ export default function MejorAiresPage() {
           <h2 className="font-display text-xl sm:text-2xl font-black mb-3">Seguí mirando</h2>
           <ul className="space-y-1.5">
             <li>
-              <Link href="/mejores/mejores-aires-acondicionados" className="font-bold text-yellow-400 hover:underline">❄️ Comparativa de aires con precio y mínimo registrado →</Link>
+              <Link href="/mejores/mejores-aires-acondicionados" className="font-bold text-yellow-400 hover:underline">❄️ Comparativa de aires con precio y historial de precios →</Link>
             </li>
             <li>
               <Link href="/mejores/black-friday-aires-acondicionados" className="font-bold text-yellow-400 hover:underline">🛒 Los aires que elegimos, con precio →</Link>

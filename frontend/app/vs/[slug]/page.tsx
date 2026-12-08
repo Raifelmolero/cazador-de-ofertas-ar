@@ -41,7 +41,7 @@ function resumen(x: DueloArmado, hoy: string): string {
   if (d.pct <= 2) {
     return `Hoy (${hoy}) el ${x.a.modelo.nombre}${ma} y el ${x.b.modelo.nombre}${mb} cuestan prácticamente lo mismo en Mercado Libre: ${pesos(ea.precio)} contra ${pesos(eb.precio)}.${otros}`
   }
-  return `Hoy (${hoy}) el ${d.barato.modelo.nombre}${memoDe(d.eBarato)} de menor precio sale ${pesos(d.eBarato.precio)} y el ${d.caro.modelo.nombre}${memoDe(d.eCaro)} ${pesos(d.eCaro.precio)}: el ${d.caro.modelo.nombre} cuesta ${pesos(d.pesos)} más (${d.pct} %).${otros}`
+  return `Hoy (${hoy}) el ${d.barato.modelo.nombre}${memoDe(d.eBarato)} de menor precio sale ${pesos(d.eBarato.precio)} y el ${d.caro.modelo.nombre}${memoDe(d.eCaro)} ${pesos(d.eCaro.precio)}: el ${d.caro.modelo.nombre} cuesta ${pesos(d.pesos)} más.${otros}`
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -56,7 +56,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const base =
     dif.pct <= 2
       ? `${x.a.modelo.nombre} vs ${x.b.modelo.nombre}: hoy cuestan casi lo mismo, ${pesos(dif.eBarato.precio)} y ${pesos(dif.eCaro.precio)}.`
-      : `${x.a.modelo.nombre} vs ${x.b.modelo.nombre}: hoy el ${nb} sale ${pesos(dif.eBarato.precio)} y el ${nc} ${pesos(dif.eCaro.precio)} (${dif.pct} % más).`
+      : `${x.a.modelo.nombre} vs ${x.b.modelo.nombre}: hoy el ${nb} sale ${pesos(dif.eBarato.precio)} y el ${nc} ${pesos(dif.eCaro.precio)}.`
   const cola = ' Precios de Mercado Libre y el historial de precios que registramos.'
   const desc = (base + cola).length <= MAX_DESCRIPCION ? base + cola : base
   return {
@@ -132,7 +132,7 @@ export default async function DueloPage({ params }: { params: Promise<{ slug: st
   const usos: [string, string][] = [
     dif.pct <= 2
       ? ['Si querés gastar lo menos posible', `Hoy da casi lo mismo: ${pesos(dif.eBarato.precio)} contra ${pesos(dif.eCaro.precio)}. Elegí por la marca o el tamaño que prefieras.`]
-      : ['Si querés gastar lo menos posible', `El ${dif.barato.modelo.nombre}: hoy te ahorrás ${pesos(dif.pesos)} (${dif.pct} %) frente al ${dif.caro.modelo.nombre}${dif.igual ? `, comparando los dos con ${dif.igual}` : ''}.`],
+      : ['Si querés gastar lo menos posible', `El ${dif.barato.modelo.nombre}: hoy te ahorrás ${pesos(dif.pesos)} frente al ${dif.caro.modelo.nombre}${dif.igual ? `, comparando los dos con ${dif.igual}` : ''}.`],
   ]
   if (ma && mb) {
     const label = notebook ? 'más disco' : 'más memoria'

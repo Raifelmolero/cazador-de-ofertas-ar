@@ -58,6 +58,7 @@ import { conEtiqueta, ETIQUETA_JSONLD } from '@/lib/afiliado'
 import { sinOmen } from '@/lib/prioridades'
 import { DEALS_URL, MARCA, ORG_ID, SAME_AS, TELEGRAM_URL, WEBSITE_ID } from '@/lib/marca'
 import CarruselRegalos from '@/components/CarruselRegalos'
+import LoMasVendido from '@/components/LoMasVendido'
 // DEALS_URL: dominio propio de la marca de ofertas; su raíz sirve esta página
 // (rewrite en next.config.mjs), así que el canonical consolida todo ahí.
 
@@ -485,6 +486,7 @@ export default function HoyPage() {
       <CompletaTuCompra items={accesorios} />
       {/* 7/12: lo que más ventas generó, con foto; reemplaza a la lista «Más elegidos» de más abajo. */}
       <CarruselRegalos />
+      <LoMasVendido />
       <VidrieraTecno
         items={tecno}
         titulo="📱 Celulares destacados"

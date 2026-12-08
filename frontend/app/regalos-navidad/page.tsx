@@ -11,6 +11,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { tituloSeo, descripcionSeo, urlInternaPrecio } from '@/lib/seo'
 import Footer from '@/components/Footer'
+import LoMasVendido from '@/components/LoMasVendido'
 import EnlacesVerano from '@/components/EnlacesVerano'
 import LastUpdated from '@/components/LastUpdated'
 import ExtensionCTA from '@/components/ExtensionCTA'
@@ -347,6 +348,8 @@ export default function RegalosNavidadPage() {
           <PuentesNavidad seccion="navidad_puentes" ocultar="/regalos-navidad" />
         </div>
       </section>
+
+      <LoMasVendido seccion="lo_mas_vendido_navidad" />
 
       {ralliesNoTerminados().map(r => {
         const fichas = fichasPublicables(r, slugsPrecio)

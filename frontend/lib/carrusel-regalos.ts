@@ -46,8 +46,8 @@ export const CARRUSEL_REGALOS: Regalo[] = [
 export type TarjetaRegalo = { nombre: string; href: string; img: string | null; precio: number | null }
 
 /** Tarjetas listas: link a la ficha si existe; precio solo si se vio en la última pasada del bot. */
-export function tarjetasRegalo(): TarjetaRegalo[] {
-  return CARRUSEL_REGALOS.map(r => {
+export function tarjetasRegalo(lista: Regalo[] = CARRUSEL_REGALOS): TarjetaRegalo[] {
+  return lista.map(r => {
     const s = r.slug ? getSeguido(r.slug) : undefined
     const precio = s && !s.sinPrecioRegistrado && vigente(s) ? precioActual(s) : 0
     return {

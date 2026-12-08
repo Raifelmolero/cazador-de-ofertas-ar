@@ -1193,13 +1193,14 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
         h: 'PlayStation 5: la consola para el living',
         p: [
           'La PlayStation 5 Slim de 1 TB Standard es la opción para quien quiere sumar la consola de Sony a la tele de casa: corre los juegos de PS5 y la mayoría de los de PS4.',
-          'Si la persona ya tiene una PS5, lo más práctico es un segundo joystick DualSense para jugar de a dos o unos auriculares inalámbricos. Antes de pagar, revisá en la publicación qué incluye el pack, porque algunos suman juegos y otros no.',
+          'Antes de pagar, revisá en la publicación qué incluye el pack, porque algunos suman juegos y otros no. Si la persona ya tiene una PS5, conviene regalarle un accesorio.',
         ],
       },
       {
         h: 'Para quien juega en PlayStation o PC',
         p: [
-          'Un segundo joystick DualSense es el regalo más práctico para quien tiene una PS5: sirve para jugar de a dos sin esperar turno.',
+          'Un segundo joystick DualSense es el regalo más práctico para quien tiene una PS5: sirve para jugar de a dos sin esperar turno. Si juega mucho, el DualSense Edge suma botones traseros y palancas reemplazables.',
+          'Para escuchar la partida sin molestar en casa están los auriculares inalámbricos Sony Pulse Explore, pensados para PS5.',
           'Unos auriculares gamer inalámbricos o un monitor de alta frecuencia mejoran cualquier partida en PC. Antes de pagar, fijate en la publicación con qué equipos es compatible cada uno.',
         ],
       },
@@ -1230,6 +1231,8 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
       { href: '/precio/consola-nintendo-switch-oled-juego-descargable-super-mario-bros-mla31000132', texto: 'Nintendo Switch OLED + Mario Wonder: precio hoy' },
       { href: '/precio/sony-playstation-5-slim-1tb-standard-color-blanco-mla28616777', texto: 'Sony PlayStation 5 Slim 1 TB: precio hoy' },
       { href: '/precio/joystick-inalambrico-sony-dualsense-para-playstation-5-color-mla33997846', texto: 'Joystick DualSense para PS5: precio hoy' },
+      { href: '/precio/joystick-ps5-sony-playstation-5-dualsense-edge-zcp1-mla41152829', texto: 'Joystick DualSense Edge para PS5: precio hoy' },
+      { href: '/precio/auriculares-inalambricos-sony-pulse-explore-ps5-color-blanco-mla36191920', texto: 'Auriculares Sony Pulse Explore para PS5: precio hoy' },
       { href: '/precio/auriculares-jbl-quantum-520-violeta-mla81609539', texto: 'Auriculares gamer JBL Quantum 520: precio hoy' },
       { href: '/precio/monitor-gamer-lg-ultragear-24gs60f-b-con-pantalla-de-mla43957281', texto: 'Monitor gamer LG UltraGear 24": precio hoy' },
       { href: '/guias/guia-compatibilidad-nintendo-switch-2', texto: 'Switch 1, OLED y Switch 2: compatibilidad' },

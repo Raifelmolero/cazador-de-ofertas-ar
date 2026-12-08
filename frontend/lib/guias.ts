@@ -2185,12 +2185,12 @@ export const GUIAS: Guia[] = [
     titulo: '¿Qué pileta comprar para el verano? Estructural, inflable o de lona',
     seoTitulo: 'Qué pileta comprar en 2026: litros, tipos y precios',
     seoDescripcion:
-      'Qué pileta comprar este verano: inflable, de lona o estructural, cuántos litros según el patio y precios vistos en Mercado Libre en diciembre de 2026.',
+      'Qué pileta comprar este verano: inflable, de lona o estructural, cómo calcular los litros según las medidas y precios vistos en Mercado Libre.',
     descripcion:
       'Cómo elegir una pileta para el verano en Argentina: estructural, inflable o de lona, litros y medidas según el patio y cuántos la usan, terreno, filtro y cloro, seguridad con chicos, agua, armado y guardado.',
     pregunta: '¿Qué pileta conviene comprar para el verano?',
     respuestaCorta:
-      'Para chicos chicos alcanza una inflable o una estructural de 500 a 1.000 litros (las vimos en Mercado Libre entre $55.000 y $110.000 a fines de noviembre y principios de diciembre de 2026); para una familia, una de lona estructural de 2.500 a 6.000 litros ($165.000 a $260.000); y para adultos que quieren nadar un poco, una estructural de 10.000 litros o más (desde $1.060.000). Antes de comprar, medí el patio y pensá cuántos la van a usar: dejá espacio libre alrededor y elegí los litros en base a eso. La estructural (caños de acero y lona) dura más temporadas y aguanta más litros; la inflable es la más rápida de armar y guardar, ideal para chicos o espacios chicos; la de lona tipo pelopincho es el término medio. Armala siempre sobre terreno nivelado, sumá un filtro acorde a los litros y cloro, y si hay chicos, nunca los dejes solos: usá cerco o cobertor.',
+      'Para chicos chicos alcanza una inflable o estructural de hasta 1.000 litros ($55.000 a $110.000); para una familia, una de lona estructural de 2.500 a 6.000 litros ($165.000 a $260.000); y para nadar un poco, una de 10.000 litros o más (desde $1.060.000). Son precios vistos en Mercado Libre entre fines de noviembre y principios de diciembre de 2026. Antes de comprar, medí el patio y confirmá que el piso esté nivelado.',
     tabla: {
       titulo: 'Qué pileta comprar según cuántos la usan (precios vistos en Mercado Libre)',
       columnas: ['Para quién', 'Tipo y litros', 'Ejemplo en oferta', 'Precio visto'],
@@ -2202,7 +2202,9 @@ export const GUIAS: Guia[] = [
         ['Familia chica', 'Lona estructural, 2.612 L (2,58 x 1,79 m)', 'Avenli 17805 rectangular', '$164.990 (1/12)'],
         ['Familia, patio mediano', 'Lona estructural redonda, 6.125 L (3,60 m x 76 cm)', 'Avenli 17799 circular', '$237.999 (1/12)'],
         ['Familia, patio mediano', 'Lona estructural, 4.600 L (3 x 2,2 m)', 'Sol de Verano S300', '$259.999 (1/12)'],
+        ['Familia grande, patio mediano', 'Rectangular de PVC, 7.800 L (4,5 x 2,2 m)', 'Sol de Verano 7.800 L', '$431.650 (22/11)'],
         ['Adultos y chicos, patio grande', 'Estructural redonda, 10.250 L', 'Bestway 56420', '$1.059.999 (1/12)'],
+        ['Adultos, patio grande', 'Estructural, 16.015 L', 'Bestway 56438', '$1.322.687 (1/12)'],
         ['Adultos, patio grande', 'Estructural, 16.000 L', 'Pelopincho PXLRC16', '$1.367.998 (4/12)'],
       ],
       nota: 'Precios tomados de nuestro catálogo de ofertas de Mercado Libre en la fecha indicada; cambian todos los días y en diciembre suben con la demanda. Los botones de abajo llevan a las ofertas con el precio de hoy. No elijas por el % de descuento: una pileta con 40 % o más de descuento suele tener el precio tachado inflado. Compará el precio final con envío entre piletas de los mismos litros.',
@@ -2222,6 +2224,15 @@ export const GUIAS: Guia[] = [
           'Medí el lugar y dejá espacio libre alrededor para circular y para el filtro. Las medidas y los litros están en la ficha de cada modelo.',
           'Pensá cuántos la van a usar a la vez y quiénes: para chicos chicos alcanza una baja; para adultos conviene más profundidad y superficie.',
           'Más litros significa más agua para llenarla, más cloro y un filtro más grande.',
+        ],
+      },
+      {
+        h: 'Cómo calcular los litros según las medidas',
+        p: [
+          'Rectangular: largo x ancho x altura del agua, todo en metros, y multiplicás por 1.000. Una de 3 x 2 m con 60 cm de agua lleva unos 3.600 litros.',
+          'Redonda: diámetro x diámetro x 0,785 x altura del agua x 1.000. Una de 3 m de diámetro con 65 cm de agua lleva unos 4.600 litros.',
+          'Usá la altura del agua y no la del borde, porque no se llena hasta arriba. El dato que vale para comparar es el de la ficha del fabricante.',
+          'Cada litro de agua pesa un kilo: 4.600 litros son unas 4,6 toneladas. En terrazas, balcones o decks, consultá con un profesional si la estructura aguanta antes de comprar.',
         ],
       },
       {
@@ -2281,6 +2292,14 @@ export const GUIAS: Guia[] = [
       {
         q: '¿De cuántos litros tiene que ser la pileta?',
         a: 'Depende del espacio que tengas y de cuántos la usen a la vez. Medí el patio dejando lugar alrededor y mirá los litros y medidas en la ficha de cada modelo.',
+      },
+      {
+        q: '¿Cómo calculo cuántos litros tiene una pileta?',
+        a: 'Si es rectangular, multiplicá largo x ancho x altura del agua en metros y después por 1.000. Si es redonda, diámetro x diámetro x 0,785 x altura del agua x 1.000. Por ejemplo, 3 x 2 m con 60 cm de agua son unos 3.600 litros.',
+      },
+      {
+        q: '¿Se puede poner una pileta en una terraza o un balcón?',
+        a: 'Hay que revisarlo antes: cada litro de agua pesa un kilo, así que hasta una pileta de 1.000 litros suma una tonelada, sin contar las personas. Consultá con un arquitecto o ingeniero si la losa lo soporta.',
       },
       {
         q: '¿Hace falta filtro en una pileta de lona?',
@@ -3060,7 +3079,7 @@ export const FECHAS_GUIAS: Record<string, { publicada: string; modificada: strin
   'que-mesa-plegable-comprar': { publicada: '2026-11-22', modificada: '2026-12-03' },
   'aire-acondicionado-portatil-o-split': { publicada: '2026-10-02', modificada: '2026-10-02' },
   'que-ventilador-comprar': { publicada: '2026-10-02', modificada: '2026-10-02' },
-  'que-pileta-comprar': { publicada: '2026-10-02', modificada: '2026-12-05' },
+  'que-pileta-comprar': { publicada: '2026-10-02', modificada: '2026-12-08' },
   'que-freezer-comprar': { publicada: '2026-10-02', modificada: '2026-10-02' },
   'que-aspiradora-comprar': { publicada: '2026-10-02', modificada: '2026-10-02' },
   'que-smartwatch-comprar': { publicada: '2026-10-02', modificada: '2026-10-02' },

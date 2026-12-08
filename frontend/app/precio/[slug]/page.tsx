@@ -545,7 +545,7 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
 
         <p className="text-xs text-zinc-600 mt-10">
           Los precios los registra nuestro bot revisando Mercado Libre Argentina; pueden cambiar en cualquier momento.
-          El link es de afiliado: el precio para vos es el mismo.
+          Podemos cobrar comisión por el link: el precio para vos es el mismo.
         </p>
       </article>
 
@@ -606,7 +606,7 @@ function FichaSinPrecio({ s }: { s: Seguido }) {
         >
           Ver precio en Mercado Libre
         </a>
-        <p className="text-xs text-zinc-500">Link de afiliado: el precio para vos es el mismo.</p>
+        <p className="text-xs text-zinc-500">Podemos cobrar comisión por el link: el precio para vos es el mismo.</p>
         <div className="mt-8">
           <MasDelRally slug={s.slug} />
         </div>

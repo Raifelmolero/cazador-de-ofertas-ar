@@ -605,7 +605,7 @@ export const LANDINGS: Landing[] = [
       { q: '¿Qué regalar a mamá con $100.000?', a: 'Electro de cocina (cafetera, freidora de aire, batidora), cuidado personal (secador, planchita) o algo para el hogar. Compará el precio con el mínimo registrado.' },
       { q: '¿Y si el presupuesto es mayor?', a: 'Mirá los regalos de más de $150.000, con tecnología y electrodomésticos grandes.' },
       { q: '¿Los precios cambian antes del Día de la Madre?', a: 'Sí, se mueven varias veces por día. Revisamos a mano las ofertas de Mercado Libre y la lista se actualiza con cada corrida.' },
-      { q: '¿Los links tienen costo extra?', a: 'No. Son links de afiliado: el precio para vos es el mismo.' },
+      { q: '¿Los links tienen costo extra?', a: 'No. Podemos cobrar una comisión, pero el precio para vos es el mismo.' },
     ],
     enlaces: [
       { href: '/dia-de-la-madre', label: 'Guía del Día de la Madre' },

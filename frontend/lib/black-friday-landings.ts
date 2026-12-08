@@ -111,7 +111,7 @@ export const LANDINGS_BF: LandingBF[] = [
     faq: [
       { q: '¿Qué notebook conviene comprar para Navidad 2026?', a: 'Para la mayoría, una con Ryzen 5 o Core i5, 16 GB de RAM y SSD de 512 GB, como la Lenovo IdeaPad Slim 3 de esta página. Si vas a jugar o editar video, una con placa RTX, como la Lenovo LOQ o la Asus TUF.' },
       { q: '¿Cuándo fue el Black Friday 2026 y qué conviene ahora?', a: 'Fue el viernes 27 de noviembre de 2026. Ahora, de cara a Navidad, conviene mirar el historial de precios de cada producto antes de comprar: si está en el precio más bajo que registramos, esperar no aporta.' },
-      { q: '¿El precio es el mismo que en Mercado Libre?', a: 'Sí. Los botones llevan a la publicación de Mercado Libre con nuestro link de afiliado: pagás lo mismo que entrando directo. El precio puede cambiar, confirmalo ahí antes de comprar.' },
+      { q: '¿El precio es el mismo que en Mercado Libre?', a: 'Sí. Los botones llevan a la publicación de Mercado Libre y podemos cobrar una comisión: pagás lo mismo que entrando directo. El precio puede cambiar, confirmalo ahí antes de comprar.' },
     ],
     busqueda: busquedaML('notebook 16gb ram'),
     enlaces: [
@@ -149,7 +149,7 @@ export const LANDINGS_BF: LandingBF[] = [
     faq: [
       { q: '¿Qué celular conviene comprar para Navidad 2026?', a: 'Si querés iPhone, el iPhone 16 es el equilibrio entre precio y años de actualizaciones. En Samsung, el Galaxy S26 FE es gama alta a un precio más bajo y el Galaxy A56 5G es la gama media que más rinde.' },
       { q: '¿Cuándo fue el Black Friday 2026 y qué conviene ahora?', a: 'Fue el viernes 27 de noviembre de 2026. Ahora, de cara a Navidad, conviene mirar el historial de precios de cada producto antes de comprar: si está en el precio más bajo que registramos, esperar no aporta.' },
-      { q: '¿El precio es el mismo que en Mercado Libre?', a: 'Sí. Los botones llevan a la publicación de Mercado Libre con nuestro link de afiliado: pagás lo mismo que entrando directo. El precio puede cambiar, confirmalo ahí antes de comprar.' },
+      { q: '¿El precio es el mismo que en Mercado Libre?', a: 'Sí. Los botones llevan a la publicación de Mercado Libre y podemos cobrar una comisión: pagás lo mismo que entrando directo. El precio puede cambiar, confirmalo ahí antes de comprar.' },
     ],
     busqueda: busquedaML('iphone'),
     enlaces: [
@@ -188,7 +188,7 @@ export const LANDINGS_BF: LandingBF[] = [
     faq: [
       { q: '¿Qué smart TV conviene comprar para Navidad 2026?', a: 'Para un living común, una 4K de 55 pulgadas con panel QLED o Mini LED, como la Samsung 55" QLED de esta página. Para consola, una con modo juego, como la Hisense 55U6QV.' },
       { q: '¿Cuándo fue el Black Friday 2026 y qué conviene ahora?', a: 'Fue el viernes 27 de noviembre de 2026. Ahora, de cara a Navidad, conviene mirar el historial de precios de cada producto antes de comprar: si está en el precio más bajo que registramos, esperar no aporta.' },
-      { q: '¿El precio es el mismo que en Mercado Libre?', a: 'Sí. Los botones llevan a la publicación de Mercado Libre con nuestro link de afiliado: pagás lo mismo que entrando directo. El precio puede cambiar, confirmalo ahí antes de comprar.' },
+      { q: '¿El precio es el mismo que en Mercado Libre?', a: 'Sí. Los botones llevan a la publicación de Mercado Libre y podemos cobrar una comisión: pagás lo mismo que entrando directo. El precio puede cambiar, confirmalo ahí antes de comprar.' },
     ],
     busqueda: busquedaML('smart tv 55 4k'),
     enlaces: [
@@ -227,7 +227,7 @@ export const LANDINGS_BF: LandingBF[] = [
     faq: [
       { q: '¿Qué aire acondicionado conviene comprar para Navidad 2026?', a: 'Para un ambiente de hasta 20 m², un split inverter frío/calor de 2.500 a 3.000 frigorías, como el Samsung 2580 F de esta página. Para unos 30 m², uno de 4.500, como el LG DualCool.' },
       { q: '¿Cuántas frigorías necesito?', a: 'Como regla práctica, de 100 a 150 frigorías por m², según el sol, la altura del techo y cuánta gente usa el ambiente. Podés calcularlo con la calculadora de frigorías del sitio.' },
-      { q: '¿El precio es el mismo que en Mercado Libre?', a: 'Sí. Los botones llevan a la publicación de Mercado Libre con nuestro link de afiliado: pagás lo mismo que entrando directo. El precio puede cambiar, confirmalo ahí antes de comprar.' },
+      { q: '¿El precio es el mismo que en Mercado Libre?', a: 'Sí. Los botones llevan a la publicación de Mercado Libre y podemos cobrar una comisión: pagás lo mismo que entrando directo. El precio puede cambiar, confirmalo ahí antes de comprar.' },
     ],
     busqueda: busquedaML('aire acondicionado split inverter'),
     enlaces: [
@@ -271,7 +271,7 @@ export const LANDINGS_BF: LandingBF[] = [
     faq: [
       { q: '¿Qué lavarropas conviene comprar para Navidad 2026?', a: 'Para una familia, un automático de 8 kg o más, como el Samsung Ecobubble de 10,5 kg de esta página. Para 1 a 3 personas alcanza uno de 6 kg, como el Drean. Si no tenés dónde tender, un lavasecarropas como el TCL de 10/7 kg.' },
       { q: '¿Cuándo fue el Black Friday 2026 y qué conviene ahora?', a: 'Fue el viernes 27 de noviembre de 2026. Ahora, de cara a Navidad, conviene mirar el historial de precios de cada producto antes de comprar: si está en el precio más bajo que registramos, esperar no aporta.' },
-      { q: '¿El precio es el mismo que en Mercado Libre?', a: 'Sí. Los botones llevan a la publicación de Mercado Libre con nuestro link de afiliado: pagás lo mismo que entrando directo. El precio puede cambiar, confirmalo ahí antes de comprar.' },
+      { q: '¿El precio es el mismo que en Mercado Libre?', a: 'Sí. Los botones llevan a la publicación de Mercado Libre y podemos cobrar una comisión: pagás lo mismo que entrando directo. El precio puede cambiar, confirmalo ahí antes de comprar.' },
     ],
     busqueda: busquedaML('lavarropas automatico'),
     enlaces: [
@@ -309,7 +309,7 @@ export const LANDINGS_BF: LandingBF[] = [
     faq: [
       { q: '¿Qué cafetera conviene comprar para Navidad 2026?', a: 'Si querés espresso y café con leche con un botón, una automática como la Philips Serie 2200 LatteGo. Si priorizás la practicidad, una de cápsulas como la Nespresso Inissia. Para varias tazas juntas, una de filtro como la Suono de 1,8 L.' },
       { q: '¿Cuándo fue el Black Friday 2026 y qué conviene ahora?', a: 'Fue el viernes 27 de noviembre de 2026. Ahora, de cara a Navidad, conviene mirar el historial de precios de cada producto antes de comprar: si está en el precio más bajo que registramos, esperar no aporta.' },
-      { q: '¿El precio es el mismo que en Mercado Libre?', a: 'Sí. Los botones llevan a la publicación de Mercado Libre con nuestro link de afiliado: pagás lo mismo que entrando directo. El precio puede cambiar, confirmalo ahí antes de comprar.' },
+      { q: '¿El precio es el mismo que en Mercado Libre?', a: 'Sí. Los botones llevan a la publicación de Mercado Libre y podemos cobrar una comisión: pagás lo mismo que entrando directo. El precio puede cambiar, confirmalo ahí antes de comprar.' },
     ],
     busqueda: busquedaML('cafetera espresso'),
     enlaces: [
@@ -348,7 +348,7 @@ export const LANDINGS_BF: LandingBF[] = [
     faq: [
       { q: '¿Qué bicicleta conviene comprar para Navidad 2026?', a: 'Para andar por tierra, ripio y calles rotas, una mountain bike rodado 29 de aluminio, como la Overtech Q6 R29 de esta página. Si querés una más completa, la Overtech Fortis con Shimano completo, o la Alpina 3.0 de 21 velocidades con freno a disco.' },
       { q: '¿Qué talle de cuadro necesito?', a: 'Depende de tu altura: cada publicación trae la tabla de talles del fabricante (S, M, L, XL o en pulgadas). Elegí por esa tabla antes que por el rodado.' },
-      { q: '¿El precio es el mismo que en Mercado Libre?', a: 'Sí. Los botones llevan a la publicación de Mercado Libre con nuestro link de afiliado: pagás lo mismo que entrando directo. El precio puede cambiar, confirmalo ahí antes de comprar.' },
+      { q: '¿El precio es el mismo que en Mercado Libre?', a: 'Sí. Los botones llevan a la publicación de Mercado Libre y podemos cobrar una comisión: pagás lo mismo que entrando directo. El precio puede cambiar, confirmalo ahí antes de comprar.' },
     ],
     busqueda: busquedaML('bicicleta mtb rodado 29'),
     enlaces: [
@@ -395,7 +395,7 @@ export const LANDINGS_BF: LandingBF[] = [
       { q: '¿Conviene una heladera no frost o una cíclica?', a: 'La no frost no junta hielo y conserva parejo en todo el freezer; la cíclica es más simple y suele ser más barata, pero hay que descongelarla cada tanto. Si la usás mucho, la no frost te ahorra trabajo.' },
       { q: '¿Qué es una heladera inverter?', a: 'Una con motor que ajusta la velocidad en vez de prenderse y apagarse a fondo: gasta menos luz y hace menos ruido. Conviene sobre todo si la heladera va a estar muchos años.' },
       { q: '¿Cuándo fue el Black Friday 2026 y qué conviene ahora?', a: 'Fue el viernes 27 de noviembre de 2026. Ahora, de cara a Navidad, conviene mirar el historial de precios de cada producto antes de comprar: si está en el precio más bajo que registramos, esperar no aporta.' },
-      { q: '¿El precio es el mismo que en Mercado Libre?', a: 'Sí. Los botones llevan a la publicación de Mercado Libre con nuestro link de afiliado: pagás lo mismo que entrando directo. El precio puede cambiar, confirmalo ahí antes de comprar.' },
+      { q: '¿El precio es el mismo que en Mercado Libre?', a: 'Sí. Los botones llevan a la publicación de Mercado Libre y podemos cobrar una comisión: pagás lo mismo que entrando directo. El precio puede cambiar, confirmalo ahí antes de comprar.' },
     ],
     busqueda: busquedaML('heladera no frost'),
     enlaces: [
@@ -439,7 +439,7 @@ export const LANDINGS_BF: LandingBF[] = [
       { q: '¿Cuántos GB necesita un celular?', a: '128 GB alcanzan para la mayoría; si sacás muchas fotos y videos o no querés andar borrando, mejor 256 GB. De RAM, 4 GB para un uso común y 8 GB si usás muchas apps a la vez.' },
       { q: '¿Conviene un Motorola o un Samsung barato?', a: 'Los dos tienen service en Argentina. En este rango, Motorola suele dar más memoria por el mismo precio y Samsung, más años de actualizaciones: elegí según qué te importa más.' },
       { q: '¿Cuándo fue el Black Friday 2026 y qué conviene ahora?', a: 'Fue el viernes 27 de noviembre de 2026. Ahora, de cara a Navidad, conviene mirar el historial de precios de cada producto antes de comprar: si está en el precio más bajo que registramos, esperar no aporta.' },
-      { q: '¿El precio es el mismo que en Mercado Libre?', a: 'Sí. Los botones llevan a la publicación de Mercado Libre con nuestro link de afiliado: pagás lo mismo que entrando directo. El precio puede cambiar, confirmalo ahí antes de comprar.' },
+      { q: '¿El precio es el mismo que en Mercado Libre?', a: 'Sí. Los botones llevan a la publicación de Mercado Libre y podemos cobrar una comisión: pagás lo mismo que entrando directo. El precio puede cambiar, confirmalo ahí antes de comprar.' },
     ],
     busqueda: busquedaML('celular 128gb'),
     enlaces: [
@@ -483,7 +483,7 @@ export const LANDINGS_BF: LandingBF[] = [
       { q: '¿PC de escritorio o notebook gamer?', a: 'La de escritorio da más potencia por la misma plata y se puede mejorar de a partes. La notebook gamer, como la Lenovo LOQ, conviene si la necesitás llevar a la facu, al trabajo o de viaje.' },
       { q: '¿Hay consolas en esta página?', a: 'Hoy no: esta lista es de PC, monitores y notebook gamer. Para elegir consola, mirá la guía de qué consola comprar para Navidad.' },
       { q: '¿Cuándo fue el Black Friday 2026 y qué conviene ahora?', a: 'Fue el viernes 27 de noviembre de 2026. Ahora, de cara a Navidad, conviene mirar el historial de precios de cada producto antes de comprar: si está en el precio más bajo que registramos, esperar no aporta.' },
-      { q: '¿El precio es el mismo que en Mercado Libre?', a: 'Sí. Los botones llevan a la publicación de Mercado Libre con nuestro link de afiliado: pagás lo mismo que entrando directo. El precio puede cambiar, confirmalo ahí antes de comprar.' },
+      { q: '¿El precio es el mismo que en Mercado Libre?', a: 'Sí. Los botones llevan a la publicación de Mercado Libre y podemos cobrar una comisión: pagás lo mismo que entrando directo. El precio puede cambiar, confirmalo ahí antes de comprar.' },
     ],
     busqueda: busquedaML('pc gamer'),
     enlaces: [
@@ -532,7 +532,7 @@ export const LANDINGS_BF: LandingBF[] = [
       { q: '¿Qué freidora de aire conviene comprar para Navidad 2026?', a: 'Para una familia de 3 o 4 personas, una de 6 a 7 litros como la Philips XL Series de 6,2 litros de esta página. Si son más, una de 12 litros o de doble canasto; para 1 o 2 personas alcanza una de 4,5 litros.' },
       { q: '¿Cuántos litros de freidora de aire necesito?', a: 'Como referencia, 3 a 4,5 litros para 1 o 2 personas, 6 a 7 litros para una familia de 3 o 4 y 10 litros o más si cocinás para muchos o querés hacer un pollo entero.' },
       { q: '¿Cuándo fue el Black Friday 2026 y qué conviene ahora?', a: 'Fue el viernes 27 de noviembre de 2026. Ahora, de cara a Navidad, conviene mirar el historial de precios de cada producto antes de comprar: si está en el precio más bajo que registramos, esperar no aporta.' },
-      { q: '¿El precio es el mismo que en Mercado Libre?', a: 'Sí. Los botones llevan a la publicación de Mercado Libre con nuestro link de afiliado: pagás lo mismo que entrando directo. El precio puede cambiar, confirmalo ahí antes de comprar.' },
+      { q: '¿El precio es el mismo que en Mercado Libre?', a: 'Sí. Los botones llevan a la publicación de Mercado Libre y podemos cobrar una comisión: pagás lo mismo que entrando directo. El precio puede cambiar, confirmalo ahí antes de comprar.' },
     ],
     busqueda: busquedaML('freidora de aire'),
     enlaces: [
@@ -575,7 +575,7 @@ export const LANDINGS_BF: LandingBF[] = [
       { q: '¿Qué auriculares conviene comprar para Navidad 2026?', a: 'Para la mayoría, unos in-ear inalámbricos con cancelación de ruido, como los Sony WF-C710N de esta página. Con iPhone, los AirPods 4 con cancelación de ruido; si preferís de vincha, los Soundcore Space One.' },
       { q: '¿Vale la pena la cancelación de ruido?', a: 'Si viajás en colectivo, subte o avión, o trabajás en un lugar con ruido, sí: es lo que más cambia la experiencia. Para usarlos en casa o para entrenar, no hace falta.' },
       { q: '¿Cuándo fue el Black Friday 2026 y qué conviene ahora?', a: 'Fue el viernes 27 de noviembre de 2026. Ahora, de cara a Navidad, conviene mirar el historial de precios de cada producto antes de comprar: si está en el precio más bajo que registramos, esperar no aporta.' },
-      { q: '¿El precio es el mismo que en Mercado Libre?', a: 'Sí. Los botones llevan a la publicación de Mercado Libre con nuestro link de afiliado: pagás lo mismo que entrando directo. El precio puede cambiar, confirmalo ahí antes de comprar.' },
+      { q: '¿El precio es el mismo que en Mercado Libre?', a: 'Sí. Los botones llevan a la publicación de Mercado Libre y podemos cobrar una comisión: pagás lo mismo que entrando directo. El precio puede cambiar, confirmalo ahí antes de comprar.' },
     ],
     busqueda: busquedaML('auriculares bluetooth cancelacion de ruido'),
     enlaces: [
@@ -617,7 +617,7 @@ export const LANDINGS_BF: LandingBF[] = [
       { q: '¿Qué tablet conviene comprar para Navidad 2026?', a: 'Para la mayoría, una de 10 u 11 pulgadas con 128 GB, como la Samsung Galaxy Tab S10 Lite de esta página. Si usás iPhone, el iPad 11 (A16); si querés más memoria por menos, la Xiaomi Redmi Pad 7.' },
       { q: '¿Tablet o notebook?', a: 'La tablet es mejor para series, leer, videollamadas y tomar apuntes con lápiz. Si vas a escribir mucho, usar programas de oficina o de la facultad, conviene una notebook.' },
       { q: '¿Cuándo fue el Black Friday 2026 y qué conviene ahora?', a: 'Fue el viernes 27 de noviembre de 2026. Ahora, de cara a Navidad, conviene mirar el historial de precios de cada producto antes de comprar: si está en el precio más bajo que registramos, esperar no aporta.' },
-      { q: '¿El precio es el mismo que en Mercado Libre?', a: 'Sí. Los botones llevan a la publicación de Mercado Libre con nuestro link de afiliado: pagás lo mismo que entrando directo. El precio puede cambiar, confirmalo ahí antes de comprar.' },
+      { q: '¿El precio es el mismo que en Mercado Libre?', a: 'Sí. Los botones llevan a la publicación de Mercado Libre y podemos cobrar una comisión: pagás lo mismo que entrando directo. El precio puede cambiar, confirmalo ahí antes de comprar.' },
     ],
     busqueda: busquedaML('tablet 128gb'),
     enlaces: [
@@ -659,7 +659,7 @@ export const LANDINGS_BF: LandingBF[] = [
       { q: '¿Qué smartwatch conviene comprar para Navidad 2026?', a: 'Depende del celular. Con iPhone, el Apple Watch SE 3; con Samsung, el Galaxy Watch9. Si querés uno que ande con los dos y dure varios días, el Huawei Watch GT 7 de esta página.' },
       { q: '¿El Apple Watch funciona con Android?', a: 'No. El Apple Watch necesita un iPhone para configurarse y usarse. Con Android conviene un Galaxy Watch, un Huawei, un Garmin o un Amazfit.' },
       { q: '¿Cuándo fue el Black Friday 2026 y qué conviene ahora?', a: 'Fue el viernes 27 de noviembre de 2026. Ahora, de cara a Navidad, conviene mirar el historial de precios de cada producto antes de comprar: si está en el precio más bajo que registramos, esperar no aporta.' },
-      { q: '¿El precio es el mismo que en Mercado Libre?', a: 'Sí. Los botones llevan a la publicación de Mercado Libre con nuestro link de afiliado: pagás lo mismo que entrando directo. El precio puede cambiar, confirmalo ahí antes de comprar.' },
+      { q: '¿El precio es el mismo que en Mercado Libre?', a: 'Sí. Los botones llevan a la publicación de Mercado Libre y podemos cobrar una comisión: pagás lo mismo que entrando directo. El precio puede cambiar, confirmalo ahí antes de comprar.' },
     ],
     busqueda: busquedaML('smartwatch'),
     enlaces: [
@@ -703,7 +703,7 @@ export const LANDINGS_BF: LandingBF[] = [
       { q: '¿Qué colchón conviene comprar para Navidad 2026?', a: 'Para una cama de 2 plazas, uno de espuma de alta densidad o de resortes pocket de una marca conocida, como el Cannon Renovation Pillow de esta página. Si preferís resortes, el Viggo Cuarzo.' },
       { q: '¿Espuma o resortes?', a: 'Los dos duran si son de buena calidad. Los resortes pocket ventilan más y transmiten menos el movimiento de la otra persona; la espuma es más silenciosa y suele pesar menos.' },
       { q: '¿Cuándo fue el Black Friday 2026 y qué conviene ahora?', a: 'Fue el viernes 27 de noviembre de 2026. Ahora, de cara a Navidad, conviene mirar el historial de precios de cada producto antes de comprar: si está en el precio más bajo que registramos, esperar no aporta.' },
-      { q: '¿El precio es el mismo que en Mercado Libre?', a: 'Sí. Los botones llevan a la publicación de Mercado Libre con nuestro link de afiliado: pagás lo mismo que entrando directo. El precio puede cambiar, confirmalo ahí antes de comprar.' },
+      { q: '¿El precio es el mismo que en Mercado Libre?', a: 'Sí. Los botones llevan a la publicación de Mercado Libre y podemos cobrar una comisión: pagás lo mismo que entrando directo. El precio puede cambiar, confirmalo ahí antes de comprar.' },
     ],
     busqueda: busquedaML('colchon 2 plazas'),
     enlaces: [
@@ -749,7 +749,7 @@ export const LANDINGS_BF: LandingBF[] = [
       { q: '¿Qué taladro conviene comprar para Navidad 2026?', a: 'Para la casa, un taladro percutor inalámbrico con 2 baterías, como el Total brushless de esta página. Si vas a perforar hormigón, un rotomartillo, como el Bosch GBH 3-28 DRE.' },
       { q: '¿Taladro percutor o rotomartillo?', a: 'El percutor alcanza para ladrillo, madera y metal. El rotomartillo pega más fuerte y es el que hace falta para hormigón o para picar.' },
       { q: '¿Cuándo fue el Black Friday 2026 y qué conviene ahora?', a: 'Fue el viernes 27 de noviembre de 2026. Ahora, de cara a Navidad, conviene mirar el historial de precios de cada producto antes de comprar: si está en el precio más bajo que registramos, esperar no aporta.' },
-      { q: '¿El precio es el mismo que en Mercado Libre?', a: 'Sí. Los botones llevan a la publicación de Mercado Libre con nuestro link de afiliado: pagás lo mismo que entrando directo. El precio puede cambiar, confirmalo ahí antes de comprar.' },
+      { q: '¿El precio es el mismo que en Mercado Libre?', a: 'Sí. Los botones llevan a la publicación de Mercado Libre y podemos cobrar una comisión: pagás lo mismo que entrando directo. El precio puede cambiar, confirmalo ahí antes de comprar.' },
     ],
     busqueda: busquedaML('taladro percutor inalambrico'),
     enlaces: [
@@ -792,7 +792,7 @@ export const LANDINGS_BF: LandingBF[] = [
       { q: '¿Qué juguete conviene comprar para Navidad 2026?', a: 'Para chicos que ya arman solos, un set de Lego como el Speed Champions Corvette de esta página. Para los más chicos, bloques magnéticos; si buscan muñecas, Cry Babies o Babycorns.' },
       { q: '¿Conviene comprar los juguetes de Navidad ahora?', a: 'Si encontrás el juguete que buscás a buen precio, sí: te ahorrás la semana previa al 24, cuando los envíos se cargan y algunos productos se agotan.' },
       { q: '¿Cuándo fue el Black Friday 2026 y qué conviene ahora?', a: 'Fue el viernes 27 de noviembre de 2026. Ahora, de cara a Navidad, conviene mirar el historial de precios de cada producto antes de comprar: si está en el precio más bajo que registramos, esperar no aporta.' },
-      { q: '¿El precio es el mismo que en Mercado Libre?', a: 'Sí. Los botones llevan a la publicación de Mercado Libre con nuestro link de afiliado: pagás lo mismo que entrando directo. El precio puede cambiar, confirmalo ahí antes de comprar.' },
+      { q: '¿El precio es el mismo que en Mercado Libre?', a: 'Sí. Los botones llevan a la publicación de Mercado Libre y podemos cobrar una comisión: pagás lo mismo que entrando directo. El precio puede cambiar, confirmalo ahí antes de comprar.' },
     ],
     busqueda: busquedaML('lego'),
     enlaces: [

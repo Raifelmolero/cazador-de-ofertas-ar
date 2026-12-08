@@ -236,7 +236,7 @@ export default async function LandingPage({ params }: { params: Promise<{ slug: 
             {criterios.map(t => <li key={t}>{t}</li>)}
           </ul>
           <p className="text-xs text-zinc-500 mt-3">
-            Datos de nuestro seguimiento propio de Mercado Libre (3 revisiones por día). Los links son de afiliado: el precio para vos es el mismo.{' '}
+            Datos de nuestro seguimiento propio de Mercado Libre (3 revisiones por día). Podemos cobrar comisión por los links: el precio para vos es el mismo.{' '}
             <Link href="/metodologia" className="text-yellow-400/80 hover:text-yellow-400">Metodología</Link>
           </p>
         </section>

@@ -66,7 +66,7 @@ export default function TopOfertasHoy({
         ))}
       </ul>
       <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-        El precio puede cambiar. Links de afiliado: pagás lo mismo que entrando directo a Mercado Libre.
+        El precio puede cambiar. Podemos cobrar comisión; pagás lo mismo que entrando directo a Mercado Libre.
       </p>
     </section>
   )

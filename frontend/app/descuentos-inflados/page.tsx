@@ -128,7 +128,7 @@ export default function DescuentosInfladosPage() {
         </p>
         <p className="text-sm text-zinc-500 leading-relaxed mb-8">
           Es un dato, no una acusación: los precios cambian por muchas razones y no sabemos cuál fue en cada caso. Por
-          eso estos productos no llevan link de afiliado: no ganamos nada si los comprás.
+          eso estos productos no llevan link con comisión: no ganamos nada si los comprás.
         </p>
         <ExtensionCTA className="-mt-4 mb-8" />
 

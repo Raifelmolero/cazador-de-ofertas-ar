@@ -434,8 +434,8 @@ export default async function ComparativaPage({ params }: { params: Promise<{ sl
           )}
           <p className="text-xs text-zinc-500 mt-3">
             Cómo armamos esta comparativa: no probamos los productos. Comparamos precio e historial de
-            precios que registramos revisando las ofertas de Mercado Libre. Los links son de afiliado: el precio
-            para vos es el mismo.
+            precios que registramos revisando las ofertas de Mercado Libre. Podemos cobrar comisión por los links:
+            el precio para vos es el mismo.
           </p>
         </section>
 

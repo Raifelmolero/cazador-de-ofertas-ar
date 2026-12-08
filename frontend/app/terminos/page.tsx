@@ -44,9 +44,9 @@ export default function TerminosPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-xl font-black text-white mb-2">Links de afiliado</h2>
+          <h2 className="font-display text-xl font-black text-white mb-2">Links con comisión</h2>
           <p>
-            Participamos del programa de afiliados de Mercado Libre. Si comprás a través de nuestros links
+            Si comprás a través de nuestros links
             podemos recibir una comisión, sin costo adicional para vos.
           </p>
         </section>

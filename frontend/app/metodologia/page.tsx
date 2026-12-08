@@ -238,7 +238,7 @@ export default function MetodologiaPage() {
             <Link href="/descuentos-inflados" className="font-bold text-yellow-400 hover:text-yellow-300">
               Descuentos inflados de hoy
             </Link>
-            , sin link de afiliado. En esa lista no mostramos los casos en que el mínimo registrado es menos de la mitad
+            , sin link con comisión. En esa lista no mostramos los casos en que el mínimo registrado es menos de la mitad
             del precio de hoy: suelen ser otra variante del producto o una lectura con error. En el estudio sí se cuentan.
           </p>
           {e.desde && <p>Contamos descuentos inflados desde el {fecha(e.desde)}.</p>}

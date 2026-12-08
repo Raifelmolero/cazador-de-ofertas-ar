@@ -39,7 +39,7 @@ export default function Footer({ brand = 'calculadora', sinCupones = false }: { 
         <p className="text-center sm:text-right leading-relaxed">
           {b.legal}{' '}
           <br className="hidden sm:block" />
-          Este sitio usa links de afiliado de Mercado Libre.
+          Podemos recibir una comisión por las compras desde nuestros links.
           <br />
           <a href="https://cazadordeofertas.com.ar/privacidad" className="underline hover:text-yellow-400 transition-colors">
             Política de privacidad

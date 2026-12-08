@@ -52,7 +52,7 @@ export default function CtaCalculadora({
         </ul>
       )}
       <p className="mt-3 text-[11px] text-zinc-500">
-        {nota ?? 'Link de afiliado de Mercado Libre: si comprás, ganamos una comisión y el precio para vos es el mismo.'}
+        {nota ?? 'Link a Mercado Libre: si comprás, ganamos una comisión y el precio para vos es el mismo.'}
       </p>
     </aside>
   )

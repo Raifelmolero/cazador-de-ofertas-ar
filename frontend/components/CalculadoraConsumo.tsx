@@ -171,7 +171,7 @@ export default function CalculadoraConsumo({
             </ul>
           )}
           <p className="text-xs text-zinc-500 mt-2">
-            Links de afiliado de Mercado Libre: si comprás, ganamos una comisión y el precio para vos es el mismo. Antes de
+            Links a Mercado Libre: si comprás, ganamos una comisión y el precio para vos es el mismo. Antes de
             comprar, mirá la etiqueta de eficiencia energética en la ficha.
           </p>
         </section>

@@ -117,7 +117,7 @@ export default function AliExpressPage() {
         )}
 
         <p className="mt-10 text-xs text-zinc-500">
-          Participamos del programa de afiliados de AliExpress: si comprás desde estos links podemos recibir una comisión,
+          Si comprás desde estos links, AliExpress puede pagarnos una comisión,
           sin costo extra para vos.
         </p>
       </section>

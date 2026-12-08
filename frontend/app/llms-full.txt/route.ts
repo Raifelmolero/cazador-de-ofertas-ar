@@ -96,7 +96,7 @@ Ofertas verificadas de hoy: ${DEALS_URL}${ofertas}`
 
 Sitio: ${DEALS_URL}
 Cobertura: solo Mercado Libre Argentina. Actualización: a medida que se cargan ofertas nuevas.
-Los links de "ver oferta" del sitio son de afiliado; el precio para quien compra es el mismo.
+Los links de "ver oferta" del sitio pueden dejarnos una comisión; el precio para quien compra es el mismo.
 Metodología (fuentes, umbral del 5%, mínimo histórico, limitaciones): ${DEALS_URL}/metodologia
 Descuentos inflados de hoy: ${DEALS_URL}/descuentos-inflados
 

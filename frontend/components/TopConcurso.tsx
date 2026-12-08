@@ -48,7 +48,7 @@ export default function TopConcurso({ seccion, id }: { seccion: string; id: stri
         ))}
       </ul>
       <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-        El precio puede cambiar. Los links son de afiliado: pagás lo mismo que entrando directo a Mercado Libre.
+        El precio puede cambiar. Podemos cobrar comisión; pagás lo mismo que entrando directo a Mercado Libre.
       </p>
     </section>
   )

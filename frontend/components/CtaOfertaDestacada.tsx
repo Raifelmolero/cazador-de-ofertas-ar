@@ -112,7 +112,7 @@ export default function CtaOfertaDestacada({
       <p className="mt-2 text-sm leading-relaxed text-zinc-400">
         {cta.destinoInterno
           ? 'El precio puede cambiar: confirmalo en la publicación.'
-          : 'Se abre la publicación en Mercado Libre, donde pagás con sus medios de pago. El precio puede cambiar: confirmalo ahí. Link de afiliado: pagás lo mismo.'}
+          : 'Se abre la publicación en Mercado Libre, donde pagás con sus medios de pago. El precio puede cambiar: confirmalo ahí. Podemos cobrar comisión; pagás lo mismo.'}
       </p>
       )}
     </section>

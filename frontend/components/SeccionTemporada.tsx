@@ -80,7 +80,7 @@ export default function SeccionTemporada({
       ))}
       {children}
       <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-        Precios vistos en los últimos 7 días: pueden cambiar. Links de afiliado: pagás lo mismo que entrando directo a Mercado Libre.
+        Precios vistos en los últimos 7 días: pueden cambiar. Podemos cobrar comisión; pagás lo mismo que entrando directo a Mercado Libre.
       </p>
     </section>
   )

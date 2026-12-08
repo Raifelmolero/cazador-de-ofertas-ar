@@ -14,7 +14,7 @@ import type { Guia } from './guias'
 
 const FAQ_PRECIO = {
   q: '¿El precio es el mismo que en Mercado Libre?',
-  a: 'Sí. Los botones llevan a la publicación de Mercado Libre con nuestro link de afiliado: pagás lo mismo que entrando directo. El precio puede cambiar, confirmalo ahí antes de comprar.',
+  a: 'Sí. Los botones llevan a la publicación de Mercado Libre y podemos cobrar una comisión: pagás lo mismo que entrando directo. El precio puede cambiar, confirmalo ahí antes de comprar.',
 }
 
 const FAQ_FECHA = {

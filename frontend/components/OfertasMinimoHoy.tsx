@@ -18,7 +18,7 @@ export default function OfertasMinimoHoy({
     <section className="mx-auto max-w-5xl px-4 my-10" aria-label="Ofertas de hoy">
       <p className="text-xs font-bold tracking-widest text-yellow-400 mb-1">{titulo}</p>
       <p className="text-xs text-zinc-500 mb-3">
-        Ofertas reales: hoy están en el precio más bajo que registramos. Links de afiliado de Mercado Libre: no cambian tu precio.
+        Ofertas reales: hoy están en el precio más bajo que registramos. Podemos cobrar comisión por estos links: no cambia tu precio.
       </p>
       <ul className="flex gap-3 overflow-x-auto pb-1 snap-x">
         {ofertas.map(p => (

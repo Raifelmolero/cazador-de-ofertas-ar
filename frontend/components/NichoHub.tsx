@@ -281,8 +281,8 @@ export default function NichoHub({ nicho: n, extra }: { nicho: Nicho; extra?: Re
         {extra}
 
         <p className="text-xs text-zinc-600">
-          No probamos productos ni hacemos reseñas: comparamos precio, descuento y el historial que registramos. Los
-          links a Mercado Libre son de afiliado; si comprás, recibimos una comisión sin costo extra para vos.
+          No probamos productos ni hacemos reseñas: comparamos precio, descuento y el historial que registramos. Si comprás
+          desde los links a Mercado Libre, podemos recibir una comisión sin costo extra para vos.
         </p>
       </article>
 

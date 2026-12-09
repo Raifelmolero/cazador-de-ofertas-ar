@@ -59,7 +59,8 @@ export const CTAS_DESTACADOS: Record<string, CtaDestacadoDef> = {
       // 24/11 (lote 2): la publicación del Edge 70 Fusion con el precio visto más reciente del catálogo.
       // 26/11: MLA74346728 (visto 26/11) en lugar de MLA79114940 (visto 22/11, sin precio desde el 30/11).
       // 7/12: MLA65919756 (visto 7/12) en lugar de MLA80106770 (visto 29/11).
-      { id: 'MLA65919756', nombre: 'Motorola Edge 70 Fusion', detalle: '256 GB · 8 GB de RAM · verde', nota: 'La línea Edge: gama media-alta.' },
+      // 9/12: MLA80106770 (visto 29/11) es hoy la publicación con precio más reciente.
+      { id: 'MLA80106770', nombre: 'Motorola Edge 70 Fusion', detalle: '256 GB · 12 GB de RAM · dual SIM', nota: 'La línea Edge: gama media-alta.' },
       { id: 'MLA76204388', nombre: 'Motorola Moto G17', detalle: '128 GB · 4 GB de RAM · azul', nota: 'Moto G de entrada.' },
     ],
     verMas: { href: '/mejores/black-friday-celulares-baratos', texto: 'Celulares baratos para el Black Friday' },

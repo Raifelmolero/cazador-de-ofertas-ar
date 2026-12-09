@@ -100,6 +100,9 @@ export const LANDINGS_BF: LandingBF[] = [
       { id: 'MLA53659389', nombre: 'Lenovo IdeaPad Slim 3 táctil', detalle: 'Ryzen 7 8840HS · 16 GB de RAM · 512 GB SSD · Windows 11', nota: 'Más procesador y pantalla táctil.' },
       { id: 'MLA61813247', nombre: 'Asus Zenbook 14 OLED', detalle: 'Ryzen 7 8840HS · 16 GB de RAM · 1 TB SSD', nota: 'Liviana y con pantalla OLED.' },
       { id: 'MLA54436970', nombre: 'Lenovo LOQ (gamer)', detalle: 'Core i5-12450HX · 16 GB · 512 GB SSD · RTX 3050 6 GB', nota: 'Para jugar y editar.' },
+      // 9/12: publicaciones con precio visto el 4/12 en el catálogo.
+      { id: 'MLA80188444', nombre: 'Lenovo V14 G5', detalle: 'Intel Core i7 · 16 GB de RAM · 512 GB SSD', nota: 'Core i7 para trabajar.' },
+      { id: 'MLA54980138', nombre: 'Samsung Galaxy Book4', detalle: 'Intel Core 7 150U · 16 GB de RAM · 512 GB SSD', nota: 'La opción de Samsung.' },
       { id: 'MLA61270430', nombre: 'Asus TUF Gaming A15', detalle: 'Ryzen 7 7445HS · 16 GB · 512 GB SSD · RTX 3050 4 GB', nota: 'Otra gamer, de Asus.' },
     ],
     criterios: [
@@ -176,6 +179,7 @@ export const LANDINGS_BF: LandingBF[] = [
       { id: 'MLA47330762', nombre: 'Samsung 55" QLED Serie D', detalle: '4K · QLED', nota: 'La que recomendamos para un living común.' },
       { id: 'MLA80753446', nombre: 'Samsung 50" Mini LED M60H', detalle: 'Mini LED · HDR', nota: 'Si el espacio da para 50".' },
       { id: 'MLA54630072', nombre: 'Hisense 55" Mini LED 55U6QV', detalle: '4K · Mini LED · QLED · modo juego', nota: 'Buena para consola.' },
+      { id: 'MLA39451303', nombre: 'Samsung 65" 4K CU8000', detalle: '4K · HDR10+ · Tizen', nota: 'Si buscás 65".' },
       { id: 'MLA51226992', nombre: 'LG 55" QNED AI 55QNED82', detalle: '4K · QNED', nota: 'La opción de LG.' },
       { id: 'MLA70642474', nombre: 'Samsung 65" Neo QLED QN70H', detalle: '4K · Neo QLED · modelo 2026', nota: 'Para livings grandes.' },
       { id: 'MLA65261667', nombre: 'Samsung 55" OLED S85F', detalle: '4K · OLED', nota: 'La de mejor imagen de la lista.' },

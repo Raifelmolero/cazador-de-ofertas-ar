@@ -44,7 +44,9 @@ export function bloquesTicketAlto(por = 4, min = 0, max = Infinity): BloqueTicke
       if (!otro || p.precio_actual < otro.precio_actual) porTitulo.set(t, p)
     }
     const pref = (p: ProductWithMargins) => (r.preferidas.test(normalizar(p.titulo)) ? 0 : 1)
-    const todos = [...porTitulo.values()].sort((a, b) => pref(a) - pref(b) || b.precio_actual - a.precio_actual)
+    // 9/12: las notebooks de $3 M para arriba van al final (una ROG de $9,5 M quedaba primera).
+    const cara = (p: ProductWithMargins) => (r.id === 'notebooks' && p.precio_actual >= 3_000_000 ? 1 : 0)
+    const todos = [...porTitulo.values()].sort((a, b) => cara(a) - cara(b) || pref(a) - pref(b) || b.precio_actual - a.precio_actual)
     for (const p of todos) vistos.add(p.id_ml)
     return { id: r.id, titulo: r.titulo, emoji: r.emoji, href: r.href, total: todos.length, productos: todos.slice(0, por) }
   })

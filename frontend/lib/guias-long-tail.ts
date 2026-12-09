@@ -992,12 +992,12 @@ export const GUIAS_LONG_TAIL: Guia[] = [
   },
   {
     slug: 'aire-acondicionado-solo-frio-o-frio-calor',
+    seoTitulo: 'Aire acondicionado frío calor o solo frío: diferencia',
+    seoDescripcion:
+      'El frío-calor también calefacciona en invierno; el solo frío suele costar menos. Mirá cuál te conviene y qué revisar antes de pagar el split.',
     titulo: 'Aire acondicionado solo frío o frío-calor: cuál conviene',
     descripcion:
       'Diferencia entre un split solo frío y uno frío-calor (bomba de calor): para qué sirve cada uno, qué clima te conviene y cuándo vale la pena pagar de más.',
-    seoTitulo: 'Aire acondicionado frío calor o solo frío: cuál conviene',
-    seoDescripcion:
-      'Aire acondicionado frío calor vs solo frío: diferencia, consumo y cuándo conviene. Con los split frío/calor inverter en oferta hoy en Mercado Libre.',
     pregunta: '¿Conviene un aire acondicionado solo frío o frío-calor?',
     respuestaCorta:
       'Un split frío-calor enfría en verano y también calefacciona en invierno usando la misma unidad; el solo frío únicamente enfría y suele costar menos. Si vas a usarlo todo el año o no tenés otra calefacción, el frío-calor suele convenir; si solo lo necesitás para el verano, el solo frío alcanza.',
@@ -2567,6 +2567,9 @@ export const GUIAS_LONG_TAIL: Guia[] = [
   },
   {
     slug: 'heladera-cuantos-litros-necesito',
+    seoTitulo: 'Medida de heladera: cuántos litros y qué medir',
+    seoDescripcion:
+      'Litros según cuántos son en casa y qué medir antes de comprar: alto, ancho, profundidad y lugar para ventilar. Entrá y elegí la tuya.',
     titulo: '¿De cuántos litros conviene la heladera? Según cuántos son en casa',
     descripcion:
       'Cuántos litros de heladera necesitás según la cantidad de personas, cómo se reparte la capacidad entre heladera y freezer, y qué medir antes de comprar para que entre.',
@@ -2906,6 +2909,9 @@ export const GUIAS_LONG_TAIL: Guia[] = [
   },
   {
     slug: 'ventilador-de-pie-de-techo-o-turbo',
+    seoTitulo: 'Diferencia entre ventilador y turbo: cuál conviene',
+    seoDescripcion:
+      'El turbo mueve mucho aire en una dirección y suele hacer más ruido. Comparalo con el de pie y el de techo y elegí el ideal para tu ambiente.',
     titulo: 'Ventilador de pie, de techo o turbo: cuál conviene',
     descripcion:
       'Diferencias entre ventilador de pie, de techo y turbo: cuánto aire mueven, ruido, instalación, consumo y cuál conviene para el dormitorio, el living o la oficina.',
@@ -3115,6 +3121,9 @@ export const GUIAS_LONG_TAIL: Guia[] = [
   },
   {
     slug: 'freidora-de-aire-cuantos-litros-conviene',
+    seoTitulo: 'Freidora de aire para 4 personas: cuántos litros',
+    seoDescripcion:
+      'Para 1 o 2 personas, de 3 a 4 litros; para 3 o 4, de 5 a 6; para más, 7 o doble canasto. Entrá y elegí la tuya antes de comprar.',
     titulo: 'Freidora de aire: cuántos litros conviene según la familia',
     descripcion:
       'Qué capacidad de freidora de aire elegir según cuántas personas comen en casa, diferencias entre canasto simple y doble, y qué mirar en la ficha.',
@@ -3296,6 +3305,9 @@ export const GUIAS_LONG_TAIL: Guia[] = [
   },
   {
     slug: 'cuanto-consume-un-aire-acondicionado',
+    seoTitulo: 'Cuánto consume un aire de 3000 frigorías: watts y kWh',
+    seoDescripcion:
+      'Un split de 3000 frigorías ronda 1 kW con el compresor a pleno. Mirá cómo calcular los kWh por mes y qué cambia con un inverter, y sacá tu cuenta.',
     titulo: 'Cuánto consume un aire acondicionado y cómo calcularlo',
     descripcion:
       'Cómo calcular cuánta luz gasta un aire acondicionado: potencia en watts, horas de uso, diferencia entre inverter y convencional, etiqueta de eficiencia y trucos para gastar menos.',

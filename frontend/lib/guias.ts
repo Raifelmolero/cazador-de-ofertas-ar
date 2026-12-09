@@ -2115,6 +2115,9 @@ export const GUIAS: Guia[] = [
   },
   {
     slug: 'que-freezer-comprar',
+    seoTitulo: 'Qué freezer conviene comprar: horizontal o vertical',
+    seoDescripcion:
+      'El horizontal suele rendir más litros; el vertical ocupa menos piso y es fácil de ordenar. Mirá cuántos litros elegir y el consumo antes de comprar.',
     titulo: '¿Qué freezer comprar? Horizontal o vertical, litros y consumo',
     descripcion:
       'Cómo elegir un freezer en Argentina: horizontal o vertical, cuántos litros, dual freezer/heladera, no frost o cíclico, consumo y etiqueta de eficiencia energética, medidas y ventilación.',

@@ -19,6 +19,9 @@ export interface Comparativa {
   titulo: string
   /** <title> exacto para Google (CTR, Search Console), ≤ 60: sin «desde $X» ni marca. Pisa al automático. */
   seoTitulo?: string
+  /** Como seoTitulo, pero conserva el «: desde $X» del día. */
+  seoBase?: string
+  seoDescripcion?: string
   descripcion: string
   intro: string
   categoria?: string // slug de /categoria/* de donde salen los productos
@@ -897,6 +900,8 @@ const TODAS: Comparativa[] = [
     slug: 'mejores-freezers',
     nombre: 'freezers',
     titulo: `Mejores freezers en oferta ${AÑO}: comparativa de precios`,
+    seoBase: 'Freezers horizontales y verticales',
+    seoDescripcion: 'Compará freezers horizontales y verticales con precio de hoy, capacidad e historial en Mercado Libre. Entrá y elegí el tuyo.',
     descripcion:
       'Comparativa de freezers horizontales y verticales en oferta hoy en Mercado Libre Argentina: precio, descuento, capacidad y historial de precios.',
     intro:
@@ -1449,6 +1454,8 @@ const TODAS: Comparativa[] = [
     categoria: 'aire-acondicionado',
     nombre: 'aires acondicionados inverter',
     titulo: `Mejores aires acondicionados inverter en oferta ${AÑO}: vale la pena`,
+    seoBase: 'Mejor aire acondicionado inverter',
+    seoDescripcion: 'Compará aires acondicionados inverter frío/calor por frigorías y precio de hoy en Mercado Libre. Entrá y elegí el tuyo para este verano.',
     descripcion:
       'Comparativa de aires acondicionados split inverter frío/calor en oferta hoy en Mercado Libre Argentina: frigorías, precio, descuento y historial de precios. Cuánto ahorran de verdad.',
     intro:

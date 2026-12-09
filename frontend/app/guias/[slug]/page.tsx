@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import GuiasNavidad from '@/components/GuiasNavidad'
 import Link from 'next/link'
 import { descripcionSeo, tituloSeo } from '@/lib/seo'
 import { notFound } from 'next/navigation'
@@ -490,6 +491,8 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
             )}
           </div>
         ))}
+
+        <GuiasNavidad ruta={`/guias/${g.slug}`} className="mb-8" />
 
         {g.faq && g.faq.length > 0 && (
           <section className="mb-8">

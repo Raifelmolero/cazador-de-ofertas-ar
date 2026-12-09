@@ -391,7 +391,7 @@ export default function CuponesPage() {
         <ul className="text-sm space-y-1 list-disc pl-5 text-zinc-400">
           {FUENTES.map(f => (
             <li key={f.href}>
-              <a href={f.href} rel="nofollow noopener" target="_blank" className={a}>{f.txt}</a>
+              <a href={f.href.startsWith('https://www.') ? paginaML(f.href) : f.href} rel="sponsored nofollow noopener" target="_blank" className={a}>{f.txt}</a>
             </li>
           ))}
         </ul>

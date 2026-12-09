@@ -10,6 +10,7 @@ import Footer from '@/components/Footer'
 import LastUpdated from '@/components/LastUpdated'
 import CtaOfertaDestacada from '@/components/CtaOfertaDestacada'
 import { ctaCalculadora } from '@/lib/calc-ofertas'
+import { noDestacarNuevo } from '@/lib/ancla-oferta'
 import { desdeCalculadora } from '@/lib/afiliado'
 
 // Home de calculadoraml.com.ar (en cazadordeofertas.com.ar la raíz se reescribe
@@ -222,7 +223,7 @@ export default function HomePage() {
         </div>
 
         <div className="pb-8">
-          <ProductsGrid productos={getProductosCalc().map(aLight)} />
+          <ProductsGrid productos={getProductosCalc().filter(p => !noDestacarNuevo(p.titulo)).map(aLight)} />
           <p className="mt-4 text-center text-xs">
             <Link href="/calculadora" className="text-yellow-400 hover:underline">
               Ver el índice de todas las fichas por precio ({getFichasPorPrecio().length})

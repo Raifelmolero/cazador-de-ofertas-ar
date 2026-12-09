@@ -1,5 +1,6 @@
 'use client'
 
+import { TarjetaOfertasCalc } from '@/components/AvisoOfertasCalculadora'
 import { useState } from 'react'
 import { CARGO_MAX, CARGO_MIN, CARGO_REFERENCIA, UMBRAL_COSTO_FIJO, calcular } from '@/lib/costosml'
 import { AYUDA_COSTOS_ENVIO, PESO_MAX_TABLA, REPUTACIONES, costoEnvioGratis, type Reputacion } from '@/lib/enviogratis'
@@ -151,6 +152,7 @@ export default function CalculadoraEnvioGratis() {
         ) : (
           <p className="text-zinc-400">Poné un precio y un peso mayor a 0.</p>
         )}
+        <TarjetaOfertasCalc />
         <p className="text-xs text-zinc-600 mt-4 [text-wrap:pretty]">
           Productos nuevos, sin cuotas propias. Moda (zapatillas, camperas, etc.), usados y publicaciones gratuitas tienen tablas
           propias. El costo fijo usa la tabla de Envíos Flex.

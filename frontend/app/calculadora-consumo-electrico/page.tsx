@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import AvisoOfertasCalculadora from '@/components/AvisoOfertasCalculadora'
 import Link from 'next/link'
 import CalculadoraConsumo, { type OfertaEquipo } from '@/components/CalculadoraConsumo'
 import Footer from '@/components/Footer'
@@ -119,6 +120,7 @@ export default function CalculadoraConsumoPage() {
           </a>
         </div>
       </header>
+      <AvisoOfertasCalculadora />
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
         <h1 className="font-display text-3xl sm:text-4xl font-black leading-tight tracking-tight mb-3 [text-wrap:balance]">
           Calculadora de consumo eléctrico: ¿cuánto gasta cada aparato?

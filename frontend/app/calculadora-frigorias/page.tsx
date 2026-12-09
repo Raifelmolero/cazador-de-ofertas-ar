@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import AvisoOfertasCalculadora from '@/components/AvisoOfertasCalculadora'
 import Link from 'next/link'
 import CalculadoraFrigorias, { type AireOferta, type LandingsAire } from '@/components/CalculadoraFrigorias'
 import Footer from '@/components/Footer'
@@ -103,6 +104,7 @@ export default function CalculadoraFrigoriasPage() {
           </a>
         </div>
       </header>
+      <AvisoOfertasCalculadora />
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
         <h1 className="font-display text-3xl sm:text-4xl font-black leading-tight tracking-tight mb-3 [text-wrap:balance]">
           Calculadora de frigorías: ¿qué aire acondicionado necesito?

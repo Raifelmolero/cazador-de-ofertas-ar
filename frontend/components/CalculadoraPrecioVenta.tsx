@@ -1,5 +1,6 @@
 'use client'
 
+import { TarjetaOfertasCalc } from '@/components/AvisoOfertasCalculadora'
 import { useState } from 'react'
 import { CARGO_MAX, CARGO_MIN, CARGO_REFERENCIA, CUOTAS, UMBRAL_COSTO_FIJO, calcular } from '@/lib/costosml'
 import { precioParaGanancia } from '@/lib/precioventa'
@@ -186,6 +187,7 @@ export default function CalculadoraPrecioVenta() {
         ) : (
           <p className="text-zinc-400">Con ese cargo y esas cuotas, Mercado Libre se lleva todo el precio. Probá con menos cuotas.</p>
         )}
+        <TarjetaOfertasCalc />
         <p className="text-xs text-zinc-600 mt-4 [text-wrap:pretty]">
           Redondeamos al peso para arriba. El costo fijo usa la tabla de Envíos Flex; con Full o correo varía un poco según el
           peso. No incluye impuestos propios de tu condición fiscal.

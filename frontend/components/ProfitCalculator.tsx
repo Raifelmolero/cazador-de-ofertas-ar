@@ -1,5 +1,6 @@
 'use client'
 
+import { TarjetaOfertasCalc } from '@/components/AvisoOfertasCalculadora'
 import { useState } from 'react'
 
 interface Props {
@@ -116,6 +117,7 @@ export default function ProfitCalculator({ precioML, comisionArs, iibbArs, envio
           </div>
         </div>
       )}
+      <TarjetaOfertasCalc />
     </section>
   )
 }

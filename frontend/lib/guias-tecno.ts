@@ -935,6 +935,9 @@ export const GUIAS_TECNO: Guia[] = [
   // ── Tanda 23/10: auriculares, smart TV de 50" y Ryzen 5 o 7 ──────────────────
   {
     slug: 'smart-tv-50-pulgadas-cual-comprar',
+    seoTitulo: 'Mejor smart TV de 50 pulgadas: cuál comprar en 2026',
+    seoDescripcion:
+      'Qué TV de 50 pulgadas comprar en Argentina: 4K, sistema, HDMI, medidas y distancia al sillón. Mirá los modelos con precio de hoy y elegí.',
     titulo: 'Smart TV de 50 pulgadas: cuál comprar y qué mirar en 2026',
     descripcion:
       'Qué smart TV de 50 pulgadas comprar: 4K, sistema operativo, HDMI, distancia al sillón y medidas. Con los 50" de hoy en Mercado Libre y su precio más bajo.',

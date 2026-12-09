@@ -21,6 +21,9 @@ export interface Duelo {
   b: Modelo
   /** Una línea de contexto propia del duelo (sin datos técnicos que no podamos verificar). */
   contexto: string
+  /** Title y cierre de la meta a mano, para duelos con CTR bajo en Search Console. */
+  seoTitulo?: string
+  seoCierre?: string
 }
 
 const IPHONE_17: Modelo = { nombre: 'iPhone 17', re: /\biphone 17\b(?! ?(pro|air|e)\b)/ }
@@ -83,7 +86,7 @@ export const DUELOS: Duelo[] = [
   { slug: 'samsung-galaxy-s24-ultra-vs-galaxy-s25-ultra', comparador: 'celulares', a: GALAXY_S24_ULTRA, b: GALAXY_S25_ULTRA, contexto: 'Dos generaciones de Ultra cara a cara: cuánto más cuesta hoy el más nuevo.' },
   { slug: 'moto-g06-vs-samsung-galaxy-a07', comparador: 'celulares', a: MOTO_G06, b: GALAXY_A07, contexto: 'Los celulares de entrada de Motorola y Samsung, los de menor precio de cada marca.' },
   { slug: 'moto-g17-vs-moto-g47', comparador: 'celulares', a: MOTO_G17, b: MOTO_G47, contexto: 'Dos Moto G de la camada nueva: cuánto más pagás por subir del G17 al G47.' },
-  { slug: 'moto-g47-vs-moto-g67', comparador: 'celulares', a: MOTO_G47, b: MOTO_G67, contexto: 'La gama media de Motorola: qué diferencia de precio hay hoy entre el G47 y el G67.' },
+  { slug: 'moto-g47-vs-moto-g67', comparador: 'celulares', a: MOTO_G47, b: MOTO_G67, contexto: 'La gama media de Motorola: qué diferencia de precio hay hoy entre el G47 y el G67.', seoTitulo: 'Moto G47 vs Moto G67: cuál conviene y precio hoy', seoCierre: ' Mirá cuál conviene.' },
   { slug: 'motorola-edge-60-fusion-vs-edge-70-fusion', comparador: 'celulares', a: EDGE_60_FUSION, b: EDGE_70_FUSION, contexto: 'El Edge Fusion anterior contra el nuevo: si conviene el modelo del año pasado.' },
   { slug: 'samsung-galaxy-a17-vs-galaxy-a27', comparador: 'celulares', a: GALAXY_A17, b: GALAXY_A27, contexto: 'Dos escalones de la línea A de Samsung: cuánto separa al A17 del A27 hoy.' },
   { slug: 'xiaomi-redmi-15c-vs-samsung-galaxy-a17', comparador: 'celulares', a: REDMI_15C, b: GALAXY_A17, contexto: 'Xiaomi contra Samsung entre los celulares de precio medio más vendidos.' },

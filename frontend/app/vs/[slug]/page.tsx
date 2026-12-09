@@ -1,6 +1,7 @@
 // Duelo "X vs Y" con los precios reales de hoy (lib/vs.ts). Arriba la
 // respuesta corta en HTML plano (la que citan Google y las IAs), después la
 // tabla lado a lado y las publicaciones de cada modelo.
+import GuiasNavidad from '@/components/GuiasNavidad'
 import Link from 'next/link'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
@@ -57,12 +58,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     dif.pct <= 2
       ? `${x.a.modelo.nombre} vs ${x.b.modelo.nombre}: hoy cuestan casi lo mismo, ${pesos(dif.eBarato.precio)} y ${pesos(dif.eCaro.precio)}.`
       : `${x.a.modelo.nombre} vs ${x.b.modelo.nombre}: hoy el ${nb} sale ${pesos(dif.eBarato.precio)} y el ${nc} ${pesos(dif.eCaro.precio)}.`
-  const cola = ' Precios de Mercado Libre y el historial de precios que registramos.'
+  const cola = x.duelo.seoCierre ?? ' Precios de Mercado Libre y el historial de precios que registramos.'
   const desc = (base + cola).length <= MAX_DESCRIPCION ? base + cola : base
   return {
     // "X vs Y" siempre entero al principio: con nombres largos se acorta la cola fija,
     // y si igual no entra, la marca ("Samsung Galaxy A16" → "Galaxy A16"), nunca a mitad de frase.
-    title: tituloSeo(`${x.a.modelo.nombre} vs ${x.b.modelo.nombre}`, [
+    title: x.duelo.seoTitulo ?? tituloSeo(`${x.a.modelo.nombre} vs ${x.b.modelo.nombre}`, [
       s => `${s}: precio hoy en Mercado Libre — Cazador de Ofertas AR`,
       s => `${s}: precio hoy en Mercado Libre`,
       s => `${s}: ¿cuál conviene? Precio hoy`,
@@ -320,6 +321,8 @@ export default async function DueloPage({ params }: { params: Promise<{ slug: st
             </li>
           </ul>
         </section>
+
+        <GuiasNavidad ruta={`/vs/${x.duelo.slug}`} className="mb-10 max-w-3xl" />
 
         <section className="max-w-3xl">
           <h2 className="font-display text-xl sm:text-2xl font-black mb-4">Preguntas frecuentes</h2>

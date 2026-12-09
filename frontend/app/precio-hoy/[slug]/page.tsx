@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import GuiasNavidad from '@/components/GuiasNavidad'
 import { descripcionSeo, tituloSeo, urlInternaPrecio } from '@/lib/seo'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
@@ -80,7 +81,7 @@ const SEO_CTR: Record<string, { titulo: (desde: string, cuando: string) => ((n: 
   // «precio hoy») con el menor precio real de hoy; sin variantes de Black Friday.
   iphone: {
     titulo: (desde, cuando) => [
-      () => `Cuánto sale un iPhone hoy${desde} (${mesCorto(cuando)})`,
+      () => `¿Cuánto sale un iPhone? Precio hoy${desde}`,
       () => `iPhone nuevo: precio hoy${desde}`,
       () => 'Cuánto sale un iPhone nuevo hoy en Argentina',
     ],
@@ -485,6 +486,8 @@ export default async function PrecioHoyPage({ params }: { params: Promise<{ slug
             </a>
           )}
         </div>
+
+        <GuiasNavidad ruta={`/precio-hoy/${p.slug}`} className="mb-8" />
 
         <section className="mb-8">
           <h2 className="font-display text-xl sm:text-2xl font-black mb-4">Preguntas frecuentes</h2>

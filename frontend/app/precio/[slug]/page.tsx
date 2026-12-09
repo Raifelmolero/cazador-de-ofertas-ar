@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import GuiasNavidad from '@/components/GuiasNavidad'
 import { MAX_DESCRIPCION, MAX_DESCRIPCION_TOP, conDiferencia, diferenciadores, esFichaTop, recortar, tituloPrecioHoy, tituloSeo } from '@/lib/seo'
 import AlertaCTA from '@/components/AlertaCTA'
 import TambienTeServira from '@/components/TambienTeServira'
@@ -102,10 +103,13 @@ function busquedaDe(s: Seguido) {
   return busquedas.get(s.id)
 }
 
+/** Nombre «como se busca» para fichas puntuales con CTR bajo (9/12); la meta pide entrar. */
+const NOMBRE_CTR: Record<string, string> = { MLA2000081745: 'iPhone 14 128 GB reacondicionado' }
+
 /** Nombre para title/GEO de las fichas top: el de la ficha manual (antes de «:»), el de búsqueda o el título de ML. */
 function nombreTop(s: Seguido, dif?: string) {
   const m = seoManual(s.id)
-  return m ? m.seoTitulo.split(':')[0] : busquedaDe(s) ?? (dif ? `${s.titulo} ${dif}` : s.titulo)
+  return m ? m.seoTitulo.split(':')[0] : NOMBRE_CTR[s.id] ?? busquedaDe(s) ?? (dif ? `${s.titulo} ${dif}` : s.titulo)
 }
 
 /** Foto de la ficha; sin foto, la imagen que ya genera /hoy (no hay generador por ficha: inflaría el build). */
@@ -141,7 +145,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const piso = minimoDe(s.serie, s.min, s.min_ts)
   // Top: precio primero (el recorte a 155 come la cola, no el monto). «Tienda oficial» solo con el dato del catálogo.
   const oficial = getProductoById(s.id)?.tienda_oficial ? ' (tienda oficial)' : ''
-  const descripcion = top && manual?.metaPropia
+  const descripcion = top && NOMBRE_CTR[s.id]
+    ? recortar(`${NOMBRE_CTR[s.id]}: ${precio(ultimo[1])} en Mercado Libre, precio del ${fecha(ultimo[0])}. Mirá su historial diario y decidí antes de comprar.`, MAX_DESCRIPCION_TOP)
+    : top && manual?.metaPropia
     ? recortar(manual.seoDescripcion, MAX_DESCRIPCION_TOP)
     : top
     ? recortar(
@@ -422,6 +428,7 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
             </Link>
           </p>
         )}
+        <GuiasNavidad ruta={`/precio/${s.slug}`} className="mb-4" />
         <MomentoDeCompra lectura={lectura} enOferta={enOferta} min={piso.min} url={s.url} />
 
         <section

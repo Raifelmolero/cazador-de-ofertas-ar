@@ -26,6 +26,7 @@ from urllib.parse import urlparse
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "bot"))
 from cazador_bot import MANUAL_MAX_DIAS, MANUAL_PATH, STATE_PATH, title_key  # noqa: E402
+from marcas import marca_excluida  # noqa: E402
 
 BAJA_REPUBLICAR_PCT = 5   # si el precio bajó al menos esto, la oferta vuelve a poder publicarse
 DESCUENTO_MAX_PCT = 80    # más que esto casi seguro es un número mal tipeado
@@ -152,6 +153,8 @@ def avisos(oferta: dict, items: list[dict], posted: set[str]) -> list[str]:
                    " (no vuelve a salir salvo que el precio baje 5% o más respecto de la carga anterior)."))
     if oferta["discount"] < 10:
         out.append(f"descuento de solo {oferta['discount']}%: va al final del ranking.")
+    if marca_excluida(oferta["title"]):
+        out.append("es de una marca excluida (HP/OMEN/Victus/BGH/Vivobook…): no sale en IG, FB, Threads ni Telegram.")
     return out
 
 

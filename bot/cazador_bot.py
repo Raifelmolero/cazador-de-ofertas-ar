@@ -42,7 +42,7 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(BASE_DIR))
 import ml_api  # noqa: E402
-from marcas import marca_excluida, sin_marcas_excluidas  # noqa: E402,F401
+from marcas import chequear_publicable, marca_excluida, sin_marcas_excluidas  # noqa: E402,F401
 
 MIN_API_CON_DESCUENTO = 20  # ofertas con descuento real para aceptar la fuente API
 CONFIG_PATH = BASE_DIR / "config.json"
@@ -1707,11 +1707,32 @@ def categoria_plus(title: str) -> float:
     return 1.0
 
 
+# Familias fijas para la variedad de IG (6/12/2026: el feed era puras
+# notebooks porque no tenían familia y None nunca se limita). Orden = prioridad.
+FAMILIAS_IG: list[tuple[str, re.Pattern]] = [
+    ("notebook", re.compile(
+        r"notebook|laptop|ultrabook|macbook|chromebook|ideapad|thinkpad|zenbook|vivobook"
+        r"|galaxy book|\b2[- ]en[- ]1\b.*\b(ssd|ram|intel|ryzen|core|windows|touch|tactil)\b")),
+    ("consola", re.compile(
+        r"consola|playstation|\bps[45]\b|xbox|nintendo|\bswitch (2|oled|lite)\b|steam deck")),
+    ("monitor", re.compile(r"\bmonitor")),
+    ("tv", re.compile(r"smart tv|televisor|google tv|\btv\b")),
+    ("celular", re.compile(
+        r"celular|smartphone|iphone|galaxy (?!tab|watch|buds|book)|motorola moto|\bmoto [eg]\d"
+        r"|redmi|xiaomi poco|\bpoco [xmfc]\d")),
+]
+
+
 def categoria_clave(title: str) -> str | None:
     """Familia del producto para la variedad en IG (None = sin familia
-    conocida, no se limita). Grupos con un solo rubro = su tramo de comisión;
-    en los grupos grandes de electro/línea blanca cuenta la keyword."""
+    conocida, no se limita). Primero las familias fijas (notebook, consola,
+    monitor, tv, celular); después, grupos con un solo rubro = su tramo de
+    comisión; en los grupos grandes de electro/línea blanca cuenta la keyword."""
     t = title.lower()
+    tn = t.replace("á", "a").replace("é", "e").replace("í", "i").replace("ó", "o").replace("ú", "u")
+    for fam, rx in FAMILIAS_IG:
+        if rx.search(tn):
+            return fam
     for i, (_w, keywords) in enumerate(CATEGORY_COMMISSION_WEIGHT):
         for k in keywords:
             if k in t:
@@ -1777,6 +1798,7 @@ def elegir_kit_wa(deals: list[dict], respaldo: list[dict], recientes: set[str],
 IG_CHANNELS = ("ig", "reel")
 IG_VENTANA = 6
 IG_MAX_MISMA_CATEGORIA = 2
+IG_MAX_POR_FAMILIA = {"notebook": 1}  # pedido del dueño 6/12: «puras notebook en el ig»
 
 
 def categorias_recientes_ig(n: int = IG_VENTANA, path: Path | None = None) -> list[str | None]:
@@ -1795,17 +1817,82 @@ def categorias_recientes_ig(n: int = IG_VENTANA, path: Path | None = None) -> li
     return filas[-n:]
 
 
-def elegir_estrella(to_post: list[dict], recientes: list[str | None]) -> list[dict]:
-    """Reordena el lote para que to_post[0] (el que usan IG, reel, Threads y
-    Facebook) no haga que una familia ocupe más de 2 de las últimas 6
-    publicaciones de IG. La nueva cuenta dentro de la ventana de 6 (se miran
-    las últimas 5 + la nueva). Si todas están saturadas, queda el orden original."""
+def familia_saturada(c: str | None, recientes: list[str | None]) -> bool:
+    """¿Publicar esta familia ahora rompe la variedad de IG? Nunca dos seguidas
+    de la misma familia; en la ventana de 6 (últimas 5 + la nueva) como mucho
+    2 por familia (1 para notebooks). None = sin familia, nunca se limita."""
+    if c is None:
+        return False
+    if recientes and recientes[-1] == c:
+        return True
     previas = recientes[-(IG_VENTANA - 1):]
-    for i, d in enumerate(to_post):
-        c = categoria_clave(d["title"])
-        if c is None or previas.count(c) < IG_MAX_MISMA_CATEGORIA:
-            return [d] + to_post[:i] + to_post[i + 1:]
-    return to_post
+    return previas.count(c) >= IG_MAX_POR_FAMILIA.get(c, IG_MAX_MISMA_CATEGORIA)
+
+
+IG_TICKET_BAJO_MAX = 80_000   # pedido del dueño 6/12: «de vez en cuando cosas de ticket bajo»
+IG_TICKET_BAJO_DESC_MIN = 30  # el ticket bajo solo entra con buen descuento
+IG_CADA_BAJO = 5              # 1 de cada 5: toca bajo si las últimas 4 fueron altas
+
+
+def es_ticket_bajo(d: dict) -> bool:
+    return d["price_cur"] < IG_TICKET_BAJO_MAX and (d.get("discount") or 0) >= IG_TICKET_BAJO_DESC_MIN
+
+
+def precios_recientes_ig(n: int = IG_CADA_BAJO - 1, path: Path | None = None) -> list[int]:
+    """Precios de las últimas `n` publicaciones de IG (feed + reel) del log."""
+    path = path or POSTS_LOG_PATH
+    if not path.exists():
+        return []
+    precios = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        try:
+            e = json.loads(line)
+        except ValueError:
+            continue
+        if e.get("ch") in IG_CHANNELS and isinstance(e.get("price"), (int, float)):
+            precios.append(e["price"])
+    return precios[-n:]
+
+
+def toca_ticket_bajo(precios: list[int] | None) -> bool:
+    """True si las últimas IG_CADA_BAJO-1 publicaciones fueron todas de ticket alto."""
+    n = IG_CADA_BAJO - 1
+    return bool(precios) and len(precios) >= n and all(p >= IG_TICKET_BAJO_MAX for p in precios[-n:])
+
+
+def elegir_estrella(to_post: list[dict], recientes: list[str | None],
+                    pool: list[dict] | None = None,
+                    precios_recientes: list[int] | None = None) -> list[dict]:
+    """Elige to_post[0] (el que usan IG, reel, Threads y Facebook) entre el
+    lote y `pool` (catálogo de la corrida, ordenado por el llamador), sin
+    saturar familias de IG (ver familia_saturada) ni marcas excluidas/infladas.
+    Ticket alto primero (orden del lote, después del pool); cada ~5 posts de IG
+    uno de ticket bajo con buen descuento (ver toca_ticket_bajo). Si la
+    estrella sale del pool, el lote conserva su largo (sale la última). Si no
+    hay nada no saturado queda el orden original (no hay otra cosa)."""
+    if not to_post:
+        return to_post
+    ids = {d["id"] for d in to_post}
+    extra = [d for d in pool or [] if d["id"] not in ids]
+    libres = [d for d in to_post + extra
+              if not d.get("inflada") and not marca_excluida(d["title"])
+              and not familia_saturada(categoria_clave(d["title"]), recientes)]
+    bajos = [d for d in libres if es_ticket_bajo(d)]
+    altos = [d for d in libres if d["price_cur"] >= IG_TICKET_BAJO_MAX]
+    # Mezcla (6/12): 1 de cada ~5 de ticket bajo con buen descuento; el resto,
+    # ticket alto (to_post y pool ya vienen por ganancia esperada). Sin bajo
+    # válido no se fuerza: va ticket alto y se reintenta en la próxima corrida.
+    if toca_ticket_bajo(precios_recientes) and bajos:
+        orden = sorted(bajos, key=lambda d: -(d.get("discount") or 0))
+    else:
+        orden = altos + [d for d in libres if d not in altos]
+    if not orden:
+        return to_post
+    d = orden[0]
+    if d["id"] in ids:
+        i = to_post.index(d)
+        return [d] + to_post[:i] + to_post[i + 1:]
+    return [d] + to_post[:-1] if len(to_post) > 1 else [d]
 
 
 def ganancia_esperada(deal: dict) -> float:
@@ -1989,6 +2076,7 @@ def prepare_placa(deal: dict, dry: bool, tag: str = "") -> str | None:
 def ig_publish(deal: dict, ig_user_id: str, ig_token: str, dry: bool,
                caption: str | None = None, tag: str = "") -> str | None:
     """Publica la oferta en el feed de IG. Devuelve el permalink o None si falló."""
+    chequear_publicable(deal.get("title") or "", caption or "")
     if not deal.get("img"):
         print("[warn] IG: la oferta no tiene imagen, salteo publicación")
         return None
@@ -2064,6 +2152,7 @@ def publish_reel(deal: dict, ig_user_id: str, ig_token: str, dry: bool) -> tuple
     (permalink del reel o None, si la story del reel salió).
     Requiere ffmpeg en el runner.
     """
+    chequear_publicable(deal.get("title") or "")
     if not deal.get("img"):
         print("[warn] Reel: la oferta no tiene imagen, salteo")
         return None, False
@@ -2164,6 +2253,7 @@ def publish_threads(deal: dict, link: str, threads_user_id: str, threads_token: 
                     caption: str | None = None, tag: str = "th",
                     text_only: bool = False) -> str | None:
     """Publica la oferta en Threads con el link de afiliado clickeable. Devuelve el permalink o None."""
+    chequear_publicable(deal.get("title") or "", caption or "")
     if text_only:
         caption = caption or th_text_caption(deal, link)
         image_url = None
@@ -2228,6 +2318,7 @@ def publish_facebook(deal: dict, link: str, page_id: str, page_token: str, dry: 
     foto en un solo POST (sin contenedor + polling): /{page_id}/photos con
     la imagen y el caption ya la deja publicada.
     """
+    chequear_publicable(deal.get("title") or "", caption or "")
     caption = caption or fb_caption(deal, link)
     image_url = prepare_placa(deal, dry, tag=tag) or (ig_image_url(deal["img"]) if deal.get("img") else None)
 
@@ -2335,7 +2426,7 @@ def publish_story(deal: dict, ig_user_id: str, ig_token: str, dry: bool) -> bool
     IG_STORY_AUTO=1, la publica como story. Por defecto NO la publica: la API
     no permite el sticker de link, así que el admin la sube a mano con el kit.
     Best-effort: nunca frena el bot."""
-    if not deal.get("img"):
+    if not deal.get("img") or marca_excluida(deal.get("title") or ""):
         return False
     try:
         from story import render_story  # requiere Pillow (instalado en el workflow)
@@ -2540,9 +2631,14 @@ def main() -> int:
         if repub:
             print(f"[info] re-publico {len(repub)} manuales vigentes (enfriamiento {REPUB_COOLDOWN_HORAS} h)")
         to_post += repub
-    # Variedad en IG: la estrella (to_post[0]) no repite familia más de 2 veces
-    # en las últimas 6 publicaciones de IG.
-    to_post = elegir_estrella(to_post, categorias_recientes_ig())
+    # Variedad en IG: la estrella (to_post[0]) no repite la familia del post
+    # anterior ni pasa de 2 en las últimas 6 (1 si es notebook). Ticket alto
+    # primero y 1 de cada ~5 de ticket bajo con buen descuento. Si el lote no
+    # alcanza, sale del catálogo de la corrida (nuevas primero, después ya
+    # publicadas; ganancia esperada).
+    pool = sorted((d for d in deals if not d.get("inflada") and not marca_excluida(d["title"])),
+                  key=lambda d: (d["id"] in posted, -ganancia_esperada(d)))
+    to_post = elegir_estrella(to_post, categorias_recientes_ig(), pool, precios_recientes_ig())
     # Red final: nada de marcas excluidas en lo que se publica, venga de donde venga.
     to_post = sin_marcas_excluidas(to_post)
 

@@ -12,6 +12,7 @@ import { FECHAS_GUIAS_BF_2026, GUIAS_BF_2026 } from './guias-bf-2026'
 import { FECHAS_GUIAS_DICIEMBRE_2026, GUIAS_DICIEMBRE_2026 } from './guias-diciembre-2026'
 import { FECHAS_GUIAS_NAVIDAD_TICKET_ALTO, GUIAS_NAVIDAD_TICKET_ALTO } from './guias-navidad-ticket-alto'
 import { GUIAS_BORRADOR } from './guias-borrador'
+import { FECHAS_GUIAS_REGALOS_0912, GUIAS_REGALOS_0912 } from './guias-regalos-0912'
 import { FECHAS_GUIAS_REGALOS_0712, GUIAS_REGALOS_0712 } from './guias-regalos-0712'
 import { FECHAS_GUIAS_BLOGS_0712, GUIAS_BLOGS_0712 } from './guias-blogs-0712'
 import { FECHAS_GUIAS_VERANO_0912, GUIAS_VERANO_0912 } from './guias-verano-0912'
@@ -62,6 +63,7 @@ export const GUIAS: Guia[] = [
   // 30/11: diciembre primero (Navidad y verano); el BF ya terminó.
   ...GUIAS_DICIEMBRE_2026,
   ...GUIAS_REGALOS_0712,
+  ...GUIAS_REGALOS_0912,
   ...GUIAS_BLOGS_0712,
   ...GUIAS_VERANO_0912,
   ...GUIAS_INSTRUMENTOS_0912,
@@ -3081,6 +3083,7 @@ export const FECHAS_GUIAS: Record<string, { publicada: string; modificada: strin
   ...FECHAS_GUIAS_BF_2026,
   ...FECHAS_GUIAS_DICIEMBRE_2026,
   ...FECHAS_GUIAS_REGALOS_0712,
+  ...FECHAS_GUIAS_REGALOS_0912,
   ...FECHAS_GUIAS_BLOGS_0712,
   ...FECHAS_GUIAS_VERANO_0912,
   ...FECHAS_GUIAS_INSTRUMENTOS_0912,

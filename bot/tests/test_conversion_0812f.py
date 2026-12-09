@@ -25,9 +25,10 @@ class TestConversion0812f(unittest.TestCase):
             self.assertIn("<RegalosPorPrecio", leer(pagina))
 
     def test_home_enlaza_guias_de_regalos(self):
-        hoy, guias = leer("app/hoy/page.tsx"), leer("lib/guias-diciembre-2026.ts")
+        hoy = leer("app/hoy/page.tsx")
+        guias = leer("lib/guias-diciembre-2026.ts") + leer("lib/guias-regalos-0912.ts")
         slugs = re.findall(r"'/guias/(regalos-[a-z0-9-]+)'", hoy)
-        self.assertEqual(len(slugs), 4)
+        self.assertEqual(len(slugs), 9)  # 9/12: pareja, abuelos, tiene todo y dos presupuestos
         for slug in slugs:
             self.assertIn(f"slug: '{slug}'", guias)
 

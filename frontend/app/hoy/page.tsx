@@ -146,6 +146,11 @@ export default function HoyPage() {
     ['/guias/regalos-para-papa-navidad-2026', 'Para papá'],
     ['/guias/regalos-para-mama-navidad-2026', 'Para mamá'],
     ['/guias/regalos-gamer-navidad-2026', 'Gamer'],
+    ['/guias/regalos-para-tu-pareja-navidad-2026', 'Para tu pareja'],
+    ['/guias/regalos-para-abuelos-navidad-2026', 'Abuelos'],
+    ['/guias/regalos-para-el-que-tiene-todo-navidad-2026', 'Tiene todo'],
+    ['/guias/regalos-de-navidad-hasta-50000-pesos', 'Hasta 50 mil'],
+    ['/guias/regalos-de-navidad-hasta-300000-pesos', 'Hasta 300 mil'],
     ['/guias/regalos-de-navidad-por-presupuesto', 'Por presupuesto'],
     ['#lo-mas-vendido', '🛒 Lo más vendido'],
   ] as const

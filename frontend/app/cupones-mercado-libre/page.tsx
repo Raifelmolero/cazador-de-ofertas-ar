@@ -183,9 +183,20 @@ export default function CuponesPage() {
           </div>
         ))}
 
+        {cupones.length === 0 && (
+          <a
+            href={paginaML('https://www.mercadolibre.com.ar/cupones')}
+            target="_blank"
+            rel="sponsored nofollow noopener"
+            className="flex items-center justify-center rounded-xl bg-yellow-400 px-4 py-3 mb-6 font-black text-black hover:bg-yellow-300 transition-colors"
+          >
+            Ver mis cupones en Mercado Libre ↗
+          </a>
+        )}
+
         <VidrieraTecno
           items={tecno}
-          titulo={cupon ? `🎟️ Usá el cupón ${cupon.codigo} en estos` : '📱💻 Celulares y notebooks en su precio más bajo'}
+          titulo={cupon ? `🎟️ Usá el cupón ${cupon.codigo} en estos` : '📱💻 Celulares y notebooks en oferta'}
           bajada={cupon ? `Celulares y notebooks que superan la compra mínima del cupón ($${cupon.minimo.toLocaleString('es-AR')}), con su precio de hoy en Mercado Libre.` : undefined}
           seccion="cupones-ticket-alto"
           id="cupones-tecno"

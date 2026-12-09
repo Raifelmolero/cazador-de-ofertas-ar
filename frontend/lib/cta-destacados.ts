@@ -81,9 +81,9 @@ export const CTAS_DESTACADOS: Record<string, CtaDestacadoDef> = {
     seccion: 'cta_guia_jugar',
     evento: 'cta_guia_jugar',
     items: [
-      { id: 'MLA69983500', nombre: 'Samsung Galaxy A57 5G', detalle: '256 GB · 8 GB de RAM', nota: 'Gama media alta de Samsung.' },
+      { id: 'MLA73964895', nombre: 'Samsung Galaxy A57 5G', detalle: '256 GB · 8 GB de RAM', nota: 'Gama media alta de Samsung.' },
       { id: 'MLA65919756', nombre: 'Motorola Edge 70 Fusion', detalle: '256 GB · 8 GB de RAM · verde', nota: 'El Edge Fusion que nombra la guía.' },
-      { id: 'MLA66045214', nombre: 'Xiaomi Redmi Note 15 Pro+ 5G', detalle: '256 GB · 8 GB de RAM · negro', nota: 'La opción de Xiaomi.' },
+      { id: 'MLA64294419', nombre: 'Xiaomi Redmi Note 15 Pro 5G', detalle: '512 GB · 8 GB de RAM · negro', nota: 'La opción de Xiaomi.' },
     ],
     verMas: { href: '/mejores/black-friday-gaming', texto: 'PC gamer y monitores para el Black Friday' },
   },

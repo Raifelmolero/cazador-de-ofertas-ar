@@ -11,13 +11,12 @@ export const OFERTAS_HOY_CALC = desdeCalculadora(`${DEALS_URL}/hoy`)
 const GUIA_CASA = { href: desdeCalculadora(`${DEALS_URL}/guias/regalos-para-la-casa-navidad-2026`), texto: 'Guía de regalos para la casa' }
 const GUIA_AMIGO = { href: desdeCalculadora(`${DEALS_URL}/guias/amigo-invisible-ideas-por-presupuesto-2026`), texto: 'Ideas para amigo invisible' }
 
-/** Botones grandes del bloque de arriba (grilla de 2 columnas). */
+/** Accesos al lado de «Ofertas de hoy». */
 const PRINCIPALES = [
   { href: desdeCalculadora(`${DEALS_URL}/regalos-navidad`), texto: '🎄 Regalos de Navidad' },
-  { href: desdeCalculadora(`${DEALS_URL}/navidad-mercado-libre`), texto: 'Navidad: qué comprar' },
   { href: desdeCalculadora(`${DEALS_URL}/verano`), texto: '☀️ Verano' },
-  GUIA_CASA,
 ]
+const NAVIDAD = { href: desdeCalculadora(`${DEALS_URL}/navidad-mercado-libre`), texto: 'Navidad: qué comprar' }
 
 /** Fila que se desliza en el celular: primero casa y electro. */
 export const LINKS_OFERTAS_CALCULADORA = [
@@ -37,31 +36,35 @@ export default function AvisoOfertasCalculadora() {
   if (avisoBFVigente()) return null
   return (
     <aside aria-label="Ofertas de hoy" className="max-w-5xl mx-auto px-4 sm:px-6 pt-4" data-seccion="aviso_ofertas_calculadora">
-      <div className="rounded-xl p-3 text-black sm:p-4" style={{ backgroundColor: '#FACC15' }}>
-        <p className="font-display text-lg font-black leading-tight [text-wrap:balance] sm:text-xl">
-          ¿Buscás regalo para Navidad? Mirá las ofertas de hoy
-        </p>
-        <a href={OFERTAS_HOY_CALC} className="mt-2 flex min-h-[52px] items-center justify-center rounded-xl bg-black px-4 text-lg font-black text-yellow-400 hover:bg-zinc-900">
-          Ofertas de hoy →
-        </a>
-        <ul className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <div className="rounded-xl p-3 text-black" style={{ backgroundColor: '#FACC15' }}>
+        <p className="font-display text-lg font-black leading-tight">¿Buscás regalo para Navidad?</p>
+        <ul className="mt-2 flex gap-2">
+          <li className="flex-1">
+            <a href={OFERTAS_HOY_CALC} className="flex h-full min-h-[48px] items-center justify-center rounded-xl bg-black px-2 text-center text-sm font-black leading-tight text-yellow-400 hover:bg-zinc-900">
+              Ofertas de hoy →
+            </a>
+          </li>
           {PRINCIPALES.map(l => (
-            <li key={l.href}>
+            <li key={l.href} className="flex-1">
               <a href={l.href} className="flex h-full min-h-[48px] items-center justify-center rounded-xl border-2 border-black px-2 text-center text-sm font-black leading-tight">
                 {l.texto}
               </a>
             </li>
           ))}
         </ul>
-        <ul aria-label="Más guías" className="mt-2 flex gap-2 overflow-x-auto sm:flex-wrap">
-          {LINKS_OFERTAS_CALCULADORA.map(l => (
-            <li key={l.href} className="shrink-0">
-              <a href={l.href} className="flex min-h-[44px] items-center rounded-full bg-black/10 px-4 text-sm font-bold hover:bg-black/20">
-                {l.texto}
-              </a>
-            </li>
-          ))}
-        </ul>
+        {/* En el celular la fila llega al borde y se esfuma: se ve que desliza. */}
+        <div className="relative -mr-3 mt-2">
+          <ul aria-label="Más guías" className="flex gap-2 overflow-x-auto pr-10 sm:flex-wrap sm:pr-3">
+            {[...LINKS_OFERTAS_CALCULADORA, NAVIDAD, GUIA_CASA].map(l => (
+              <li key={l.href} className="shrink-0">
+                <a href={l.href} className="flex min-h-[44px] items-center rounded-full bg-black/10 px-3 text-sm font-bold hover:bg-black/20">
+                  {l.texto}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-[#FACC15] to-transparent sm:hidden" />
+        </div>
       </div>
     </aside>
   )

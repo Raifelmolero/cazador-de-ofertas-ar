@@ -22,13 +22,18 @@ PAGINAS = {
     "app/calculadora-precio-de-venta/page.tsx": "<CalculadoraPrecioVenta",
     "app/calculadora-envio-gratis/page.tsx": "<CalculadoraEnvioGratis",
     "app/calculadora-cuotas-sin-interes/page.tsx": "<CalculadoraCuotas",
-    "app/calculadora-consumo-electrico/page.tsx": "<CalculadoraConsumo",
-    "app/calculadora-frigorias/page.tsx": "<CalculadoraFrigorias",
 }
 CON_RESULTADO = (
     "CalculadoraComisiones", "CalculadoraPrecioVenta", "CalculadoraEnvioGratis", "CalculadoraCuotas",
-    "ProfitCalculator", "CtaCalculadora",  # CtaCalculadora: resultado de consumo y frigorías
+    "ProfitCalculator",
 )
+# Páginas que venden: sin bloque, sin tarjeta y sin utm calcml.
+SIN_CALCML = ("calculadora-consumo-electrico", "calculadora-frigorias")
+VENDEDORES = (
+    "index", "calculadora-de-comisiones", "calculadora-precio-de-venta",
+    "calculadora-envio-gratis", "calculadora-cuotas-sin-interes",
+)
+BUILD = FRONT / ".next" / "server" / "app"
 
 
 def _leer(rel: str) -> str:
@@ -54,10 +59,11 @@ class TestCalcmlOfertas(unittest.TestCase):
     def test_tarjeta_bajo_el_resultado(self):
         for nombre in CON_RESULTADO:
             self.assertIn("<TarjetaOfertasCalc", _leer(f"components/{nombre}.tsx"), nombre)
-        cta = _leer("components/CtaCalculadora.tsx")
-        # El sitio va antes que el botón a ML.
-        self.assertLess(cta.index("<TarjetaOfertasCalc"), cta.index("href={ml.href}"))
-        self.assertLess(cta.index("internos.map"), cta.index("href={ml.href}"))
+
+    def test_guias_consumo_y_frigorias_no_piden_la_version_calcml(self):
+        for rel in ("app/guias/[slug]/page.tsx", "components/CalculadoraConsumo.tsx", "components/CalculadoraFrigorias.tsx"):
+            self.assertNotIn("ofertasCalc", _leer(rel), rel)
+        self.assertIn("ofertasCalc = false", _leer("components/CtaCalculadora.tsx"))
 
     def test_links_internos_con_utm(self):
         rutas = re.findall(r"desdeCalculadora\(`\$\{DEALS_URL\}(/[^`]+)`\)", self.aviso)
@@ -80,6 +86,26 @@ class TestCalcmlOfertas(unittest.TestCase):
         self.assertGreaterEqual(len(textos), 15)
         for t in textos:
             self.assertNotRegex(t, PROHIBIDAS)
+
+
+@unittest.skipUnless(BUILD.is_dir(), "sin build de Next (.next)")
+class TestCalcmlHtmlConstruido(unittest.TestCase):
+    def test_paginas_que_venden_sin_calcml(self):
+        guias = list((BUILD / "guias").glob("*.html"))
+        self.assertTrue(guias)
+        for html in guias + [BUILD / f"{n}.html" for n in SIN_CALCML]:
+            src = html.read_text(encoding="utf-8")
+            self.assertNotIn("tras_resultado_calculadora", src, html.name)
+            self.assertNotIn("utm_source=calcml", src, html.name)
+
+    def test_vendedores_con_bloque_y_tarjeta(self):
+        fichas = sorted((BUILD / "calculadora").glob("*.html"))
+        self.assertTrue(fichas)
+        for html in fichas[:5] + [BUILD / f"{n}.html" for n in VENDEDORES]:
+            src = html.read_text(encoding="utf-8")
+            self.assertIn("aviso_ofertas_calculadora", src, html.name)
+            if html.stem != "index":  # la home no calcula: solo el bloque
+                self.assertIn("tras_resultado_calculadora", src, html.name)
 
 
 if __name__ == "__main__":

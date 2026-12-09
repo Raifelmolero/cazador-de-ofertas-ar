@@ -23,7 +23,7 @@ export const CARRUSEL_REGALOS: Regalo[] = [
   { nombre: 'iPhone 16 128 GB', slug: 'apple-iphone-16-128-gb-negro-distribuidor-autorizado-mla1040287808', respaldo: buscar('iphone 16') },
   { nombre: 'Samsung Galaxy S26 Ultra 256 GB', slug: 'samsung-galaxy-s26-ultra-256gb-mla65503984', respaldo: buscar('galaxy s26 ultra') },
   { nombre: 'Samsung Galaxy S25 Ultra 256 GB', slug: 'samsung-galaxy-s25-ultra-5g-dual-sim-256-gb-mla45524778', respaldo: buscar('galaxy s25 ultra') },
-  { nombre: 'Notebook Gigabyte Aero X16', slug: 'notebook-gigabyte-aero-x16-16-qhd-1tb-16gb-ram-mla75340276', respaldo: buscar('gigabyte aero') },
+  { nombre: 'Notebook Gigabyte A16', slug: 'notebook-gigabyte-a16-16-ips-165hz-1tb-ssd-wi-mlau5746546149', respaldo: buscar('gigabyte a16') },
   { nombre: 'Notebook Acer Aspire Go 15', slug: 'notebook-acer-aspire-go-15-15-6-full-hd-mla69124900', respaldo: buscar('acer aspire go') },
   { nombre: 'Notebook Samsung Galaxy Book4', slug: 'notebook-samsung-galaxy-book4-intel-core-7-150u-superior-mla54980138', respaldo: buscar('galaxy book4') },
   { nombre: 'Notebook Lenovo LOQ 15', slug: 'notebook-lenovo-loq-15iax9e-intel-core-i5-12450hx-16gb-mla60404598', respaldo: buscar('lenovo loq') },

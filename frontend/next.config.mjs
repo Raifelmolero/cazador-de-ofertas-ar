@@ -65,6 +65,10 @@ const nextConfig = {
     // Guías duplicadas: la vieja ya cubría el tema, se unifica en una sola URL.
     const guiasDuplicadas = {
       '/guias/termotanque-a-gas-o-electrico': '/guias/termotanque-electrico-o-a-gas-o-calefon',
+      // 9/12: páginas de selección retiradas (Nintendo y L’Oréal): 301 a guías neutras.
+      '/rally-nintendo': '/guias/regalos-gamer-navidad-2026',
+      '/guias/rally-nintendo-que-consola-y-juegos-regalar-2026': '/guias/regalos-gamer-navidad-2026',
+      '/guias/rally-loreal-que-comprar-en-diciembre-2026': '/guias/regalos-para-mama-navidad-2026',
     }
     // Cyber Monday (2 al 4/11) ya pasó: todas sus URLs van con 301 al Black Friday
     // (BF-1). Los rubros que tienen comparativa propia de Black Friday

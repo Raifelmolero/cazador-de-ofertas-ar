@@ -35,8 +35,10 @@ const GUIAS_COMPRA = [
   'que-colchon-comprar-firmeza-y-material',
   'regalos-de-navidad-por-presupuesto',
   'mejores-regalos-tech-para-navidad-2026',
-  'rally-nintendo-que-consola-y-juegos-regalar-2026',
-  'rally-loreal-que-comprar-en-diciembre-2026',
+  'regalos-para-la-casa-navidad-2026',
+  'amigo-invisible-ideas-por-presupuesto-2026',
+  'que-bicicleta-regalar-navidad-2026',
+  'preparar-la-casa-para-el-verano-2026',
 ]
 
 const ars = (n: number) => `$${Math.round(n).toLocaleString('es-AR')}`

@@ -42,10 +42,10 @@ export const CTAS_DESTACADOS: Record<string, CtaDestacadoDef> = {
     seccion: 'cta_guia_samsung',
     evento: 'cta_guia_samsung',
     items: [
-      { id: 'MLA47114363', nombre: 'Samsung Galaxy A56 5G', detalle: '256 GB · 8 GB de RAM · Dual SIM', nota: 'Galaxy A: la gama media que más rinde.' },
+      { id: 'MLA47113930', nombre: 'Samsung Galaxy A56 5G', detalle: '256 GB · 8 GB de RAM · verde', nota: 'Galaxy A: la gama media que más rinde.' },
       { id: 'MLA78803238', nombre: 'Samsung Galaxy S26 FE', detalle: '256 GB · Graphite', nota: 'Galaxy S a un precio más bajo.' },
       { id: 'MLA65503984', nombre: 'Samsung Galaxy S26 Ultra', detalle: '256 GB', nota: 'El tope de la línea S.' },
-      { id: 'MLA62751899', nombre: 'Samsung Galaxy A17', detalle: '128 GB · 4 GB de RAM · negro', nota: 'El Galaxy A más barato.' },
+      { id: 'MLA68212479', nombre: 'Samsung Galaxy A57 5G', detalle: 'gris', nota: 'Galaxy A más nuevo, con 5G.' },
     ],
     verMas: { href: '/mejores/black-friday-celulares', texto: 'Más celulares para el Black Friday' },
   },
@@ -54,13 +54,13 @@ export const CTAS_DESTACADOS: Record<string, CtaDestacadoDef> = {
     seccion: 'cta_guia_motorola',
     evento: 'cta_guia_motorola',
     items: [
-      { id: 'MLA65683670', nombre: 'Motorola Moto G15 Power', detalle: '256 GB · 8 GB de RAM · verde', nota: 'Moto G para el uso de todos los días.' },
-      { id: 'MLA68413833', nombre: 'Motorola Moto G67 5G', detalle: '256 GB · 8 GB de RAM · dual SIM · IP68', nota: 'Moto G de gama media, con 5G.' },
+      { id: 'MLA45697705', nombre: 'Motorola Moto G15', detalle: '128 GB · 4 GB de RAM · dual SIM', nota: 'Moto G para el uso de todos los días.' },
+      { id: 'MLA65282626', nombre: 'Motorola Moto G67 5G', detalle: 'gama media, con 5G', nota: 'Moto G de gama media, con 5G.' },
       // 24/11 (lote 2): la publicación del Edge 70 Fusion con el precio visto más reciente del catálogo.
       // 26/11: MLA74346728 (visto 26/11) en lugar de MLA79114940 (visto 22/11, sin precio desde el 30/11).
       // 7/12: MLA65919756 (visto 7/12) en lugar de MLA80106770 (visto 29/11).
       { id: 'MLA65919756', nombre: 'Motorola Edge 70 Fusion', detalle: '256 GB · 8 GB de RAM · verde', nota: 'La línea Edge: gama media-alta.' },
-      { id: 'MLA76204388', nombre: 'Motorola Moto G17', detalle: '128 GB · 4 GB de RAM · azul', nota: 'Moto G de entrada.' },
+      { id: 'MLA67709156', nombre: 'Motorola Moto G17', detalle: 'bordó', nota: 'Moto G de entrada.' },
     ],
     verMas: { href: '/mejores/black-friday-celulares-baratos', texto: 'Celulares baratos para el Black Friday' },
   },
@@ -69,9 +69,9 @@ export const CTAS_DESTACADOS: Record<string, CtaDestacadoDef> = {
     seccion: 'cta_guia_xiaomi',
     evento: 'cta_guia_xiaomi',
     items: [
-      { id: 'MLA61418385', nombre: 'Xiaomi Redmi 15C', detalle: '256 GB · 8 GB de RAM · negro', nota: 'El Redmi más barato de la lista.' },
-      { id: 'MLA64361840', nombre: 'Xiaomi Redmi Note 15', detalle: '4G · 256 GB · 8 GB de RAM · azul', nota: 'La línea Note: mejor pantalla y cámara.' },
-      { id: 'MLA64362084', nombre: 'Xiaomi Redmi Note 15 Pro 5G', detalle: '256 GB · 8 GB de RAM · azul', nota: 'El Note con 5G.' },
+      { id: 'MLA76534603', nombre: 'Xiaomi Redmi 17', detalle: '256 GB · 6 GB de RAM · negro', nota: 'El Redmi más barato de la lista.' },
+      { id: 'MLA64371761', nombre: 'Xiaomi Redmi Note 15', detalle: '4G · 256 GB · 8 GB de RAM · negro', nota: 'La línea Note: mejor pantalla y cámara.' },
+      { id: 'MLA30994269', nombre: 'Xiaomi Redmi Note 13 Pro 5G', detalle: '512 GB · 12 GB de RAM · negro', nota: 'El Note con 5G.' },
     ],
     verMas: { href: '/mejores/black-friday-celulares-baratos', texto: 'Celulares baratos para el Black Friday' },
   },
@@ -80,9 +80,9 @@ export const CTAS_DESTACADOS: Record<string, CtaDestacadoDef> = {
     seccion: 'cta_guia_jugar',
     evento: 'cta_guia_jugar',
     items: [
-      { id: 'MLA69983500', nombre: 'Samsung Galaxy A57 5G', detalle: '256 GB · 8 GB de RAM', nota: 'Gama media alta de Samsung.' },
+      { id: 'MLA68212479', nombre: 'Samsung Galaxy A57 5G', detalle: 'gris', nota: 'Gama media alta de Samsung.' },
       { id: 'MLA65919756', nombre: 'Motorola Edge 70 Fusion', detalle: '256 GB · 8 GB de RAM · verde', nota: 'El Edge Fusion que nombra la guía.' },
-      { id: 'MLA66045214', nombre: 'Xiaomi Redmi Note 15 Pro+ 5G', detalle: '256 GB · 8 GB de RAM · negro', nota: 'La opción de Xiaomi.' },
+      { id: 'MLA30994269', nombre: 'Xiaomi Redmi Note 13 Pro 5G', detalle: '512 GB · 12 GB de RAM · negro', nota: 'La opción de Xiaomi.' },
     ],
     verMas: { href: '/mejores/black-friday-gaming', texto: 'PC gamer y monitores para el Black Friday' },
   },
@@ -93,7 +93,7 @@ export const CTAS_DESTACADOS: Record<string, CtaDestacadoDef> = {
     items: [
       { id: 'MLA1040287808', nombre: 'Apple iPhone 16', detalle: '128 GB · Negro · Distribuidor autorizado', nota: 'El que más recomendamos hoy.' },
       { id: 'MLA27172677', nombre: 'Apple iPhone 15', detalle: '128 GB · Negro', nota: 'La puerta de entrada a iPhone.' },
-      { id: 'MLA55309009', nombre: 'Apple iPhone 17', detalle: '256 GB · Blanco', nota: 'El más nuevo, con el doble de memoria.' },
+      { id: 'MLA77855518', nombre: 'Apple iPhone 18 Pro', detalle: '256 GB · Plata', nota: 'El más nuevo, con el doble de memoria.' },
     ],
     verMas: { href: '/mejores/black-friday-celulares', texto: 'iPhone y Galaxy para el Black Friday' },
   },

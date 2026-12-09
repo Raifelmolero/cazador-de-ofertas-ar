@@ -36,21 +36,7 @@ out.ajena = R.guiaRallyIndexable('que-notebook-regalar-en-navidad', new Date('20
 console.log(JSON.stringify(out));
 """
 
-CASOS = [
-    # Más de 3 días antes del inicio: noindex.
-    {"id": "loreal-lejos", "slug": "rally-loreal-que-comprar-en-diciembre-2026", "cuando": "2026-11-20T12:00:00-03:00", "ok": False},
-    {"id": "nintendo-lejos", "slug": "rally-nintendo-que-consola-y-juegos-regalar-2026", "cuando": "2026-11-20T12:00:00-03:00", "ok": False},
-    # Dentro del margen de 3 días (el deploy agrupado): se indexa para no perder el arranque.
-    {"id": "loreal-margen", "slug": "rally-loreal-que-comprar-en-diciembre-2026", "cuando": "2026-12-01T12:00:00-03:00", "ok": True},
-    {"id": "nintendo-margen", "slug": "rally-nintendo-que-consola-y-juegos-regalar-2026", "cuando": "2026-12-02T18:00:00-03:00", "ok": True},
-    # Ventana abierta el día del deploy (5/12).
-    {"id": "loreal-5", "slug": "rally-loreal-que-comprar-en-diciembre-2026", "cuando": "2026-12-05T21:30:00-03:00", "ok": True},
-    {"id": "nintendo-5", "slug": "rally-nintendo-que-consola-y-juegos-regalar-2026", "cuando": "2026-12-05T21:30:00-03:00", "ok": True},
-    # L'Oréal cierra el 12; Nintendo sigue.
-    {"id": "loreal-13", "slug": "rally-loreal-que-comprar-en-diciembre-2026", "cuando": "2026-12-13T12:00:00-03:00", "ok": False},
-    {"id": "nintendo-13", "slug": "rally-nintendo-que-consola-y-juegos-regalar-2026", "cuando": "2026-12-13T12:00:00-03:00", "ok": True},
-    {"id": "nintendo-20", "slug": "rally-nintendo-que-consola-y-juegos-regalar-2026", "cuando": "2026-12-20T12:00:00-03:00", "ok": False},
-]
+CASOS = []  # 9/12: las guías propias de los rallies se eliminaron; ninguna guía queda sujeta a ventana.
 
 
 def leer(ruta):
@@ -75,7 +61,7 @@ class TestRallyIndexable(unittest.TestCase):
 
     @unittest.skipUnless(HAY_NODE, "falta node o typescript")
     def test_pocas_fichas_noindex_y_guia_ajena_sigue(self):
-        self.assertFalse(self.out["poco"])
+        self.assertTrue(self.out["poco"])  # ya no hay guías de rally: nada se pone noindex por ventana
         self.assertTrue(self.out["ajena"])
 
 

@@ -42,13 +42,6 @@ class TestLote0812(unittest.TestCase):
         self.assertIn("source: '/buscar'", cfg)
         self.assertIn("destination: '/?q=:q#ofertas'", cfg)
 
-    def test_fila_en_la_tele_distingue(self):
-        src = (FRONT / "app" / "rally-nintendo" / "page.tsx").read_text(encoding="utf-8")
-        self.assertNotIn("['Jugar en la tele', 'Sí', 'Sí']", src)
-        fila = re.search(r"\['En la tele', '([^']+)', '([^']+)'\]", src)
-        self.assertTrue(fila)
-        self.assertNotEqual(fila.group(1), fila.group(2))
-
 
 if __name__ == "__main__":
     unittest.main()

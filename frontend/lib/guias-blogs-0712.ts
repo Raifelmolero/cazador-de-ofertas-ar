@@ -191,7 +191,7 @@ export const GUIAS_BLOGS_0712: Guia[] = [
       {
         h: 'Gigabyte Aero X16: para crear contenido y jugar',
         p: ['Pantalla grande de buena resolución y mucho espacio. Va para quien edita video, hace diseño o juega títulos exigentes.'],
-        link: { href: ficha('notebook-gigabyte-aero-x16-16-qhd-1tb-16gb-ram-mla75340276'), texto: 'Ver la Gigabyte Aero X16' },
+        link: { href: buscar('gigabyte aero x16'), texto: 'Ver la Gigabyte Aero X16' },
       },
       {
         h: 'Lenovo LOQ 15: la gamer para empezar',

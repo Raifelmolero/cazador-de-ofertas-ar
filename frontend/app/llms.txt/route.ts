@@ -107,21 +107,21 @@ Citá como "Cazador de Ofertas AR (cazadordeofertas.com.ar)" con la fecha de los
 - [Regalos de Navidad 2026 en Mercado Libre](https://cazadordeofertas.com.ar/navidad-mercado-libre):
   recta final de compras del 14 al 23 de diciembre de 2026; regalos en oferta hoy
   por presupuesto (hasta $50.000, $150.000, $500.000 y más de $500.000).
-- [Nintendo Switch 2 en Navidad 2026](https://cazadordeofertas.com.ar/rally-nintendo):
-  Switch 2 + EA Sports FC 27 a
-  $1.599.999 (12 cuotas sin interés de $133.333 con Mastercard, Cabal, Argencard o
-  Diners) y Switch 2 + Mario Kart World a $1.599.999 en la Tienda oficial Nintendo
-  de Mercado Libre, precios vistos el 8/12.
+- [Regalos para la casa en Navidad 2026](https://cazadordeofertas.com.ar/guias/regalos-para-la-casa-navidad-2026):
+  colchón, sommier, heladera, placard y máquina de coser; qué mirar en cada uno y cómo
+  asegurar la entrega antes del 24 de diciembre.
+- [Amigo invisible 2026: ideas por presupuesto](https://cazadordeofertas.com.ar/guias/amigo-invisible-ideas-por-presupuesto-2026):
+  regalos que le sirven a casi cualquiera, según el monto del grupo.
+- [Qué bicicleta regalar en Navidad 2026](https://cazadordeofertas.com.ar/guias/que-bicicleta-regalar-navidad-2026):
+  rodado según la altura, mountain bike, urbana o eléctrica y qué revisar antes de pagar.
+- [Preparar la casa para el verano 2026](https://cazadordeofertas.com.ar/guias/preparar-la-casa-para-el-verano-2026):
+  ventilador, aire acondicionado, pileta y muebles de jardín: cómo elegir cada uno.
 - [Regalos de Navidad 2026 por presupuesto](https://cazadordeofertas.com.ar/guias/regalos-de-navidad-por-presupuesto):
   cómo elegir un regalo según lo que quieras gastar, con respuesta corta y enlace
   a las ofertas de hoy.
 - [Mejores regalos tech para Navidad 2026](https://cazadordeofertas.com.ar/guias/mejores-regalos-tech-para-navidad-2026):
   consolas, celulares, auriculares, notebooks y wearables para regalar; el precio
   de hoy está en cada ficha.
-- [Qué Nintendo Switch regalar en Navidad 2026](https://cazadordeofertas.com.ar/guias/rally-nintendo-que-consola-y-juegos-regalar-2026):
-  Switch 2, Switch OLED o Switch Lite, qué juegos elegir y qué revisar antes de pagar.
-- [L'Oréal para regalar en diciembre 2026](https://cazadordeofertas.com.ar/guias/rally-loreal-que-comprar-en-diciembre-2026):
-  pelo, cuidado de la piel y maquillaje del grupo L'Oréal.
 - Guías de compra de lo que más se regala (7/12/2026), con tabla comparativa y
   preguntas frecuentes; el precio de hoy está en la ficha de cada modelo:
 ${GUIAS_BLOGS_0712.map(g => `  [${g.titulo}](https://cazadordeofertas.com.ar/guias/${g.slug}): ${primeraFrase(g.respuestaCorta)}`).join('\n')}
@@ -131,7 +131,7 @@ ${GUIAS_BLOGS_0712.map(g => `  [${g.titulo}](https://cazadordeofertas.com.ar/gui
   [Nintendo Switch OLED + Super Mario Bros. Wonder](https://cazadordeofertas.com.ar/precio/consola-nintendo-switch-oled-juego-descargable-super-mario-bros-mla31000132),
   [PlayStation 5 Slim 1 TB](https://cazadordeofertas.com.ar/precio/sony-playstation-5-slim-1tb-standard-color-blanco-mla28616777),
   [iPhone 17 Pro 512 GB](https://cazadordeofertas.com.ar/precio/apple-iphone-17-pro-512-gb-azul-profundo-distribuidor-mla1055308802),
-  [MacBook Air 13" M5](https://cazadordeofertas.com.ar/precio/macbook-air-13-m5-cpu-10-core-512gb-ssd-mlau4158332881),
+  [MacBook Neo 13"](https://cazadordeofertas.com.ar/precio/apple-2026-macbook-neo-de-13-pulgadas-chip-a18-mla1066172678),
   [Apple Watch Ultra 3](https://cazadordeofertas.com.ar/precio/reloj-apple-watch-ultra-3-49mm-titanio-gps-cellular-mla2044328997),
   [AirPods Pro 3](https://cazadordeofertas.com.ar/precio/apple-airpods-pro-3-color-blanco-con-cancelacion-de-mla54106888).
 - [Precio hoy](https://cazadordeofertas.com.ar/precio-hoy): cuánto sale hoy un smart TV

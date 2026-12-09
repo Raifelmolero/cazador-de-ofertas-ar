@@ -21,7 +21,7 @@ import { getComparativa, productosDe } from '@/lib/comparativas'
 import { getCategoria, ofertasDeCategoria } from '@/lib/categorias'
 import { BLACK_FRIDAY, modoBF } from '@/lib/cybermonday'
 import { FAQ_ENVIO_NAVIDAD } from '@/lib/navidad-post-bf'
-import { bloquesTicketAlto } from '@/lib/regalos-ticket-alto'
+import { bloquesTicketAlto, NOTEBOOK_CARA_DESDE } from '@/lib/regalos-ticket-alto'
 import RegalosTicketAlto from '@/components/RegalosTicketAlto'
 import { getEstudio } from '@/lib/estudio'
 import { getInfladas } from '@/lib/infladas'
@@ -104,7 +104,7 @@ const COMPARATIVAS_REL = [
 ]
 
 const TITULO = `Regalos de Navidad ${AÑO} por presupuesto`
-const DESCRIPCION = `Ideas de regalos de Navidad ${AÑO} en Mercado Libre: por presupuesto, para él, ella y chicos. Precio de hoy contra el más bajo que registramos.`
+const DESCRIPCION = `Regalos de Navidad ${AÑO} en Mercado Libre: ofertas de hoy por presupuesto y para él, ella y chicos. Colchones, bicicletas, celulares y más.`
 
 export const metadata: Metadata = {
   title: tituloSeo(TITULO, [t => `${t} — Cazador de Ofertas AR`, t => t]),
@@ -154,11 +154,14 @@ export default function RegalosNavidadPage() {
   // Plan 10M #5: por ganancia esperada (precio × tasa), no por el orden de llegada de cada categoría.
   // Los precios de la última semana siguen primero (sort estable: adentro de cada tramo manda la ganancia).
   const tramo = (p: ProductWithMargins) => tramoEdad(diasDesde(p.precio_visto))
+  const notebookCara = (p: ProductWithMargins) => /notebook/i.test(p.titulo) && p.precio_actual >= NOTEBOOK_CARA_DESDE
   const regalos: ProductWithMargins[] = porGanancia(
     [...(comp ? productosDe(comp) : []), ...porCategoria].filter(p =>
       vistos.has(p.id_ml) || esMarcaExcluida(p.titulo) ? false : (vistos.add(p.id_ml), true),
     ),
-  ).sort((a, b) => tramo(a) - tramo(b))
+  )
+    // 9/12: notebooks de 9 millones o más al final (primero las de regalo, menos de 3 millones); sort estable.
+    .sort((a, b) => tramo(a) - tramo(b) || Number(notebookCara(a)) - Number(notebookCara(b)))
   const light = (o: ProductWithMargins): OfertaLight => ({
     id_ml: o.id_ml,
     titulo: o.titulo,

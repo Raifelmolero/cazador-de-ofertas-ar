@@ -9,6 +9,10 @@ import type { ProductWithMargins } from '@/lib/productos'
 import { TICKET_ALTO_DESDE } from '@/lib/ticketalto'
 import { MARCAS_EXCLUIDAS_CTA } from '@/lib/cta-destacados'
 
+/** Notebooks de regalo: hasta acá van primero; desde NOTEBOOK_CARA_DESDE van al final de la lista. */
+export const NOTEBOOK_REGALO_HASTA = 3_000_000
+export const NOTEBOOK_CARA_DESDE = 9_000_000
+
 export interface BloqueTicketAlto {
   id: string
   titulo: string
@@ -44,7 +48,9 @@ export function bloquesTicketAlto(por = 4, min = 0, max = Infinity): BloqueTicke
       if (!otro || p.precio_actual < otro.precio_actual) porTitulo.set(t, p)
     }
     const pref = (p: ProductWithMargins) => (r.preferidas.test(normalizar(p.titulo)) ? 0 : 1)
-    const todos = [...porTitulo.values()].sort((a, b) => pref(a) - pref(b) || b.precio_actual - a.precio_actual)
+    // 9/12: en notebooks, las de menos de 3 millones (regalo que se vende) van arriba de las de 9 millones o más.
+    const tramo = (p: ProductWithMargins) => (r.id !== 'notebooks' ? 0 : p.precio_actual < NOTEBOOK_REGALO_HASTA ? 0 : p.precio_actual < NOTEBOOK_CARA_DESDE ? 1 : 2)
+    const todos = [...porTitulo.values()].sort((a, b) => tramo(a) - tramo(b) || pref(a) - pref(b) || b.precio_actual - a.precio_actual)
     for (const p of todos) vistos.add(p.id_ml)
     return { id: r.id, titulo: r.titulo, emoji: r.emoji, href: r.href, total: todos.length, productos: todos.slice(0, por) }
   })

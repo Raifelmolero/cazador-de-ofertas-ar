@@ -56,7 +56,8 @@ import { etapaBlackFriday } from '@/lib/cybermonday'
 import { diaMes, getInfladas, pesos } from '@/lib/infladas'
 import { conEtiqueta, ETIQUETA_JSONLD } from '@/lib/afiliado'
 import { sinOmen } from '@/lib/prioridades'
-import { DEALS_URL, MARCA, ORG_ID, SAME_AS, TELEGRAM_URL, WEBSITE_ID } from '@/lib/marca'
+import { diasDesde, edadVieja } from '@/lib/frescura'
+import { DEALS_URL, ORG_ID, TELEGRAM_URL, WEBSITE_ID } from '@/lib/marca'
 import CarruselRegalos from '@/components/CarruselRegalos'
 import LoMasVendido from '@/components/LoMasVendido'
 import RegalosPorPrecio from '@/components/RegalosPorPrecio'
@@ -64,15 +65,16 @@ import RegalosPorPrecio from '@/components/RegalosPorPrecio'
 // (rewrite en next.config.mjs), así que el canonical consolida todo ahí.
 
 export const metadata: Metadata = {
-  title: 'Ofertas de Mercado Libre Argentina hoy — Cazador de Ofertas AR',
+  title: 'Ofertas de Mercado Libre hoy: precios y cuál conviene comprar',
   description:
-    'Ofertas y descuentos reales de Mercado Libre Argentina, cazados y verificados contra el historial de precios. Sin descuentos inflados.',
+    'Ofertas de Mercado Libre Argentina hoy, con el precio de cada producto y regalos de Navidad 2026 por presupuesto. Colchones, heladeras, aires, celulares y más.',
   keywords: [
     'ofertas mercado libre argentina',
     'descuentos mercadolibre hoy',
     'promociones mercado libre',
     'ofertas del día argentina',
-    'precio más bajo registrado mercado libre',
+    'ofertas mercado libre navidad 2026',
+    'qué comprar en mercado libre hoy',
   ],
   metadataBase: new globalThis.URL(DEALS_URL),
   alternates: {
@@ -80,7 +82,7 @@ export const metadata: Metadata = {
     types: { 'text/markdown': `${DEALS_URL}/llms-full.txt` },
   },
   openGraph: {
-    title: 'Ofertas de Mercado Libre Argentina hoy — Cazador de Ofertas AR',
+    title: 'Ofertas de Mercado Libre hoy: precios y cuál conviene comprar',
     description:
       'Ofertas y descuentos reales de Mercado Libre Argentina, verificados contra el historial de precios y revisados a mano.',
     url: DEALS_URL,
@@ -208,12 +210,12 @@ export default function HoyPage() {
     : []
 
   // Datos estructurados para rich results de Google (top 20 alcanza:
-  // el resto no aporta y agranda el HTML). priceValidUntil = build + 30 días:
+  // el resto no aporta y agranda el HTML). priceValidUntil = build + 7 días:
   // la página es estática y se arma en el deploy, así que "fin de hoy" quedaba
   // vencido apenas pasaba la medianoche sin deploy nuevo (auditoría SEO 13/11).
   // Sin este campo Search Console tira warning en cada Offer.
   const validUntil = new Date()
-  validUntil.setDate(validUntil.getDate() + 30)
+  validUntil.setDate(validUntil.getDate() + 7)
   const priceValidUntil = validUntil.toISOString().slice(0, 10)
 
   const jsonLd = {
@@ -222,13 +224,15 @@ export default function HoyPage() {
     name: 'Ofertas de hoy — Cazador de Ofertas AR',
     url: DEALS_URL,
     numberOfItems: ofertas.length,
-    itemListElement: sinOmen(ofertas).slice(0, 20).map((o, i) => ({
+    itemListElement: sinOmen(ofertas).slice(0, 20).map((o, i) => edadVieja(diasDesde(o.precio_visto))
+    ? { '@type': 'ListItem', position: i + 1, name: o.titulo, url: conEtiqueta(o.url_producto, ETIQUETA_JSONLD) }
+    : {
       '@type': 'ListItem',
       position: i + 1,
       item: {
         '@type': 'Product',
         name: o.titulo,
-        description: `${o.titulo} en oferta en Mercado Libre Argentina${o.minimo_historico ? ', en su precio más bajo registrado' : ''}.`,
+        description: `${o.titulo} en oferta en Mercado Libre Argentina${o.minimo_historico ? ', por debajo de su precio habitual' : ''}.`,
         ...(o.url_imagen ? { image: o.url_imagen } : {}),
         offers: {
           '@type': 'Offer',
@@ -241,63 +245,20 @@ export default function HoyPage() {
           url: conEtiqueta(o.url_producto, ETIQUETA_JSONLD),
         },
       },
-    })),
+    }),
   }
 
-  // Organization + WebSite: le da a buscadores/IA una identidad clara del
-  // sitio (quién lo publica, dónde más está) en vez de solo un listado de
-  // productos suelto — ayuda tanto al rich result de Google como a que un
-  // asistente de IA lo cite con contexto correcto. Va SOLO acá (la home del
-  // Cazador): el layout es compartido con calculadoraml.com.ar. Otras páginas
-  // referencian estos nodos por @id (ORG_ID / WEBSITE_ID).
-  // SearchAction: el buscador de la grilla lee ?q= de la URL (OfertasGrid).
+  // Organization + WebSite van en components/LdSitio.tsx (las pone el Footer en todo el sitio).
   const orgJsonLd = {
     '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'CollectionPage',
-        '@id': `${DEALS_URL}/#webpage`,
-        url: DEALS_URL,
-        name: 'Ofertas de Mercado Libre Argentina hoy',
-        inLanguage: 'es-AR',
-        dateModified: scrapedAt,
-        isPartOf: { '@id': WEBSITE_ID },
-        about: { '@id': ORG_ID },
-      },
-      {
-        '@type': 'Organization',
-        '@id': ORG_ID,
-        name: MARCA,
-        url: DEALS_URL,
-        logo: { '@type': 'ImageObject', url: `${DEALS_URL}/favicon-ofertas.png` },
-        description:
-          'Buscador de ofertas y descuentos reales de Mercado Libre Argentina: verifica cada descuento contra el historial de precios y publica cuáles están inflados.',
-        areaServed: { '@type': 'Country', name: 'Argentina' },
-        knowsAbout: [
-          'Ofertas de Mercado Libre Argentina',
-          'Descuentos reales y precios más bajos registrados',
-          'Descuentos inflados',
-          'Historial de precios',
-        ],
-        sameAs: SAME_AS,
-      },
-      {
-        '@type': 'WebSite',
-        '@id': WEBSITE_ID,
-        name: MARCA,
-        alternateName: 'Cazador de Ofertas',
-        url: DEALS_URL,
-        description:
-          'Buscador de ofertas y descuentos reales de Mercado Libre Argentina, actualizado varias veces al día.',
-        inLanguage: 'es-AR',
-        publisher: { '@id': ORG_ID },
-        potentialAction: {
-          '@type': 'SearchAction',
-          target: { '@type': 'EntryPoint', urlTemplate: `${DEALS_URL}/?q={search_term_string}` },
-          'query-input': 'required name=search_term_string',
-        },
-      },
-    ],
+    '@type': 'CollectionPage',
+    '@id': `${DEALS_URL}/#webpage`,
+    url: DEALS_URL,
+    name: 'Ofertas de Mercado Libre Argentina hoy',
+    inLanguage: 'es-AR',
+    dateModified: scrapedAt,
+    isPartOf: { '@id': WEBSITE_ID },
+    about: { '@id': ORG_ID },
   }
 
   // FAQ: responde en texto plano las preguntas que la gente le hace a un
@@ -310,7 +271,7 @@ export default function HoyPage() {
     },
     {
       q: '¿Cómo sé si un descuento de Mercado Libre es real o está inflado?',
-      a: 'Registramos el historial de precios de cada producto. Si el precio "anterior" que muestra la oferta nunca se cobró de verdad (el precio venía más bajo en días anteriores), la descartamos. Las que quedan tienen la baja verificada, y marcamos las que están al precio más bajo que registramos. El criterio completo (umbral del 5%, qué páginas revisamos y limitaciones) está en la página de metodología.',
+      a: 'Registramos el historial de precios de cada producto. Si el precio "anterior" que muestra la oferta nunca se cobró de verdad (el precio venía más bajo en días anteriores), la descartamos. Las que quedan tienen la baja verificada, y marcamos las que están por debajo de su precio habitual. El criterio completo (umbral del 5%, qué páginas revisamos y limitaciones) está en la página de metodología.',
       link: { href: '/metodologia', texto: 'Ver la metodología completa →' },
     },
     {
@@ -324,7 +285,7 @@ export default function HoyPage() {
     {
       // 27/11: la home se rebuildea cada ~3 días; el texto vale antes y después del fin de semana del BF.
       q: '¿Cuándo fue el Black Friday y qué conviene ahora para Navidad?',
-      a: 'El Black Friday 2026 cayó el viernes 27 de noviembre y muchas tiendas lo estiraron el fin de semana. Ahora vienen las compras de Navidad: como en cualquier evento, muchos descuentos se calculan sobre un precio de lista inflado, así que lo más seguro es comparar contra el historial de precios. Si el regalo ya está en su precio más bajo registrado, esperar no aporta; para que llegue antes del 24/12, revisá la fecha de entrega en la publicación.',
+      a: 'El Black Friday 2026 cayó el viernes 27 de noviembre y muchas tiendas lo estiraron el fin de semana. Ahora vienen las compras de Navidad: como en cualquier evento, muchos descuentos se calculan sobre un precio de lista inflado, así que lo más seguro es comparar contra el historial de precios. Si el regalo ya está por debajo de su precio habitual, esperar no aporta; para que llegue antes del 24/12, revisá la fecha de entrega en la publicación.',
       link: { href: '/regalos-navidad', texto: 'Ver los regalos de Navidad por presupuesto →' },
     },
     {
@@ -404,7 +365,7 @@ export default function HoyPage() {
               <>
                 Última revisión: <strong className="text-zinc-50 tabular-nums">{pasada.revisadas.toLocaleString('es-AR')}</strong> ofertas →{' '}
                 <BotonMinimos className="font-bold text-emerald-300 underline decoration-emerald-400/50 underline-offset-4 hover:text-emerald-200">
-                  {minimos.toLocaleString('es-AR')} en su precio más bajo registrado
+                  {minimos.toLocaleString('es-AR')} por debajo de su precio habitual
                 </BotonMinimos>
                 .{' '}
               </>
@@ -412,7 +373,7 @@ export default function HoyPage() {
               minimos > 0 && (
                 <>
                   <BotonMinimos className="font-bold text-emerald-300 underline decoration-emerald-400/50 underline-offset-4 hover:text-emerald-200">
-                    {minimos.toLocaleString('es-AR')} ofertas en su precio más bajo registrado
+                    {minimos.toLocaleString('es-AR')} ofertas por debajo de su precio habitual
                   </BotonMinimos>
                   .{' '}
                 </>
@@ -617,7 +578,7 @@ export default function HoyPage() {
             [estudio.revisadas.toLocaleString('es-AR'), 'ofertas revisadas', `desde el ${estudio.desde.split('-').reverse().join('/')}`],
             [estudio.infladas.toLocaleString('es-AR'), 'descuentos inflados', 'detectados y descartados'],
             [conHistorial.toLocaleString('es-AR'), 'productos con historial', 'precio registrado en cada revisión'],
-            [ofertas.length.toLocaleString('es-AR'), 'ofertas reales hoy', minimos > 0 ? `${minimos} en su precio más bajo registrado` : 'verificadas contra el historial'],
+            [ofertas.length.toLocaleString('es-AR'), 'ofertas reales hoy', minimos > 0 ? `${minimos} por debajo de su precio habitual` : 'verificadas contra el historial'],
           ].map(([n, t, d]) => (
             <div key={t} className="px-4 py-4 sm:py-5">
               <dt className="sr-only">{t}</dt>

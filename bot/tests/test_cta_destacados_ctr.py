@@ -129,7 +129,7 @@ class TestBloquesCta(unittest.TestCase):
         self.assertIn("ctaDestacado(`/guias/${g.slug}`)", guia)
         cuerpo = guia[guia.index("export default async function GuiaPage"):]
         self.assertLess(cuerpo.index("<h1"), cuerpo.index("<CtaOfertaDestacada"))
-        self.assertLess(cuerpo.index("<CtaOfertaDestacada"), cuerpo.index("RESPUESTA CORTA"))
+        self.assertLess(cuerpo.index("<CtaOfertaDestacada"), cuerpo.index("{!respuestaArriba && cajaRespuesta}"))
         ph = (FRONT / "app" / "precio-hoy" / "[slug]" / "page.tsx").read_text(encoding="utf-8")
         self.assertIn("ctaDestacado(`/precio-hoy/${p.slug}`)", ph)
         cuerpo = ph[ph.index("export default async function PrecioHoyPage"):]

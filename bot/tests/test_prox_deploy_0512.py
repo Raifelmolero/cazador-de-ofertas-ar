@@ -91,8 +91,9 @@ class TestGuiasRallies(unittest.TestCase):
         llms, full = leer("app/llms.txt/route.ts"), leer("app/llms-full.txt/route.ts")
         rallies = leer("lib/rallies-navidad.ts")
         for s in SLUGS:
-            self.assertIn(f"/guias/{s}", llms)
-            self.assertIn(f"'{s}'", full)
+            # 9/12: las páginas retiradas no se anuncian a las IAs.
+            self.assertNotIn(f"/guias/{s}", llms)
+            self.assertNotIn(f"'{s}'", full)
             self.assertIn(f"slug: '{s}'", rallies)
         self.assertIn("consola-nintendo-switch-2-mla48921521", leer("app/llms.txt/route.ts"))
 

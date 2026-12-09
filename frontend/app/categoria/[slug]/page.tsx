@@ -1,3 +1,4 @@
+import { diasDesde, edadVieja } from '@/lib/frescura'
 import type { Metadata } from 'next'
 import { descripcionSeo, tituloSeo } from '@/lib/seo'
 import Link from 'next/link'
@@ -118,9 +119,9 @@ export default async function CategoriaPage({ params }: { params: Promise<{ slug
   // El destacado solo va aparte si no está ya entre las 3 de arriba (no duplicar)
   const destacadoAparte = destacado && !top3.some(o => o.id_ml === destacado.id_ml)
 
-  // Igual que /hoy: página estática, build + 30 días para que no quede vencido entre deploys
+  // Igual que /hoy: página estática, build + 7 días; precio de más de 7 días no declara Offer
   const validUntil = new Date()
-  validUntil.setDate(validUntil.getDate() + 30)
+  validUntil.setDate(validUntil.getDate() + 7)
   const priceValidUntil = validUntil.toISOString().slice(0, 10)
 
   const jsonLd = [
@@ -150,7 +151,9 @@ export default async function CategoriaPage({ params }: { params: Promise<{ slug
             url,
             numberOfItems: ofertas.length,
             dateModified: scrapedAt,
-            itemListElement: ofertas.slice(0, 20).map((o, i) => ({
+            itemListElement: ofertas.slice(0, 20).map((o, i) => edadVieja(diasDesde(o.precio_visto))
+              ? { '@type': 'ListItem', position: i + 1, name: o.titulo, url: conEtiqueta(o.url_producto, ETIQUETA_JSONLD) }
+              : {
               '@type': 'ListItem',
               position: i + 1,
               item: {
@@ -169,7 +172,7 @@ export default async function CategoriaPage({ params }: { params: Promise<{ slug
                   url: conEtiqueta(o.url_producto, ETIQUETA_JSONLD),
                 },
               },
-            })),
+            }),
           },
         ]
       : []),

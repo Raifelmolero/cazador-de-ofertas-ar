@@ -13,7 +13,9 @@ def leer(ruta):
 class TestConversion0812f(unittest.TestCase):
     def test_boton_de_guia_antes_de_la_respuesta(self):
         p = leer("app/guias/[slug]/page.tsx")
-        self.assertLess(p.index("href={ctaHref}"), p.index("RESPUESTA CORTA</p>"))
+        # 9/12: en regalos y verano la respuesta va bajo el H1; en el resto, el botón sigue antes.
+        jsx = p[p.index("<article"):]
+        self.assertLess(jsx.index("href={ctaHref}"), jsx.index("{!respuestaArriba && cajaRespuesta}"))
 
     def test_regalos_por_precio(self):
         comp = leer("components/RegalosPorPrecio.tsx")

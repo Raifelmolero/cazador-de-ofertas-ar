@@ -186,7 +186,7 @@ function Veredicto({ url, fila, precio, ingresado }: { url: string; fila: Fila; 
     )
   }
   return (
-    <Resultado sello="NORMAL" tono="yellow" titulo="Precio normal: ni inflado ni mínimo">
+    <Resultado sello="NORMAL" tono="yellow" titulo="Precio normal: ni inflado ni el más bajo">
       {base}. {historia}
       <Comprar url={url} tipo={tipo} />
     </Resultado>
@@ -243,7 +243,7 @@ function Comprar({ url, tipo }: { url: string; tipo: Tipo }) {
       >
         {tipo === 'cazado' ? 'Comprar en Mercado Libre 🛒' : 'Ir a Mercado Libre'}
       </a>
-      <span className="ml-3 text-xs text-zinc-500">Link de afiliado: a vos te cuesta lo mismo.</span>
+      <span className="ml-3 text-xs text-zinc-500">Podemos cobrar comisión; a vos te cuesta lo mismo.</span>
     </p>
   )
 }

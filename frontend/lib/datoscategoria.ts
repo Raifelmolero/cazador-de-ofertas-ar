@@ -148,19 +148,10 @@ export function resumenDatos(c: Categoria, d: DatosCategoria): string[] {
 
   if (d.ofertas === 1) {
     let t = `En la revisión del ${dia} listamos 1 oferta de ${cat} en Mercado Libre Argentina, con el descuento chequeado contra nuestro historial de precios (sin descuentos inflados). `
-    t += d.minimos
-      ? 'Está en el precio más bajo que registramos para ese producto. '
-      : 'No está en el precio más bajo que registramos para ese producto. '
-    if (d.descuentoPromedio != null) t += `Anuncia un ${d.descuentoPromedio}% de descuento sobre el precio anterior. `
     if (d.precioMin != null) t += `Sale ${pesos(d.precioMin)}.`
     parrafos.push(t.trim())
   } else if (d.ofertas > 1) {
     let t = `En la revisión del ${dia} listamos ${d.ofertas} ofertas de ${cat} en Mercado Libre Argentina, todas con el descuento chequeado contra nuestro historial de precios (sin descuentos inflados). `
-    t +=
-      d.minimos > 0
-        ? `${d.minimos} de ${d.ofertas} ${plural(d.minimos, 'está', 'están')} en el precio más bajo que registramos para ese producto. `
-        : 'Ninguna está hoy en el precio más bajo que registramos para ese producto. '
-    if (d.descuentoPromedio != null) t += `El descuento promedio que anuncian es de ${d.descuentoPromedio}% sobre el precio anterior. `
     if (d.precioMin != null && d.precioMax != null)
       t +=
         d.ofertas >= 3 && d.precioMediana != null
@@ -186,7 +177,7 @@ export function resumenDatos(c: Categoria, d: DatosCategoria): string[] {
   if (d.publicadas && d.publicadas.productos > 0)
     extra.push(
       `En los últimos ${DIAS_PUBLICADAS} días publicamos ${d.publicadas.productos} ${plural(d.publicadas.productos, 'oferta', 'ofertas distintas')} de ${cat} en nuestros canales` +
-        (d.publicadas.descuentoPromedio != null ? `, con un descuento promedio de ${d.publicadas.descuentoPromedio}%.` : '.')
+        '.'
     )
   if (extra.length) parrafos.push(extra.join(' '))
 
@@ -201,9 +192,6 @@ export function faqDatos(c: Categoria, d: DatosCategoria): { q: string; a: strin
     q: `¿Cuánto cuestan hoy las ofertas de ${cat} en Mercado Libre?`,
     a:
       `En la revisión del ${diaRevision(d.scrapedAt)}, las ${d.ofertas} ofertas de ${cat} con descuento real que listamos van de ${pesos(d.precioMin)} a ${pesos(d.precioMax)}, con una mediana de ${pesos(d.precioMediana)}. ` +
-      (d.minimos > 0
-        ? `${d.minimos} de ellas ${plural(d.minimos, 'está', 'están')} en su precio más bajo registrado. `
-        : '') +
       'Los precios cambian varias veces por día: el listado de esta página se actualiza en cada revisión.',
   }
 }

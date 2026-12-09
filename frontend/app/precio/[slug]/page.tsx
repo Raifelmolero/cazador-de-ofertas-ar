@@ -10,6 +10,7 @@ import Footer from '@/components/Footer'
 import { getOfertas, getProductoById } from '@/lib/productos'
 import { disponibilidadLD } from '@/lib/bf-jsonld'
 import { seoManual } from '@/lib/seguidos-manuales'
+import { nombreBusqueda } from '@/lib/nombrebusqueda'
 import { CALC_URL } from '@/lib/vender'
 import { COMPARATIVAS } from '@/lib/comparativas'
 import { ofertasDeCategoria } from '@/lib/categorias'
@@ -69,9 +70,9 @@ function nombreCorto(s: Seguido) {
 }
 
 const FORMATOS_TITULO = [
-  (n: string) => `Precio ${n}: historial y mínimo — Cazador de Ofertas AR`,
-  (n: string) => `Precio ${n}: historial y precio más bajo`,
-  (n: string) => `Precio ${n}: historial y mínimo`,
+  (n: string) => `Precio ${n} hoy e historial — Cazador de Ofertas AR`,
+  (n: string) => `Precio ${n} hoy e historial de precios`,
+  (n: string) => `Precio ${n}: hoy e historial`,
   (n: string) => `Precio ${n}: historial`,
 ]
 
@@ -85,10 +86,26 @@ function diferenciaDe(s: Seguido) {
   return difs.get(s.id)
 }
 
-/** Nombre para title/GEO de las fichas top: el corto de la ficha manual (antes de «:») o el título de ML. */
+/** Nombre «como se busca» (lib/nombrebusqueda). Cada uno se usa en una sola ficha: dos iguales
+ *  (mismo equipo en otro color) darían titles repetidos, así que las demás conservan su título de ML. */
+let busquedas: Map<string, string> | null = null
+function busquedaDe(s: Seguido) {
+  if (!busquedas) {
+    busquedas = new Map()
+    const usados = new Set<string>()
+    for (const x of getSeguidosPrincipales()) {
+      const n = nombreBusqueda(x.titulo)
+      if (n && !usados.has(n)) busquedas.set(x.id, n)
+      if (n) usados.add(n)
+    }
+  }
+  return busquedas.get(s.id)
+}
+
+/** Nombre para title/GEO de las fichas top: el de la ficha manual (antes de «:»), el de búsqueda o el título de ML. */
 function nombreTop(s: Seguido, dif?: string) {
   const m = seoManual(s.id)
-  return m ? m.seoTitulo.split(':')[0] : dif ? `${s.titulo} ${dif}` : s.titulo
+  return m ? m.seoTitulo.split(':')[0] : busquedaDe(s) ?? (dif ? `${s.titulo} ${dif}` : s.titulo)
 }
 
 /** Foto de la ficha; sin foto, la imagen que ya genera /hoy (no hay generador por ficha: inflaría el build). */
@@ -134,8 +151,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     : manual
     ? recortar(`${manual.seoDescripcion} Último precio visto: ${precio(ultimo[1])} el ${fecha(ultimo[0])}.`, MAX_DESCRIPCION)
     : tituloSeo(s.titulo, conDiferencia(dif, [
-    n => `Precio de hoy e historial de ${n} en Mercado Libre Argentina. Mínimo registrado: ${precio(piso.min)} el ${fecha(piso.min_ts)}. Seguido desde ${fecha(s.desde)}.`,
-    n => `Precio de hoy e historial de ${n} en Mercado Libre. Mínimo: ${precio(piso.min)} el ${fecha(piso.min_ts)}.`,
+    n => `Precio de hoy e historial de ${n} en Mercado Libre Argentina. Más bajo registrado: ${precio(piso.min)} el ${fecha(piso.min_ts)}. Seguido desde ${fecha(s.desde)}.`,
+    n => `Precio de hoy e historial de ${n} en Mercado Libre. Más bajo registrado: ${precio(piso.min)} el ${fecha(piso.min_ts)}.`,
   ]), MAX_DESCRIPCION)
   return {
     title: titulo,
@@ -216,12 +233,12 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
   const veredicto = historialCorto
     ? enOferta
       ? `El último precio que vimos es ${precio(hoy)} (${fecha(s.ultimo_visto)}).`
-      : `Hoy no lo vemos en oferta en Mercado Libre. El último precio que registramos fue ${precio(hoy)} (${fecha(s.ultimo_visto)}).`
+      : `El último precio que registramos fue ${precio(hoy)} (${fecha(s.ultimo_visto)}). Mirá el precio de hoy en la publicación de Mercado Libre.`
     : !enOferta
-      ? `Hoy no lo vemos en oferta en Mercado Libre. El último precio que registramos fue ${precio(hoy)} (${fecha(s.ultimo_visto)}); el más bajo, ${precio(piso.min)} el ${fecha(piso.min_ts)}.`
+      ? `El último precio que registramos fue ${precio(hoy)} (${fecha(s.ultimo_visto)}); el más bajo, ${precio(piso.min)} el ${fecha(piso.min_ts)}. Mirá el precio de hoy en la publicación de Mercado Libre.`
       : enMinimo
         ? `El último precio que vimos, ${precio(hoy)}, es el más bajo que registramos desde que lo seguimos (${fecha(s.desde)}).`
-        : `El último precio que vimos, ${precio(hoy)}, está por encima del mínimo que registramos (${precio(piso.min)} el ${fecha(piso.min_ts)}).`
+        : `El último precio que vimos, ${precio(hoy)}, está por encima del más bajo que registramos (${precio(piso.min)} el ${fecha(piso.min_ts)}).`
 
   const faqs = [
     {
@@ -263,7 +280,7 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
             url,
             description: historialCorto
               ? `Precio de ${s.titulo} en Mercado Libre Argentina: ${precio(hoy)} el ${fecha(s.ultimo_visto)}.`
-              : `Historial de precios de ${s.titulo} en Mercado Libre Argentina. Mínimo registrado: ${precio(piso.min)} el ${fecha(piso.min_ts)}.`,
+              : `Historial de precios de ${s.titulo} en Mercado Libre Argentina. Más bajo registrado: ${precio(piso.min)} el ${fecha(piso.min_ts)}.`,
             ...(s.img ? { image: s.img } : {}),
             ...(marca ? { brand: { '@type': 'Brand', name: marca } } : {}),
             offers: {
@@ -389,6 +406,14 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
         >
           Ver en Mercado Libre
         </a>
+        {/* Sin reseñas ni estrellas propias (ni en schema): remitimos a las opiniones reales de la publicación. */}
+        <p className="mb-4 text-sm text-zinc-400">
+          ¿Qué dicen quienes ya lo compraron?{' '}
+          <a href={s.url} target="_blank" rel="sponsored nofollow noopener" data-seccion="precio_opiniones" className="font-semibold text-yellow-400 hover:underline">
+            Leé las opiniones en Mercado Libre
+          </a>
+          . No escribimos reseñas propias.
+        </p>
         {enlaceNavidadVigente() && (
           <p className="mb-4 text-sm text-zinc-400">
             ¿Para Navidad?{' '}
@@ -414,10 +439,21 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
               className="h-14 w-14 shrink-0 object-contain"
             />
             <p className="font-bold text-zinc-100">
-              {enMinimo ? '📉 El más bajo que registramos' : enOferta ? '¿Es buen precio?' : 'Hoy no está en oferta'}
+              {enMinimo ? '📉 El más bajo que registramos' : enOferta ? '¿Es buen precio?' : 'Precio en Mercado Libre'}
             </p>
           </div>
           <p className="text-zinc-300 leading-relaxed">{veredicto}</p>
+          {!enOferta && (
+            <a
+              href={s.url}
+              data-seccion="precio_veredicto_ml"
+              target="_blank"
+              rel="sponsored nofollow noopener"
+              className={`${BOTON_ML} min-h-11 mt-3 sm:max-w-sm`}
+            >
+              Ver precio en Mercado Libre
+            </a>
+          )}
           {s.relampago && enOferta && (
             <p className="text-sm font-bold text-blue-400 mt-2">⚡ Es una oferta relámpago: dura pocas horas o hasta agotar stock.</p>
           )}
@@ -427,7 +463,7 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
 
         {alternativas.length > 0 && (
           <section className="mb-8" aria-label="En oferta hoy">
-            <p className="text-xs font-bold tracking-widest text-yellow-400 mb-2">🔥 PARECIDOS QUE SÍ ESTÁN EN OFERTA HOY</p>
+            <p className="text-xs font-bold tracking-widest text-yellow-400 mb-2">🔥 OTROS DE ESTA CATEGORÍA</p>
             <ul className="grid grid-cols-2 gap-3">
               {alternativas.map(p => (
                 <li key={p.id_ml} className="min-w-0 rounded-2xl border border-zinc-800 bg-zinc-900 p-2">
@@ -536,7 +572,7 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
                   <a href={`/precio/${r.slug}`} className="text-yellow-400/80 hover:text-yellow-400">
                     {nombreCorto(r)}
                   </a>{' '}
-                  <span className="text-zinc-500">— mínimo {precio(r.min)}</span>
+                  <span className="text-zinc-500">— más bajo registrado {precio(r.min)}</span>
                 </li>
               ))}
             </ul>
@@ -545,7 +581,7 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
 
         <p className="text-xs text-zinc-600 mt-10">
           Los precios los registra nuestro bot revisando Mercado Libre Argentina; pueden cambiar en cualquier momento.
-          El link es de afiliado: el precio para vos es el mismo.
+          Podemos cobrar comisión por el link: el precio para vos es el mismo.
         </p>
       </article>
 
@@ -558,7 +594,7 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
         cta={
           enOferta
             ? { url: s.url, texto: 'Ver precio y cuotas en Mercado Libre', seccion: 'precio_sticky_mobile' }
-            : { url: s.url, precio: precio(hoy), texto: precioViejo ? 'Confirmar en Mercado Libre' : 'Ver en Mercado Libre', seccion: 'precio_barra_fija' }
+            : { url: s.url, precio: precio(hoy), texto: 'Ver precio en Mercado Libre', seccion: 'precio_barra_fija' }
         }
       />
       <AvisoSeguir />
@@ -606,7 +642,7 @@ function FichaSinPrecio({ s }: { s: Seguido }) {
         >
           Ver precio en Mercado Libre
         </a>
-        <p className="text-xs text-zinc-500">Link de afiliado: el precio para vos es el mismo.</p>
+        <p className="text-xs text-zinc-500">Podemos cobrar comisión por el link: el precio para vos es el mismo.</p>
         <div className="mt-8">
           <MasDelRally slug={s.slug} />
         </div>
@@ -653,9 +689,9 @@ function MomentoDeCompra({ lectura, enOferta, min, url }: { lectura: Lectura | n
   if (!lectura || !enOferta) return null
   const v = {
     minimo: { tono: 'border-emerald-400/50 bg-emerald-400/10 text-emerald-200', titulo: 'Sí: es el precio más bajo que registramos', icono: '🟢' },
-    bueno: { tono: 'border-sky-400/50 bg-sky-400/10 text-sky-200', titulo: `Buen momento: ${lectura.vsPromedioPct}% abajo de su promedio`, icono: '🔵' },
+    bueno: { tono: 'border-sky-400/50 bg-sky-400/10 text-sky-200', titulo: 'Buen momento: abajo de su promedio', icono: '🔵' },
     normal: { tono: 'border-zinc-700 bg-zinc-900 text-zinc-200', titulo: 'Precio normal: cerca de su promedio', icono: '⚪' },
-    caro: { tono: 'border-amber-400/50 bg-amber-400/10 text-amber-200', titulo: `Si no te urge, esperá: ${-lectura.vsPromedioPct}% arriba de su promedio`, icono: '🟠' },
+    caro: { tono: 'border-amber-400/50 bg-amber-400/10 text-amber-200', titulo: 'Si no te urge, esperá: arriba de su promedio', icono: '🟠' },
   }[lectura.veredicto]
   return (
     // Es un link a ML (antes un recuadro mudo): Clarity 3-5/12 marcaba clics muertos en las fichas /precio.
@@ -671,7 +707,7 @@ function MomentoDeCompra({ lectura, enOferta, min, url }: { lectura: Lectura | n
         <span aria-hidden="true">{v.icono}</span> {v.titulo}
       </p>
       <p className="text-sm text-zinc-400 tabular-nums">
-        Promedio {precio(lectura.promedio)} · mínimo {precio(min)} · {lectura.dias} días registrados
+        Promedio {precio(lectura.promedio)} · más bajo {precio(min)} · {lectura.dias} días registrados
       </p>
       <p className="mt-1 text-sm font-bold text-yellow-400 group-hover:underline">Ver el precio de hoy en Mercado Libre →</p>
     </a>
@@ -694,7 +730,7 @@ function Grafico({ serie, min, promedio }: { serie: [string, number][]; min: num
   const ultimo = precios[precios.length - 1]
   return (
     <figure>
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-xl bg-zinc-900 border border-zinc-800" role="img" aria-label={`Evolución del precio: último ${precio(ultimo)}, mínimo ${precio(min)}, máximo ${precio(hi)}`}>
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-xl bg-zinc-900 border border-zinc-800" role="img" aria-label={`Evolución del precio: último ${precio(ultimo)}, más bajo ${precio(min)}, máximo ${precio(hi)}`}>
         <defs>
           <linearGradient id="area-precio" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#facc15" stopOpacity="0.22" />
@@ -709,7 +745,7 @@ function Grafico({ serie, min, promedio }: { serie: [string, number][]; min: num
       </svg>
       <figcaption className="mt-1 flex flex-wrap justify-between gap-x-3 text-xs text-zinc-400">
         <span>{fecha(serie[0][0])}</span>
-        <span className="text-emerald-400">- - mínimo {precio(min)}</span>
+        <span className="text-emerald-400">- - más bajo {precio(min)}</span>
         {promedio && <span>·· promedio {precio(promedio)}</span>}
         <span>máximo {precio(hi)}</span>
         <span>{fecha(serie[serie.length - 1][0])}</span>

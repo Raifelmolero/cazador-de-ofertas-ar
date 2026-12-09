@@ -27,18 +27,18 @@ const portatilODeVentana = [DESDE['Portátil'], DESDE['De ventana']]
 const TITULO = 'Mejor aire acondicionado split inverter: cuál comprar y ofertas de hoy'
 
 const DESC = descripcionSeo(
-  `Cómo elegir un aire acondicionado: frigorías según los m², inverter vs on/off, consumo y cuándo conviene comprar. Ofertas verificadas el ${verificado}, desde ${pesos(masBarato.precio)}.`
+  `Aire acondicionado split inverter: cuántas frigorías según los m², inverter vs on/off y consumo. Precios vistos el ${verificado}, desde ${pesos(masBarato.precio)}.`
 )
 
 export const metadata: Metadata = {
-  title: tituloSeo(`Mejor aire acondicionado (${new Date().getFullYear()}): cuál comprar`, [s => `${s} y ofertas`, s => s]),
+  title: tituloSeo(`Mejor aire acondicionado split inverter (${new Date().getFullYear()})`, [s => `${s}: ofertas`, s => s]),
   description: DESC,
   metadataBase: new globalThis.URL(DEALS_URL),
   alternates: { canonical: URL_PAGINA },
   openGraph: { title: TITULO, description: DESC, url: URL_PAGINA, type: 'article', locale: 'es_AR', siteName: 'Cazador de Ofertas AR' },
 }
 
-const RESUMEN = `Para un ambiente de hasta unos 20 m² alcanza un split de 2.500 a 3.000 frigorías; para 30 m², cerca de 4.500. Hoy (${verificado}) el más barato que verificamos es ${masBarato.titulo}, a ${pesos(masBarato.precio)} (visto el ${fechaAR(masBarato.verificado)}). Conviene que sea inverter: gasta menos luz que uno on/off y mantiene la temperatura más estable.${portatilODeVentana ? ` Si no podés instalar un split (alquilás o no hay lugar para la unidad exterior), un aire ${portatilODeVentana.tipo === 'Portátil' ? 'portátil' : 'de ventana'} arranca en ${pesos(portatilODeVentana.precio)} (visto el ${fechaAR(portatilODeVentana.visto)}), aunque gasta más y hace más ruido.` : ''} Ignorá el porcentaje anunciado: mirá el precio final y compará el mismo modelo entre vendedores. Los precios de los split son del ${verificado} y pueden haber cambiado.`
+const RESUMEN = `Para un ambiente de hasta unos 20 m² alcanza un split de 2.500 a 3.000 frigorías; para 30 m², cerca de 4.500. Hoy (${verificado}) el de menor precio que verificamos es ${masBarato.titulo}, a ${pesos(masBarato.precio)} (visto el ${fechaAR(masBarato.verificado)}). Conviene que sea inverter: gasta menos luz que uno on/off y mantiene la temperatura más estable.${portatilODeVentana ? ` Si no podés instalar un split (alquilás o no hay lugar para la unidad exterior), un aire ${portatilODeVentana.tipo === 'Portátil' ? 'portátil' : 'de ventana'} arranca en ${pesos(portatilODeVentana.precio)} (visto el ${fechaAR(portatilODeVentana.visto)}), aunque gasta más y hace más ruido.` : ''} Ignorá el porcentaje anunciado: mirá el precio final y compará el mismo modelo entre vendedores. Los precios de los split son del ${verificado} y pueden haber cambiado.`
 
 const FAQS = [
   { q: '¿Cuántas frigorías necesito según los m²?', a: 'Como regla práctica, unas 100 a 150 frigorías por m², según cuánto sol recibe el ambiente, la altura del techo, cuántas personas lo usan y si hay cocina o equipos que dan calor. Orientativamente: hasta 15 m², 2.000 a 2.500 frigorías; hasta 20 m², 2.500 a 3.000; hasta 30 m², cerca de 4.500; más grande, 6.000 o más. Si dudás, es mejor pasarse un poco que quedarse corto: uno justo trabaja al máximo todo el día.' },
@@ -165,7 +165,7 @@ export default function MejorAiresPage() {
               </thead>
               <tbody className="divide-y divide-zinc-900 text-zinc-200">
                 <tr><td className="py-2 pr-4">Precio final</td><td>El que pagás con envío y cuotas, no el porcentaje anunciado.</td></tr>
-                <tr><td className="py-2 pr-4">Mínimo registrado</td><td>Si hoy está cerca del más bajo que registramos, es buena señal; si está muy arriba, no es un piso.</td></tr>
+                <tr><td className="py-2 pr-4">Más bajo registrado</td><td>Si hoy está cerca del más bajo que registramos, es buena señal; si está muy arriba, no es un piso.</td></tr>
                 <tr><td className="py-2 pr-4">Mismo modelo, otro vendedor</td><td>Con el código del modelo (por ejemplo, 2580F) y no con la marca; a veces hay 20 % de diferencia.</td></tr>
                 <tr><td className="py-2 pr-4">Instalación</td><td>Se paga aparte: pedí presupuesto antes de decidir.</td></tr>
                 <tr><td className="py-2 pr-4">Frigorías</td><td>Que alcance para tus m² (tabla de arriba); un aire corto trabaja al máximo todo el día.</td></tr>
@@ -252,7 +252,7 @@ export default function MejorAiresPage() {
           <h2 className="font-display text-xl sm:text-2xl font-black mb-3">Seguí mirando</h2>
           <ul className="space-y-1.5">
             <li>
-              <Link href="/mejores/mejores-aires-acondicionados" className="font-bold text-yellow-400 hover:underline">❄️ Comparativa de aires con precio y mínimo registrado →</Link>
+              <Link href="/mejores/mejores-aires-acondicionados" className="font-bold text-yellow-400 hover:underline">❄️ Comparativa de aires con precio y historial de precios →</Link>
             </li>
             <li>
               <Link href="/mejores/black-friday-aires-acondicionados" className="font-bold text-yellow-400 hover:underline">🛒 Los aires que elegimos, con precio →</Link>

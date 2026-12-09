@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 }
 
 const RESUMEN = `Para una pareja o una familia de 3 alcanzan 250 a 350 litros; para 4 o más, de 350 a 450 litros o una side by side. Conviene que sea no frost (no hay que descongelar) e inverter (gasta menos luz y hace menos ruido).${
-  masBarata ? ` Hoy el modelo más barato que tenemos en el listado es ${masBarata.titulo}, a ${pesos(masBarata.precio)}${actualizado ? ` (visto el ${actualizado})` : ''}.` : ''
+  masBarata ? ` Hoy el modelo de menor precio del listado es ${masBarata.titulo}, a ${pesos(masBarata.precio)}${actualizado ? ` (visto el ${actualizado})` : ''}.` : ''
 } En Black Friday desconfiá del porcentaje anunciado: mirá el precio final y comparalo entre vendedores.`
 
 const LITROS = [

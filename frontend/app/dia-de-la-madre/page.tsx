@@ -330,7 +330,7 @@ export default function DiaDeLaMadrePage() {
     },
     {
       q: '¿Cómo sé si el descuento de un regalo es real?',
-      a: `Comparando el precio de hoy contra lo que el producto costó antes, no contra el precio tachado. En nuestro registro, el ${pct}% de las ofertas que revisamos en mercadolibre.com.ar/ofertas tenía el descuento inflado: el producto ya se había vendido al menos 5% más barato. Cada regalo de esta página muestra su mínimo registrado.`,
+      a: `Comparando el precio de hoy contra lo que el producto costó antes, no contra el precio tachado. En nuestro registro, el ${pct}% de las ofertas que revisamos en mercadolibre.com.ar/ofertas tenía el descuento inflado: el producto ya se había vendido al menos 5% más barato. Cada regalo de esta página muestra su historial de precios.`,
     },
     {
       q: '¿Qué regalar según el presupuesto?',
@@ -488,7 +488,7 @@ export default function DiaDeLaMadrePage() {
             <h2 className="font-display text-xl sm:text-2xl font-black">⭐ Los regalos que más conviene mirar primero</h2>
             <p className="mt-1 text-sm text-zinc-400">
               Perfumes, cuidado del cabello y electro de cocina: lo que más se elige para mamá, con el descuento comparado
-              contra el mínimo registrado.
+              contra el historial de precios.
             </p>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
@@ -597,7 +597,7 @@ export default function DiaDeLaMadrePage() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-5 pb-8">
         <Link href="/mejores/regalos-dia-de-la-madre" className="text-sm font-bold text-yellow-400 hover:text-yellow-300">
-          Ver la comparativa completa de regalos, con el mínimo registrado de cada uno →
+          Ver la comparativa completa de regalos, con el historial de precios de cada uno →
         </Link>
       </div>
 
@@ -607,7 +607,7 @@ export default function DiaDeLaMadrePage() {
             <h2 className="font-display text-xl sm:text-2xl font-black">Regalos grandes por rubro</h2>
             <p className="mt-1 text-sm text-zinc-400">
               Si la idea es un regalo que dure (o armar una vaquita entre hermanos), estas son las ofertas de hoy desde
-              $30.000 en cada rubro, con el mínimo registrado de cada una.
+              $30.000 en cada rubro, con el historial de precios de cada una.
             </p>
           </div>
           {rubros.map(r => (
@@ -677,7 +677,7 @@ export default function DiaDeLaMadrePage() {
             En las {estudio.revisadas.toLocaleString('es-AR')} ofertas de mercadolibre.com.ar/ofertas que revisamos desde el{' '}
             {fechaAR(estudio.desde)}, el <strong className="text-zinc-100">{pct}%</strong> tenía el precio tachado inflado:
             el producto ya se había vendido al menos 5% más barato antes. En fechas de regalo, con más carteles de
-            &quot;% OFF&quot;, vale la pena mirar dos veces.
+            &quot;% de descuento&quot;, vale la pena mirar dos veces.
           </p>
           <ol className="list-decimal pl-5 space-y-2 text-zinc-400 leading-relaxed mb-5">
             <li>
@@ -755,7 +755,7 @@ export default function DiaDeLaMadrePage() {
 
         <section className="rounded-2xl border border-zinc-800 bg-zinc-900 px-6 py-8 text-center mb-10">
           <h2 className="font-display text-xl font-black mb-2">¿Querés los regalos que bajan de verdad?</h2>
-          <p className="text-sm text-zinc-400 mb-5">Publicamos las ofertas verificadas a diario, con alerta de mínimos históricos.</p>
+          <p className="text-sm text-zinc-400 mb-5">Publicamos las ofertas verificadas a diario, con alerta de precios más bajos registrados.</p>
           <div className="flex flex-wrap justify-center gap-3">
             <a
               href={WHATSAPP_URL}

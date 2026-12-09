@@ -43,9 +43,9 @@ export default function PrivacidadPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-xl font-black text-white mb-2">Links de afiliado</h2>
+          <h2 className="font-display text-xl font-black text-white mb-2">Links con comisión</h2>
           <p>
-            Los botones &quot;Ver oferta&quot; llevan a Mercado Libre con un identificador de afiliado. Si
+            Los botones &quot;Ver oferta&quot; llevan a Mercado Libre con un identificador nuestro. Si
             comprás, podemos recibir una comisión, sin costo extra para vos. Mercado Libre trata tus datos
             según su propia política de privacidad.
           </p>
@@ -107,8 +107,8 @@ export default function PrivacidadPage() {
             formularios y no usa herramientas de medición. No le manda a nuestro servidor qué productos mirás.
           </p>
           <p className="mt-3">
-            Nunca agrega ni cambia links de afiliado por su cuenta. Solo si tocás el botón &quot;Comprar con
-            Cazador&quot;, abre ese mismo producto con nuestro identificador de afiliado de Mercado Libre; si
+            Nunca agrega ni cambia links por su cuenta. Solo si tocás el botón &quot;Comprar con
+            Cazador&quot;, abre ese mismo producto con nuestro identificador de Mercado Libre; si
             comprás, podemos recibir una comisión, sin costo extra para vos.
           </p>
         </section>
@@ -122,7 +122,7 @@ export default function PrivacidadPage() {
           </p>
           <p className="mt-3">
             Cada alerta se borra sola cuando te avisamos. Con el comando /stop borrás todas tus alertas y tus
-            datos en el momento. El aviso incluye un link de afiliado de Mercado Libre: si comprás, podemos
+            datos en el momento. El aviso incluye un link a Mercado Libre: si comprás, podemos
             recibir una comisión, sin costo extra para vos.
           </p>
         </section>

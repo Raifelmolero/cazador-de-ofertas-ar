@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-05T05:51:43+00:00",
+  "generado": "2026-12-09T01:15:56+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -10,33 +10,33 @@
       "frecuencia": "3 veces por día (12:00, 17:00 y 21:00)",
       "badge": "Automático · 3×/día",
       "ventana_horas": 18,
-      "ultima_actividad": "2026-12-05T05:51:41+00:00",
+      "ultima_actividad": "2026-12-09T01:15:56+00:00",
       "agentes": [
         {
           "nombre": "Cazador (bot)",
-          "tarea": "Revisó 6218 productos en la última corrida"
+          "tarea": "Revisó 6028 productos en la última corrida"
         }
       ],
       "metricas": [
         {
-          "label": "Telegram",
-          "valor": 4
+          "label": "whatsapp_kit",
+          "valor": 6
         },
         {
           "label": "Facebook",
+          "valor": 4
+        },
+        {
+          "label": "Telegram",
           "valor": 3
         },
         {
-          "label": "Instagram",
-          "valor": 1
-        },
-        {
           "label": "Threads",
-          "valor": 1
+          "valor": 2
         }
       ],
       "metricas_titulo": "Publicaciones en las últimas 24 h",
-      "ultimo_trabajo": "Laptop Gamer Asus Rog Zephyrus G14 14 Pulgadas Oled 3k 120hz"
+      "ultimo_trabajo": "Sommier Y Colchón Espuma Serta Florida Pocket King 180x200 Azul"
     },
     {
       "id": "investigacion",
@@ -78,7 +78,7 @@
       "automatico": false,
       "frecuencia": "A demanda",
       "badge": "A demanda",
-      "ultima_actividad": "2026-12-02T17:32:21Z",
+      "ultima_actividad": "2026-12-05T14:25:14Z",
       "agentes": [
         {
           "nombre": "marketing-seo",
@@ -88,7 +88,7 @@
       "metricas": [
         {
           "label": "Guías publicadas",
-          "valor": 158
+          "valor": 169
         },
         {
           "label": "Comparativas",
@@ -158,7 +158,7 @@
       "automatico": true,
       "frecuencia": "Semanal (domingo)",
       "badge": "Semanal",
-      "ultima_actividad": "2026-11-30T10:56:33+00:00",
+      "ultima_actividad": "2026-12-07T10:53:58+00:00",
       "ventana_horas": 192,
       "agentes": [
         {
@@ -168,6 +168,11 @@
       ],
       "metricas": [
         {
+          "label": "Seguidores IG",
+          "valor": 1479,
+          "delta": 0
+        },
+        {
           "label": "Seguidores Threads",
           "valor": 110,
           "delta": 0
@@ -175,7 +180,7 @@
         {
           "label": "Suscriptores TG",
           "valor": 17,
-          "delta": 2
+          "delta": 0
         },
         {
           "label": "Seguidores FB",
@@ -193,7 +198,7 @@
       "automatico": true,
       "frecuencia": "Diario (08:00)",
       "badge": "Diario 08:00",
-      "ultima_actividad": "2026-12-04T19:35:53+00:00",
+      "ultima_actividad": "2026-12-08T22:12:40+00:00",
       "ventana_horas": 26,
       "agentes": [
         {
@@ -205,7 +210,7 @@
       "entregas": [
         {
           "fecha": "",
-          "titulo": "✔ Última publicación hace 7 h"
+          "titulo": "✖ Última publicación hace 13 h"
         },
         {
           "fecha": "",

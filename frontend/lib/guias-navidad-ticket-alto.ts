@@ -39,7 +39,7 @@ export const GUIAS_NAVIDAD_TICKET_ALTO: Guia[] = [
         h: 'Cómo saber si la oferta es real',
         p: [
           'No te guíes por el precio tachado: lo pone quien vende. En la lista de abajo cada notebook muestra el precio de hoy y el más bajo que registramos, así ves si ya estuvo igual de barata.',
-          'Si hoy está en su mínimo registrado, esperar no suele aportar nada. Para Navidad conviene decidir con tiempo: en diciembre los envíos se cargan.',
+          'Si el precio de hoy te cierra frente a su historial, esperar no suele aportar nada. Para Navidad conviene decidir con tiempo: en diciembre los envíos se cargan.',
         ],
       },
       {
@@ -197,7 +197,7 @@ export const GUIAS_NAVIDAD_TICKET_ALTO: Guia[] = [
       {
         h: 'Cómo saber si el precio es bueno',
         p: [
-          'Compará contra el precio más bajo que registramos para ese modelo: cada TV de la lista muestra las dos cifras. Si hoy está en su mínimo, esperar no suele aportar.',
+          'Compará contra el precio más bajo que registramos para ese modelo: cada TV de la lista muestra las dos cifras. Si el precio de hoy te cierra, esperar no suele aportar.',
         ],
       },
     ],

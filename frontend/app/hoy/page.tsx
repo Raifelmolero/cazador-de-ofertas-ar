@@ -57,9 +57,9 @@ import { diaMes, getInfladas, pesos } from '@/lib/infladas'
 import { conEtiqueta, ETIQUETA_JSONLD } from '@/lib/afiliado'
 import { sinOmen } from '@/lib/prioridades'
 import { DEALS_URL, MARCA, ORG_ID, SAME_AS, TELEGRAM_URL, WEBSITE_ID } from '@/lib/marca'
-import MasElegidosParaRegalar from '@/components/MasElegidosParaRegalar'
-import HeroRallyNintendo from '@/components/HeroRallyNintendo'
-
+import CarruselRegalos from '@/components/CarruselRegalos'
+import LoMasVendido from '@/components/LoMasVendido'
+import RegalosPorPrecio from '@/components/RegalosPorPrecio'
 // DEALS_URL: dominio propio de la marca de ofertas; su raíz sirve esta página
 // (rewrite en next.config.mjs), así que el canonical consolida todo ahí.
 
@@ -72,7 +72,7 @@ export const metadata: Metadata = {
     'descuentos mercadolibre hoy',
     'promociones mercado libre',
     'ofertas del día argentina',
-    'mínimo histórico mercado libre',
+    'precio más bajo registrado mercado libre',
   ],
   metadataBase: new globalThis.URL(DEALS_URL),
   alternates: {
@@ -142,9 +142,17 @@ export default function HoyPage() {
     ['para-verano', '☀️ Verano'],
     ['decoracion-navidad', '🎄 Decoración'],
   ] as const
+  const guiasRegalos = [
+    ['/guias/regalos-para-papa-navidad-2026', 'Para papá'],
+    ['/guias/regalos-para-mama-navidad-2026', 'Para mamá'],
+    ['/guias/regalos-gamer-navidad-2026', 'Gamer'],
+    ['/guias/regalos-de-navidad-por-presupuesto', 'Por presupuesto'],
+    ['#lo-mas-vendido', '🛒 Lo más vendido'],
+  ] as const
   const buscadorRegalos = [
     { titulo: '¿Para quién es?', chips: regalosPorDestinatario.map(([ancla, texto]) => ({ href: `/regalos-navidad#${ancla}`, texto })) },
     { titulo: '¿Cuánto querés gastar?', chips: regalosPorPresupuesto.map(([slug, texto]) => ({ href: `/regalos-navidad/${slug}`, texto })) },
+    { titulo: 'Guías de regalos', chips: guiasRegalos.map(([href, texto]) => ({ href, texto })) },
   ]
   // Mezcla de categorías (data/categorias-prioritarias.json, se actualiza cada día
   // desde tendencias-hoy.md): aires, consolas, heladeras, TV, lavarropas, celulares
@@ -267,7 +275,7 @@ export default function HoyPage() {
         areaServed: { '@type': 'Country', name: 'Argentina' },
         knowsAbout: [
           'Ofertas de Mercado Libre Argentina',
-          'Descuentos reales y mínimos históricos de precios',
+          'Descuentos reales y precios más bajos registrados',
           'Descuentos inflados',
           'Historial de precios',
         ],
@@ -302,7 +310,7 @@ export default function HoyPage() {
     },
     {
       q: '¿Cómo sé si un descuento de Mercado Libre es real o está inflado?',
-      a: 'Registramos el historial de precios de cada producto. Si el precio "anterior" que muestra la oferta nunca se cobró de verdad (el precio venía más bajo en días anteriores), la descartamos. Las que quedan tienen la baja verificada, y marcamos con el sello de mínimo histórico las que están al precio más bajo que registramos. El criterio completo (umbral del 5%, qué páginas revisamos y limitaciones) está en la página de metodología.',
+      a: 'Registramos el historial de precios de cada producto. Si el precio "anterior" que muestra la oferta nunca se cobró de verdad (el precio venía más bajo en días anteriores), la descartamos. Las que quedan tienen la baja verificada, y marcamos las que están al precio más bajo que registramos. El criterio completo (umbral del 5%, qué páginas revisamos y limitaciones) está en la página de metodología.',
       link: { href: '/metodologia', texto: 'Ver la metodología completa →' },
     },
     {
@@ -316,7 +324,7 @@ export default function HoyPage() {
     {
       // 27/11: la home se rebuildea cada ~3 días; el texto vale antes y después del fin de semana del BF.
       q: '¿Cuándo fue el Black Friday y qué conviene ahora para Navidad?',
-      a: 'El Black Friday 2026 cayó el viernes 27 de noviembre y muchas tiendas lo estiraron el fin de semana. Ahora vienen las compras de Navidad: como en cualquier evento, muchos descuentos se calculan sobre un precio de lista inflado, así que lo más seguro es comparar contra el historial de precios. Si el regalo ya está en su mínimo histórico, esperar no aporta; para que llegue antes del 24/12, revisá la fecha de entrega en la publicación.',
+      a: 'El Black Friday 2026 cayó el viernes 27 de noviembre y muchas tiendas lo estiraron el fin de semana. Ahora vienen las compras de Navidad: como en cualquier evento, muchos descuentos se calculan sobre un precio de lista inflado, así que lo más seguro es comparar contra el historial de precios. Si el regalo ya está en su precio más bajo registrado, esperar no aporta; para que llegue antes del 24/12, revisá la fecha de entrega en la publicación.',
       link: { href: '/regalos-navidad', texto: 'Ver los regalos de Navidad por presupuesto →' },
     },
     {
@@ -325,7 +333,7 @@ export default function HoyPage() {
     },
     {
       q: '¿Cazador de Ofertas AR cobra algo o hay que registrarse?',
-      a: 'No, es gratis y no requiere registro. El sitio se sostiene con links de afiliado de Mercado Libre: el precio para quien compra es el mismo que comprando directo en Mercado Libre.',
+      a: 'No, es gratis y no requiere registro. El sitio se sostiene con la comisión que podemos recibir si comprás desde nuestros links: el precio para quien compra es el mismo que comprando directo en Mercado Libre.',
     },
   ]
   const faqJsonLd = {
@@ -381,10 +389,6 @@ export default function HoyPage() {
         </div>
         <AtajosCelular />
       </header>
-
-      {/* Rally Nintendo 5-19/12: lo primero que se ve. Se apaga solo después del 19/12.
-          Animación: variant="A" (entran de costado + brillo + estrellas) o "B" (carrusel + cuotas que laten). */}
-      <HeroRallyNintendo variant="A" />
 
       {/* Hero (rediseño 27/11): la idea central en 3 segundos + filtros a un pulgar.
           Contador honesto: sale del registro de la última pasada del bot (bot/state/scan_log.jsonl)
@@ -489,6 +493,10 @@ export default function HoyPage() {
       />
       {/* 30/11: bundle de prueba para subir el ticket de la notebook (lib/bundles-notebook). */}
       <CompletaTuCompra items={accesorios} />
+      {/* 7/12: lo que más ventas generó, con foto; reemplaza a la lista «Más elegidos» de más abajo. */}
+      <RegalosPorPrecio seccion="regalos_por_precio_home" className="max-w-7xl mx-auto px-4 sm:px-6 pt-6" />
+      <CarruselRegalos />
+      <LoMasVendido />
       <VidrieraTecno
         items={tecno}
         titulo="📱 Celulares destacados"
@@ -524,7 +532,6 @@ export default function HoyPage() {
         seccion="navidad_vidriera_home"
         verMas={{ href: '/regalos-navidad', texto: 'Ver regalos' }}
       />
-      <MasElegidosParaRegalar seccion="mas_elegidos_home" />
       <SeccionTemporada
         grupos={verano}
         id="verano-hoy"
@@ -610,7 +617,7 @@ export default function HoyPage() {
             [estudio.revisadas.toLocaleString('es-AR'), 'ofertas revisadas', `desde el ${estudio.desde.split('-').reverse().join('/')}`],
             [estudio.infladas.toLocaleString('es-AR'), 'descuentos inflados', 'detectados y descartados'],
             [conHistorial.toLocaleString('es-AR'), 'productos con historial', 'precio registrado en cada revisión'],
-            [ofertas.length.toLocaleString('es-AR'), 'ofertas reales hoy', minimos > 0 ? `${minimos} en su mínimo histórico` : 'verificadas contra el historial'],
+            [ofertas.length.toLocaleString('es-AR'), 'ofertas reales hoy', minimos > 0 ? `${minimos} en su precio más bajo registrado` : 'verificadas contra el historial'],
           ].map(([n, t, d]) => (
             <div key={t} className="px-4 py-4 sm:py-5">
               <dt className="sr-only">{t}</dt>

@@ -72,7 +72,7 @@ export const CATEGORIAS: Categoria[] = [
         p: [
           'Conexiones: fijate que el monitor tenga una entrada que tu equipo pueda usar (HDMI, DisplayPort o USB-C) y que el cable venga incluido o lo consigas.',
           'Soporte: si querés regular la altura o montarlo en la pared, buscá que sea compatible con VESA. Muchos monitores económicos solo se inclinan.',
-          'Precio: comprobá que el descuento sea real. Un monitor puede figurar con "40% OFF" sobre un precio de lista que nunca se cobró; por eso marcamos los que están en su mínimo histórico.',
+          'Precio: comprobá que el descuento sea real. Un monitor puede figurar con "40% de descuento" sobre un precio de lista que nunca se cobró; por eso marcamos los que están en su precio más bajo registrado.',
         ],
       },
     ],
@@ -87,7 +87,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento de un monitor es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya habíamos visto a un precio menor.',
       },
     ],
   },
@@ -128,16 +128,16 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento de una freidora es real?',
-        a: 'Mirando el historial de precios. En Cazador de Ofertas AR descartamos las ofertas cuyo precio ya se había visto igual o más bajo antes, y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Mirando el historial de precios. En Cazador de Ofertas AR descartamos las ofertas cuyo precio ya se había visto igual o más bajo antes,.',
       },
     ],
   },
   {
     slug: 'heladeras',
     nombre: 'Heladeras',
-    titulo: 'Ofertas de heladeras en Mercado Libre Argentina',
+    titulo: 'Heladeras no frost e inverter: ofertas en Mercado Libre',
     descripcion:
-      'Heladeras en oferta en Mercado Libre Argentina con descuento verificado contra el historial de precios. Guía para elegir capacidad, no frost y eficiencia.',
+      'Heladera con freezer, no frost o inverter: ofertas en Mercado Libre Argentina con historial de precios y cuántos litros elegir.',
     intro:
       'Heladeras con descuento real en Mercado Libre Argentina hoy, verificado contra el historial de precios del producto.',
     keywords: ['heladera', 'refrigerador'],
@@ -174,7 +174,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento de una heladera es real?',
-        a: 'Comparando con el historial de precios del producto. Descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. Descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },
@@ -215,7 +215,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento de una aspiradora es real?',
-        a: 'Mirando el historial de precios. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Mirando el historial de precios. En Cazador de Ofertas AR descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },
@@ -261,7 +261,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento de un ventilador es real?',
-        a: 'Comparando con el historial de precios. Descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios. Descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },
@@ -269,9 +269,9 @@ export const CATEGORIAS: Categoria[] = [
     slug: 'aire-acondicionado',
     nombre: 'Aire acondicionado',
     enFrase: 'aires acondicionados',
-    titulo: 'Ofertas de aire acondicionado en Mercado Libre Argentina',
+    titulo: 'Aire acondicionado split inverter y frigorías: ofertas',
     descripcion:
-      'Aires acondicionados split en oferta en Mercado Libre Argentina con descuento verificado contra el historial de precios. Cómo elegir frigorías, inverter o no y qué revisar antes de comprar.',
+      'Aire acondicionado split inverter frío calor: ofertas en Mercado Libre Argentina con historial de precios y cuántas frigorías elegir.',
     intro:
       'Aires acondicionados split con descuento real hoy en Mercado Libre Argentina, verificado contra el historial de precios del producto.',
     keywords: ['aire acondicionado', 'acondicionado split', 'aire acond '],
@@ -319,7 +319,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento de un aire acondicionado es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },
@@ -370,7 +370,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento de una herramienta eléctrica es real?',
-        a: 'Mirando el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Mirando el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },
@@ -412,7 +412,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento de un colchón es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },
@@ -423,9 +423,9 @@ export const CATEGORIAS: Categoria[] = [
     slug: 'smart-tv',
     nombre: 'Smart TV',
     enFrase: 'Smart TV',
-    titulo: 'Ofertas de Smart TV en Mercado Libre Argentina',
+    titulo: 'Smart TV 32, 43, 50, 55 y 65 pulgadas 4K: ofertas',
     descripcion:
-      'Smart TV en oferta en Mercado Libre Argentina con el descuento verificado contra el historial de precios. Qué tamaño, resolución y sistema elegir.',
+      'Smart TV de 32, 43, 50, 55 y 65 pulgadas, HD, Full HD y 4K: ofertas en Mercado Libre Argentina con historial de precios y qué sistema elegir.',
     intro:
       'Los televisores Smart TV que hoy tienen descuento real en Mercado Libre Argentina, verificado contra el historial de precios del producto.',
     keywords: ['smart tv', 'televisor', 'google tv'],
@@ -446,7 +446,7 @@ export const CATEGORIAS: Categoria[] = [
         p: [
           'Sistema operativo: Google TV, webOS (LG), Tizen (Samsung) y otros traen las apps principales de streaming; fijate que tenga las que usás y que el fabricante lo siga actualizando.',
           'Conexiones: cantidad de entradas HDMI (dos o más si conectás consola o decodificador), wifi y bluetooth para auriculares o barra de sonido.',
-          'Precio: los televisores son de los productos con más "descuentos" inflados sobre un precio de lista que nunca se cobró. Por eso marcamos los que están en su mínimo histórico registrado.',
+          'Precio: los televisores son de los productos con más "descuentos" inflados sobre un precio de lista que nunca se cobró. Por eso marcamos los que están en su precio más bajo registrado.',
         ],
       },
     ],
@@ -461,7 +461,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento de un Smart TV es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },
@@ -506,7 +506,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento de un lavarropas es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },
@@ -548,7 +548,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento de un freezer es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },
@@ -593,7 +593,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento de un termotanque es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },
@@ -633,7 +633,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },
@@ -675,7 +675,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },
@@ -693,7 +693,7 @@ export const CATEGORIAS: Categoria[] = [
       {
         h: 'Qué pileta elegir',
         p: [
-          'Las inflables son las más baratas y fáciles de guardar, pero duran menos y se pinchan. Las de lona con estructura (tipo Pelopincho) aguantan varias temporadas y son las más elegidas para patio. Las estructurales grandes necesitan bomba con filtro y un terreno bien nivelado.',
+          'Las inflables son las de menor precio y fáciles de guardar, pero duran menos y se pinchan. Las de lona con estructura (tipo Pelopincho) aguantan varias temporadas y son las más elegidas para patio. Las estructurales grandes necesitan bomba con filtro y un terreno bien nivelado.',
           'Antes de comprar, medí el espacio y fijate la capacidad en litros: cuanta más agua, más cloro y más tiempo de llenado.',
         ],
       },
@@ -716,7 +716,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },
@@ -734,7 +734,7 @@ export const CATEGORIAS: Categoria[] = [
       {
         h: 'Qué muebles de jardín elegir',
         p: [
-          'El material define cuánto duran afuera: el aluminio y el ratán sintético aguantan sol y lluvia con poco mantenimiento; la madera es linda pero pide tratamiento cada temporada; el plástico es el más barato y liviano.',
+          'El material define cuánto duran afuera: el aluminio y el ratán sintético aguantan sol y lluvia con poco mantenimiento; la madera es linda pero pide tratamiento cada temporada; el plástico es el de menor precio y liviano.',
           'Medí el espacio antes de comprar y pensá si los muebles van a quedar a la intemperie o bajo techo.',
         ],
       },
@@ -753,7 +753,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },
@@ -795,7 +795,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },
@@ -837,7 +837,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },
@@ -893,7 +893,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },
@@ -931,7 +931,7 @@ export const CATEGORIAS: Categoria[] = [
           'Auriculares: para jugar en línea importa que tengan micrófono; los inalámbricos son más cómodos, pero revisá la autonomía y cómo se conectan (receptor USB o Bluetooth).',
           'Teclado y mouse: los teclados mecánicos suelen durar más y sentirse más precisos; en el mouse mirá el peso y que la sensibilidad (DPI) se pueda ajustar.',
           'Silla gamer: revisá el peso máximo que soporta, que la altura sea regulable y que tenga apoyo lumbar. Si pasás muchas horas sentado, la ergonomía importa más que las luces.',
-          'Precio: comprobá que el descuento sea real. Comparamos contra el historial de precios y marcamos los que están en su mínimo registrado.',
+          'Precio: comprobá que el descuento sea real. Comparamos contra el historial de precios.',
         ],
       },
     ],
@@ -946,7 +946,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },
@@ -983,7 +983,7 @@ export const CATEGORIAS: Categoria[] = [
         p: [
           'Respetá la edad recomendada del envase: las piezas chicas son un riesgo de asfixia para menores de 3 años.',
           'En camas elásticas y toboganes, revisá el peso máximo y que la cama elástica tenga red de protección.',
-          'Precio: comprobá que el descuento sea real. Comparamos contra el historial de precios y marcamos los que están en su mínimo registrado; en Navidad y Reyes muchos juguetes suben antes de "bajar".',
+          'Precio: comprobá que el descuento sea real. Comparamos contra el historial de precios; en Navidad y Reyes muchos juguetes suben antes de "bajar".',
         ],
       },
     ],
@@ -998,7 +998,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },
@@ -1040,7 +1040,7 @@ export const CATEGORIAS: Categoria[] = [
         p: [
           'Tensión: que funcione con 220 V y 50 Hz, que es la red de Argentina. Algunos productos importados vienen con otra ficha o para otra frecuencia; revisalo en la publicación.',
           'Garantía y service: preferí marcas con servicio técnico en el país y mirá qué garantía ofrece el vendedor, sobre todo en cafeteras espresso, que tienen más piezas que se gastan.',
-          'Precio: comprobá que el descuento sea real. Comparamos contra el historial de precios y marcamos los que están en su mínimo registrado.',
+          'Precio: comprobá que el descuento sea real. Comparamos contra el historial de precios.',
         ],
       },
     ],
@@ -1055,7 +1055,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },
@@ -1101,7 +1101,7 @@ export const CATEGORIAS: Categoria[] = [
         p: [
           'Compatibilidad: medida, modelo y año del vehículo. Si dudás, preguntale al vendedor con el modelo exacto antes de comprar.',
           'Colocación: en neumáticos y llantas sumá al presupuesto la colocación, el alineado y el balanceo, que casi nunca están incluidos.',
-          'Precio: comprobá que el descuento sea real. Comparamos contra el historial de precios y marcamos los que están en su mínimo registrado.',
+          'Precio: comprobá que el descuento sea real. Comparamos contra el historial de precios.',
         ],
       },
     ],
@@ -1116,16 +1116,16 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },
   {
     slug: 'notebooks',
     nombre: 'Notebooks',
-    titulo: 'Ofertas de notebooks en Mercado Libre Argentina',
+    titulo: 'Notebooks i5, i7 y Ryzen 16GB RAM: ofertas en Mercado Libre',
     descripcion:
-      'Notebooks y laptops en oferta en Mercado Libre Argentina con descuento verificado contra el historial de precios. Cómo elegir procesador, memoria RAM y disco SSD.',
+      'Notebook i3, i5, i7 o Ryzen con 8 o 16GB de RAM y SSD: ofertas en Mercado Libre Argentina con historial de precios y cómo elegir.',
     intro:
       'Notebooks y laptops que hoy tienen descuento real en Mercado Libre Argentina, verificado contra el historial de precios del producto.',
     keywords: ['notebook', 'laptop', 'macbook', 'chromebook', 'ultrabook'],
@@ -1153,7 +1153,7 @@ export const CATEGORIAS: Categoria[] = [
         p: [
           'Pantalla: Full HD (1920×1080) es lo normal; un panel IPS tiene mejores colores y ángulos que uno TN. El tamaño más práctico para moverse es de 14 a 15,6 pulgadas.',
           'Garantía y sistema: confirmá que la garantía sea oficial en Argentina y si trae sistema operativo instalado; algunos equipos vienen "sin sistema" (FreeDOS) y hay que sumar la licencia.',
-          'Precio: comprobá que el descuento sea real. Comparamos contra el historial de precios y marcamos los que están en su mínimo registrado.',
+          'Precio: comprobá que el descuento sea real. Comparamos contra el historial de precios.',
         ],
       },
     ],
@@ -1168,16 +1168,16 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento de una notebook es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },
   {
     slug: 'celulares',
     nombre: 'Celulares',
-    titulo: 'Ofertas de celulares en Mercado Libre Argentina',
+    titulo: 'Celulares Samsung, Motorola y iPhone 128 y 256GB en oferta',
     descripcion:
-      'Celulares Samsung, Motorola, Xiaomi e iPhone en oferta en Mercado Libre Argentina con descuento verificado contra el historial de precios. Qué mirar antes de comprar.',
+      'Celular Samsung Galaxy, Motorola, Xiaomi o iPhone de 128 y 256GB: ofertas en Mercado Libre Argentina con historial de precios y qué mirar.',
     intro:
       'Celulares con descuento real hoy en Mercado Libre Argentina, verificado contra el historial de precios del producto.',
     keywords: [
@@ -1211,7 +1211,7 @@ export const CATEGORIAS: Categoria[] = [
           'Versión y garantía: que sea la versión para Argentina (con las bandas de 4G/5G de las compañías locales) y que tenga garantía oficial. Un equipo importado puede tener peor señal o quedar fuera de servicio técnico.',
           'Actualizaciones: fijate cuántos años de parches de seguridad promete el fabricante; un equipo que se actualiza más tiempo dura más.',
           'Batería y carga: además de los mAh, mirá si trae cargador en la caja y qué potencia de carga rápida admite.',
-          'Precio: comprobá que el descuento sea real. Comparamos contra el historial de precios y marcamos los que están en su mínimo registrado.',
+          'Precio: comprobá que el descuento sea real. Comparamos contra el historial de precios.',
         ],
       },
     ],
@@ -1226,7 +1226,7 @@ export const CATEGORIAS: Categoria[] = [
       },
       {
         q: '¿Cómo sé si el descuento de un celular es real?',
-        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya se habían visto igual o más baratas antes y marcamos con el sello de mínimo histórico las que están en su precio más bajo registrado.',
+        a: 'Comparando con el historial de precios del producto. En Cazador de Ofertas AR descartamos las ofertas que ya habíamos visto a un precio igual o menor.',
       },
     ],
   },

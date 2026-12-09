@@ -36,12 +36,12 @@ function resumen(x: DueloArmado, hoy: string): string {
   // Si se comparó a igual pero el más barato de alguno es otra versión, se avisa: el "a igual" solo no cuenta todo.
   const otros =
     d.igual && (d.eBarato !== d.barato.equipos[0] || d.eCaro !== d.caro.equipos[0])
-      ? ` Sin mirar ${x.duelo.comparador === 'notebooks' ? 'el procesador' : 'la memoria'}, el más barato de cada uno sale ${pesos(x.a.desde)} (${x.a.modelo.nombre}) y ${pesos(x.b.desde)} (${x.b.modelo.nombre}).`
+      ? ` Sin mirar ${x.duelo.comparador === 'notebooks' ? 'el procesador' : 'la memoria'}, el de menor precio de cada uno sale ${pesos(x.a.desde)} (${x.a.modelo.nombre}) y ${pesos(x.b.desde)} (${x.b.modelo.nombre}).`
       : ''
   if (d.pct <= 2) {
     return `Hoy (${hoy}) el ${x.a.modelo.nombre}${ma} y el ${x.b.modelo.nombre}${mb} cuestan prácticamente lo mismo en Mercado Libre: ${pesos(ea.precio)} contra ${pesos(eb.precio)}.${otros}`
   }
-  return `Hoy (${hoy}) el ${d.barato.modelo.nombre}${memoDe(d.eBarato)} más barato sale ${pesos(d.eBarato.precio)} y el ${d.caro.modelo.nombre}${memoDe(d.eCaro)} ${pesos(d.eCaro.precio)}: el ${d.caro.modelo.nombre} cuesta ${pesos(d.pesos)} más (${d.pct} %).${otros}`
+  return `Hoy (${hoy}) el ${d.barato.modelo.nombre}${memoDe(d.eBarato)} de menor precio sale ${pesos(d.eBarato.precio)} y el ${d.caro.modelo.nombre}${memoDe(d.eCaro)} ${pesos(d.eCaro.precio)}: el ${d.caro.modelo.nombre} cuesta ${pesos(d.pesos)} más.${otros}`
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -56,8 +56,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const base =
     dif.pct <= 2
       ? `${x.a.modelo.nombre} vs ${x.b.modelo.nombre}: hoy cuestan casi lo mismo, ${pesos(dif.eBarato.precio)} y ${pesos(dif.eCaro.precio)}.`
-      : `${x.a.modelo.nombre} vs ${x.b.modelo.nombre}: hoy el ${nb} sale ${pesos(dif.eBarato.precio)} y el ${nc} ${pesos(dif.eCaro.precio)} (${dif.pct} % más).`
-  const cola = ' Precios de Mercado Libre y el mínimo que registramos.'
+      : `${x.a.modelo.nombre} vs ${x.b.modelo.nombre}: hoy el ${nb} sale ${pesos(dif.eBarato.precio)} y el ${nc} ${pesos(dif.eCaro.precio)}.`
+  const cola = ' Precios de Mercado Libre y el historial de precios que registramos.'
   const desc = (base + cola).length <= MAX_DESCRIPCION ? base + cola : base
   return {
     // "X vs Y" siempre entero al principio: con nombres largos se acorta la cola fija,
@@ -90,14 +90,8 @@ function Columna({ l }: { l: Lado }) {
               </a>
               <p>
                 <strong className="text-yellow-400">{pesos(e.precio)}</strong>
-                {e.descuento ? <span className="ml-1 text-emerald-400">{e.descuento}% OFF</span> : null}
               </p>
-              {e.minimo ? (
-                <p className="text-xs text-zinc-500">
-                  Más bajo registrado: {pesos(e.minimo)}
-                  {e.precio <= e.minimo ? <span className="text-cyan-300"> · está en su mínimo</span> : null}
-                </p>
-              ) : null}
+              {e.minimo ? <p className="text-xs text-zinc-500">Más bajo registrado: {pesos(e.minimo)}</p> : null}
             </div>
           </li>
         ))}
@@ -123,7 +117,7 @@ export default async function DueloPage({ params }: { params: Promise<{ slug: st
   const notebook = x.duelo.comparador === 'notebooks'
   const nada = 'No figura en el título'
   const filas: [string, (l: Lado) => string][] = [
-    [notebook ? 'La más barata hoy' : 'Más barato hoy', l => pesos(l.desde)],
+    [notebook ? 'Menor precio hoy' : 'Menor precio hoy', l => pesos(l.desde)],
     ['Más bajo que registramos', l => (l.minimo ? pesos(l.minimo) : 'Sin historial todavía')],
     ...(notebook ? ([['Procesadores a la venta', (l: Lado) => l.procesadores.join(', ') || nada]] as [string, (l: Lado) => string][]) : []),
     [notebook ? 'Discos a la venta' : 'Memorias a la venta', l => l.memorias.join(', ') || nada],
@@ -138,7 +132,7 @@ export default async function DueloPage({ params }: { params: Promise<{ slug: st
   const usos: [string, string][] = [
     dif.pct <= 2
       ? ['Si querés gastar lo menos posible', `Hoy da casi lo mismo: ${pesos(dif.eBarato.precio)} contra ${pesos(dif.eCaro.precio)}. Elegí por la marca o el tamaño que prefieras.`]
-      : ['Si querés gastar lo menos posible', `El ${dif.barato.modelo.nombre}: hoy te ahorrás ${pesos(dif.pesos)} (${dif.pct} %) frente al ${dif.caro.modelo.nombre}${dif.igual ? `, comparando los dos con ${dif.igual}` : ''}.`],
+      : ['Si querés gastar lo menos posible', `El ${dif.barato.modelo.nombre}: hoy te ahorrás ${pesos(dif.pesos)} frente al ${dif.caro.modelo.nombre}${dif.igual ? `, comparando los dos con ${dif.igual}` : ''}.`],
   ]
   if (ma && mb) {
     const label = notebook ? 'más disco' : 'más memoria'

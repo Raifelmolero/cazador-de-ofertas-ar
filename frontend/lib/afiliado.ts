@@ -73,7 +73,7 @@ export function sinAfiliado(url: string): string {
 /** Link de la calculadora al sitio de ofertas con el utm de la calculadora (respeta el #ancla). */
 export function desdeCalculadora(href: string): string {
   const [base, ancla] = href.split('#')
-  const utm = `utm_source=${UTM_CALC}&utm_medium=calculadora`
+  const utm = `utm_source=${UTM_CALC}&utm_medium=referral&utm_campaign=dic`
   return `${base}${base.includes('?') ? '&' : '?'}${utm}${ancla !== undefined ? `#${ancla}` : ''}`
 }
 

@@ -167,7 +167,7 @@ export default function CuponesPage() {
             <p className="font-display text-3xl sm:text-4xl font-black tracking-wider text-zinc-50 select-all">{c.codigo}</p>
             <p className="text-zinc-200 mt-2">{textoCupon(c)}</p>
             <p className="text-xs text-zinc-500 mt-1">
-              Lo publicó Mercado Libre en su canal oficial de afiliados. Se carga en el carrito antes de pagar; si el descuento no
+              Lo publicó Mercado Libre en un canal oficial. Se carga en el carrito antes de pagar; si el descuento no
               aparece en el resumen, no aplica a esa compra.
             </p>
             {c.link && (
@@ -186,7 +186,7 @@ export default function CuponesPage() {
         <VidrieraTecno
           items={tecno}
           titulo={cupon ? `🎟️ Usá el cupón ${cupon.codigo} en estos` : '📱💻 Celulares y notebooks en su precio más bajo'}
-          bajada={cupon ? `Celulares y notebooks que superan la compra mínima del cupón ($${cupon.minimo.toLocaleString('es-AR')}), en su mínimo o con descuento real.` : undefined}
+          bajada={cupon ? `Celulares y notebooks que superan la compra mínima del cupón ($${cupon.minimo.toLocaleString('es-AR')}), con su precio de hoy en Mercado Libre.` : undefined}
           seccion="cupones-ticket-alto"
           id="cupones-tecno"
           cupon={cupon}
@@ -315,7 +315,7 @@ export default function CuponesPage() {
             <ul className="mt-3 space-y-2 list-disc pl-5">
               <li>
                 <Link href="/#verificador" className={a}>El verificador</Link>: pegás el link de la publicación y te dice si el
-                precio de hoy es el mínimo que registramos, uno normal o un descuento inflado.
+                precio de hoy es el más bajo que registramos, uno normal o un descuento inflado.
               </li>
               <li>
                 <Link href="/descuentos-inflados" className={a}>Descuentos inflados de hoy</Link>: las ofertas de
@@ -331,8 +331,8 @@ export default function CuponesPage() {
         <div className="max-w-3xl mx-auto sm:mx-0 mb-4">
           <h2 id="ofertas-hoy" className="font-display text-xl sm:text-2xl font-black scroll-mt-20">Ofertas de hoy con descuento verificado</h2>
           <p className="mt-2 text-sm text-zinc-400 leading-relaxed">
-            Precios de Mercado Libre comparados contra nuestro historial (no incluyen cupones). Los botones son links
-            de afiliado: si comprás, Mercado Libre nos paga una comisión y a vos no te cuesta más.{' '}
+            Precios de Mercado Libre comparados contra nuestro historial (no incluyen cupones). Si comprás desde
+            los botones, Mercado Libre puede pagarnos una comisión y a vos no te cuesta más.{' '}
             <span className="text-zinc-500">
               <LastUpdated scrapedAt={scrapedAt} />.
             </span>
@@ -360,7 +360,7 @@ export default function CuponesPage() {
             <h2 className="font-display text-xl sm:text-2xl font-black mb-2">Donde un cupón rinde más: compras grandes</h2>
             <p className="text-sm text-zinc-400 leading-relaxed mb-3">
               Los cupones suelen tener un tope de descuento, así que conviene comparar bien el precio base de las compras
-              caras. Estas comparativas muestran el precio de hoy contra el mínimo que registramos:
+              caras. Estas comparativas muestran el precio de hoy contra el historial de precios que registramos:
             </p>
             <ul className="text-sm space-y-1 list-disc pl-5 text-zinc-400">
               {comparativas.map(c => (
@@ -396,7 +396,7 @@ export default function CuponesPage() {
           ))}
         </ul>
         <p className="mt-4 text-xs text-zinc-500">
-          Cazador de Ofertas AR no es Mercado Libre ni está afiliado a sus promociones: solo contamos lo que publican
+          Cazador de Ofertas AR no es Mercado Libre ni organiza sus promociones: solo contamos lo que publican
           sus páginas oficiales. Las condiciones cambian; lo que vale es lo que diga Mercado Libre al pagar.
         </p>
       </article>

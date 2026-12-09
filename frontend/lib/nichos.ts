@@ -123,7 +123,7 @@ export const NICHOS: Nicho[] = [
     descripcion:
       'Cochecitos, butacas, cunas, sillitas, juguetes y juegos de exterior en oferta hoy en Mercado Libre Argentina, con el descuento verificado contra el historial de precios.',
     intro:
-      'Lo de bebés y chicos en un solo lugar: cochecitos, butacas, cunas, juguetes y juegos que hoy tienen descuento real en Mercado Libre (lo verificamos contra el historial de precios). Se pone más movido antes de Navidad y Reyes: fijate el mínimo registrado antes de comprar.',
+      'Lo de bebés y chicos en un solo lugar: cochecitos, butacas, cunas, juguetes y juegos que hoy tienen descuento real en Mercado Libre (lo verificamos contra el historial de precios). Se pone más movido antes de Navidad y Reyes: fijate el historial de precios antes de comprar.',
     etiqueta: 'bebes',
     categorias: ['bebes-y-jugueteria'],
     busquedas: [
@@ -139,7 +139,7 @@ export const NICHOS: Nicho[] = [
     descripcion:
       'Freidoras de aire, aspiradoras y robots, cafeteras, microondas, licuadoras, batidoras y ventiladores en oferta hoy en Mercado Libre Argentina, con el descuento verificado contra el historial de precios.',
     intro:
-      'El electro chico de la casa en un solo lugar: freidoras de aire, aspiradoras y robots, cafeteras, microondas, licuadoras, batidoras y ventiladores que hoy tienen descuento real en Mercado Libre (lo verificamos contra el historial de precios). Aparecen todos los días en las ofertas de ML, así que antes de comprar compará capacidad, potencia y garantía, no solo el % OFF.',
+      'El electro chico de la casa en un solo lugar: freidoras de aire, aspiradoras y robots, cafeteras, microondas, licuadoras, batidoras y ventiladores que hoy tienen descuento real en Mercado Libre (lo verificamos contra el historial de precios). Aparecen todos los días en las ofertas de ML, así que antes de comprar compará capacidad, potencia y garantía, no solo el % de descuento.',
     etiqueta: 'electro',
     categorias: ['freidoras-de-aire', 'electro-de-cocina', 'aspiradoras', 'ventiladores'],
     busquedas: [
@@ -156,7 +156,7 @@ export const NICHOS: Nicho[] = [
     descripcion:
       'Neumáticos, llantas, arrancadores de batería, escáneres, estéreos y accesorios para autos y motos en oferta hoy en Mercado Libre Argentina, con el descuento verificado contra el historial de precios.',
     intro:
-      'Todo para el auto y la moto en un solo lugar: neumáticos, llantas, arrancadores, escáneres, estéreos y accesorios que hoy tienen descuento real en Mercado Libre (lo verificamos contra el historial de precios). Antes de comprar confirmá la medida y la compatibilidad con tu vehículo, no solo el % OFF.',
+      'Todo para el auto y la moto en un solo lugar: neumáticos, llantas, arrancadores, escáneres, estéreos y accesorios que hoy tienen descuento real en Mercado Libre (lo verificamos contra el historial de precios). Antes de comprar confirmá la medida y la compatibilidad con tu vehículo, no solo el % de descuento.',
     etiqueta: 'vehiculos',
     categorias: ['vehiculos'],
     busquedas: [

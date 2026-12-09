@@ -77,11 +77,11 @@ const SEO_CTR: Record<string, { titulo: (desde: string, cuando: string) => ((n: 
   },
   // 24/11: 7.207 impresiones en 28 días, posición 8,4 y 0 clics. 30/11: 9.599 impresiones y 0,05 % de CTR
   // con «iPhone: precio hoy…». Terminado el BF, el título responde la pregunta de compra («cuánto sale»,
-  // «más barato») con el precio real del más barato de hoy; sin variantes de Black Friday.
+  // «precio hoy») con el menor precio real de hoy; sin variantes de Black Friday.
   iphone: {
     titulo: (desde, cuando) => [
       () => `Cuánto sale un iPhone hoy${desde} (${mesCorto(cuando)})`,
-      () => `iPhone más barato hoy${desde}`,
+      () => `iPhone nuevo: precio hoy${desde}`,
       () => 'Cuánto sale un iPhone nuevo hoy en Argentina',
     ],
     // 24/11 (ctr-cta): «nuevo» porque la lista ya no suma reacondicionados (lib/preciohoy, excluirTodo).
@@ -152,7 +152,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const especial = precios.length ? SEO_CTR[p.slug] : undefined
   const t = especial
     ? tituloSeo('', especial.titulo(desde, cuando), MAX_TITULO_CTR)
-    : tituloSeo(p.nombre, [
+    : tituloSeo(p.seoNombre ?? p.nombre, [
         n => `Precio de ${n} hoy${desde} en Argentina (${cuando})`,
         n => `${n}${desde}: precio hoy (${cuando})`,
         n => `Precio de ${n} hoy (${cuando})`,
@@ -160,8 +160,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const description = descripcionSeo(especial
     ? especial.descripcion(precio(precios[0]), precios.length)
     : precios.length
-    ? `Desde ${precio(precios[0])}: ${art(p, true)} ${p.nombre} más barat${p.fem ? 'a' : 'o'} hoy en Mercado Libre (${precios.length} ofertas con descuento real, ${cuando}). Rango, mediana e historial para comprar sin pagar de más.`
-    : `Cuánto sale ${art(p, false)} ${p.nombre} hoy en Mercado Libre Argentina: precio más bajo, rango y mediana de ofertas con descuento real e historial de precios.`)
+    ? `${p.seoNombre ?? p.nombre} desde ${precio(precios[0])} en Mercado Libre (${precios.length} ${precios.length === 1 ? 'oferta' : 'ofertas'}, ${cuando}). Rango, mediana e historial para comprar sin pagar de más.`
+    : `Cuánto sale ${art(p, false)} ${p.nombre} hoy en Mercado Libre Argentina: precios, rango y mediana de ofertas con descuento real e historial de precios.`)
   return {
     title: t,
     description,
@@ -209,18 +209,18 @@ export default async function PrecioHoyPage({ params }: { params: Promise<{ slug
   // GEO (plan 10M, 5/12): la primera oración trae producto, precio y fecha, para que una IA la cite sola.
   const articulo = art(p, true)
   const respuesta = ofertas.length
-    ? `${articulo[0].toUpperCase() + articulo.slice(1)} ${p.nombre} más barat${p.fem ? "a" : "o"} en oferta en Mercado Libre Argentina cuesta ${precio(min)} (${sinRecientes ? `último precio visto el ${fecha(ofertas[0].precio_visto ?? scrapedAt)}` : `precio actualizado al ${hoy}`}). ` +
+    ? `${articulo[0].toUpperCase() + articulo.slice(1)} ${p.nombre} de menor precio en oferta en Mercado Libre Argentina cuesta ${precio(min)} (${sinRecientes ? `último precio visto el ${fecha(ofertas[0].precio_visto ?? scrapedAt)}` : `precio actualizado al ${hoy}`}). ` +
       (ofertas.length > 1
         ? `Entre las ${ofertas.length} ofertas que relevamos, el precio va de ${precio(min)} a ${precio(max)}, con una mediana de ${precio(med)}.`
         : 'Es la única oferta de este producto que relevamos.')
     : seguidos.length
-      ? `Hoy (${hoy}) no tenemos ${p.nombre} en oferta. El último precio que registramos del más barato que seguimos fue ${precio(precioActual(seguidos[0]))}.`
+      ? `Hoy (${hoy}) no tenemos ${p.nombre} en oferta. El último precio que registramos del modelo de menor precio que seguimos fue ${precio(precioActual(seguidos[0]))}.`
       : `Hoy (${hoy}) no tenemos ${p.nombre} en oferta.`
 
   const faqs = [
     { q: `¿Cuánto sale ${art(p, false)} ${p.nombre} hoy en Argentina?`, a: respuesta },
     ...(ofertas[0]
-      ? [{ q: `¿Cuál es ${art(p, true)} ${p.nombre} más barat${p.fem ? 'a' : 'o'} hoy?`, a: `${nombreCorto(ofertas[0].titulo)}, a ${precio(min)} en Mercado Libre (precio visto el ${fecha(ofertas[0].precio_visto ?? scrapedAt)}).` }]
+      ? [{ q: `¿Cuál es ${art(p, true)} ${p.nombre} de menor precio hoy?`, a: `${nombreCorto(ofertas[0].titulo)}, a ${precio(min)} en Mercado Libre (precio visto el ${fecha(ofertas[0].precio_visto ?? scrapedAt)}).` }]
       : []),
     { q: `¿Qué mirar antes de comprar ${art(p, false)} ${p.nombre}?`, a: p.consejo },
     {
@@ -338,7 +338,7 @@ export default async function PrecioHoyPage({ params }: { params: Promise<{ slug
         {destacado ? (
           <CtaOfertaDestacada cta={destacado} destacarPrimero className="mb-4" />
         ) : (
-          ofertas[0] && <DestacadoML producto={ofertas[0]} lista={ofertas} rotulo="El más barato que vimos" />
+          ofertas[0] && <DestacadoML producto={ofertas[0]} lista={ofertas} rotulo="El de menor precio que vimos" />
         )}
         {/* Banner BF debajo del CTA para que producto y botón queden en la primera pantalla. */}
         <AvisoBFRubro ruta={`/precio-hoy/${p.slug}`} />
@@ -359,7 +359,7 @@ export default async function PrecioHoyPage({ params }: { params: Promise<{ slug
               className="rounded-xl border border-yellow-400/30 bg-yellow-400/10 hover:border-yellow-400/60 p-3 transition-colors"
             >
               <p className="text-xl sm:text-2xl font-black text-yellow-300">{precio(min)}</p>
-              <p className="text-xs text-zinc-400 mt-1">{sinRecientes ? 'el más barato que vimos ↗' : 'el más barato de la semana ↗'}</p>
+              <p className="text-xs text-zinc-400 mt-1">{sinRecientes ? 'el de menor precio que vimos ↗' : 'el de menor precio de la semana ↗'}</p>
             </a>
             {/* Clarity 16-18/11: 7 clics muertos en /precio-hoy/smart-tv-55-pulgadas,
                 se tocaban estos recuadros como botones. Ahora llevan a ML / a la tabla. */}
@@ -402,7 +402,7 @@ export default async function PrecioHoyPage({ params }: { params: Promise<{ slug
 
         {ofertas.length > 0 && (
           <section id="los-mas-baratos" data-seccion="preciohoy_tabla" className="mb-8 scroll-mt-4">
-            <h2 className="font-display text-xl sm:text-2xl font-black mb-3">Los más baratos</h2>
+            <h2 className="font-display text-xl sm:text-2xl font-black mb-3">Los de menor precio</h2>
             {/* Tarjetas en vez de tabla: en el celular el botón quedaba fuera de pantalla */}
             <ul className="grid gap-3 sm:grid-cols-2">
               {filasTabla.map(o => (
@@ -442,7 +442,7 @@ export default async function PrecioHoyPage({ params }: { params: Promise<{ slug
                   <tr>
                     <th className="px-3 py-2 font-semibold">Producto</th>
                     <th className="px-3 py-2 font-semibold whitespace-nowrap">Último precio</th>
-                    <th className="px-3 py-2 font-semibold whitespace-nowrap">Mínimo registrado</th>
+                    <th className="px-3 py-2 font-semibold whitespace-nowrap">Más bajo registrado</th>
                   </tr>
                 </thead>
                 <tbody>

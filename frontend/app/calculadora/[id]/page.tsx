@@ -15,7 +15,7 @@ import CostBreakdownChart from '@/components/CostBreakdownChart'
 import ProfitCalculator from '@/components/ProfitCalculator'
 import CtaOfertaDestacada from '@/components/CtaOfertaDestacada'
 import { ctaCalculadora } from '@/lib/calc-ofertas'
-import { sinAfiliado } from '@/lib/afiliado'
+import { desdeCalculadora, sinAfiliado } from '@/lib/afiliado'
 import Footer from '@/components/Footer'
 
 // Solo existen las 200 de más margen (getProductosCalc); cualquier otro id da
@@ -150,7 +150,7 @@ export default async function CalculadoraPage({ params }: { params: Promise<{ id
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               {slugOferta && (
                 <a
-                  href={`${DEALS_URL}/precio/${slugOferta}`}
+                  href={desdeCalculadora(`${DEALS_URL}/precio/${slugOferta}`)}
                   className="inline-flex items-center gap-2 bg-yellow-400 hover:bg-yellow-300 text-black font-bold text-sm px-5 py-2.5 rounded-xl transition-colors"
                 >
                   ¿Lo querés comprar? Ver historial de precio →

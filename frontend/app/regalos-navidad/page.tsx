@@ -11,6 +11,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { tituloSeo, descripcionSeo, urlInternaPrecio } from '@/lib/seo'
 import Footer from '@/components/Footer'
+import LoMasVendido from '@/components/LoMasVendido'
 import EnlacesVerano from '@/components/EnlacesVerano'
 import LastUpdated from '@/components/LastUpdated'
 import ExtensionCTA from '@/components/ExtensionCTA'
@@ -34,6 +35,7 @@ import VentanaRally from '@/components/VentanaRally'
 import CtaAncla from '@/components/CtaAncla'
 import CtaFijoML from '@/components/CtaFijoML'
 import PuentesNavidad from '@/components/PuentesNavidad'
+import RegalosPorPrecio from '@/components/RegalosPorPrecio'
 import { elegirAncla } from '@/lib/ancla-oferta'
 import { busquedaML } from '@/lib/afiliado'
 import { BOTON_ML } from '@/components/PartesTarjeta'
@@ -217,7 +219,7 @@ export default function RegalosNavidadPage() {
     bfPasado
       ? {
           q: '¿Ya pasó el Black Friday? ¿Conviene esperar otra oferta?',
-          a: `El Black Friday ${BLACK_FRIDAY.año} fue el ${BLACK_FRIDAY.fechasTexto}. Que haya pasado no quiere decir que hoy esté caro: cada regalo de esta página está comparado contra el precio más bajo que registramos. Si ya está en su mínimo y llega a tiempo, esperar no suma; si no, anotá el precio y compará antes de comprar.`,
+          a: `El Black Friday ${BLACK_FRIDAY.año} fue el ${BLACK_FRIDAY.fechasTexto}. Que haya pasado no quiere decir que hoy esté caro: cada regalo de esta página está comparado contra el precio más bajo que registramos. Si el precio te cierra y llega a tiempo, comprá; si no, anotá el precio y compará antes de comprar.`,
         }
       : {
           q: '¿Conviene comprar en Black Friday para Navidad?',
@@ -225,7 +227,7 @@ export default function RegalosNavidadPage() {
         },
     {
       q: '¿Cómo sé si el descuento de un regalo es real?',
-      a: `Comparando el precio de hoy contra lo que el producto costó antes, no contra el precio tachado. En nuestro registro, el ${pct}% de las ofertas que revisamos en mercadolibre.com.ar/ofertas tenía el descuento inflado: el producto ya se había vendido al menos 5% más barato. Cada regalo de esta página muestra su mínimo registrado.`,
+      a: `Comparando el precio de hoy contra lo que el producto costó antes, no contra el precio tachado. En nuestro registro, el ${pct}% de las ofertas que revisamos en mercadolibre.com.ar/ofertas tenía el descuento inflado: el producto ya se había vendido al menos 5% más barato. Cada regalo de esta página muestra su historial de precios.`,
     },
     {
       q: '¿Los precios de esta página son los de diciembre?',
@@ -316,6 +318,7 @@ export default function RegalosNavidadPage() {
               Ver regalos en Mercado Libre
             </a>
           )}
+          <RegalosPorPrecio seccion="regalos_por_precio_navidad" className="mt-5" />
           <div className="mt-4 flex flex-wrap gap-2" data-seccion="navidad_botones_rally">
             {ralliesNoTerminados().map(r => (
               <VentanaRally key={r.id} {...ventanaRally(r)} visibleAlBuild={ralliesVigentes().some(v => v.id === r.id)}>
@@ -354,6 +357,8 @@ export default function RegalosNavidadPage() {
           <PuentesNavidad seccion="navidad_puentes" ocultar="/regalos-navidad" />
         </div>
       </section>
+
+      <LoMasVendido seccion="lo_mas_vendido_navidad" />
 
       {ralliesNoTerminados().map(r => {
         const fichas = fichasPublicables(r, slugsPrecio)
@@ -498,7 +503,7 @@ export default function RegalosNavidadPage() {
           ))}
         </div>
         <Link href="/mejores/regalos-de-navidad" className="text-sm font-bold text-yellow-400 hover:text-yellow-300">
-          Ver la comparativa completa de regalos de Navidad, con el mínimo registrado de cada uno →
+          Ver la comparativa completa de regalos de Navidad, con el historial de precios de cada uno →
         </Link>
       </div>
 
@@ -561,7 +566,7 @@ export default function RegalosNavidadPage() {
           {bfPasado ? (
             <p className="text-zinc-400 leading-relaxed mb-4 [text-wrap:pretty]">
               El <strong className="text-zinc-200">Black Friday</strong> fue el {BLACK_FRIDAY.fechasTexto}. Muchas de sus
-              ofertas siguen con buen precio: compará cada regalo contra su mínimo registrado y comprá con margen para que
+              ofertas siguen con buen precio: compará cada regalo contra su historial de precios y comprá con margen para que
               llegue antes del 24/12 (la fecha de entrega está en la publicación).
             </p>
           ) : (
@@ -584,7 +589,7 @@ export default function RegalosNavidadPage() {
             En las {estudio.revisadas.toLocaleString('es-AR')} ofertas de mercadolibre.com.ar/ofertas que revisamos desde el{' '}
             {fechaAR(estudio.desde)}, el <strong className="text-zinc-100">{pct}%</strong> tenía el precio tachado inflado:
             el producto ya se había vendido al menos 5% más barato antes. En las fiestas, con más carteles de
-            &quot;% OFF&quot;, vale la pena mirar dos veces.
+            &quot;% de descuento&quot;, vale la pena mirar dos veces.
           </p>
           <ol className="list-decimal pl-5 space-y-2 text-zinc-400 leading-relaxed mb-5">
             <li>

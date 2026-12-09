@@ -31,15 +31,13 @@ export async function GET() {
     .slice(0, MAX_ITEMS)
     .map(s => {
       const hoy = precioActual(s)
-      const off = s.precio_lista > hoy ? Math.round((1 - hoy / s.precio_lista) * 100) : 0
       // Pinterest corta el título en 100 caracteres: el precio va siempre entero
-      const cola = ` — ${precio(hoy)}${off ? ` (${off}% OFF)` : ''}`
+      const cola = ` — ${precio(hoy)}`
       const max = 100 - cola.length
       const nombre = s.titulo.length <= max ? s.titulo : s.titulo.slice(0, max - 1).replace(/\s+\S*$/, '') + '…'
       const titulo = nombre + cola
       const desc =
         `${s.titulo}. Hoy ${precio(hoy)} en Mercado Libre` +
-        (off ? `, ${off}% menos que el precio de lista` : '') +
         `. Precio más bajo que registramos: ${precio(s.min)}. Mirá el historial y si conviene comprar hoy.`
       const link = `${DEALS_URL}/precio/${s.slug}?utm_source=pinterest&utm_medium=social`
       return `    <item>

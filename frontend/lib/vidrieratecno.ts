@@ -40,6 +40,9 @@ const CELU_OK = /\biphone\b|\bgalaxy (s|z ?(fold|flip))\s?\d|\bgalaxy a[5-9]\d\b
 // Gigabyte sumada 30/11: el Aero X16 fue la notebook que más ganancia dejó en noviembre.
 const NB_MARCAS = new Set(['Apple', 'Lenovo', 'Asus', 'Dell', 'Acer', 'MSI', 'Samsung', 'Gigabyte'])
 
+// 7/12 (ventas 1-6/12: 27 notebooks): estos modelos abren la fila, uno de cada uno y en este orden.
+const NB_PRIMERO = [/ideapad slim 3/, /\btuf\b.*\ba15\b/, /\bloq\b/, /\bacer\b/]
+
 /** Mismo modelo en otro color o con el título escrito distinto: uno solo. */
 function modelo(titulo: string): string {
   const palabras = normalizar(titulo.split(' - ')[0])
@@ -103,8 +106,13 @@ export function vidrieraTecno({ cantidad = 6, minimo = 0, excluir = [], solo, ha
     // Por ganancia esperada; ante empate, el de más descuento. Un modelo por
     // tarjeta y hasta 2 por marca (si no, la fila es toda iPhone).
     const porMarca = new Map<string, number>()
-    return out
-      .sort((a, b) => b.prioridad - a.prioridad || (b.descuento_pct ?? 0) - (a.descuento_pct ?? 0))
+    out.sort((a, b) => b.prioridad - a.prioridad || (b.descuento_pct ?? 0) - (a.descuento_pct ?? 0))
+    // Antes del tope por marca, para que un segundo IdeaPad no le saque el lugar a la LOQ.
+    const caro = (i: ItemTecno) => (hasta && i.precio_actual > hasta ? 1 : 0)
+    const primero = tipo === 'notebook'
+      ? NB_PRIMERO.flatMap(re => out.filter(i => re.test(normalizar(i.titulo))).sort((a, b) => caro(a) - caro(b)).slice(0, 1))
+      : []
+    return [...primero, ...out.filter(i => !primero.includes(i))]
       .filter(i => {
         const m = modelo(i.titulo)
         const n = porMarca.get(i.marca) ?? 0
@@ -120,7 +128,9 @@ export function vidrieraTecno({ cantidad = 6, minimo = 0, excluir = [], solo, ha
     // Primero las de precio que más se vende (panel 22-28/10: notebooks de $780 mil a $1,4 M); las caras, al final
     const lista = solo === 'celular' ? celus : nbs
     const enRango = (i: ItemTecno) => (hasta && i.precio_actual > hasta ? 1 : 0)
-    return [...lista].sort((a, b) => enRango(a) - enRango(b)).slice(0, cantidad)
+    // Las preferidas conservan su orden al frente aunque pasen `hasta` (las TUF A15 superan los $2 M).
+    const preferida = (i: ItemTecno) => Number(i.tipo === 'notebook' && NB_PRIMERO.some(re => re.test(normalizar(i.titulo))))
+    return [...lista].sort((a, b) => preferida(b) - preferida(a) || (preferida(a) ? 0 : enRango(a) - enRango(b))).slice(0, cantidad)
   }
   const mitad = Math.floor(cantidad / 2)
   const elegidos = [...celus.slice(0, mitad), ...nbs.slice(0, mitad)]

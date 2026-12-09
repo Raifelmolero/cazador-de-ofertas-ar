@@ -46,7 +46,7 @@ function getGuia(slug: string, modo: ModoBF = modoBF()) {
     ...(g.seoDescripcion ? { seoDescripcion: descripcionSeo(m(g.seoDescripcion)) } : {}),
     pregunta: m(g.pregunta),
     respuestaCorta: m(g.respuestaCorta),
-    secciones: cyber ? g.secciones.map(s => ({ h: bf(s.h), p: s.p.map(t => bf(t)) })) : g.secciones,
+    secciones: cyber ? g.secciones.map(s => ({ ...s, h: bf(s.h), p: s.p.map(t => bf(t)) })) : g.secciones,
     faq: g.faq?.map(f => ({ q: m(f.q), a: bf(f.a) })),
     ...(g.cta ? { cta: { ...g.cta, titulo: m(g.cta.titulo) } } : {}),
   }
@@ -199,6 +199,11 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
   const ya = new Set(propios.map(e => e.href))
   const enlaces = [...propios, ...puentesDeGuia(g.slug).filter(e => !ya.has(e.href))]
   const fechas = fechasGuia(g.slug)
+  // 3 guías relacionadas: primero las del mismo rubro, después las vecinas en la lista (nunca borradores).
+  const otras = GUIAS.filter(x => x.slug !== g.slug && !x.borrador && !x.slug.includes('rally') && !esMarcaExcluida(x.titulo))
+  const i0 = Math.max(0, GUIAS.findIndex(x => x.slug === g.slug))
+  const vecinas = [...otras.slice(i0), ...otras.slice(0, i0)]
+  const relacionadas = [...vecinas.filter(x => g.categoria && x.categoria?.slug === g.categoria.slug), ...vecinas].filter((x, i, a) => a.indexOf(x) === i).slice(0, 3)
   // Guías de alto impresiones y bajo CTR en Search Console (lote 24/11, lib/cta-destacados.ts):
   // bloque de productos elegidos con botón arriba. Si está, reemplaza a la caja «qué conviene».
   const destacadoGuia = ctaDestacado(`/guias/${g.slug}`)
@@ -318,23 +323,22 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
         {/* Propuesta 1 (19/11): guías que más entran de Google, producto con botón en la primera pantalla. */}
         <CajaQueConviene items={queConviene} seccion="queconviene_guia" className="mb-6" />
         <CtaOfertaDestacada cta={destacadoGuia} className="mb-6" />
+        {/* 8/12: el botón de la guía va antes del texto, para que se vea sin scrollear en celular. */}
+        <a
+          href={ctaHref}
+          className="mb-6 flex min-h-12 items-center justify-center rounded-xl bg-yellow-400 px-4 py-3 text-center font-black text-black hover:bg-yellow-300 transition-colors"
+        >
+          {ctaBoton}
+        </a>
         {/* Guías de rubros que se regalan (notebooks, celulares, TV, juguetes…): link a /regalos-navidad */}
         {(guiaLlevaNavidad(g.slug) || conModoBF) && <EnlaceNavidad seccion={`navidad_guia_${g.slug}`} className="mb-6" />}
 
         <div className="rounded-2xl border border-yellow-400/30 bg-yellow-400/5 px-5 py-4 mb-8">
           <p className="text-xs font-bold text-yellow-400 mb-1">RESPUESTA CORTA</p>
           <p className="text-zinc-200 leading-relaxed">{g.respuestaCorta}</p>
-          {guiaBF && (
-            <p className="mt-2 text-xs text-zinc-500">
-              Actualizado el <time dateTime={fechas.modificada}>{fechaAR(fechas.modificada)}</time>
-            </p>
-          )}
-          <a
-            href={ctaHref}
-            className="mt-4 flex items-center justify-center rounded-xl bg-yellow-400 px-4 py-3 text-center font-black text-black hover:bg-yellow-300 transition-colors"
-          >
-            {ctaBoton}
-          </a>
+          <p className="mt-2 text-xs text-zinc-500">
+            Actualizado el <time dateTime={fechas.modificada}>{fechaAR(fechas.modificada)}</time>
+          </p>
           {conModoBF && (
             <a href="/black-friday" data-seccion="guia_link_black_friday" className="mt-2 flex min-h-11 items-center justify-center text-sm font-bold text-yellow-400 underline underline-offset-2 hover:text-yellow-300">
               Todo el Black Friday 2026 →
@@ -406,15 +410,9 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
                     {Object.values(e.specs).length > 0 && <p className="text-xs text-zinc-400">{Object.values(e.specs).join(' · ')}</p>}
                     <p>
                       <strong className="text-yellow-400">${e.precio.toLocaleString('es-AR')}</strong>
-                      {e.descuento ? <span className="ml-1 text-emerald-400">{e.descuento}% OFF</span> : null}
                     </p>
                     {etiquetaEdad(e.dias) && <p className="text-xs text-amber-300/90">{etiquetaEdad(e.dias)}</p>}
-                    {e.minimo ? (
-                      <p className="text-xs text-zinc-500">
-                        Más bajo registrado: ${e.minimo.toLocaleString('es-AR')}
-                        {e.precio <= e.minimo ? <span className="text-cyan-300"> · está en su mínimo</span> : null}
-                      </p>
-                    ) : null}
+                    {e.minimo ? <p className="text-xs text-zinc-500">Más bajo registrado: ${e.minimo.toLocaleString('es-AR')}</p> : null}
                   </div>
                   <span className="self-center shrink-0 rounded-lg bg-yellow-400 px-3 py-2 text-xs font-black text-black group-hover:bg-yellow-300">
                     Ver en ML ↗
@@ -424,7 +422,7 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
               ))}
             </ul>
             <p className="mt-2 text-xs text-zinc-500">
-              Links de afiliado de Mercado Libre: no cambian tu precio. Los precios cambian todos los días; confirmalo en ML antes de comprar.
+              Podemos cobrar comisión por estos links: no cambia tu precio. Los precios cambian todos los días; confirmalo en ML antes de comprar.
             </p>
           </section>
         )}
@@ -474,13 +472,18 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
                 {s.p.map(t => (
                   <p key={t}>{t}</p>
                 ))}
+                {s.link && (
+                  <Link href={s.link.href} className="inline-flex min-h-11 items-center font-bold text-yellow-400 hover:underline">
+                    {s.link.texto} →
+                  </Link>
+                )}
               </div>
             </section>
             {cta && i === medio && g.secciones.length > 1 && (
               <CtaCalculadora
                 className="mb-8"
                 titulo={`¿Ya sabés qué buscás? Mirá ${cta.nombre} en oferta hoy`}
-                texto="Comparamos precio, descuento y el mínimo registrado de cada uno. Se actualiza a medida que cargamos ofertas nuevas."
+                texto="Comparamos precio, descuento y el historial de precios de cada uno. Se actualiza a medida que cargamos ofertas nuevas."
                 ml={cta.ml}
                 internos={cta.internos}
               />
@@ -535,7 +538,7 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
           <section className="mb-8 rounded-2xl border border-zinc-800 p-5">
             <h2 className="font-display text-lg font-black mb-1">En oferta hoy</h2>
             <p className="text-xs text-zinc-500 mb-3">
-              Del catálogo del día (se actualiza a medida que cargamos ofertas nuevas). Links de afiliado de Mercado Libre: no cambian tu precio.
+              Del catálogo del día (se actualiza a medida que cargamos ofertas nuevas). Podemos cobrar comisión por estos links: no cambia tu precio.
             </p>
             <ul className="space-y-2">
               {ofertas.map(p => (
@@ -545,7 +548,6 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
                   </a>
                   <span className="whitespace-nowrap text-zinc-100 font-semibold">
                     ${p.precio_actual.toLocaleString('es-AR')}
-                    {p.descuento_pct != null && <span className="ml-2 text-red-400">-{p.descuento_pct}%</span>}
                   </span>
                 </li>
               ))}
@@ -650,6 +652,18 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
             </a>
           </div>
         </section>
+        <nav aria-label="Guías relacionadas" className="mt-10">
+          <p className="font-bold text-zinc-100 mb-2">Guías relacionadas</p>
+          <ul className="grid gap-2 sm:grid-cols-3">
+            {relacionadas.map(x => (
+              <li key={x.slug}>
+                <a href={`/guias/${x.slug}`} className="flex min-h-11 items-center rounded-xl border border-zinc-700 px-4 py-2 text-sm font-bold text-zinc-200 hover:border-yellow-400">
+                  {x.titulo}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <nav className="mt-10 text-sm">
           <p className="font-bold text-zinc-300 mb-2">Más guías</p>
           <ul className="space-y-1.5">

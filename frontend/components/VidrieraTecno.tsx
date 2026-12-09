@@ -88,7 +88,7 @@ export default function VidrieraTecno({
         </p>
       )}
       <p className="mt-1 text-sm leading-relaxed text-zinc-400">
-        Nuevos y de marcas conocidas. Links de afiliado: pagás lo mismo que entrando directo a Mercado Libre.
+        Nuevos y de marcas conocidas. Podemos cobrar comisión; pagás lo mismo que entrando directo a Mercado Libre.
       </p>
     </section>
   )

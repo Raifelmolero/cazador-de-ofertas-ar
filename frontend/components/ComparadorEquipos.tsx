@@ -142,7 +142,7 @@ export default function ComparadorEquipos({
               onChange={e => setOrden(e.target.value as Orden)}
               className="ml-1 rounded-lg border border-zinc-700 bg-zinc-950 px-2 py-1 text-zinc-200"
             >
-              <option value="precio">Más barato primero</option>
+              <option value="precio">Menor precio primero</option>
               <option value="precio-desc">Más caro primero</option>
               <option value="descuento">Mayor descuento</option>
               <option value="minimo">Más cerca de su precio más bajo</option>
@@ -228,7 +228,6 @@ export default function ComparadorEquipos({
 
       <ul className="grid gap-3 sm:grid-cols-2">
         {lista.map(e => {
-          const sm = sobreMinimo(e)
           const tildado = comparar.includes(e.id)
           return (
             <li key={e.id} className={`flex gap-3 rounded-2xl border p-3 ${tildado ? 'border-cyan-400/60 bg-cyan-500/[0.05]' : 'border-zinc-800 bg-zinc-900/60'}`}>
@@ -252,16 +251,10 @@ export default function ComparadorEquipos({
                 )}
                 <p className="mt-1.5 text-sm">
                   <strong className="text-zinc-50">{pesos(e.precio)}</strong>
-                  {e.enOferta && e.descuento ? <span className="ml-1.5 text-emerald-300 font-semibold">{e.descuento}% OFF</span> : null}
                   {!e.enOferta && <span className="ml-1.5 text-zinc-500 text-xs">visto el {diaMes(e.visto)}</span>}
                 </p>
                 {e.enOferta && etiquetaEdad(e.dias) && <p className="text-xs text-amber-300/90">{etiquetaEdad(e.dias)}</p>}
-                {e.minimo ? (
-                  <p className="text-xs text-zinc-400">
-                    Más bajo registrado: <span className="text-cyan-300">{pesos(e.minimo)}</span>
-                    {sm !== null && (sm <= 2 ? <span className="text-emerald-300"> · está en su mínimo</span> : <span className="text-amber-300"> · {sm}% arriba</span>)}
-                  </p>
-                ) : null}
+                {e.minimo ? <p className="text-xs text-zinc-400">Más bajo registrado: <span className="text-cyan-300">{pesos(e.minimo)}</span></p> : null}
                 <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
                   <label className="inline-flex items-center gap-1.5 text-xs text-zinc-300 cursor-pointer">
                     <input type="checkbox" checked={tildado} disabled={!tildado && comparar.length >= MAX_COMPARAR} onChange={() => toggleComparar(e.id)} className="accent-cyan-400" />

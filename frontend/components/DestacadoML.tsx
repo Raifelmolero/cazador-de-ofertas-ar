@@ -84,7 +84,7 @@ export default function DestacadoML({
       <a href={p.url_producto} target="_blank" rel="sponsored nofollow noopener" className={`${BOTON_ML} mt-3`}>
         Ver en Mercado Libre
       </a>
-      <p className="mt-2 text-center text-sm text-zinc-400">Link de afiliado: pagás lo mismo. No probamos los productos.</p>
+      <p className="mt-2 text-center text-sm text-zinc-400">Podemos cobrar comisión; pagás lo mismo. No probamos los productos.</p>
     </section>
   )
 }

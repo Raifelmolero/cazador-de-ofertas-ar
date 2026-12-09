@@ -1,5 +1,5 @@
-'use client'
 // Piezas comunes de las tarjetas. UltVerificacion usa un componente cliente para «actualizado hoy».
+// Sin 'use client': con él, BOTON_ML llegaba a los componentes de servidor como función y la clase del botón salía rota en el HTML.
 // Van en components/ y no en lib/ porque Tailwind solo busca clases en app/ y components/.
 import { ActualizadoHoy } from '@/components/ActualizadoHoy'
 import { leyendaActualizado } from '@/lib/actualizado'
@@ -18,7 +18,7 @@ export function BadgeVeracidad({ minimo, vsPromedio, className = '' }: { minimo?
   if (minimo)
     return (
       <span className={`brillo-minimo inline-flex items-center gap-1 rounded-md bg-emerald-400 px-1.5 py-0.5 text-[13px] font-black leading-tight text-emerald-950 ${className}`}>
-        Mínimo histórico
+        Más bajo registrado
       </span>
     )
   if (vsPromedio)
@@ -30,12 +30,12 @@ export function BadgeVeracidad({ minimo, vsPromedio, className = '' }: { minimo?
   return null
 }
 
-/** «−12 % vs. su promedio»: el único % que muestra la tarjeta (el tachado de ML no se usa). */
+/** Aviso de precio por debajo de nuestro promedio, sin porcentaje. */
 export function VsPromedio({ pct }: { pct?: number }) {
   if (!pct) return null
   return (
     <span className="block text-sm font-bold leading-snug text-emerald-300 tabular-nums">
-      −{pct}% vs. su promedio
+      Abajo de su promedio
     </span>
   )
 }

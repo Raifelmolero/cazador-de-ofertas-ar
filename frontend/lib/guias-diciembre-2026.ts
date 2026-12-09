@@ -1162,7 +1162,7 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
     titulo: 'Regalos gamer para Navidad 2026: Switch 2, juegos y más',
     seoTitulo: 'Regalos gamer para Navidad 2026: Switch 2, juegos y más',
     seoDescripcion:
-      'Regalos gamer para Navidad 2026: Switch 2 con FC 27 o Mario Kart World, Switch OLED, joystick, auriculares y monitor. Precio de hoy en cada ficha.',
+      'Regalos gamer para Navidad 2026: Switch 2 con FC 27 o Mario Kart World, Switch OLED, PlayStation 5, joystick y auriculares. Precio de hoy en cada ficha.',
     descripcion:
       'Qué regalarle a alguien que juega en Navidad 2026: Nintendo Switch 2 con EA Sports FC 27 o Mario Kart World, Switch OLED, juegos y accesorios gamer, con la ficha de precio de cada uno.',
     pregunta: '¿Qué regalo gamer conviene para Navidad 2026?',
@@ -1190,9 +1190,17 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
         ],
       },
       {
+        h: 'PlayStation 5: la consola para el living',
+        p: [
+          'La PlayStation 5 Slim de 1 TB Standard es la opción para quien quiere sumar la consola de Sony a la tele de casa: corre los juegos de PS5 y la mayoría de los de PS4.',
+          'Antes de pagar, revisá en la publicación qué incluye el pack, porque algunos suman juegos y otros no. Si la persona ya tiene una PS5, conviene regalarle un accesorio.',
+        ],
+      },
+      {
         h: 'Para quien juega en PlayStation o PC',
         p: [
-          'Un segundo joystick DualSense es el regalo más práctico para quien tiene una PS5: sirve para jugar de a dos sin esperar turno.',
+          'Un segundo joystick DualSense es el regalo más práctico para quien tiene una PS5: sirve para jugar de a dos sin esperar turno. Si juega mucho, el DualSense Edge suma botones traseros y palancas reemplazables.',
+          'Para escuchar la partida sin molestar en casa están los auriculares inalámbricos Sony Pulse Explore, pensados para PS5.',
           'Unos auriculares gamer inalámbricos o un monitor de alta frecuencia mejoran cualquier partida en PC. Antes de pagar, fijate en la publicación con qué equipos es compatible cada uno.',
         ],
       },
@@ -1221,7 +1229,10 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
       { href: '/precio/consola-nintendo-switch-2-juego-descargable-mario-kart-world-mla80242025', texto: 'Nintendo Switch 2 + Mario Kart World: precio hoy' },
       { href: '/precio/mario-kart-world-nintendo-switch-2-fisico-mla51929491', texto: 'Mario Kart World para Switch 2: precio hoy' },
       { href: '/precio/consola-nintendo-switch-oled-juego-descargable-super-mario-bros-mla31000132', texto: 'Nintendo Switch OLED + Mario Wonder: precio hoy' },
+      { href: '/precio/sony-playstation-5-slim-1tb-standard-color-blanco-mla28616777', texto: 'Sony PlayStation 5 Slim 1 TB: precio hoy' },
       { href: '/precio/joystick-inalambrico-sony-dualsense-para-playstation-5-color-mla33997846', texto: 'Joystick DualSense para PS5: precio hoy' },
+      { href: '/precio/joystick-ps5-sony-playstation-5-dualsense-edge-zcp1-mla41152829', texto: 'Joystick DualSense Edge para PS5: precio hoy' },
+      { href: '/precio/auriculares-inalambricos-sony-pulse-explore-ps5-color-blanco-mla36191920', texto: 'Auriculares Sony Pulse Explore para PS5: precio hoy' },
       { href: '/precio/auriculares-jbl-quantum-520-violeta-mla81609539', texto: 'Auriculares gamer JBL Quantum 520: precio hoy' },
       { href: '/precio/monitor-gamer-lg-ultragear-24gs60f-b-con-pantalla-de-mla43957281', texto: 'Monitor gamer LG UltraGear 24": precio hoy' },
       { href: '/guias/guia-compatibilidad-nintendo-switch-2', texto: 'Switch 1, OLED y Switch 2: compatibilidad' },

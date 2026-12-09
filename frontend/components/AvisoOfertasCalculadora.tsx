@@ -20,8 +20,9 @@ export default function AvisoOfertasCalculadora() {
   return (
     <aside aria-label="Ofertas de hoy" className="max-w-5xl mx-auto px-4 sm:px-6 pt-4" data-seccion="aviso_ofertas_calculadora">
       <div className="rounded-xl px-4 py-3 text-black" style={{ backgroundColor: '#FACC15' }}>
-        <a href={OFERTAS_HOY_CALC} className="block font-display text-base font-black leading-tight sm:text-lg">
-          🛒 ¿Vas a comprar? Mirá las ofertas de hoy con el precio verificado →
+        {/* 7/12: notebooks es lo que se vende (1-6/12). */}
+        <a href={LINKS_OFERTAS_CALCULADORA[0].href} className="flex min-h-[44px] items-center font-display text-lg font-black leading-tight sm:text-xl">
+          💻 Ver ofertas de notebooks →
         </a>
         <ul className="mt-2 flex flex-wrap gap-2">
           {LINKS_OFERTAS_CALCULADORA.map(l => (

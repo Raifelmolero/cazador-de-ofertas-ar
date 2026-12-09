@@ -119,7 +119,7 @@ export default function GuiaBFPage({ g }: { g: Guia }) {
             )
           )}
           <p className="mt-2 text-[11px] font-semibold text-black/70 [text-wrap:pretty]">
-            Link de afiliado: pagás lo mismo que entrando directo a Mercado Libre. Confirmá el precio ahí antes de comprar.
+            Podemos cobrar comisión; pagás lo mismo que entrando directo a Mercado Libre. Confirmá el precio ahí antes de comprar.
           </p>
         </div>
       </section>
@@ -234,8 +234,8 @@ export default function GuiaBFPage({ g }: { g: Guia }) {
         )}
 
         <p className="text-xs text-zinc-500 leading-relaxed [text-wrap:pretty]">
-          Elegimos estos productos revisando publicaciones de Mercado Libre Argentina; no los probamos. Los links son de
-          afiliado: si comprás, podemos recibir una comisión y para vos el precio es el mismo. Precio, stock y cuotas pueden
+          Elegimos estos productos revisando publicaciones de Mercado Libre Argentina; no los probamos. Si comprás
+          desde nuestros links, podemos recibir una comisión y para vos el precio es el mismo. Precio, stock y cuotas pueden
           cambiar sin aviso.
         </p>
       </article>

@@ -17,6 +17,9 @@ import urllib.request
 import uuid
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from marcas import MIN_HIST, marca_excluida  # noqa: E402
+
 ADMIN_CHAT = "8701191351"
 RAIZ = Path(__file__).resolve().parents[2]
 
@@ -52,6 +55,10 @@ def main(argv=None) -> int:
         print("Sin TELEGRAM_BOT_TOKEN.")
         return 1
     for it in items:
+        texto = " ".join(str(it.get(k) or "") for k in ("archivo", "link", "sticker", "cuando"))
+        if marca_excluida(texto.replace("-", " ")) or MIN_HIST.search(texto):
+            print(f"[salteo] {it['archivo']}: marca excluida o «mínimo histórico»")
+            continue
         ruta = carpeta / it["archivo"]
         if dry:
             print(f"[DRY] {ruta.name} ({ruta.stat().st_size} bytes)\n{pie(it)}\n")

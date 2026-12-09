@@ -1467,7 +1467,7 @@ export const GUIAS_LONG_TAIL: Guia[] = [
       { href: '/categoria/bebes-y-jugueteria', texto: 'Bebés y juguetería en oferta' },
       { href: '/hoy', texto: 'Ofertas del día en Mercado Libre' },
       { href: '/guias/como-saber-si-un-descuento-de-mercado-libre-es-real', texto: 'Cómo saber si un descuento es real' },
-      { href: '/guias/que-es-el-minimo-historico-en-mercado-libre', texto: 'Qué es el mínimo histórico' },
+      { href: '/guias/que-es-el-minimo-historico-en-mercado-libre', texto: 'Qué es el más bajo registrado' },
       { href: '/precio', texto: 'Precio de hoy de cada producto' },
     ],
   },
@@ -2164,7 +2164,7 @@ export const GUIAS_LONG_TAIL: Guia[] = [
     "titulo": "¿Qué ZTE comprar? Blade A, Blade V y nubia",
     "descripcion": "Cómo elegir un celular ZTE en Argentina: diferencias entre las líneas Blade A, Blade V y nubia, cuánta memoria conviene y qué mirar antes de comprar.",
     "pregunta": "¿Qué celular ZTE conviene comprar?",
-    "respuestaCorta": "Los ZTE Blade A son los más baratos y sirven para WhatsApp, redes y llamadas; los Blade V suman mejor pantalla, cámara y batería por poco más; y la línea nubia apunta a gama media con más potencia. Para que el celular no se ponga lento en un año, conviene elegir uno con al menos 4 GB de RAM y 128 GB de almacenamiento.",
+    "respuestaCorta": "Los ZTE Blade A son los de menor precio y sirven para WhatsApp, redes y llamadas; los Blade V suman mejor pantalla, cámara y batería por poco más; y la línea nubia apunta a gama media con más potencia. Para que el celular no se ponga lento en un año, conviene elegir uno con al menos 4 GB de RAM y 128 GB de almacenamiento.",
     "secciones": [
       {
         "h": "Blade A: lo básico al mejor precio",
@@ -2349,7 +2349,7 @@ export const GUIAS_LONG_TAIL: Guia[] = [
         h: 'Cómo saber si el descuento es real',
         p: [
           'El porcentaje de descuento se calcula contra un precio de referencia que puede haber subido días antes. Lo que importa es el precio final comparado con lo que costaba el producto en las semanas previas.',
-          'En nuestras páginas de producto mostramos el historial y el mínimo histórico registrado, para que veas si el precio de hoy es bueno de verdad.',
+          'En nuestras páginas de producto mostramos el historial y el precio más bajo registrado, para que veas si el precio de hoy es bueno de verdad.',
         ],
       },
       {
@@ -2371,7 +2371,7 @@ export const GUIAS_LONG_TAIL: Guia[] = [
     faq: [
       {
         q: '¿Conviene esperar al Black Friday para comprar?',
-        a: 'Si el producto no es urgente y es de precio alto, conviene seguir el precio unas semanas y comparar en el evento. Si hoy ya está en su mínimo histórico, no hace falta esperar.',
+        a: 'Si el producto no es urgente y es de precio alto, conviene seguir el precio unas semanas y comparar en el evento. Si hoy ya está en su precio más bajo registrado, no hace falta esperar.',
       },
       {
         q: '¿Los descuentos del Black Friday son reales?',
@@ -2385,7 +2385,7 @@ export const GUIAS_LONG_TAIL: Guia[] = [
     enlaces: [
       { href: '/black-friday', texto: 'Ofertas de Black Friday' },
       { href: '/guias/como-saber-si-un-descuento-de-mercado-libre-es-real', texto: 'Cómo saber si un descuento es real' },
-      { href: '/guias/que-es-el-minimo-historico-en-mercado-libre', texto: 'Qué es el mínimo histórico' },
+      { href: '/guias/que-es-el-minimo-historico-en-mercado-libre', texto: 'Qué es el más bajo registrado' },
       { href: '/guias/hot-sale-cyber-monday-o-dia-comun-cuando-comprar-en-mercado-libre', texto: 'Hot Sale, Cyber Monday o día común' },
       { href: '/guias/que-bicicleta-comprar-black-friday', texto: 'Qué bicicleta comprar en el Black Friday' },
       { href: '/precio', texto: 'Precio de hoy de cada producto' },
@@ -2712,7 +2712,7 @@ export const GUIAS_LONG_TAIL: Guia[] = [
       {
         h: 'Cómo saber si el precio es bueno',
         p: [
-          'Mirá el historial de precio y el mínimo registrado en nuestras páginas de producto. Si el precio del Black Friday está cerca del mínimo, es una buena compra.',
+          'Mirá el historial de precios en nuestras páginas de producto. Si el precio del Black Friday es bueno frente al historial, es una buena compra.',
           'Revisá si las cuotas son sin interés y el total financiado.',
         ],
       },
@@ -2723,7 +2723,7 @@ export const GUIAS_LONG_TAIL: Guia[] = [
     faq: [
       {
         q: '¿Conviene comprar el celular en el Black Friday?',
-        a: 'Si el precio está cerca del mínimo que registramos, sí. Si no, compará con el Cyber Monday o esperá una baja.',
+        a: 'Si el precio es bueno frente a su historial, sí. Si no, compará con el Cyber Monday o esperá una baja.',
       },
       {
         q: '¿Cuántos GB conviene?',
@@ -2766,7 +2766,7 @@ export const GUIAS_LONG_TAIL: Guia[] = [
       {
         h: 'Precio y garantía',
         p: [
-          'Compará con el historial de precio y el mínimo registrado.',
+          'Compará con el historial de precios.',
           'Preferí tiendas oficiales o vendedores con factura y garantía en Argentina, y confirmá si trae Windows con licencia.',
         ],
       },
@@ -2821,7 +2821,7 @@ export const GUIAS_LONG_TAIL: Guia[] = [
       {
         h: 'Precio y garantía',
         p: [
-          'Compará con el historial de precio y el mínimo registrado: si el descuento es real, el precio tiene que estar por debajo del de las semanas anteriores.',
+          'Compará con el historial de precios: si el descuento es real, el precio tiene que estar por debajo del de las semanas anteriores.',
           'Preferí tiendas oficiales o vendedores con factura y garantía. Revisá si viene armada o hay que terminar de armarla, y si el envío es gratis: una bici voluminosa puede tener un envío caro.',
         ],
       },
@@ -2879,7 +2879,7 @@ export const GUIAS_LONG_TAIL: Guia[] = [
         h: 'Sistema y precio',
         p: [
           'Google TV, webOS o Tizen: confirmá que tenga las apps que usás.',
-          'Compará el precio final con el historial y el mínimo registrado, y revisá las cuotas sin interés.',
+          'Compará el precio final con el historial de precios, y revisá las cuotas sin interés.',
         ],
       },
     ],

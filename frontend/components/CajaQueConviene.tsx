@@ -60,7 +60,7 @@ export default function CajaQueConviene({
           </li>
         ))}
       </ul>
-      <p className="mt-2 text-sm leading-relaxed text-zinc-400">El precio puede cambiar. Link de afiliado: pagás lo mismo.</p>
+      <p className="mt-2 text-sm leading-relaxed text-zinc-400">El precio puede cambiar. Podemos cobrar comisión; pagás lo mismo.</p>
     </section>
   )
 }

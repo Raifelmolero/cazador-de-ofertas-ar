@@ -20,7 +20,7 @@ export interface Equipo {
   precio: number
   minimo: number | null // el más bajo que registramos
   desde: string | null // desde cuándo lo seguimos
-  descuento: number | null // % OFF de hoy (solo si está en oferta)
+  descuento: number | null // % de descuento de hoy (solo si está en oferta)
   enOferta: boolean
   visto: string // última vez que lo vimos (YYYY-MM-DD)
   dias?: number | null // días desde que se vio el precio, al armar el sitio (lib/frescura)

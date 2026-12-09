@@ -37,6 +37,12 @@ const COMO_ELEGIMOS: Record<PresupuestoArmado['p']['comparador'], string> = {
   'smart-tv':
     'Sumamos lo que dice el título de cada publicación: las pulgadas (pesan más), la resolución (4K suma mucho más que Full HD o HD) y el tipo de panel (QLED, Mini LED u OLED suman sobre un LED común). Si el título no lo dice, no suma. Recomendamos solo marcas conocidas.',
 }
+// Cómo se busca cada rubro, para la meta description.
+const BUSCAN: Record<PresupuestoArmado['p']['comparador'], string> = {
+  celulares: 'por memoria y RAM',
+  notebooks: 'por procesador, RAM y SSD',
+  'smart-tv': 'por pulgadas y 4K',
+}
 const titulo = (x: PresupuestoArmado) => `Mejor ${nombre(x)} hasta $${x.p.texto} hoy en Mercado Libre`
 const specsDe = (e: Equipo) => Object.values(e.specs).join(' · ')
 
@@ -44,7 +50,7 @@ function resumen(x: PresupuestoArmado, hoy: string): string {
   const r = x.recomendado
   const fem = esFem(x)
   const s = specsDe(r)
-  return `Hoy (${hoy}), con hasta $${x.p.texto} ${fem ? 'la' : 'el'} ${nombre(x)} que más trae por su precio es ${r.titulo} (${s ? s + ', ' : ''}${pesos(r.precio)}). ${fem ? 'La más barata' : 'El más barato'} que entra es ${x.masBarato.titulo}, a ${pesos(x.masBarato.precio)}.`
+  return `Hoy (${hoy}), con hasta $${x.p.texto} ${fem ? 'la' : 'el'} ${nombre(x)} que más trae por su precio es ${r.titulo} (${s ? s + ', ' : ''}${pesos(r.precio)}). ${fem ? 'La de menor precio' : 'El de menor precio'} que entra es ${x.masBarato.titulo}, a ${pesos(x.masBarato.precio)}.`
 }
 
 /** Misma respuesta que resumen(), con los nombres de los equipos como link a ML
@@ -61,7 +67,7 @@ function ResumenConLinks({ x, hoy }: { x: PresupuestoArmado; hoy: string }) {
   )
   return (
     <>
-      Hoy ({hoy}), con hasta ${x.p.texto} {fem ? 'la' : 'el'} {nombre(x)} que más trae por su precio es {link(r, 'mejor_resumen_recomendado')} ({s ? s + ', ' : ''}{pesos(r.precio)}). {fem ? 'La más barata' : 'El más barato'} que entra es {link(x.masBarato, 'mejor_resumen_barato')}, a {pesos(x.masBarato.precio)}.
+      Hoy ({hoy}), con hasta ${x.p.texto} {fem ? 'la' : 'el'} {nombre(x)} que más trae por su precio es {link(r, 'mejor_resumen_recomendado')} ({s ? s + ', ' : ''}{pesos(r.precio)}). {fem ? 'La de menor precio' : 'El de menor precio'} que entra es {link(x.masBarato, 'mejor_resumen_barato')}, a {pesos(x.masBarato.precio)}.
     </>
   )
 }
@@ -77,7 +83,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const corto = r.titulo.split(' ').slice(0, 5).join(' ')
   // Hasta Reyes, la búsqueda de regalo («… para Navidad 2026») también entra; el año queda igual.
   const navidad = enlaceNavidadVigente()
-  const desc = `¿Qué ${nombre(x)} comprar${navidad ? ' o regalar en Navidad' : ''} con hasta $${x.p.texto}? Comparamos ${x.equipos.length} ${plural(x)} de Mercado Libre. Hoy recomendamos: ${corto}, a ${pesos(r.precio)}.`
+  const desc = `¿Qué ${nombre(x)} comprar${navidad ? ' o regalar en Navidad' : ''} con hasta $${x.p.texto}? Comparamos ${x.equipos.length} ${plural(x)} de Mercado Libre ${BUSCAN[x.p.comparador]}. Hoy: ${corto}, a ${pesos(r.precio)}.`
   const anio = new Date().getFullYear()
   return {
     // Con el año y «ranking»: así se busca («mejor celular hasta 300 mil 2026»). El sitio se arma todos los días.
@@ -105,15 +111,9 @@ function Tarjeta({ e, destacado }: { e: Equipo; destacado?: string }) {
         {e.tienda_oficial === true && <p><span className="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[11px] text-emerald-300">Tienda oficial</span></p>}
         <p>
           <strong className="text-yellow-400">{pesos(e.precio)}</strong>
-          {e.descuento ? <span className="ml-1 text-emerald-400">{e.descuento}% OFF</span> : null}
         </p>
         {etiquetaEdad(e.dias) && <p className="text-xs text-amber-300/90">{etiquetaEdad(e.dias)}</p>}
-        {e.minimo ? (
-          <p className="text-xs text-zinc-500">
-            Más bajo registrado: {pesos(e.minimo)}
-            {e.precio <= e.minimo ? <span className="text-cyan-300"> · está en su mínimo</span> : null}
-          </p>
-        ) : null}
+        {e.minimo ? <p className="text-xs text-zinc-500">Más bajo registrado: {pesos(e.minimo)}</p> : null}
         <span className="mt-2 inline-block rounded-lg bg-yellow-400 px-3 py-1.5 text-xs font-black text-black group-hover:bg-yellow-300">Ver en Mercado Libre ↗</span>
       </div>
       </a>
@@ -233,7 +233,7 @@ export default async function PresupuestoPage({ params }: { params: Promise<{ sl
         <section className="mb-8">
           <ul className="grid gap-3 sm:grid-cols-2">
             <Tarjeta e={x.recomendado} destacado={fem ? 'La que más trae' : 'El que más trae'} />
-            {x.masBarato !== x.recomendado && <Tarjeta e={x.masBarato} destacado={fem ? 'La más barata' : 'El más barato'} />}
+            {x.masBarato !== x.recomendado && <Tarjeta e={x.masBarato} destacado="Menor precio de la lista" />}
           </ul>
         </section>
 
@@ -242,17 +242,6 @@ export default async function PresupuestoPage({ params }: { params: Promise<{ sl
             <h2 className="font-display text-xl sm:text-2xl font-black mb-3">Si querés aprovechar todo el presupuesto</h2>
             <ul className="grid gap-3 sm:grid-cols-2">
               {alta.map(e => (
-                <Tarjeta key={e.id} e={e} />
-              ))}
-            </ul>
-          </section>
-        )}
-
-        {x.enMinimo.length > 0 && (
-          <section className="mb-8">
-            <h2 className="font-display text-xl sm:text-2xl font-black mb-3">Hoy en su precio más bajo</h2>
-            <ul className="grid gap-3 sm:grid-cols-2">
-              {x.enMinimo.map(e => (
                 <Tarjeta key={e.id} e={e} />
               ))}
             </ul>

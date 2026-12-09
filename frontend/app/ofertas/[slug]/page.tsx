@@ -171,7 +171,7 @@ export default async function LandingPage({ params }: { params: Promise<{ slug: 
                     </td>
                     <td className="px-3 py-2 whitespace-nowrap text-zinc-500">{precio(b.antes)}</td>
                     <td className="px-3 py-2 whitespace-nowrap text-zinc-100 font-semibold">{precio(b.hoy)}</td>
-                    <td className="px-3 py-2 whitespace-nowrap text-emerald-400 font-bold">-{b.pct}%</td>
+                    <td className="px-3 py-2 whitespace-nowrap text-emerald-400 font-bold">{precio(b.antes - b.hoy)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -209,7 +209,7 @@ export default async function LandingPage({ params }: { params: Promise<{ slug: 
                   <tr>
                     <th className="px-3 py-2 font-semibold">Producto</th>
                     <th className="px-3 py-2 font-semibold whitespace-nowrap">Último precio</th>
-                    <th className="px-3 py-2 font-semibold whitespace-nowrap">Mínimo registrado</th>
+                    <th className="px-3 py-2 font-semibold whitespace-nowrap">Más bajo registrado</th>
                     <th className="px-3 py-2 font-semibold whitespace-nowrap">Visto por última vez</th>
                   </tr>
                 </thead>
@@ -236,7 +236,7 @@ export default async function LandingPage({ params }: { params: Promise<{ slug: 
             {criterios.map(t => <li key={t}>{t}</li>)}
           </ul>
           <p className="text-xs text-zinc-500 mt-3">
-            Datos de nuestro seguimiento propio de Mercado Libre (3 revisiones por día). Los links son de afiliado: el precio para vos es el mismo.{' '}
+            Datos de nuestro seguimiento propio de Mercado Libre (3 revisiones por día). Podemos cobrar comisión por los links: el precio para vos es el mismo.{' '}
             <Link href="/metodologia" className="text-yellow-400/80 hover:text-yellow-400">Metodología</Link>
           </p>
         </section>

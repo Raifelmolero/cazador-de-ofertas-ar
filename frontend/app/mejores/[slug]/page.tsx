@@ -211,7 +211,7 @@ export default async function ComparativaPage({ params }: { params: Promise<{ sl
                   '@type': 'Answer',
                   text:
                     `Hoy la primera de nuestra comparativa es ${productos[0].titulo} a ${precio(productos[0].precio_actual)}` +
-                    `. Comparamos ${productos.length} ${c.nombre} en oferta por precio y precio mínimo registrado; la tabla se actualiza a medida que cargamos ofertas nuevas.`,
+                    `. Comparamos ${productos.length} ${c.nombre} en oferta por precio y historial de precios; la tabla se actualiza a medida que cargamos ofertas nuevas.`,
                 },
               },
             ]
@@ -381,7 +381,7 @@ export default async function ComparativaPage({ params }: { params: Promise<{ sl
                     <th className="px-3 py-2 font-semibold">#</th>
                     <th className="px-3 py-2 font-semibold">Producto</th>
                     <th className="px-3 py-2 font-semibold whitespace-nowrap">Precio hoy</th>
-                    <th className="px-3 py-2 font-semibold whitespace-nowrap">Mínimo registrado</th>
+                    <th className="px-3 py-2 font-semibold whitespace-nowrap">Más bajo registrado</th>
                     <th className="px-3 py-2 font-semibold whitespace-nowrap">Comprar</th>
                   </tr>
                 </thead>
@@ -434,8 +434,8 @@ export default async function ComparativaPage({ params }: { params: Promise<{ sl
           )}
           <p className="text-xs text-zinc-500 mt-3">
             Cómo armamos esta comparativa: no probamos los productos. Comparamos precio e historial de
-            precios que registramos revisando las ofertas de Mercado Libre. Los links son de afiliado: el precio
-            para vos es el mismo.
+            precios que registramos revisando las ofertas de Mercado Libre. Podemos cobrar comisión por los links:
+            el precio para vos es el mismo.
           </p>
         </section>
 
@@ -448,7 +448,7 @@ export default async function ComparativaPage({ params }: { params: Promise<{ sl
                   <a href={`/precio/${x.slug}`} className="text-yellow-400/80 hover:text-yellow-400">
                     {x.titulo.split(/\s+/).slice(0, 8).join(' ')}
                   </a>{' '}
-                  <span className="text-zinc-500">— mínimo {precio(x.min)}</span>
+                  <span className="text-zinc-500">— más bajo registrado {precio(x.min)}</span>
                 </li>
               ))}
             </ul>

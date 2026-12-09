@@ -125,9 +125,10 @@ process.stdout.write(JSON.stringify([
                              capture_output=True, text=True, check=True, timeout=60).stdout
         a, b, c, utm = json.loads(out)
         self.assertEqual(utm, "calcml")
-        self.assertEqual(a, "https://cazadordeofertas.com.ar/black-friday?utm_source=calcml&utm_medium=calculadora")
-        self.assertEqual(b, "https://cazadordeofertas.com.ar/hoy?x=1&utm_source=calcml&utm_medium=calculadora")
-        self.assertEqual(c, "https://cazadordeofertas.com.ar/black-friday?utm_source=calcml&utm_medium=calculadora#rubros-bf")
+        utm_q = "utm_source=calcml&utm_medium=referral&utm_campaign=dic"
+        self.assertEqual(a, f"https://cazadordeofertas.com.ar/black-friday?{utm_q}")
+        self.assertEqual(b, f"https://cazadordeofertas.com.ar/hoy?x=1&{utm_q}")
+        self.assertEqual(c, f"https://cazadordeofertas.com.ar/black-friday?{utm_q}#rubros-bf")
 
 
 class TestGuiasNuevas(unittest.TestCase):

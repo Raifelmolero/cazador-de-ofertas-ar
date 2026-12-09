@@ -175,7 +175,7 @@ export const GUIAS_TICKET_ALTO: Guia[] = [
       'De qué depende el precio de un colchón de 2 plazas, queen o king en Argentina: material, densidad, resortes, medida, garantía, y cómo saber si estás pagando de más con el historial de precios.',
     pregunta: '¿Cuánto sale un colchón de 2 plazas?',
     respuestaCorta:
-      'No hay un precio único: varía mucho según el material (espuma, resortes bonnell o pocket), la densidad, la altura, el tamaño y la marca. Como los precios en Argentina se mueven seguido, lo confiable es mirar el precio de hoy y compararlo con el historial: en Cazador de Ofertas mostramos el precio actual, el descuento verificado y el mínimo que registramos.',
+      'No hay un precio único: varía mucho según el material (espuma, resortes bonnell o pocket), la densidad, la altura, el tamaño y la marca. Como los precios en Argentina se mueven seguido, lo confiable es mirar el precio de hoy y compararlo con el historial: en Cazador de Ofertas mostramos el precio actual, el descuento verificado y el historial de precios que registramos.',
     secciones: [
       {
         h: 'Por qué el rango de precios es tan amplio',
@@ -197,8 +197,8 @@ export const GUIAS_TICKET_ALTO: Guia[] = [
       {
         h: 'Cómo saber si el descuento es real',
         p: [
-          'En colchones es muy común ver "40% OFF" o más. Ese porcentaje se calcula contra un precio anterior que define el vendedor y no siempre fue el precio real.',
-          'Por eso en Cazador de Ofertas guardamos el historial: si el colchón ya estuvo igual de barato antes, descartamos la oferta. Los que quedan tienen la baja verificada, y a los que están en su precio más bajo registrado les ponemos el sello de mínimo histórico.',
+          'En colchones es muy común ver "40% de descuento" o más. Ese porcentaje se calcula contra un precio anterior que define el vendedor y no siempre fue el precio real.',
+          'Por eso en Cazador de Ofertas guardamos el historial: si el colchón ya estuvo igual de barato antes, descartamos la oferta. Los que quedan tienen la baja verificada, y a los que están en su precio más bajo registrado les ponemos el sello de precio más bajo registrado.',
         ],
       },
       {
@@ -210,7 +210,7 @@ export const GUIAS_TICKET_ALTO: Guia[] = [
       {
         h: 'Cuándo conviene comprar',
         p: [
-          'Los colchones son de los productos que más suben en eventos como el Cyber Monday y el Black Friday, pero también donde más descuentos inflados hay. La regla es la de siempre: comprá cuando el precio está en el mínimo o cerca del mínimo registrado, no cuando el porcentaje es más grande.',
+          'Los colchones son de los productos que más suben en eventos como el Cyber Monday y el Black Friday, pero también donde más descuentos inflados hay. La regla es la de siempre: comprá cuando el precio es bueno frente a su historial, no cuando el porcentaje es más grande.',
           'En la comparativa de colchones 2 plazas ves el precio de hoy de cada uno. En la sección de precio de hoy ves además cómo evolucionó.',
         ],
       },

@@ -161,14 +161,13 @@ export default function CalculadoraFrigorias({
                 </a>
                 <span className="whitespace-nowrap font-semibold text-zinc-100">
                   {ars(a.precio)}
-                  {a.descuento != null && <span className="ml-2 text-red-400">-{a.descuento}%</span>}
                 </span>
               </li>
             ))}
           </ul>
         )}
         <p className="text-xs text-zinc-500 mt-2">
-          Links de afiliado de Mercado Libre: si comprás, ganamos una comisión y el precio para vos es el mismo. Las
+          Links a Mercado Libre: si comprás, ganamos una comisión y el precio para vos es el mismo. Las
           frigorías salen del título de cada publicación; confirmalas en la ficha antes de comprar.
         </p>
       </section>

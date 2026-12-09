@@ -71,8 +71,6 @@ function ofertasRespaldo(): OfertaLight[] {
 const DEALS_URL = 'https://cazadordeofertas.com.ar'
 const URL = `${DEALS_URL}/black-friday`
 const VERIFICADOR_URL = `${DEALS_URL}/#verificador`
-const AFILIADOS_ML_URL = 'https://www.mercadolibre.com.ar/l/afiliados'
-
 // Title, H1, hero y JSON-LD siguen el modo del día (lib/cybermonday.ts, modoBF: previa / hoy /
 // últimas horas / terminó), resuelto en el render: los deploys son agrupados cada ~3 días, así que
 // la página se regenera como mucho una vez por hora cuando alguien la visita.
@@ -159,7 +157,7 @@ export default function BlackFridayPage() {
     },
     {
       q: '¿Conviene esperar al 27 o comprar ahora?',
-      a: 'Si lo que querés ya está hoy en su precio más bajo registrado, esperar no te suma nada y corrés el riesgo de que se agote. Si no está en su mínimo y no lo necesitás ya, esperar puede convenir. Mirá el historial del producto antes de decidir.',
+      a: 'Si lo que querés ya está hoy en su precio más bajo registrado, esperar no te suma nada y corrés el riesgo de que se agote. Si el precio de hoy no te cierra y no lo necesitás ya, esperar puede convenir. Mirá el historial del producto antes de decidir.',
     },
   ]
   const faqsDurante = [
@@ -204,7 +202,7 @@ export default function BlackFridayPage() {
     },
     {
       q: '¿Cazador de Ofertas AR cobra algo o hay que registrarse?',
-      a: 'No: el sitio es gratis y no requiere registro. Se sostiene con links de afiliado de Mercado Libre. El precio para quien compra es el mismo que comprando directo en Mercado Libre.',
+      a: 'No: el sitio es gratis y no requiere registro. Se sostiene con la comisión que podemos recibir si comprás desde nuestros links. El precio para quien compra es el mismo que comprando directo en Mercado Libre.',
     },
     {
       q: '¿A qué hora publican?',
@@ -456,7 +454,7 @@ export default function BlackFridayPage() {
             {datos.grilla_fecha && datos.grilla_hora
               ? `Actualizado el ${datos.grilla_fecha} a las ${datos.grilla_hora} (hora Argentina). `
               : ''}
-            El precio puede cambiar. Links de afiliado: pagás lo mismo.
+            El precio puede cambiar. Podemos cobrar comisión; pagás lo mismo.
           </p>
         </div>
         {slots.length > 0 ? (
@@ -516,21 +514,16 @@ export default function BlackFridayPage() {
           </div>
         </section>
 
-        {/* 4.7 Aviso de afiliado */}
+        {/* 4.7 Aviso de comisión */}
         <section className="py-10 border-b border-zinc-900">
           <h2 className={h2}>Transparencia</h2>
           <div className="space-y-3 text-sm text-zinc-400 leading-relaxed [text-wrap:pretty]">
             <p>
-              Participamos del{' '}
-              <a href={AFILIADOS_ML_URL} target="_blank" rel="noopener noreferrer" className={linkTxt}>
-                Programa de Afiliados de Mercado Libre
-              </a>
-              . Si comprás a través de nuestros links, podemos recibir una comisión. Para vos el precio es el mismo que
+              Si comprás a través de nuestros links, podemos recibir una comisión. Para vos el precio es el mismo que
               entrando directo a Mercado Libre: no pagás de más por usar este sitio.
             </p>
             <p>
-              Solo recomendamos productos nuevos de vendedores con reputación verde, cuando la ficha entra en el programa.
-              No modificamos los links de afiliado. Los precios, el stock y las cuotas pueden cambiar sin aviso: verificá el
+              Solo recomendamos productos nuevos de vendedores con reputación verde. Los precios, el stock y las cuotas pueden cambiar sin aviso: verificá el
               precio final en Mercado Libre antes de comprar. En cada hallazgo de esta página indicamos cuándo se
               reconfirmó.
             </p>

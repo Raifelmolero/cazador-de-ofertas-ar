@@ -44,7 +44,7 @@ const FAQS = [
   },
   {
     q: '¿De dónde salen estos casos?',
-    a: 'De las ofertas de Mercado Libre que revisamos: guardamos el precio de cada producto. En cada pasada comparamos el precio de hoy contra el mínimo que registramos antes, y acá listamos las ofertas con más diferencia. El detalle completo está en la página de metodología.',
+    a: 'De las ofertas de Mercado Libre que revisamos: guardamos el precio de cada producto. En cada pasada comparamos el precio de hoy contra el historial de precios que registramos antes, y acá listamos las ofertas con más diferencia. El detalle completo está en la página de metodología.',
   },
   {
     q: '¿Cómo reviso una oferta que no está en esta lista?',
@@ -128,7 +128,7 @@ export default function DescuentosInfladosPage() {
         </p>
         <p className="text-sm text-zinc-500 leading-relaxed mb-8">
           Es un dato, no una acusación: los precios cambian por muchas razones y no sabemos cuál fue en cada caso. Por
-          eso estos productos no llevan link de afiliado: no ganamos nada si los comprás.
+          eso estos productos no llevan link con comisión: no ganamos nada si los comprás.
         </p>
         <ExtensionCTA className="-mt-4 mb-8" />
 

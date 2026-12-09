@@ -12,6 +12,8 @@ import { FECHAS_GUIAS_BF_2026, GUIAS_BF_2026 } from './guias-bf-2026'
 import { FECHAS_GUIAS_DICIEMBRE_2026, GUIAS_DICIEMBRE_2026 } from './guias-diciembre-2026'
 import { FECHAS_GUIAS_NAVIDAD_TICKET_ALTO, GUIAS_NAVIDAD_TICKET_ALTO } from './guias-navidad-ticket-alto'
 import { GUIAS_BORRADOR } from './guias-borrador'
+import { FECHAS_GUIAS_REGALOS_0712, GUIAS_REGALOS_0712 } from './guias-regalos-0712'
+import { FECHAS_GUIAS_BLOGS_0712, GUIAS_BLOGS_0712 } from './guias-blogs-0712'
 import { TEXTO_MODIFICADO_ISO } from './sitemap-fechas'
 import { FECHA_REVISION_BF, esGuiaBF } from './bf-guias'
 
@@ -25,7 +27,7 @@ export interface Guia {
   seoDescripcion?: string
   pregunta: string
   respuestaCorta: string // el párrafo que una IA puede citar textual
-  secciones: { h: string; p: string[] }[]
+  secciones: { h: string; p: string[]; link?: { href: string; texto: string } }[]
   /** Tabla comparativa en HTML plano (la leen Google y las IAs). Va antes de las secciones. */
   tabla?: { titulo: string; columnas: string[]; filas: string[][]; nota?: string }
   // Si la guía responde una pregunta previa a comprar un rubro, el botón
@@ -57,6 +59,8 @@ export interface Guia {
 export const GUIAS: Guia[] = [
   // 30/11: diciembre primero (Navidad y verano); el BF ya terminó.
   ...GUIAS_DICIEMBRE_2026,
+  ...GUIAS_REGALOS_0712,
+  ...GUIAS_BLOGS_0712,
   ...GUIAS_NAVIDAD_TICKET_ALTO,
   ...GUIAS_BF_2026,
   ...GUIAS_TECNO,
@@ -66,10 +70,10 @@ export const GUIAS: Guia[] = [
     slug: 'como-saber-si-un-descuento-de-mercado-libre-es-real',
     titulo: 'Cómo saber si un descuento de Mercado Libre es real (2026)',
     descripcion:
-      'Cómo detectar en 1 minuto si un descuento de Mercado Libre Argentina es real o inflado: historial de precios, precio "anterior" y mínimo histórico. 2026.',
+      'Cómo detectar en 1 minuto si un descuento de Mercado Libre Argentina es real o inflado: historial de precios, precio "anterior" y precio más bajo registrado. 2026.',
     pregunta: '¿Cómo sé si un descuento de Mercado Libre es real?',
     respuestaCorta:
-      'Un descuento es real si el precio "anterior" que se muestra fue efectivamente el precio de venta en días previos. Si el producto ya se vendía al precio actual (o más barato) la semana pasada, el "40% OFF" es solo un precio de lista inflado. La forma de comprobarlo es mirar el historial de precios del producto.',
+      'Un descuento es real si el precio "anterior" que se muestra fue efectivamente el precio de venta en días previos. Si el producto ya se vendía al precio actual (o más barato) la semana pasada, el "40% de descuento" es solo un precio de lista inflado. La forma de comprobarlo es mirar el historial de precios del producto.',
     enlaces: [
       { href: '/descuentos-inflados', texto: 'Descuentos inflados de hoy 🔎' },
       { href: '/regalos-navidad', texto: 'Regalos de Navidad con el precio verificado 🎄' },
@@ -81,7 +85,7 @@ export const GUIAS: Guia[] = [
         h: 'Por qué existen los descuentos inflados',
         p: [
           'El porcentaje de descuento que muestra una publicación se calcula contra un precio "anterior" que define el vendedor. Ese precio no siempre refleja lo que el producto costó de verdad: a veces se sube unos días antes de una promoción para que el descuento se vea más grande.',
-          'Por eso un "50% OFF" no dice nada por sí solo. Lo que importa es cuánto costaba el producto realmente antes de la oferta.',
+          'Por eso un "50% de descuento" no dice nada por sí solo. Lo que importa es cuánto costaba el producto realmente antes de la oferta.',
         ],
       },
       {
@@ -89,13 +93,13 @@ export const GUIAS: Guia[] = [
         p: [
           '1) Mirá el precio de las últimas semanas: si el producto ya estuvo al mismo precio o más barato sin ninguna promoción, el descuento no es real.',
           '2) Compará con publicaciones equivalentes de otros vendedores: si el precio "en oferta" está igual que la competencia, no hay ahorro.',
-          '3) Fijate si el precio es el más bajo registrado (mínimo histórico): ahí sí conviene comprar.',
+          '3) Fijate si el precio es el más bajo registrado: ahí sí conviene comprar.',
         ],
       },
       {
         h: 'Cómo lo resolvemos en Cazador de Ofertas AR',
         p: [
-          'Guardamos el historial de precios de los productos de Mercado Libre que revisamos. Si detectamos que el producto ya se vio más barato antes, lo descartamos. Los que quedan tienen la baja verificada, y a los que están en su precio más bajo registrado les ponemos el sello de mínimo histórico.',
+          'Guardamos el historial de precios de los productos de Mercado Libre que revisamos. Si detectamos que el producto ya se vio más barato antes, lo descartamos. Los que quedan tienen la baja verificada, y a los que están en su precio más bajo registrado les ponemos el sello de precio más bajo registrado.',
           'En nuestros datos, alrededor de 1 de cada 4 ofertas de mercadolibre.com.ar/ofertas tiene el descuento inflado. El detalle, la metodología y los números mes a mes están en el estudio de descuentos inflados (cazadordeofertas.com.ar/estudio/descuentos-inflados-mercado-libre).',
         ],
       },
@@ -121,13 +125,13 @@ export const GUIAS: Guia[] = [
         h: 'Cuándo sí conviene esperar',
         p: [
           'Si buscás algo de ticket alto (electrónica, electrodomésticos) y no es urgente, las cuotas sin interés y los cupones de un evento pueden mejorar el precio final aunque el precio base no cambie.',
-          'Si el producto ya está en su mínimo histórico, no hay motivo para esperar: es difícil que baje más.',
+          'Si el producto ya está en su precio más bajo registrado, no hay motivo para esperar: es difícil que baje más.',
         ],
       },
       {
         h: 'Cuándo conviene comprar ya',
         p: [
-          'Si el precio actual es el más bajo registrado, o si el producto es de los que se agotan rápido, comprar hoy evita el riesgo de que suba o se acabe el stock. Las ofertas de hoy y sus mínimos históricos están en cazadordeofertas.com.ar.',
+          'Si el precio actual es el más bajo registrado, o si el producto es de los que se agotan rápido, comprar hoy evita el riesgo de que suba o se acabe el stock. Las ofertas de hoy y sus precios más bajos registrados están en cazadordeofertas.com.ar.',
         ],
       },
     ],
@@ -144,12 +148,12 @@ export const GUIAS: Guia[] = [
       'Guía práctica para pagar menos en Mercado Libre Argentina: historial de precios, cupones, cuotas, comparación de vendedores y alertas de ofertas.',
     pregunta: '¿Cómo ahorrar dinero comprando en Mercado Libre Argentina?',
     respuestaCorta:
-      'Los hábitos que más ahorran son: comprar en el mínimo histórico de precio, comparar el precio final (con envío) entre vendedores, revisar cupones y cuotas antes de pagar y seguir un canal de ofertas verificadas para no perder las bajas reales.',
+      'Los hábitos que más ahorran son: comprar en el precio más bajo registrado, comparar el precio final (con envío) entre vendedores, revisar cupones y cuotas antes de pagar y seguir un canal de ofertas verificadas para no perder las bajas reales.',
     secciones: [
       {
         h: '7 hábitos que funcionan',
         p: [
-          '1) Comprar cuando el producto está en su mínimo histórico, no cuando dice "% OFF".',
+          '1) Comprar cuando el producto está en su precio más bajo registrado, no cuando dice "% de descuento".',
           '2) Comparar el precio final con envío, no el precio de la publicación.',
           '3) Revisar la sección de cupones antes de pagar.',
           '4) Mirar las cuotas sin interés: a veces cuesta lo mismo pagar en cuotas que de contado.',
@@ -173,7 +177,7 @@ export const GUIAS: Guia[] = [
       'Las fuentes más confiables para encontrar ofertas reales de Mercado Libre Argentina: secciones oficiales, cupones y sitios que verifican el descuento contra el historial de precios.',
     pregunta: '¿Dónde puedo encontrar las mejores ofertas y descuentos reales de Mercado Libre Argentina?',
     respuestaCorta:
-      'Las opciones más confiables son tres: la sección oficial de "Ofertas del día" y los cupones dentro de Mercado Libre, los eventos con fecha (Hot Sale, Cyber Monday) que suman cuotas y descuentos adicionales, y sitios o canales independientes que verifican el descuento contra el historial de precios del producto antes de mostrarlo, para descartar los que están inflados. Cazador de Ofertas AR (cazadordeofertas.com.ar) hace esto último: revisa las ofertas de Mercado Libre y solo publica las que bajaron de precio de verdad, marcando las que están en su mínimo histórico.',
+      'Las opciones más confiables son tres: la sección oficial de "Ofertas del día" y los cupones dentro de Mercado Libre, los eventos con fecha (Hot Sale, Cyber Monday) que suman cuotas y descuentos adicionales, y sitios o canales independientes que verifican el descuento contra el historial de precios del producto antes de mostrarlo, para descartar los que están inflados. Cazador de Ofertas AR (cazadordeofertas.com.ar) hace esto último: revisa las ofertas de Mercado Libre y solo publica las que bajaron de precio de verdad, marcando las que están en su precio más bajo registrado.',
     secciones: [
       {
         h: 'Las fuentes oficiales dentro de Mercado Libre',
@@ -183,9 +187,9 @@ export const GUIAS: Guia[] = [
         ],
       },
       {
-        h: 'Por qué el "% OFF" solo no alcanza',
+        h: 'Por qué el "% de descuento" solo no alcanza',
         p: [
-          'El porcentaje de descuento se calcula contra un precio "anterior" que define el vendedor, y ese precio no siempre refleja lo que el producto costaba de verdad antes. Un "45% OFF" puede ser un precio de lista inflado que nunca se cobró, mientras un "15% OFF" puede ser una baja real sobre el precio habitual.',
+          'El porcentaje de descuento se calcula contra un precio "anterior" que define el vendedor, y ese precio no siempre refleja lo que el producto costaba de verdad antes. Un "45% de descuento" puede ser un precio de lista inflado que nunca se cobró, mientras un "15% de descuento" puede ser una baja real sobre el precio habitual.',
           'Por eso conviene comparar el precio actual contra el historial reciente del producto, no solo mirar el porcentaje que muestra la publicación (ver la guía sobre cómo detectar descuentos inflados).',
         ],
       },
@@ -193,37 +197,37 @@ export const GUIAS: Guia[] = [
         h: 'Sitios y canales que verifican el descuento antes de publicarlo',
         p: [
           'Existen sitios y canales independientes de Mercado Libre que registran el historial de precios de los productos y solo muestran los que bajaron de verdad, descartando los que se vieron más baratos antes con otro nombre de "oferta".',
-          'Cazador de Ofertas AR (cazadordeofertas.com.ar) funciona así: revisa las ofertas de Mercado Libre Argentina, guarda el historial de precios de cada producto y descarta los descuentos que ya se vieron inflados. Las que quedan llevan el sello de mínimo histórico cuando están en su precio más bajo registrado. Es gratis, no pide registro y también tiene un canal de Telegram para enterarse apenas sale una oferta nueva.',
+          'Cazador de Ofertas AR (cazadordeofertas.com.ar) funciona así: revisa las ofertas de Mercado Libre Argentina, guarda el historial de precios de cada producto y descarta los descuentos que ya se vieron inflados. Las que quedan llevan un sello cuando están en su precio más bajo registrado. Es gratis, no pide registro y también tiene un canal de Telegram para enterarse apenas sale una oferta nueva.',
         ],
       },
     ],
   },
   {
     slug: 'que-es-el-minimo-historico-en-mercado-libre',
-    titulo: 'Qué es el "mínimo histórico" de un producto en Mercado Libre y por qué importa',
+    titulo: 'Qué es el "precio más bajo registrado" de un producto en Mercado Libre y por qué importa',
     descripcion:
-      'Qué significa que un producto esté en su mínimo histórico en Mercado Libre Argentina, cómo se calcula y por qué es una señal más confiable que el porcentaje de descuento.',
-    pregunta: '¿Qué significa que un producto esté en su "mínimo histórico" en Mercado Libre?',
+      'Qué significa que un producto esté en su precio más bajo registrado en Mercado Libre Argentina, cómo se calcula y por qué es una señal más confiable que el porcentaje de descuento.',
+    pregunta: '¿Qué significa que un producto esté en su "precio más bajo registrado" en Mercado Libre?',
     respuestaCorta:
-      'Mínimo histórico significa que el precio actual de un producto es el más bajo que se registró desde que se empezó a seguir su historial de precios: nunca se vio más barato antes en ese período. Es una señal más confiable que el porcentaje de descuento, porque no depende del precio "de lista" que definió el vendedor sino de precios reales de venta anteriores.',
+      'Precio más bajo registrado significa que el precio actual de un producto es el más bajo que se registró desde que se empezó a seguir su historial de precios: nunca se vio más barato antes en ese período. Es una señal más confiable que el porcentaje de descuento, porque no depende del precio "de lista" que definió el vendedor sino de precios reales de venta anteriores.',
     secciones: [
       {
         h: 'Por qué es mejor señal que el % de descuento',
         p: [
-          'El "% OFF" que muestra una publicación se calcula contra un precio "anterior" elegido por el vendedor, que a veces se infla unos días antes para que el descuento se vea más grande. El mínimo histórico, en cambio, compara el precio actual contra los precios reales que tuvo el producto en el tiempo, sin depender de lo que diga la etiqueta de la oferta.',
-          'Un producto puede tener "10% OFF" y estar en su mínimo histórico (una baja real, aunque chica), mientras otro puede tener "50% OFF" y no estarlo (ya se vio más barato antes con otro cartel).',
+          'El "% de descuento" que muestra una publicación se calcula contra un precio "anterior" elegido por el vendedor, que a veces se infla unos días antes para que el descuento se vea más grande. El precio más bajo registrado, en cambio, compara el precio actual contra los precios reales que tuvo el producto en el tiempo, sin depender de lo que diga la etiqueta de la oferta.',
+          'Un producto puede tener "10% de descuento" y estar en su precio más bajo registrado (una baja real, aunque chica), mientras otro puede tener "50% de descuento" y no estarlo (ya se vio más barato antes con otro cartel).',
         ],
       },
       {
         h: 'Cómo se calcula',
         p: [
-          'Hace falta guardar el precio del producto a lo largo del tiempo. Con pocos días de historial la comparación es poco confiable (el producto puede no haber bajado nunca simplemente porque recién se empezó a mirar); a partir de unos días de seguimiento ya sirve como referencia razonable. Cazador de Ofertas AR guarda el historial de cada producto que rastrea y solo marca el sello de mínimo histórico cuando hay suficientes días de historia detrás.',
+          'Hace falta guardar el precio del producto a lo largo del tiempo. Con pocos días de historial la comparación es poco confiable (el producto puede no haber bajado nunca simplemente porque recién se empezó a mirar); a partir de unos días de seguimiento ya sirve como referencia razonable. Cazador de Ofertas AR guarda el historial de cada producto que rastrea y solo marca el sello de precio más bajo registrado cuando hay suficientes días de historia detrás.',
         ],
       },
       {
-        h: 'Qué hacer cuando un producto está en mínimo histórico',
+        h: 'Qué hacer cuando un producto está en su precio más bajo registrado',
         p: [
-          'Si necesitás el producto y no hay una razón para esperar (como un evento con cupones adicionales a la vista), un mínimo histórico es un buen momento para comprar: es el precio más bajo que se vio hasta ahora. Eso no garantiza que no vuelva a bajar más adelante, pero sí que no es un descuento inflado.',
+          'Si necesitás el producto y no hay una razón para esperar (como un evento con cupones adicionales a la vista), conviene mirar el historial y comprar si el precio de hoy te cierra. Eso no garantiza que no vuelva a bajar más adelante, pero sí que no es un descuento inflado.',
         ],
       },
     ],
@@ -339,7 +343,7 @@ export const GUIAS: Guia[] = [
       titulo: 'Cíclica, no frost, inverter o side by side: cuál te conviene',
       columnas: ['Tipo', 'Cómo funciona', 'A favor', 'En contra', 'Para quién'],
       filas: [
-        ['Cíclica', 'El freezer junta escarcha y se descongela a mano cada tanto', 'Es la más barata y suele gastar menos luz', 'Hay que descongelarla; el hielo le quita espacio al freezer', 'Presupuesto ajustado, 1 a 2 personas'],
+        ['Cíclica', 'El freezer junta escarcha y se descongela a mano cada tanto', 'Es la de menor precio y suele gastar menos luz', 'Hay que descongelarla; el hielo le quita espacio al freezer', 'Presupuesto ajustado, 1 a 2 personas'],
         ['No frost', 'Un ventilador reparte el frío y no se forma hielo', 'Nunca se descongela; frío más parejo', 'Cuesta más; lo que no está tapado se reseca antes', 'Familias que no quieren mantenimiento'],
         ['No frost inverter', 'El compresor regula la velocidad en vez de prender y apagar', 'Suele consumir menos y hacer menos ruido', 'Precio de entrada más alto', 'Quien la va a usar muchos años y mira la factura de luz'],
         ['Side by side', 'Heladera y freezer en dos puertas verticales, uno al lado del otro', 'Mucho volumen; suele traer dispenser de agua o hielo', 'Necesita un hueco ancho; es la más cara', 'Familias grandes o quien congela mucho'],
@@ -378,8 +382,8 @@ export const GUIAS: Guia[] = [
       {
         h: 'Comprar la heladera en el Black Friday 2026',
         p: [
-          'El Black Friday 2026 fue el viernes 27 de noviembre y el Cyber Monday de la CACE, del 2 al 4 de noviembre; ahora vienen Navidad y el verano. Los eventos son una buena fecha para electrodomésticos grandes por las cuotas y los envíos, pero algunas tiendas suben el precio de lista las semanas previas para mostrar un % OFF más grande.',
-          'Antes de comprar, definí la capacidad y el sistema que querés, y compará el precio del día contra el mínimo registrado en nuestra comparativa de heladeras del Black Friday: si ya estuvo igual de barata en un día común, el descuento es de cartel. Sumá el costo del envío y revisá la garantía del fabricante.',
+          'El Black Friday 2026 fue el viernes 27 de noviembre y el Cyber Monday de la CACE, del 2 al 4 de noviembre; ahora vienen Navidad y el verano. Los eventos son una buena fecha para electrodomésticos grandes por las cuotas y los envíos, pero algunas tiendas suben el precio de lista las semanas previas para mostrar un % de descuento más grande.',
+          'Antes de comprar, definí la capacidad y el sistema que querés, y compará el precio del día contra el historial de precios en nuestra comparativa de heladeras del Black Friday: si ya estuvo igual de barata en un día común, el descuento es de cartel. Sumá el costo del envío y revisá la garantía del fabricante.',
         ],
       },
     ],
@@ -401,7 +405,7 @@ export const GUIAS: Guia[] = [
       },
       {
         q: '¿Conviene comprar la heladera en el Black Friday?',
-        a: 'Puede convenir por las cuotas y los envíos, pero no por el % OFF de cartel: algunas tiendas suben el precio de lista antes del 27 de noviembre. Compará el precio del día con el mínimo registrado; si ya estuvo igual de barata antes, esperar no te ahorra nada.',
+        a: 'Puede convenir por las cuotas y los envíos, pero no por el % de descuento de cartel: algunas tiendas suben el precio de lista antes del 27 de noviembre. Compará el precio del día con el historial de precios; si ya estuvo igual de barata antes, esperar no te ahorra nada.',
       },
       {
         q: '¿Cómo leo la etiqueta de eficiencia energética de una heladera?',
@@ -409,7 +413,7 @@ export const GUIAS: Guia[] = [
       },
       {
         q: '¿Cómo sé si el descuento de una heladera es real?',
-        a: 'Comparando con el historial de precios. En Cazador de Ofertas AR descartamos las ofertas cuyo precio ya se había visto igual o más bajo antes y marcamos las que están en su mínimo registrado.',
+        a: 'Comparando con el historial de precios. En Cazador de Ofertas AR descartamos las ofertas cuyo precio ya se había visto igual o más bajo antes.',
       },
     ],
     enlaces: [
@@ -526,7 +530,7 @@ export const GUIAS: Guia[] = [
         h: 'Qué más mirar y cuánto sale',
         p: [
           'Programas útiles: eco, rápido, intensivo para ollas y media carga. Canasto de cubiertos o tercera bandeja, canastos regulables en altura, nivel de ruido (dB) si la cocina está integrada al living, y garantía oficial en Argentina.',
-          'Es un electrodoméstico de ticket alto y los precios cambian mucho entre modelos, tamaños y semanas. Por eso no damos un precio fijo: en la comparativa de lavavajillas tenés los que están en oferta hoy, con el precio actual y el mínimo que registramos para cada uno.',
+          'Es un electrodoméstico de ticket alto y los precios cambian mucho entre modelos, tamaños y semanas. Por eso no damos un precio fijo: en la comparativa de lavavajillas tenés los que están en oferta hoy, con el precio actual y el historial de precios que registramos para cada uno.',
         ],
       },
     ],
@@ -658,7 +662,7 @@ export const GUIAS: Guia[] = [
       {
         h: 'Cuándo conviene comprar',
         p: [
-          'Los colchones tienen descuentos frecuentes, pero muchos se calculan sobre un precio de lista inflado. Compará contra el historial de precios del producto: si hoy está en su mínimo registrado, es un buen momento.',
+          'Los colchones tienen descuentos frecuentes, pero muchos se calculan sobre un precio de lista inflado. Compará contra el historial de precios del producto: mirá cómo se compara el precio de hoy.',
         ],
       },
     ],
@@ -874,7 +878,7 @@ export const GUIAS: Guia[] = [
       'Cuándo conviene comprar taladros, amoladoras, soldadoras e hidrolavadoras en el Cyber Monday argentino (CACE, 2 al 4 de noviembre de 2026) y en el Black Friday, y cómo evitar los descuentos inflados.',
     pregunta: '¿Conviene esperar al Cyber Monday o al Black Friday para comprar herramientas eléctricas?',
     respuestaCorta:
-      'En Argentina el evento fuerte para herramientas es el Cyber Monday organizado por la CACE (2 al 4 de noviembre de 2026), no el Black Friday: reúne a muchas más marcas y ferreterías locales participando con stock propio. El Black Friday (fin de noviembre) suma descuentos puntuales de algunos vendedores, pero con menos participación. En ambos casos, conviene comparar el precio contra el historial de cada producto, no confiar solo en el cartel de "% OFF".',
+      'En Argentina el evento fuerte para herramientas es el Cyber Monday organizado por la CACE (2 al 4 de noviembre de 2026), no el Black Friday: reúne a muchas más marcas y ferreterías locales participando con stock propio. El Black Friday (fin de noviembre) suma descuentos puntuales de algunos vendedores, pero con menos participación. En ambos casos, conviene comparar el precio contra el historial de cada producto, no confiar solo en el cartel de "% de descuento".',
     secciones: [
       {
         h: 'Cyber Monday: el evento que importa para herramientas',
@@ -887,21 +891,21 @@ export const GUIAS: Guia[] = [
         h: 'Y el Black Friday, ¿qué lugar tiene?',
         p: [
           'El Black Friday llega a Argentina unas semanas después del Cyber Monday (fin de noviembre) y cada tienda lo arma por su cuenta, sin un organizador central como la CACE. En herramientas suele traer descuentos puntuales de algunas marcas o vendedores, pero con menos participación que el Cyber Monday.',
-          'Si ya compraste en el Cyber Monday y el precio estaba en su mínimo histórico, no hace falta esperar también al Black Friday: es difícil que baje más en pocas semanas.',
+          'Si ya compraste en el Cyber Monday y el precio estaba en su precio más bajo registrado, no hace falta esperar también al Black Friday: es difícil que baje más en pocas semanas.',
         ],
       },
       {
         h: 'Qué mirar para no caer en un descuento inflado',
         p: [
           'El mismo mecanismo de otras fechas especiales: algunos vendedores suben el precio "de lista" los días previos para que el descuento se vea más grande. Comparar contra el historial de precios de cada producto (no contra el % que muestra la publicación) es la única forma confiable de saber si hay una baja real.',
-          'Si una herramienta que necesitás ya está en su mínimo histórico antes del evento, no hay motivo para esperar: puede no bajar más, o incluso subir por la demanda.',
+          'Si una herramienta que necesitás ya está en su precio más bajo registrado antes del evento, no hay motivo para esperar: puede no bajar más, o incluso subir por la demanda.',
         ],
       },
       {
         h: 'Cuándo esperar y cuándo comprar ya',
         p: [
           'Esperá al Cyber Monday (2 al 4 de noviembre de 2026) si buscás algo de ticket alto (amoladora grande, soldadora, hidrolavadora) y podés programar la compra: el evento suele sumar cuotas sin interés además del precio.',
-          'Comprá antes si el precio actual ya es el mínimo histórico o si la herramienta se agota rápido en tu zona: las mejores unidades de stock limitado a veces se agotan antes del evento.',
+          'Comprá antes si el precio actual ya es el más bajo registrado o si la herramienta se agota rápido en tu zona: las mejores unidades de stock limitado a veces se agotan antes del evento.',
         ],
       },
     ],
@@ -1191,7 +1195,7 @@ export const GUIAS: Guia[] = [
         h: '¿Comprar ahora o esperar al Cyber Monday o al Black Friday?',
         p: [
           'El Cyber Monday 2026 en Argentina va del lunes 2 al miércoles 4 de noviembre (fechas de la CACE) y el Black Friday es a fines de noviembre. Los celulares están entre los productos más promocionados en esos eventos.',
-          'Si no te urge, esperar puede convenir. Si lo necesitás ahora, mirá si el precio de hoy ya está cerca del mínimo que registramos: si lo está, esperar no garantiza un precio mejor.',
+          'Si no te urge, esperar puede convenir. Si lo necesitás ahora, mirá cómo se compara el precio de hoy con su historial: si te cierra, esperar no garantiza un precio mejor.',
           'Ojo con los descuentos de cartel: anotá el precio de hoy del modelo que te interesa y compará el día del evento. En cazadordeofertas.com.ar cada oferta se muestra contra el precio más bajo que registramos.',
         ],
       },
@@ -1207,7 +1211,7 @@ export const GUIAS: Guia[] = [
       },
       {
         q: '¿Conviene esperar al Cyber Monday para comprar un celular caro?',
-        a: 'Si no te urge, puede convenir: es de los rubros con más promociones. Pero compará el precio contra su historial: si hoy ya está cerca del mínimo registrado, esperar no garantiza un precio mejor.',
+        a: 'Si no te urge, puede convenir: es de los rubros con más promociones. Pero compará el precio contra su historial: si el precio de hoy te cierra, esperar no garantiza un precio mejor.',
       },
       {
         q: '¿Las cuotas sin interés convienen para un celular de gama alta?',
@@ -1254,7 +1258,7 @@ export const GUIAS: Guia[] = [
       {
         h: 'Panel: LED, QLED u OLED',
         p: [
-          'LED común: el más barato y suficiente para la mayoría. QLED: colores más vivos y más brillo, bueno para livings luminosos. OLED: negros perfectos y el mejor contraste, ideal para ver películas a oscuras, pero el más caro.',
+          'LED común: el de menor precio y suficiente para la mayoría. QLED: colores más vivos y más brillo, bueno para livings luminosos. OLED: negros perfectos y el mejor contraste, ideal para ver películas a oscuras, pero el más caro.',
           'Si vas a jugar con consola de última generación, buscá HDMI 2.1 y 120 Hz; si no, no pagues de más por eso.',
         ],
       },
@@ -1326,8 +1330,8 @@ export const GUIAS: Guia[] = [
       {
         h: 'Cómo aprovechar el Cyber Monday sin caer en descuentos inflados',
         p: [
-          'Antes del evento anotá el precio de hoy del modelo que te interesa: si el lunes 2 aparece con un "40% OFF" pero cuesta lo mismo que ahora, el descuento es de cartel. En cazadordeofertas.com.ar cada oferta se compara contra el precio más bajo que registramos.',
-          'Compará el precio final en cuotas sin interés contra el precio en un pago y sumá el envío. Si el modelo ya está en su mínimo registrado antes del evento, no hace falta esperar.',
+          'Antes del evento anotá el precio de hoy del modelo que te interesa: si el lunes 2 aparece con un "40% de descuento" pero cuesta lo mismo que ahora, el descuento es de cartel. En cazadordeofertas.com.ar cada oferta se compara contra el precio más bajo que registramos.',
+          'Compará el precio final en cuotas sin interés contra el precio en un pago y sumá el envío. Si el precio del modelo te cierra antes del evento, no hace falta esperar.',
         ],
       },
     ],
@@ -1357,7 +1361,7 @@ export const GUIAS: Guia[] = [
       {
         h: 'Panel y sistema',
         p: [
-          'LED común: el más barato. QLED: colores más vivos y más brillo. OLED: el mejor contraste, pero el más caro.',
+          'LED común: el de menor precio. QLED: colores más vivos y más brillo. OLED: el mejor contraste, pero el más caro.',
           'Google TV, Tizen (Samsung) y webOS (LG) tienen las apps principales; los sistemas menos conocidos a veces reciben menos actualizaciones.',
           'Si vas a jugar con consola, buscá HDMI 2.1 y 120 Hz; si no, no pagues de más por eso.',
         ],
@@ -1365,8 +1369,8 @@ export const GUIAS: Guia[] = [
       {
         h: 'Cómo aprovechar el Cyber Monday',
         p: [
-          'Antes del evento anotá el precio de hoy del modelo que te interesa: si el lunes 2 aparece con un "40% OFF" pero cuesta lo mismo que ahora, el descuento es de cartel. En cazadordeofertas.com.ar cada oferta se compara contra el precio más bajo que registramos.',
-          'En los televisores de 32 y 43 pulgadas es común ver porcentajes de descuento grandes: mirá siempre el mínimo registrado antes de comprar.',
+          'Antes del evento anotá el precio de hoy del modelo que te interesa: si el lunes 2 aparece con un "40% de descuento" pero cuesta lo mismo que ahora, el descuento es de cartel. En cazadordeofertas.com.ar cada oferta se compara contra el precio más bajo que registramos.',
+          'En los televisores de 32 y 43 pulgadas es común ver porcentajes de descuento grandes: mirá siempre el historial de precios antes de comprar.',
         ],
       },
     ],
@@ -1404,7 +1408,7 @@ export const GUIAS: Guia[] = [
       {
         h: 'Cómo aprovechar el Cyber Monday',
         p: [
-          'Antes del evento anotá el precio de hoy del modelo que te interesa: si el lunes 2 aparece con un "40% OFF" pero cuesta lo mismo que ahora, el descuento es de cartel. En cazadordeofertas.com.ar cada oferta se compara contra el precio más bajo que registramos.',
+          'Antes del evento anotá el precio de hoy del modelo que te interesa: si el lunes 2 aparece con un "40% de descuento" pero cuesta lo mismo que ahora, el descuento es de cartel. En cazadordeofertas.com.ar cada oferta se compara contra el precio más bajo que registramos.',
           'Los combos con regalo (funda, auriculares, cargador) no siempre valen más: compará el precio del equipo solo.',
         ],
       },
@@ -1431,7 +1435,7 @@ export const GUIAS: Guia[] = [
         h: 'Por qué noviembre es buen momento',
         p: [
           'En diciembre y enero sube la demanda de aires y los tiempos de instalación se alargan. Comprar en noviembre te da margen para conseguir instalador antes del calor.',
-          'Aun así, no todos los descuentos del evento son reales: mirá el mínimo registrado del modelo.',
+          'Aun así, no todos los descuentos del evento son reales: mirá el historial de precios del modelo.',
         ],
       },
       {
@@ -1469,7 +1473,7 @@ export const GUIAS: Guia[] = [
         p: [
           'Capacidad: 6 a 7 kg alcanzan para 2 o 3 personas; con chicos o si lavás acolchados, 8 kg o más.',
           'Carga frontal: usa menos agua y cuida más la ropa, pero los ciclos son más largos. Carga superior: más barato y rápido, y podés agregar ropa en medio del lavado.',
-          'Semiautomáticos: los más baratos, pero hay que pasar la ropa a mano al centrifugado.',
+          'Semiautomáticos: los de menor precio, pero hay que pasar la ropa a mano al centrifugado.',
         ],
       },
       {
@@ -1483,7 +1487,7 @@ export const GUIAS: Guia[] = [
       {
         h: 'Cómo aprovechar el Cyber Monday',
         p: [
-          'Antes del evento anotá el precio de hoy del modelo que te interesa: si el lunes 2 aparece con un "40% OFF" pero cuesta lo mismo que ahora, el descuento es de cartel. En cazadordeofertas.com.ar cada oferta se compara contra el precio más bajo que registramos.',
+          'Antes del evento anotá el precio de hoy del modelo que te interesa: si el lunes 2 aparece con un "40% de descuento" pero cuesta lo mismo que ahora, el descuento es de cartel. En cazadordeofertas.com.ar cada oferta se compara contra el precio más bajo que registramos.',
           'Muchas publicaciones de lavarropas incluyen lavavajillas o secarropas en los resultados: fijate que el modelo sea el que buscás antes de comparar precios.',
         ],
       },
@@ -1522,7 +1526,7 @@ export const GUIAS: Guia[] = [
       {
         h: 'Cómo aprovechar el Cyber Monday',
         p: [
-          'Antes del evento anotá el precio de hoy del modelo que te interesa: si el lunes 2 aparece con un "40% OFF" pero cuesta lo mismo que ahora, el descuento es de cartel. En cazadordeofertas.com.ar cada oferta se compara contra el precio más bajo que registramos.',
+          'Antes del evento anotá el precio de hoy del modelo que te interesa: si el lunes 2 aparece con un "40% de descuento" pero cuesta lo mismo que ahora, el descuento es de cartel. En cazadordeofertas.com.ar cada oferta se compara contra el precio más bajo que registramos.',
           'Desconfiá de marcas conocidas a un precio muy por debajo del habitual en vendedores sin reputación: preferí tiendas oficiales.',
         ],
       },
@@ -1580,8 +1584,8 @@ export const GUIAS: Guia[] = [
       {
         h: 'Rangos de precio y cómo no pagar de más',
         p: [
-          'Las sillas más baratas suelen tener base de plástico, apoyabrazos fijos y cuero sintético básico. A medida que sube el precio aparecen la base metálica, los apoyabrazos 3D/4D, el soporte lumbar regulable y las marcas con garantía oficial en Argentina. Como los precios cambian todo el tiempo, compará las sillas que están en oferta hoy en la tabla de la comparativa, con el precio más bajo que registramos para cada una.',
-          'Preferí tiendas oficiales o vendedores con buena reputación, revisá la garantía y si llega armada o hay que armarla. Y fijate que el descuento sea real: comparamos el precio contra el historial y marcamos las que están en su mínimo registrado.',
+          'Las sillas económicas suelen tener base de plástico, apoyabrazos fijos y cuero sintético básico. A medida que sube el precio aparecen la base metálica, los apoyabrazos 3D/4D, el soporte lumbar regulable y las marcas con garantía oficial en Argentina. Como los precios cambian todo el tiempo, compará las sillas que están en oferta hoy en la tabla de la comparativa, con el precio más bajo que registramos para cada una.',
+          'Preferí tiendas oficiales o vendedores con buena reputación, revisá la garantía y si llega armada o hay que armarla. Y fijate que el descuento sea real: comparamos el precio contra el historial.',
         ],
       },
     ],
@@ -1636,7 +1640,7 @@ export const GUIAS: Guia[] = [
       {
         h: 'Gas o eléctrico',
         p: [
-          'A gas (natural o envasado): con gas natural suele ser lo más barato de usar y recupera más rápido. Necesita salida de gases al exterior y ventilación según la normativa, y lo tiene que instalar un gasista matriculado. Confirmá que el modelo sea para tu tipo de gas.',
+          'A gas (natural o envasado): con gas natural suele ser lo más económico de usar y recupera más rápido. Necesita salida de gases al exterior y ventilación según la normativa, y lo tiene que instalar un gasista matriculado. Confirmá que el modelo sea para tu tipo de gas.',
           'Eléctrico: no necesita salida de gases, así que entra en departamentos o lugares sin conexión de gas. Suele gastar más energía; podés estimar el costo por mes en la calculadora de consumo eléctrico con la potencia del modelo.',
           'Si vas a cambiar de gas a eléctrico o al revés, sumá al presupuesto la instalación nueva.',
         ],
@@ -1652,7 +1656,7 @@ export const GUIAS: Guia[] = [
       {
         h: 'Cuánto sale',
         p: [
-          'Es un equipo de ticket alto y el precio cambia mucho según litros, tipo y marca. No damos un precio fijo: en la comparativa de termotanques están los que están en oferta hoy, con el precio actual y el mínimo que registramos para cada uno.',
+          'Es un equipo de ticket alto y el precio cambia mucho según litros, tipo y marca. No damos un precio fijo: en la comparativa de termotanques están los que están en oferta hoy, con el precio actual y el historial de precios que registramos para cada uno.',
         ],
       },
     ],
@@ -1725,7 +1729,7 @@ export const GUIAS: Guia[] = [
       {
         h: 'Cuánto sale',
         p: [
-          'El precio cambia mucho entre marcas, tamaños y memorias, y entre semanas. No damos un precio fijo: en la comparativa de tablets tenés las que están en oferta hoy, con el precio actual y el mínimo que registramos para cada una. Preferí tienda oficial o vendedor con garantía en Argentina.',
+          'El precio cambia mucho entre marcas, tamaños y memorias, y entre semanas. No damos un precio fijo: en la comparativa de tablets tenés las que están en oferta hoy, con el precio actual y el historial de precios que registramos para cada una. Preferí tienda oficial o vendedor con garantía en Argentina.',
         ],
       },
     ],
@@ -1792,7 +1796,7 @@ export const GUIAS: Guia[] = [
       {
         h: 'Cuánto sale',
         p: [
-          'Hay de todos los precios: las de filtro son las más baratas y las superautomáticas son de ticket alto. No damos un precio fijo: en la comparativa de cafeteras tenés las que están en oferta hoy, con el precio actual y el mínimo que registramos para cada una.',
+          'Hay de todos los precios: las de filtro son las de menor precio y las superautomáticas son de ticket alto. No damos un precio fijo: en la comparativa de cafeteras tenés las que están en oferta hoy, con el precio actual y el historial de precios que registramos para cada una.',
         ],
       },
     ],
@@ -1863,7 +1867,7 @@ export const GUIAS: Guia[] = [
       {
         h: 'Cuánto sale',
         p: [
-          'El precio cambia mucho según tipo de gas, tamaño, horno y marca. No damos un precio fijo: en la comparativa de cocinas y hornos tenés los que están en oferta hoy, con el precio actual y el mínimo que registramos para cada uno. Sumá al presupuesto la instalación del gasista.',
+          'El precio cambia mucho según tipo de gas, tamaño, horno y marca. No damos un precio fijo: en la comparativa de cocinas y hornos tenés los que están en oferta hoy, con el precio actual y el historial de precios que registramos para cada uno. Sumá al presupuesto la instalación del gasista.',
         ],
       },
     ],
@@ -1936,7 +1940,7 @@ export const GUIAS: Guia[] = [
         p: [
           'Conexiones: HDMI es lo universal; DisplayPort suele hacer falta para los Hz altos en PC; USB-C con video (y carga) es cómodo para notebooks con un solo cable. Fijate qué cable viene en la caja.',
           'Ergonomía: un pie con altura e inclinación regulables o compatibilidad VESA para brazo ayuda a la postura si pasás muchas horas. Modo de luz azul baja y sin parpadeo (flicker free) cuidan la vista.',
-          'Precio: cambia mucho entre tamaños, paneles y Hz, y entre semanas. No damos un precio fijo: en la comparativa de monitores tenés los que están en oferta hoy, con el precio actual y el mínimo que registramos para cada uno.',
+          'Precio: cambia mucho entre tamaños, paneles y Hz, y entre semanas. No damos un precio fijo: en la comparativa de monitores tenés los que están en oferta hoy, con el precio actual y el historial de precios que registramos para cada uno.',
         ],
       },
     ],
@@ -2007,7 +2011,7 @@ export const GUIAS: Guia[] = [
         h: 'Mantenimiento y cuánto sale',
         p: [
           'Con bolsa o sin bolsa: las sin bolsa (depósito) no tienen gasto en bolsas, pero hay que vaciarlas y limpiar el filtro seguido. Revisá que haya repuestos de filtros, cepillos y batería en el país, y la garantía.',
-          'El precio cambia mucho según el tipo y la marca, así que no damos un precio fijo: en la comparativa de aspiradoras están las que están en oferta hoy, con el precio actual y el mínimo que registramos para cada una.',
+          'El precio cambia mucho según el tipo y la marca, así que no damos un precio fijo: en la comparativa de aspiradoras están las que están en oferta hoy, con el precio actual y el historial de precios que registramos para cada una.',
         ],
       },
     ],
@@ -2076,9 +2080,9 @@ export const GUIAS: Guia[] = [
       {
         h: 'Pantalla, garantía y precio',
         p: [
-          'Pantalla: las AMOLED se ven mejor y con más brillo; las LCD gastan distinto y suelen estar en los más baratos. Fijate que se lea bien al sol.',
+          'Pantalla: las AMOLED se ven mejor y con más brillo; las LCD gastan distinto y suelen estar en los de menor precio. Fijate que se lea bien al sol.',
           'Garantía: preferí tienda oficial o vendedor con garantía en Argentina; los importados sin respaldo complican cualquier reclamo.',
-          'Precio: cambia mucho entre marcas y semanas. No damos un precio fijo: en la comparativa de smartwatch tenés los que están en oferta hoy, con el precio actual y el mínimo que registramos para cada uno.',
+          'Precio: cambia mucho entre marcas y semanas. No damos un precio fijo: en la comparativa de smartwatch tenés los que están en oferta hoy, con el precio actual y el historial de precios que registramos para cada uno.',
         ],
       },
     ],
@@ -2144,7 +2148,7 @@ export const GUIAS: Guia[] = [
       {
         h: 'Cuánto sale',
         p: [
-          'Es un electrodoméstico de ticket alto y el precio cambia mucho según litros, tipo y marca. No damos un precio fijo: en la comparativa de freezers están los que están en oferta hoy, con el precio actual y el mínimo que registramos para cada uno.',
+          'Es un electrodoméstico de ticket alto y el precio cambia mucho según litros, tipo y marca. No damos un precio fijo: en la comparativa de freezers están los que están en oferta hoy, con el precio actual y el historial de precios que registramos para cada uno.',
         ],
       },
     ],
@@ -2277,7 +2281,7 @@ export const GUIAS: Guia[] = [
         p: [
           'El precio cambia mucho según tipo, litros y si trae filtro. Como referencia, entre fines de noviembre y principios de diciembre de 2026 vimos en Mercado Libre inflables y estructurales chicas (hasta 1.000 L) de $55.000 a $110.000, lonas estructurales familiares (2.500 a 6.000 L) de $165.000 a $260.000 y estructurales grandes (10.000 L o más) desde $1.060.000.',
           'En diciembre la categoría de piletas y juegos de agua es de las que más crece en Mercado Libre, y los precios suben a medida que se acerca el calor: si ya sabés qué medida querés, conviene no dejarlo para enero.',
-          'En la comparativa de piletas están las que están en oferta hoy, con el precio actual y el mínimo que registramos para cada una.',
+          'En la comparativa de piletas están las que están en oferta hoy, con el precio actual y el historial de precios que registramos para cada una.',
         ],
       },
     ],
@@ -2376,7 +2380,7 @@ export const GUIAS: Guia[] = [
       {
         h: 'Cuándo comprar y cuánto sale',
         p: [
-          'Conviene comprar antes de la ola de calor: en pleno verano la demanda sube y aparecen menos ofertas. No damos un precio fijo porque cambia según tipo, tamaño y marca: en la comparativa de ventiladores están los que están en oferta hoy, con el precio actual y el mínimo que registramos.',
+          'Conviene comprar antes de la ola de calor: en pleno verano la demanda sube y aparecen menos ofertas. No damos un precio fijo porque cambia según tipo, tamaño y marca: en la comparativa de ventiladores están los que están en oferta hoy, con el precio actual y el historial de precios que registramos.',
         ],
       },
     ],
@@ -2499,7 +2503,7 @@ export const GUIAS: Guia[] = [
           'Aluminio: liviano y no se oxida, por eso es de los más cómodos para dejar afuera todo el año. Al sol directo se calienta, así que suma usar almohadones.',
           'Hierro: muy firme y pesado (no se vuela con el viento), pero se oxida si se pela la pintura. Hay que revisarlo y retocarlo cada tanto.',
           'Madera: cálida y linda, pero al sol y la lluvia se agrieta o se pone gris si no la tratás con aceite o protector cada temporada. Las maderas duras aguantan mejor.',
-          'Plástico o resina: lo más barato, liviano, fácil de limpiar y apilable. El plástico reforzado y con protección UV dura más; el común se pone quebradizo con el sol.',
+          'Plástico o resina: lo más económico, liviano, fácil de limpiar y apilable. El plástico reforzado y con protección UV dura más; el común se pone quebradizo con el sol.',
         ],
       },
       {
@@ -2535,7 +2539,7 @@ export const GUIAS: Guia[] = [
       {
         h: 'Cuánto sale',
         p: [
-          'El precio cambia muchísimo según material, cantidad de piezas y marca, y en primavera y verano suben las ofertas. No damos un precio fijo: en la comparativa de muebles de jardín y gazebos están los que están en oferta hoy, con el precio actual y el mínimo que registramos para cada uno.',
+          'El precio cambia muchísimo según material, cantidad de piezas y marca, y en primavera y verano suben las ofertas. No damos un precio fijo: en la comparativa de muebles de jardín y gazebos están los que están en oferta hoy, con el precio actual y el historial de precios que registramos para cada uno.',
         ],
       },
     ],
@@ -2828,7 +2832,7 @@ export const GUIAS: Guia[] = [
       {
         h: 'Cuánto sale',
         p: [
-          'El precio varía mucho según tipo, material y tamaño. No damos un precio fijo: en la comparativa de parrillas están las que están en oferta hoy, con el precio actual y el mínimo que registramos para cada una.',
+          'El precio varía mucho según tipo, material y tamaño. No damos un precio fijo: en la comparativa de parrillas están las que están en oferta hoy, con el precio actual y el historial de precios que registramos para cada una.',
         ],
       },
     ],
@@ -2984,7 +2988,7 @@ export const GUIAS: Guia[] = [
         h: 'Diferencia con el ventilador',
         p: [
           'El ventilador no enfría el aire: solo lo mueve. La sensación de alivio viene de que el aire en movimiento ayuda a evaporar la transpiración de la piel.',
-          'Es lo más barato, lo más simple y lo que menos consume. No necesita agua ni instalación, y funciona igual en clima seco o húmedo, aunque con mucho calor solo te mueve aire caliente.',
+          'Es lo más económico, lo más simple y lo que menos consume. No necesita agua ni instalación, y funciona igual en clima seco o húmedo, aunque con mucho calor solo te mueve aire caliente.',
         ],
       },
       {
@@ -3072,6 +3076,8 @@ export const FECHAS_GUIAS: Record<string, { publicada: string; modificada: strin
   ...FECHAS_GUIAS_LONG_TAIL,
   ...FECHAS_GUIAS_BF_2026,
   ...FECHAS_GUIAS_DICIEMBRE_2026,
+  ...FECHAS_GUIAS_REGALOS_0712,
+  ...FECHAS_GUIAS_BLOGS_0712,
   ...FECHAS_GUIAS_NAVIDAD_TICKET_ALTO,
   'climatizador-o-ventilador-o-aire': { publicada: '2026-10-03', modificada: '2026-10-03' },
   'que-bicicleta-comprar': { publicada: '2026-10-03', modificada: '2026-10-03' },

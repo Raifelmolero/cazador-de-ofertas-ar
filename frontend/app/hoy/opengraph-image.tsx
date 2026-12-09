@@ -51,22 +51,6 @@ export default async function Image() {
                 />
               ) : null}
               <div style={{ display: 'flex', flexDirection: 'column', gap: 16, maxWidth: 620 }}>
-                {top.descuento_pct ? (
-                  <div
-                    style={{
-                      display: 'flex',
-                      background: '#facc15',
-                      color: '#09090b',
-                      fontWeight: 800,
-                      fontSize: 32,
-                      padding: '8px 24px',
-                      borderRadius: 999,
-                      alignSelf: 'flex-start',
-                    }}
-                  >
-                    {top.descuento_pct}% OFF
-                  </div>
-                ) : null}
                 <div style={{ display: 'flex', fontSize: 34, fontWeight: 700, lineHeight: 1.25 }}>
                   {top.titulo.slice(0, 70)}
                 </div>

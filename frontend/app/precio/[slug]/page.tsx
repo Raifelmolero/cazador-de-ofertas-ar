@@ -270,7 +270,8 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
       '@type': 'FAQPage',
       mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
     },
-    ...(typeof hoy === 'number' && hoy > 0
+    // Product/Offer solo con precio visto hace 2 días o menos: no se declaran precios viejos.
+    ...(typeof hoy === 'number' && hoy > 0 && diasPrecio !== null && diasPrecio <= 2
       ? [
           {
             '@context': 'https://schema.org',
@@ -287,12 +288,11 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
               '@type': 'Offer',
               price: hoy,
               priceCurrency: 'ARS',
-              // Precio visto en los últimos 7 días (la regla de frescura del sitio) también cuenta como en stock.
-              ...(enOferta || !precioViejo ? { availability: disponibilidadLD(hoy) } : {}),
+              availability: disponibilidadLD(hoy),
               url: conEtiqueta(s.url, ETIQUETA_JSONLD),
-              validFrom: s.ultimo_visto,
+              validFrom: fechaPrecio,
               // el precio lo seguimos a diario: se declara válido 2 días desde la última vez que se vio
-              priceValidUntil: new Date(new Date(s.ultimo_visto).getTime() + 2 * 86400000).toISOString().slice(0, 10),
+              priceValidUntil: new Date(new Date(fechaPrecio).getTime() + 2 * 86400000).toISOString().slice(0, 10),
               description: veredicto,
             },
           },

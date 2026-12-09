@@ -16,6 +16,7 @@ import { GUIAS_BORRADOR } from './guias-borrador'
 import { FECHAS_GUIAS_REGALOS_0712, GUIAS_REGALOS_0712 } from './guias-regalos-0712'
 import { FECHAS_GUIAS_BLOGS_0712, GUIAS_BLOGS_0712 } from './guias-blogs-0712'
 import { TEXTO_MODIFICADO_ISO } from './sitemap-fechas'
+import { REVISION_GUIAS } from './guias-revision'
 import { FECHA_REVISION_BF, esGuiaBF } from './bf-guias'
 
 export interface Guia {
@@ -3124,5 +3125,5 @@ export const fechasGuia = (slug: string) => {
   const f = FECHAS_GUIAS[slug] ?? { publicada: FECHA_DEFAULT, modificada: FECHA_DEFAULT }
   // Guías de Black Friday: la última revisión de su texto (lib/bf-guias.ts), que se muestra como «Actualizado el».
   const piso = esGuiaBF(slug) && FECHA_REVISION_BF > TEXTO_MODIFICADO_ISO ? FECHA_REVISION_BF : TEXTO_MODIFICADO_ISO
-  return { ...f, modificada: piso > f.modificada ? piso : f.modificada }
+  return { ...f, modificada: [f.modificada, piso, REVISION_GUIAS[slug] ?? ''].sort().at(-1)! }
 }

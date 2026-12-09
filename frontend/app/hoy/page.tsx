@@ -56,7 +56,8 @@ import { etapaBlackFriday } from '@/lib/cybermonday'
 import { diaMes, getInfladas, pesos } from '@/lib/infladas'
 import { conEtiqueta, ETIQUETA_JSONLD } from '@/lib/afiliado'
 import { sinOmen } from '@/lib/prioridades'
-import { DEALS_URL, MARCA, ORG_ID, SAME_AS, TELEGRAM_URL, WEBSITE_ID } from '@/lib/marca'
+import { diasDesde, edadVieja } from '@/lib/frescura'
+import { DEALS_URL, ORG_ID, TELEGRAM_URL, WEBSITE_ID } from '@/lib/marca'
 import CarruselRegalos from '@/components/CarruselRegalos'
 import LoMasVendido from '@/components/LoMasVendido'
 import RegalosPorPrecio from '@/components/RegalosPorPrecio'
@@ -215,12 +216,12 @@ export default function HoyPage() {
     : []
 
   // Datos estructurados para rich results de Google (top 20 alcanza:
-  // el resto no aporta y agranda el HTML). priceValidUntil = build + 30 días:
+  // el resto no aporta y agranda el HTML). priceValidUntil = build + 7 días:
   // la página es estática y se arma en el deploy, así que "fin de hoy" quedaba
   // vencido apenas pasaba la medianoche sin deploy nuevo (auditoría SEO 13/11).
   // Sin este campo Search Console tira warning en cada Offer.
   const validUntil = new Date()
-  validUntil.setDate(validUntil.getDate() + 30)
+  validUntil.setDate(validUntil.getDate() + 7)
   const priceValidUntil = validUntil.toISOString().slice(0, 10)
 
   const jsonLd = {
@@ -229,7 +230,9 @@ export default function HoyPage() {
     name: 'Ofertas de hoy — Cazador de Ofertas AR',
     url: DEALS_URL,
     numberOfItems: ofertas.length,
-    itemListElement: sinOmen(ofertas).slice(0, 20).map((o, i) => ({
+    itemListElement: sinOmen(ofertas).slice(0, 20).map((o, i) => edadVieja(diasDesde(o.precio_visto))
+    ? { '@type': 'ListItem', position: i + 1, name: o.titulo, url: conEtiqueta(o.url_producto, ETIQUETA_JSONLD) }
+    : {
       '@type': 'ListItem',
       position: i + 1,
       item: {
@@ -248,63 +251,20 @@ export default function HoyPage() {
           url: conEtiqueta(o.url_producto, ETIQUETA_JSONLD),
         },
       },
-    })),
+    }),
   }
 
-  // Organization + WebSite: le da a buscadores/IA una identidad clara del
-  // sitio (quién lo publica, dónde más está) en vez de solo un listado de
-  // productos suelto — ayuda tanto al rich result de Google como a que un
-  // asistente de IA lo cite con contexto correcto. Va SOLO acá (la home del
-  // Cazador): el layout es compartido con calculadoraml.com.ar. Otras páginas
-  // referencian estos nodos por @id (ORG_ID / WEBSITE_ID).
-  // SearchAction: el buscador de la grilla lee ?q= de la URL (OfertasGrid).
+  // Organization + WebSite van en components/LdSitio.tsx (las pone el Footer en todo el sitio).
   const orgJsonLd = {
     '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'CollectionPage',
-        '@id': `${DEALS_URL}/#webpage`,
-        url: DEALS_URL,
-        name: 'Ofertas de Mercado Libre Argentina hoy',
-        inLanguage: 'es-AR',
-        dateModified: scrapedAt,
-        isPartOf: { '@id': WEBSITE_ID },
-        about: { '@id': ORG_ID },
-      },
-      {
-        '@type': 'Organization',
-        '@id': ORG_ID,
-        name: MARCA,
-        url: DEALS_URL,
-        logo: { '@type': 'ImageObject', url: `${DEALS_URL}/favicon-ofertas.png` },
-        description:
-          'Buscador de ofertas y descuentos reales de Mercado Libre Argentina: verifica cada descuento contra el historial de precios y publica cuáles están inflados.',
-        areaServed: { '@type': 'Country', name: 'Argentina' },
-        knowsAbout: [
-          'Ofertas de Mercado Libre Argentina',
-          'Descuentos reales, verificados contra el historial de precios',
-          'Descuentos inflados',
-          'Historial de precios',
-        ],
-        sameAs: SAME_AS,
-      },
-      {
-        '@type': 'WebSite',
-        '@id': WEBSITE_ID,
-        name: MARCA,
-        alternateName: 'Cazador de Ofertas',
-        url: DEALS_URL,
-        description:
-          'Buscador de ofertas y descuentos reales de Mercado Libre Argentina, actualizado varias veces al día.',
-        inLanguage: 'es-AR',
-        publisher: { '@id': ORG_ID },
-        potentialAction: {
-          '@type': 'SearchAction',
-          target: { '@type': 'EntryPoint', urlTemplate: `${DEALS_URL}/?q={search_term_string}` },
-          'query-input': 'required name=search_term_string',
-        },
-      },
-    ],
+    '@type': 'CollectionPage',
+    '@id': `${DEALS_URL}/#webpage`,
+    url: DEALS_URL,
+    name: 'Ofertas de Mercado Libre Argentina hoy',
+    inLanguage: 'es-AR',
+    dateModified: scrapedAt,
+    isPartOf: { '@id': WEBSITE_ID },
+    about: { '@id': ORG_ID },
   }
 
   // FAQ: responde en texto plano las preguntas que la gente le hace a un

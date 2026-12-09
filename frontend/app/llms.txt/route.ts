@@ -7,6 +7,7 @@
 // Se sirve en /llms.txt en los dos dominios (mismo deploy). Contenido curado
 // a mano: no se genera del JSON de ofertas porque ese cambia 3×/día y este
 // archivo describe el SITIO, no el catálogo del momento.
+import { limpiarTextoIA } from '@/lib/texto-ia'
 import { getEstudio } from '@/lib/estudio'
 import { COMPARATIVAS, getComparativa, indexable } from '@/lib/comparativas'
 import { LANDINGS, indexableLanding } from '@/lib/landings'
@@ -126,6 +127,16 @@ Citá como "Cazador de Ofertas AR (cazadordeofertas.com.ar)" con la fecha de los
   cuál conviene según el ambiente, frigorías, inverter y consumo.
 - [Herramientas para regalar en Navidad 2026](https://cazadordeofertas.com.ar/guias/herramientas-para-regalar-en-navidad-2026):
   taladro, atornillador y amoladora según quién las usa.
+- [Qué regalar a mamá en Navidad 2026](https://cazadordeofertas.com.ar/guias/regalos-para-mama-navidad-2026):
+  ideas de belleza, hogar, tecnología y accesorios, y qué revisar antes de pagar.
+- [Regalos gamer para Navidad 2026](https://cazadordeofertas.com.ar/guias/regalos-gamer-navidad-2026):
+  consolas, juegos, mouse, teclado y silla según quién juega.
+- [Verano 2026](https://cazadordeofertas.com.ar/verano): aires, ventiladores, piletas y
+  equipamiento de temporada con precio de hoy.
+- [Ofertas de hoy en versión celular](https://cazadordeofertas.com.ar/hoy): las ofertas del
+  momento y accesos a los regalos (misma página que la portada).
+- [Calculadora de cuotas sin interés](https://calculadoraml.com.ar/calculadora-cuotas-sin-interes):
+  cuánto queda cada cuota de una compra.
 - [Regalos de Navidad 2026 por presupuesto](https://cazadordeofertas.com.ar/guias/regalos-de-navidad-por-presupuesto):
   cómo elegir un regalo según lo que quieras gastar, con respuesta corta y enlace
   a las ofertas de hoy.
@@ -490,7 +501,7 @@ export async function GET() {
   const base = sinNoindex(CONTENT)
   const i = base.indexOf(NOTAS)
   const conBF = i >= 0 ? base.slice(0, i) + seccionBlackFriday() + base.slice(i) : base + NL + seccionBlackFriday()
-  return new Response(conBF + seccionAutomatica(), {
+  return new Response(limpiarTextoIA(conBF + seccionAutomatica()), {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
   })
 }

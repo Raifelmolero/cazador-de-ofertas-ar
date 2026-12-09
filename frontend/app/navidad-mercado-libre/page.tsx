@@ -186,7 +186,7 @@ export default function NavidadMercadoLibrePage() {
           <h2 className="font-display text-2xl font-black">Más ideas para regalar</h2>
           <ul className="mt-3 space-y-2 text-base font-bold">
             <li>
-              <Link href="/rally-nintendo" data-seccion="navidad-ml-a-rally-nintendo" className="underline underline-offset-4">
+              <Link href="/nintendo-switch-navidad" data-seccion="navidad-ml-a-nintendo-switch-navidad" className="underline underline-offset-4">
                 🎮 Nintendo Switch 2: precios y cuotas de hoy →
               </Link>
             </li>

@@ -9,7 +9,7 @@ import { SEGUIDOS_MANUALES } from '@/lib/seguidos-manuales'
 import { getGuia } from '@/lib/guias'
 
 const DEALS_URL = 'https://cazadordeofertas.com.ar'
-const URL = `${DEALS_URL}/rally-nintendo`
+const URL = `${DEALS_URL}/nintendo-switch-navidad`
 const TITULO = 'Nintendo Switch 2: el regalo ideal para Navidad'
 const TITULO_SEO = 'Switch 2, el regalo ideal para Navidad 2026'
 const DESCRIPCION =
@@ -44,7 +44,7 @@ const CONSOLAS: Consola[] = ([] as (Consola | undefined)[]).concat(
   fc27 && {
     id: 'fc27',
     nombre: 'Switch 2 + EA Sports FC 27',
-    img: '/img/rally-nintendo/switch2-fc27.webp',
+    img: '/img/nintendo-switch-navidad/switch2-fc27.webp',
     precio: 1599999,
     antes: 1869999,
     visto: '8/12',
@@ -57,7 +57,7 @@ const CONSOLAS: Consola[] = ([] as (Consola | undefined)[]).concat(
   mk && {
     id: 'mario-kart',
     nombre: 'Switch 2 + Mario Kart World',
-    img: '/img/rally-nintendo/switch2-mario-kart.webp',
+    img: '/img/nintendo-switch-navidad/switch2-mario-kart.webp',
     precio: 1599999,
     antes: 1869999,
     visto: '8/12',
@@ -69,7 +69,7 @@ const CONSOLAS: Consola[] = ([] as (Consola | undefined)[]).concat(
   oled && {
     id: 'oled',
     nombre: 'Switch OLED + Super Mario Bros. Wonder',
-    img: '/img/rally-nintendo/switch-oled-mario-wonder.webp',
+    img: '/img/nintendo-switch-navidad/switch-oled-mario-wonder.webp',
     precio: oled.serie.at(-1)![1],
     antes: oled.precio_lista,
     visto: oled.ultimo_visto.split('-').reverse().slice(0, 2).join('/'),
@@ -146,12 +146,12 @@ function Tarjeta({ c, destacada = false }: { c: Consola; destacada?: boolean }) 
         <li className="text-zinc-700">Los precios pueden cambiar: confirmalos en la publicación.</li>
       </ul>
       <div className="mt-auto space-y-2 pt-4">
-        <a href={c.url} target="_blank" rel={REL} data-seccion={`rally-nintendo-cta-${c.id}`} className={CTA}>
+        <a href={c.url} target="_blank" rel={REL} data-seccion={`nintendo-switch-navidad-cta-${c.id}`} className={CTA}>
           Ver precio y cuotas en Mercado Libre
         </a>
         <Link
           href={`/precio/${c.ficha}`}
-          data-seccion={`rally-nintendo-ficha-${c.id}`}
+          data-seccion={`nintendo-switch-navidad-ficha-${c.id}`}
           className="flex min-h-12 items-center justify-center text-base font-bold text-[#B8000E] underline underline-offset-4"
         >
           Ver el historial de precio →
@@ -174,12 +174,12 @@ export function generateMetadata(): Metadata {
       type: 'website',
       locale: 'es_AR',
       siteName: 'Cazador de Ofertas AR',
-      images: [{ url: '/img/rally-nintendo/switch2-fc27.webp', width: 821, height: 721 }],
+      images: [{ url: '/img/nintendo-switch-navidad/switch2-fc27.webp', width: 821, height: 721 }],
     },
   }
 }
 
-export default function RallyNintendoPage() {
+export default function NintendoNavidadPage() {
   const guia = getGuia(GUIA_COMPAT)
   const jsonLd = [
     {
@@ -274,7 +274,7 @@ export default function RallyNintendoPage() {
         </p>
         {guia && (
           <p className="mt-3 text-base">
-            <Link href={`/guias/${GUIA_COMPAT}`} data-seccion="rally-nintendo-guia-compat-comparador" className="font-bold text-white underline underline-offset-4">
+            <Link href={`/guias/${GUIA_COMPAT}`} data-seccion="nintendo-switch-navidad-guia-compat-comparador" className="font-bold text-white underline underline-offset-4">
               Qué te sirve de la Switch 1 u OLED en la Switch 2 →
             </Link>
           </p>
@@ -302,7 +302,7 @@ export default function RallyNintendoPage() {
           {guia && (
             <p className="mt-4 text-base">
               ¿Te sirven los controles y la memoria de la Switch 1?{' '}
-              <Link href={`/guias/${GUIA_COMPAT}`} data-seccion="rally-nintendo-guia-compat" className="font-bold text-[#B8000E] underline underline-offset-4">
+              <Link href={`/guias/${GUIA_COMPAT}`} data-seccion="nintendo-switch-navidad-guia-compat" className="font-bold text-[#B8000E] underline underline-offset-4">
                 Guía de compatibilidad Switch 1, OLED y Switch 2 →
               </Link>
             </p>
@@ -322,7 +322,7 @@ export default function RallyNintendoPage() {
             ))}
           </div>
           <p className="mt-6 text-base">
-            <Link href="/navidad-mercado-libre" data-seccion="rally-nintendo-a-navidad" className="font-bold text-[#B8000E] underline underline-offset-4">
+            <Link href="/navidad-mercado-libre" data-seccion="nintendo-switch-navidad-a-navidad" className="font-bold text-[#B8000E] underline underline-offset-4">
               Más regalos de Navidad en Mercado Libre →
             </Link>
           </p>
@@ -343,7 +343,7 @@ export default function RallyNintendoPage() {
               href={principal.url}
               target="_blank"
               rel={REL}
-              data-seccion="rally-nintendo-cta-sticky-fc27"
+              data-seccion="nintendo-switch-navidad-cta-sticky-fc27"
               className="presionable flex min-h-14 flex-1 items-center justify-center rounded-full bg-[#FFD400] px-3 text-center font-display text-base font-black leading-tight text-zinc-950 shadow-[0_4px_0_#9b000c]"
             >
               Ver precio y cuotas en Mercado Libre

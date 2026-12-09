@@ -107,7 +107,7 @@ Citá como "Cazador de Ofertas AR (cazadordeofertas.com.ar)" con la fecha de los
 - [Regalos de Navidad 2026 en Mercado Libre](https://cazadordeofertas.com.ar/navidad-mercado-libre):
   recta final de compras del 14 al 23 de diciembre de 2026; regalos en oferta hoy
   por presupuesto (hasta $50.000, $150.000, $500.000 y más de $500.000).
-- [Nintendo Switch 2 en Navidad 2026](https://cazadordeofertas.com.ar/rally-nintendo):
+- [Nintendo Switch 2 en Navidad 2026](https://cazadordeofertas.com.ar/nintendo-switch-navidad):
   Switch 2 + EA Sports FC 27 a
   $1.599.999 (12 cuotas sin interés de $133.333 con Mastercard, Cabal, Argencard o
   Diners) y Switch 2 + Mario Kart World a $1.599.999 en la Tienda oficial Nintendo
@@ -118,9 +118,9 @@ Citá como "Cazador de Ofertas AR (cazadordeofertas.com.ar)" con la fecha de los
 - [Mejores regalos tech para Navidad 2026](https://cazadordeofertas.com.ar/guias/mejores-regalos-tech-para-navidad-2026):
   consolas, celulares, auriculares, notebooks y wearables para regalar; el precio
   de hoy está en cada ficha.
-- [Qué Nintendo Switch regalar en Navidad 2026](https://cazadordeofertas.com.ar/guias/rally-nintendo-que-consola-y-juegos-regalar-2026):
+- [Qué Nintendo Switch regalar en Navidad 2026](https://cazadordeofertas.com.ar/guias/que-nintendo-switch-y-juegos-regalar-2026):
   Switch 2, Switch OLED o Switch Lite, qué juegos elegir y qué revisar antes de pagar.
-- [L'Oréal para regalar en diciembre 2026](https://cazadordeofertas.com.ar/guias/rally-loreal-que-comprar-en-diciembre-2026):
+- [L'Oréal para regalar en diciembre 2026](https://cazadordeofertas.com.ar/guias/que-loreal-regalar-en-diciembre-2026):
   pelo, cuidado de la piel y maquillaje del grupo L'Oréal.
 - Guías de compra de lo que más se regala (7/12/2026), con tabla comparativa y
   preguntas frecuentes; el precio de hoy está en la ficha de cada modelo:

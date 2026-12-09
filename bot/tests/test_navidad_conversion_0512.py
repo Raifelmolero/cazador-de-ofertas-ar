@@ -28,7 +28,7 @@ const out = {};
 for (const c of casos) out[c.id] = R.guiaRallyIndexable(c.slug, new Date(c.cuando));
 const pocos = new Set(['solo-una']);
 out.poco = R.guiaRallyIndexable(
-  'rally-loreal-que-comprar-en-diciembre-2026',
+  'que-loreal-regalar-en-diciembre-2026',
   new Date('2026-12-05T15:00:00-03:00'),
   pocos,
 );
@@ -38,18 +38,18 @@ console.log(JSON.stringify(out));
 
 CASOS = [
     # Más de 3 días antes del inicio: noindex.
-    {"id": "loreal-lejos", "slug": "rally-loreal-que-comprar-en-diciembre-2026", "cuando": "2026-11-20T12:00:00-03:00", "ok": False},
-    {"id": "nintendo-lejos", "slug": "rally-nintendo-que-consola-y-juegos-regalar-2026", "cuando": "2026-11-20T12:00:00-03:00", "ok": False},
+    {"id": "loreal-lejos", "slug": "que-loreal-regalar-en-diciembre-2026", "cuando": "2026-11-20T12:00:00-03:00", "ok": False},
+    {"id": "nintendo-lejos", "slug": "que-nintendo-switch-y-juegos-regalar-2026", "cuando": "2026-11-20T12:00:00-03:00", "ok": False},
     # Dentro del margen de 3 días (el deploy agrupado): se indexa para no perder el arranque.
-    {"id": "loreal-margen", "slug": "rally-loreal-que-comprar-en-diciembre-2026", "cuando": "2026-12-01T12:00:00-03:00", "ok": True},
-    {"id": "nintendo-margen", "slug": "rally-nintendo-que-consola-y-juegos-regalar-2026", "cuando": "2026-12-02T18:00:00-03:00", "ok": True},
+    {"id": "loreal-margen", "slug": "que-loreal-regalar-en-diciembre-2026", "cuando": "2026-12-01T12:00:00-03:00", "ok": True},
+    {"id": "nintendo-margen", "slug": "que-nintendo-switch-y-juegos-regalar-2026", "cuando": "2026-12-02T18:00:00-03:00", "ok": True},
     # Ventana abierta el día del deploy (5/12).
-    {"id": "loreal-5", "slug": "rally-loreal-que-comprar-en-diciembre-2026", "cuando": "2026-12-05T21:30:00-03:00", "ok": True},
-    {"id": "nintendo-5", "slug": "rally-nintendo-que-consola-y-juegos-regalar-2026", "cuando": "2026-12-05T21:30:00-03:00", "ok": True},
+    {"id": "loreal-5", "slug": "que-loreal-regalar-en-diciembre-2026", "cuando": "2026-12-05T21:30:00-03:00", "ok": True},
+    {"id": "nintendo-5", "slug": "que-nintendo-switch-y-juegos-regalar-2026", "cuando": "2026-12-05T21:30:00-03:00", "ok": True},
     # L'Oréal cierra el 12; Nintendo sigue.
-    {"id": "loreal-13", "slug": "rally-loreal-que-comprar-en-diciembre-2026", "cuando": "2026-12-13T12:00:00-03:00", "ok": False},
-    {"id": "nintendo-13", "slug": "rally-nintendo-que-consola-y-juegos-regalar-2026", "cuando": "2026-12-13T12:00:00-03:00", "ok": True},
-    {"id": "nintendo-20", "slug": "rally-nintendo-que-consola-y-juegos-regalar-2026", "cuando": "2026-12-20T12:00:00-03:00", "ok": False},
+    {"id": "loreal-13", "slug": "que-loreal-regalar-en-diciembre-2026", "cuando": "2026-12-13T12:00:00-03:00", "ok": False},
+    {"id": "nintendo-13", "slug": "que-nintendo-switch-y-juegos-regalar-2026", "cuando": "2026-12-13T12:00:00-03:00", "ok": True},
+    {"id": "nintendo-20", "slug": "que-nintendo-switch-y-juegos-regalar-2026", "cuando": "2026-12-20T12:00:00-03:00", "ok": False},
 ]
 
 

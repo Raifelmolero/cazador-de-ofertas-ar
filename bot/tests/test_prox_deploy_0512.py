@@ -14,7 +14,7 @@ RAIZ = Path(__file__).resolve().parents[2]
 FRONT = RAIZ / "frontend"
 TS = FRONT / "node_modules" / "typescript"
 HAY_NODE = bool(shutil.which("node")) and TS.exists()
-SLUGS = ["rally-nintendo-que-consola-y-juegos-regalar-2026", "rally-loreal-que-comprar-en-diciembre-2026"]
+SLUGS = ["que-nintendo-switch-y-juegos-regalar-2026", "que-loreal-regalar-en-diciembre-2026"]
 PROHIBIDO = re.compile(r"%|cup[oó]n|m[ií]nimo hist[oó]rico|\bhp\b|\bomen\b|victus|omnibook|\bbgh\b|vivobook|likon", re.I)
 
 
@@ -70,7 +70,7 @@ class TestGuiasRallies(unittest.TestCase):
             self.assertLessEqual(len(d), 158, d)
             self.assertIn("respuestaCorta:", b)
             self.assertGreaterEqual(len(re.findall(r"\bq: '", b)), 3, s)
-            self.assertRegex(b, r"cta: \{ href: '/regalos-navidad#rally-(nintendo|loreal)'")
+            self.assertRegex(b, r"cta: \{ href: '/regalos-navidad#(nintendo-switch|loreal)-navidad'")
 
     def test_reglas_de_contenido(self):
         for s in SLUGS:
@@ -143,10 +143,10 @@ console.log(JSON.stringify(out));
 """
 
 INSTANTES = {
-    "2026-12-02T12:00:00-03:00": ["rally-loreal", "rally-nintendo"],
-    "2026-12-12T23:59:00-03:00": ["rally-loreal", "rally-nintendo"],
-    "2026-12-13T00:00:00-03:00": ["rally-nintendo"],
-    "2026-12-19T23:59:00-03:00": ["rally-nintendo"],
+    "2026-12-02T12:00:00-03:00": ["loreal-navidad", "nintendo-switch-navidad"],
+    "2026-12-12T23:59:00-03:00": ["loreal-navidad", "nintendo-switch-navidad"],
+    "2026-12-13T00:00:00-03:00": ["nintendo-switch-navidad"],
+    "2026-12-19T23:59:00-03:00": ["nintendo-switch-navidad"],
     "2026-12-20T00:00:00-03:00": [],
 }
 
@@ -165,7 +165,7 @@ class TestRalliesNoTerminados(unittest.TestCase):
         # Nintendo: del 5/12 00:00 al 19/12 23:59:59.999, hora argentina (UTC-3).
         self.assertEqual(out["ventana"]["inicio"], 1796439600000)
         self.assertEqual(out["ventana"]["fin"], 1797735599999)
-        self.assertEqual(out["ficha"], ["rally-nintendo", "rally-loreal", None])
+        self.assertEqual(out["ficha"], ["nintendo-switch-navidad", "loreal-navidad", None])
 
 
 if __name__ == "__main__":

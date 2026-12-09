@@ -837,8 +837,8 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
       { href: '/precio/kit-descubrimiento-kerastase-genesis-anti-caida-mla43767552', texto: 'Kit Kérastase Génesis anti-caída: ver precio en Mercado Libre' },
       { href: '/precio/maybelline-mascara-lash-sensational-sky-high-very-black-mla50186822', texto: 'Maybelline Sky High máscara de pestañas: ver precio en Mercado Libre' },
       { href: '/precio/kit-elvive-dream-liso-mla53514934', texto: 'Kit Elvive Dream Liso: ver precio en Mercado Libre' },
-      { href: '/guias/rally-nintendo-que-consola-y-juegos-regalar-2026', texto: 'Qué Nintendo Switch regalar en Navidad 2026' },
-      { href: '/guias/rally-loreal-que-comprar-en-diciembre-2026', texto: 'L’Oréal para regalar: pelo, piel y maquillaje' },
+      { href: '/guias/que-nintendo-switch-y-juegos-regalar-2026', texto: 'Qué Nintendo Switch regalar en Navidad 2026' },
+      { href: '/guias/que-loreal-regalar-en-diciembre-2026', texto: 'L’Oréal para regalar: pelo, piel y maquillaje' },
       { href: '/precio-hoy', texto: 'Precios de hoy por categoría' },
     ],
   },
@@ -925,13 +925,13 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
       { href: '/guias/mejores-auriculares-para-regalar', texto: 'Mejores auriculares para regalar' },
       { href: '/guias/regalos-tecnologicos-para-hombre', texto: 'Regalos tecnológicos para hombre' },
       { href: '/mejores/mejores-smartwatch', texto: 'Relojes inteligentes, comparados' },
-      { href: '/guias/rally-nintendo-que-consola-y-juegos-regalar-2026', texto: 'Qué Nintendo Switch regalar en Navidad 2026' },
-      { href: '/guias/rally-loreal-que-comprar-en-diciembre-2026', texto: 'L’Oréal para regalar: pelo, piel y maquillaje' },
+      { href: '/guias/que-nintendo-switch-y-juegos-regalar-2026', texto: 'Qué Nintendo Switch regalar en Navidad 2026' },
+      { href: '/guias/que-loreal-regalar-en-diciembre-2026', texto: 'L’Oréal para regalar: pelo, piel y maquillaje' },
       { href: '/precio-hoy', texto: 'Precios de hoy por categoría' },
     ],
   },
   {
-    slug: 'rally-nintendo-que-consola-y-juegos-regalar-2026',
+    slug: 'que-nintendo-switch-y-juegos-regalar-2026',
     titulo: 'Qué Nintendo Switch regalar en Navidad 2026',
     seoTitulo: 'Qué consola Nintendo regalar en 2026: Switch 2, OLED o Lite',
     seoDescripcion:
@@ -972,7 +972,7 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
         ],
       },
     ],
-    cta: { href: '/regalos-navidad#rally-nintendo', titulo: 'Nintendo Switch para Navidad', boton: 'Ver consolas Nintendo 🎮' },
+    cta: { href: '/regalos-navidad#nintendo-switch-navidad', titulo: 'Nintendo Switch para Navidad', boton: 'Ver consolas Nintendo 🎮' },
     faq: [
       {
         q: '¿Cuál es la diferencia entre la Switch 2 y la Switch OLED?',
@@ -988,7 +988,7 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
       },
     ],
     enlaces: [
-      { href: '/regalos-navidad#rally-nintendo', texto: 'Nintendo Switch para Navidad' },
+      { href: '/regalos-navidad#nintendo-switch-navidad', texto: 'Nintendo Switch para Navidad' },
       { href: '/precio/consola-nintendo-switch-2-juego-descargable-mario-kart-world-mla80242025', texto: 'Nintendo Switch 2 + Mario Kart World: ver el precio de hoy' },
       { href: '/precio/consola-nintendo-switch-2-mla48921521', texto: 'Consola Nintendo Switch 2: ver precio en Mercado Libre' },
       { href: '/precio/consola-nintendo-switch-oled-juego-descargable-super-mario-bros-mla31000132', texto: 'Nintendo Switch OLED + Super Mario Bros. Wonder: ver el precio de hoy' },
@@ -1003,7 +1003,7 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
     ],
   },
   {
-    slug: 'rally-loreal-que-comprar-en-diciembre-2026',
+    slug: 'que-loreal-regalar-en-diciembre-2026',
     titulo: 'L’Oréal para regalar en Navidad 2026: pelo, piel y maquillaje',
     seoTitulo: 'L’Oréal para regalar 2026: pelo, piel y maquillaje',
     seoDescripcion:
@@ -1042,7 +1042,7 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
         ],
       },
     ],
-    cta: { href: '/regalos-navidad#rally-loreal', titulo: 'L’Oréal: pelo, piel y maquillaje', boton: 'Ver ofertas L’Oréal 💄' },
+    cta: { href: '/regalos-navidad#loreal-navidad', titulo: 'L’Oréal: pelo, piel y maquillaje', boton: 'Ver ofertas L’Oréal 💄' },
     faq: [
       {
         q: '¿Llegan estos productos antes de Navidad?',
@@ -1058,7 +1058,7 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
       },
     ],
     enlaces: [
-      { href: '/regalos-navidad#rally-loreal', texto: 'L’Oréal: pelo, piel y maquillaje' },
+      { href: '/regalos-navidad#loreal-navidad', texto: 'L’Oréal: pelo, piel y maquillaje' },
       { href: '/precio/kit-loreal-absolut-repair-molecular-shampoo-mascara-serum-mla66686778', texto: 'Kit L’Oréal Absolut Repair Molecular: ver el precio de hoy' },
       { href: '/precio/shampoo-l-oreal-x-1500-serie-expert-absolut-repair-p-secos-mla46498757', texto: 'Shampoo Série Expert Absolut Repair: ver el precio de hoy' },
       { href: '/precio/kerastase-aceite-antifrizz-elixir-ultime-75ml-mla73089380', texto: 'Kérastase Elixir Ultime aceite antifrizz: ver precio en Mercado Libre' },
@@ -1540,7 +1540,7 @@ export const FECHAS_GUIAS_DICIEMBRE_2026: Record<string, { publicada: string; mo
       ? { publicada: '2026-12-05', modificada: '2026-12-05' }
       : ['regalos-de-navidad-por-presupuesto', 'mejores-regalos-tech-para-navidad-2026'].includes(g.slug)
       ? { publicada: '2026-12-01', modificada: '2026-12-01' }
-      : ['rally-nintendo-que-consola-y-juegos-regalar-2026', 'rally-loreal-que-comprar-en-diciembre-2026', 'que-iphone-regalar-en-navidad'].includes(g.slug)
+      : ['que-nintendo-switch-y-juegos-regalar-2026', 'que-loreal-regalar-en-diciembre-2026', 'que-iphone-regalar-en-navidad'].includes(g.slug)
         ? { publicada: '2026-12-02', modificada: '2026-12-02' }
         : { publicada: '2026-11-30', modificada: '2026-11-30' },
   ]),

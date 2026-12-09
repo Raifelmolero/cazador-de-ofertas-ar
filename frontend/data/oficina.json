@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-08T22:12:40+00:00",
+  "generado": "2026-12-09T01:15:56+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -10,33 +10,33 @@
       "frecuencia": "3 veces por día (12:00, 17:00 y 21:00)",
       "badge": "Automático · 3×/día",
       "ventana_horas": 18,
-      "ultima_actividad": "2026-12-08T09:40:47+00:00",
+      "ultima_actividad": "2026-12-09T01:15:56+00:00",
       "agentes": [
         {
           "nombre": "Cazador (bot)",
-          "tarea": "Revisó 6449 productos en la última corrida"
+          "tarea": "Revisó 6028 productos en la última corrida"
         }
       ],
       "metricas": [
         {
           "label": "whatsapp_kit",
-          "valor": 3
-        },
-        {
-          "label": "Telegram",
-          "valor": 2
+          "valor": 6
         },
         {
           "label": "Facebook",
-          "valor": 2
+          "valor": 4
+        },
+        {
+          "label": "Telegram",
+          "valor": 3
         },
         {
           "label": "Threads",
-          "valor": 1
+          "valor": 2
         }
       ],
       "metricas_titulo": "Publicaciones en las últimas 24 h",
-      "ultimo_trabajo": "Apple iPhone 18 Pro (256 GB) - Color plata"
+      "ultimo_trabajo": "Sommier Y Colchón Espuma Serta Florida Pocket King 180x200 Azul"
     },
     {
       "id": "investigacion",

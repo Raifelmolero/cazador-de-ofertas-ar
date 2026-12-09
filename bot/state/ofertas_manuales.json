@@ -24795,17 +24795,6 @@
    "agregada": "2026-12-01"
   },
   {
-   "id": "MLA80268652",
-   "title": "Perfume Arba Pure Árabe Masculino 100ml Generico",
-   "url": "https://www.mercadolibre.com.ar/perfume-arba-pure-arabe-masculino-100ml-generico/p/MLA80268652",
-   "price_prev": 79760,
-   "price_cur": 51796,
-   "discount": 35,
-   "img": "https://http2.mlstatic.com/D_NQ_NP_2X_727643-MLA118844442007_102026-F.webp",
-   "cuotas": null,
-   "agregada": "2026-12-01"
-  },
-  {
    "id": "MLA26916726",
    "title": "Isdin Fusion Water Magic SPF 50",
    "url": "https://www.mercadolibre.com.ar/isdin-fusion-water-magic-spf-50/p/MLA26916726",
@@ -69936,6 +69925,17 @@
    "price_cur": 47281,
    "discount": 35,
    "img": "https://http2.mlstatic.com/D_NQ_NP_2X_951056-MLA119963427218_112026-F.webp",
+   "cuotas": null,
+   "agregada": "2026-12-09"
+  },
+  {
+   "id": "MLA80268652",
+   "title": "Perfume Arba Pure Árabe Masculino 100ml Generico",
+   "url": "https://www.mercadolibre.com.ar/perfume-arba-pure-arabe-masculino-100ml-generico/p/MLA80268652",
+   "price_prev": 79679,
+   "price_cur": 46213,
+   "discount": 42,
+   "img": "https://http2.mlstatic.com/D_NQ_NP_2X_727643-MLA118844442007_102026-F.webp",
    "cuotas": null,
    "agregada": "2026-12-09"
   }

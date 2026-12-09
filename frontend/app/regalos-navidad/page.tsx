@@ -445,8 +445,8 @@ export default function RegalosNavidadPage() {
           <div className="max-w-3xl">
             <h2 className="font-display text-xl sm:text-2xl font-black mb-1">🎄 Decoración de Navidad</h2>
             <p className="text-sm text-zinc-400">
-              Árboles, combos con luces y adornos, inflables y guirnaldas en oferta hoy. Los que están en su precio más bajo
-              registrado van primero y lo dicen en la tarjeta. Si lo querés para el 24, mirá la fecha de entrega antes de pagar.
+              Árboles, combos con luces y adornos, inflables y guirnaldas en oferta hoy. Los que bajaron respecto de su precio
+              habitual van primero y lo dicen en la tarjeta. Si lo querés para el 24, mirá la fecha de entrega antes de pagar.
             </p>
           </div>
           {decoracion

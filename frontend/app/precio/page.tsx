@@ -80,8 +80,8 @@ export default function PreciosIndex() {
           Historial de precios de Mercado Libre
         </h1>
         <p className="text-zinc-400 mb-4">
-          Mercado Libre está saturado: acá filtramos. En cada ficha ves el precio de hoy, el más bajo
-          que registramos y desde cuándo lo seguimos, para comprobar si el descuento es real.
+          Mercado Libre está saturado: acá filtramos. En cada ficha ves el precio de hoy, un precio de referencia
+          y desde cuándo lo seguimos, para comprobar si el descuento es real.
         </p>
         <p className="text-sm text-zinc-400 mb-8">
           Para regalos de Navidad, andá a{' '}

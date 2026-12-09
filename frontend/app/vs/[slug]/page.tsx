@@ -150,7 +150,7 @@ export default async function DueloPage({ params }: { params: Promise<{ slug: st
     usos.push([
       'Si querés comprar en buen momento',
       mejor.minimo && mejor.desde <= mejor.minimo
-        ? `El ${mejor.modelo.nombre}: hoy está en el precio más bajo que le registramos (${pesos(mejor.desde)}).`
+        ? `El ${mejor.modelo.nombre}: hoy está por debajo de su precio habitual (${pesos(mejor.desde)}).`
         : `El ${mejor.modelo.nombre} es el que hoy está más cerca de su precio habitual (${pesos(mejor.desde)} contra ${pesos(mejor.minimo!)}).`,
     ])
   }

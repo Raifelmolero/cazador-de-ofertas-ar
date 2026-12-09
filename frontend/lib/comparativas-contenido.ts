@@ -2057,8 +2057,8 @@ export const CONTENIDO: Record<string, ContenidoComparativa> = {
         a: 'Depende del modelo y suele ser menos que en la gama alta de otras marcas. Revisá en la ficha o en el sitio de Motorola cuántas actualizaciones promete el equipo.',
       },
       {
-        q: '¿Cómo sé si está en su precio más bajo?',
-        a: 'En cada oferta mostramos el historial de precios que registramos para ese producto: si el actual está cerca, es un buen momento.',
+        q: '¿Cómo sé si bajó respecto de su precio habitual?',
+        a: 'En cada oferta mostramos el historial de precios que registramos para ese producto: si el actual está por debajo del habitual, puede ser un buen momento.',
       },
     ],
   },
@@ -2155,7 +2155,7 @@ export const CONTENIDO: Record<string, ContenidoComparativa> = {
       },
       {
         q: '¿Cómo sé si el descuento es real?',
-        a: 'En cada oferta mostramos el historial de precios que registramos; si el actual está cerca, es un buen momento. Los eventos como Cyber Monday suelen traer los mejores precios del año.',
+        a: 'En cada oferta mostramos el historial de precios que registramos; si el actual está por debajo del habitual, puede ser un buen momento. Los eventos como Cyber Monday suelen traer los mejores precios del año.',
       },
     ],
   },

@@ -185,7 +185,7 @@ export default function CuponesPage() {
 
         <VidrieraTecno
           items={tecno}
-          titulo={cupon ? `🎟️ Usá el cupón ${cupon.codigo} en estos` : '📱💻 Celulares y notebooks en su precio más bajo'}
+          titulo={cupon ? `🎟️ Usá el cupón ${cupon.codigo} en estos` : '📱💻 Celulares y notebooks que bajaron de precio'}
           bajada={cupon ? `Celulares y notebooks que superan la compra mínima del cupón ($${cupon.minimo.toLocaleString('es-AR')}), con su precio de hoy en Mercado Libre.` : undefined}
           seccion="cupones-ticket-alto"
           id="cupones-tecno"

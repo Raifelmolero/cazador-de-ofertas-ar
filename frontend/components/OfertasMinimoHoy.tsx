@@ -6,7 +6,7 @@ import { getOfertas } from '@/lib/productos'
  * datos, índices). Server component: no suma JS al cliente.
  */
 export default function OfertasMinimoHoy({
-  titulo = '🔥 HOY EN SU PRECIO MÁS BAJO',
+  titulo = '🔥 HOY BAJARON DE PRECIO',
   cantidad = 8,
 }: {
   titulo?: string

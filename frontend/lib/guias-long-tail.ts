@@ -930,6 +930,8 @@ export const GUIAS_LONG_TAIL: Guia[] = [
       { href: '/mejores/mejores-colchones-2-plazas', texto: 'Mejores colchones de 2 plazas' },
       { href: '/categoria/colchones', texto: 'Colchones en oferta' },
       { href: '/precio', texto: 'Precio de hoy de cada producto' },
+      { href: '/guias/colchon-o-sommier-por-medida-y-presupuesto-2026', texto: 'Colchón o sommier: cuál comprar' },
+      { href: '/guias/placard-ropero-y-muebles-de-dormitorio-como-elegir-2026', texto: 'Placard y muebles de dormitorio' },
     ],
   },
   {
@@ -1467,7 +1469,7 @@ export const GUIAS_LONG_TAIL: Guia[] = [
       { href: '/categoria/bebes-y-jugueteria', texto: 'Bebés y juguetería en oferta' },
       { href: '/hoy', texto: 'Ofertas del día en Mercado Libre' },
       { href: '/guias/como-saber-si-un-descuento-de-mercado-libre-es-real', texto: 'Cómo saber si un descuento es real' },
-      { href: '/guias/que-es-el-minimo-historico-en-mercado-libre', texto: 'Qué es el más bajo registrado' },
+      { href: '/guias/que-es-el-minimo-historico-en-mercado-libre', texto: 'Qué significa «bajó respecto de su precio habitual»' },
       { href: '/precio', texto: 'Precio de hoy de cada producto' },
     ],
   },
@@ -2349,7 +2351,7 @@ export const GUIAS_LONG_TAIL: Guia[] = [
         h: 'Cómo saber si el descuento es real',
         p: [
           'El porcentaje de descuento se calcula contra un precio de referencia que puede haber subido días antes. Lo que importa es el precio final comparado con lo que costaba el producto en las semanas previas.',
-          'En nuestras páginas de producto mostramos el historial y el precio más bajo registrado, para que veas si el precio de hoy es bueno de verdad.',
+          'En nuestras páginas de producto mostramos el historial su precio habitual, para que veas si el precio de hoy es bueno de verdad.',
         ],
       },
       {
@@ -2371,7 +2373,7 @@ export const GUIAS_LONG_TAIL: Guia[] = [
     faq: [
       {
         q: '¿Conviene esperar al Black Friday para comprar?',
-        a: 'Si el producto no es urgente y es de precio alto, conviene seguir el precio unas semanas y comparar en el evento. Si hoy ya está en su precio más bajo registrado, no hace falta esperar.',
+        a: 'Si el producto no es urgente y es de precio alto, conviene seguir el precio unas semanas y comparar en el evento. Si hoy ya está por debajo de su precio habitual, no hace falta esperar.',
       },
       {
         q: '¿Los descuentos del Black Friday son reales?',
@@ -2385,7 +2387,7 @@ export const GUIAS_LONG_TAIL: Guia[] = [
     enlaces: [
       { href: '/black-friday', texto: 'Ofertas de Black Friday' },
       { href: '/guias/como-saber-si-un-descuento-de-mercado-libre-es-real', texto: 'Cómo saber si un descuento es real' },
-      { href: '/guias/que-es-el-minimo-historico-en-mercado-libre', texto: 'Qué es el más bajo registrado' },
+      { href: '/guias/que-es-el-minimo-historico-en-mercado-libre', texto: 'Qué significa «bajó respecto de su precio habitual»' },
       { href: '/guias/hot-sale-cyber-monday-o-dia-comun-cuando-comprar-en-mercado-libre', texto: 'Hot Sale, Cyber Monday o día común' },
       { href: '/guias/que-bicicleta-comprar-black-friday', texto: 'Qué bicicleta comprar en el Black Friday' },
       { href: '/precio', texto: 'Precio de hoy de cada producto' },
@@ -2615,6 +2617,7 @@ export const GUIAS_LONG_TAIL: Guia[] = [
       { href: '/guias/que-heladera-comprar', texto: 'Qué heladera comprar' },
       { href: '/guias/heladera-no-frost-o-con-freezer', texto: 'No frost o con freezer' },
       { href: '/guias/que-freezer-comprar', texto: 'Qué freezer comprar' },
+      { href: '/guias/heladera-no-frost-o-ciclica-que-litros-elegir-2026', texto: 'Heladera no frost o cíclica y cuántos litros' },
     ],
   },
   {

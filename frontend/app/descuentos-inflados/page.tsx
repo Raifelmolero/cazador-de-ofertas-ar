@@ -48,7 +48,7 @@ const FAQS = [
   },
   {
     q: '¿Cómo reviso una oferta que no está en esta lista?',
-    a: 'Pegá el link de la publicación en el verificador de cazadordeofertas.com.ar: te dice si el precio de hoy es el más bajo que registramos, si es un precio normal o si el descuento está inflado. Si el producto nunca pasó por las ofertas que revisamos, no tenemos historial para compararlo.',
+    a: 'Pegá el link de la publicación en el verificador de cazadordeofertas.com.ar: te dice si el precio de hoy bajó respecto de su precio habitual, si es un precio normal o si el descuento está inflado. Si el producto nunca pasó por las ofertas que revisamos, no tenemos historial para compararlo.',
   },
 ]
 
@@ -168,7 +168,7 @@ export default function DescuentosInfladosPage() {
         <section className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 sm:p-6 mb-10">
           <h2 className="font-display text-xl font-black mb-2">¿Tenés el link de una oferta?</h2>
           <p className="text-sm text-zinc-400 leading-relaxed mb-4">
-            Pegalo en el verificador y te decimos si el precio de hoy es el más bajo que registramos, si es normal o si el
+            Pegalo en el verificador y te decimos si el precio de hoy bajó respecto de su precio habitual, si es normal o si el
             descuento está inflado.
           </p>
           <div className="flex flex-wrap gap-3">

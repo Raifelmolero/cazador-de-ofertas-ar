@@ -49,7 +49,7 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
       {
         h: 'Cómo saber si el precio de hoy es bueno',
         p: [
-          'No te guíes por el precio tachado: lo pone quien vende. Compará contra el precio más bajo que registramos para ese modelo. En la página de precio de notebooks de hoy y en la comparativa tenés las ofertas vigentes con su historial.',
+          'No te guíes por el precio tachado: lo pone quien vende. Compará contra su precio habitual para ese modelo. En la página de precio de notebooks de hoy y en la comparativa tenés las ofertas vigentes con su historial.',
         ],
       },
     ],
@@ -732,7 +732,7 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
       {
         h: 'Cómo hacer rendir el presupuesto',
         p: [
-          'No te guíes por el precio tachado: compará contra el precio más bajo que registramos. Revisá el costo de envío y la fecha de entrega antes de pagar.',
+          'No te guíes por el precio tachado: compará contra su precio habitual. Revisá el costo de envío y la fecha de entrega antes de pagar.',
         ],
       },
     ],
@@ -744,7 +744,7 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
       },
       {
         q: '¿Cómo sé si una oferta es real?',
-        a: 'Compará contra el precio más bajo que registramos para ese producto. El precio tachado lo pone quien vende.',
+        a: 'Compará contra su precio habitual para ese producto. El precio tachado lo pone quien vende.',
       },
       {
         q: '¿Llega antes de Navidad?',
@@ -838,6 +838,8 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
       { href: '/precio/maybelline-mascara-lash-sensational-sky-high-very-black-mla50186822', texto: 'Maybelline Sky High máscara de pestañas: ver precio en Mercado Libre' },
       { href: '/precio/kit-elvive-dream-liso-mla53514934', texto: 'Kit Elvive Dream Liso: ver precio en Mercado Libre' },
       { href: '/precio-hoy', texto: 'Precios de hoy por categoría' },
+      { href: '/guias/regalos-para-la-casa-navidad-2026', texto: 'Regalos para la casa en Navidad' },
+      { href: '/guias/herramientas-para-regalar-en-navidad-2026', texto: 'Herramientas para regalar' },
     ],
   },
   {
@@ -1153,6 +1155,8 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
       { href: '/precio/cafetera-nescafe-dolce-gusto-230v-blanca-genio-s-blanco-mla18060098', texto: 'Cafetera Dolce Gusto Genio S: precio hoy' },
       { href: '/guias/regalos-tecnologicos-para-hombre', texto: 'Regalos tecnológicos para hombre' },
       { href: '/regalos-navidad', texto: 'Regalos de Navidad por presupuesto' },
+      { href: '/guias/herramientas-para-regalar-en-navidad-2026', texto: 'Herramientas para regalar' },
+      { href: '/guias/regalos-para-la-casa-navidad-2026', texto: 'Regalos para la casa en Navidad' },
     ],
   },
   {
@@ -1451,6 +1455,10 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
       { href: '/categoria/heladeras', texto: 'Ofertas de heladeras hoy' },
       { href: '/regalos-navidad', texto: 'Regalos de Navidad por presupuesto' },
       { href: '/hogar', texto: 'Hogar en oferta' },
+      { href: '/guias/colchon-o-sommier-por-medida-y-presupuesto-2026', texto: 'Colchón o sommier: cuál comprar' },
+      { href: '/guias/heladera-no-frost-o-ciclica-que-litros-elegir-2026', texto: 'Heladera no frost o cíclica y cuántos litros' },
+      { href: '/guias/placard-ropero-y-muebles-de-dormitorio-como-elegir-2026', texto: 'Placard y muebles de dormitorio' },
+      { href: '/guias/herramientas-para-regalar-en-navidad-2026', texto: 'Herramientas para regalar' },
     ],
   },
   {
@@ -1517,6 +1525,8 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
       { href: '/guias/regalos-de-navidad-hasta-100000-pesos', texto: 'Regalos de Navidad hasta 100.000 pesos' },
       { href: '/mejores/mejores-perfumes', texto: 'Perfumes, comparados' },
       { href: '/hoy', texto: 'Ofertas de hoy' },
+      { href: '/guias/regalos-para-la-casa-navidad-2026', texto: 'Regalos para la casa en Navidad' },
+      { href: '/guias/herramientas-para-regalar-en-navidad-2026', texto: 'Herramientas para regalar' },
     ],
   },
   {
@@ -1577,6 +1587,8 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
       { href: '/regalos-navidad', texto: 'Regalos de Navidad por presupuesto' },
       { href: '/guias/regalos-para-papa-navidad-2026', texto: 'Regalos para papá' },
       { href: '/guias/que-auto-a-bateria-comprar-para-chicos', texto: 'Autos a batería para chicos' },
+      { href: '/guias/regalos-para-la-casa-navidad-2026', texto: 'Regalos para la casa en Navidad' },
+      { href: '/guias/herramientas-para-regalar-en-navidad-2026', texto: 'Herramientas para regalar' },
     ],
   },
   {
@@ -1648,6 +1660,7 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
       { href: '/verano', texto: 'Ofertas para el verano' },
       { href: '/guias/ventilador-o-aire-portatil', texto: 'Ventilador o aire portátil' },
       { href: '/guias/mejor-pileta-estructural', texto: 'La mejor pileta estructural' },
+      { href: '/guias/aire-acondicionado-o-ventilador-verano-2026-que-conviene', texto: 'Aire acondicionado o ventilador' },
     ],
   },
 ]

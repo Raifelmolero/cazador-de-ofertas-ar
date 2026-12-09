@@ -18,7 +18,7 @@ export interface Equipo {
   titulo: string
   marca: string
   precio: number
-  minimo: number | null // el más bajo que registramos
+  minimo: number | null // su precio habitual
   desde: string | null // desde cuándo lo seguimos
   descuento: number | null // % de descuento de hoy (solo si está en oferta)
   enOferta: boolean
@@ -262,9 +262,9 @@ export const COMPARADORES: Comparador[] = [
     fem: false,
     titulo: 'Comparador de celulares: precios de hoy en Mercado Libre',
     descripcion:
-      'Compará celulares por precio, memoria, RAM y 5G con los precios reales de hoy en Mercado Libre Argentina y el más bajo que registramos de cada uno. iPhone, Samsung, Motorola, Xiaomi y más.',
+      'Compará celulares por precio, memoria, RAM y 5G con los precios reales de hoy en Mercado Libre Argentina y su precio habitual de cada uno. iPhone, Samsung, Motorola, Xiaomi y más.',
     intro:
-      'Elegí tu presupuesto y lo que necesitás: te mostramos los celulares que hoy están en Mercado Libre Argentina con su precio real y el más bajo que registramos, para que sepas si es buen momento. Tildá hasta 3 y comparalos lado a lado.',
+      'Elegí tu presupuesto y lo que necesitás: te mostramos los celulares que hoy están en Mercado Libre Argentina con su precio real y su precio habitual, para que sepas si es buen momento. Tildá hasta 3 y comparalos lado a lado.',
     rangos: [
       { hasta: 300_000, texto: 'Hasta $300.000' },
       { hasta: 600_000, texto: '$300.000 a $600.000' },
@@ -292,9 +292,9 @@ export const COMPARADORES: Comparador[] = [
     fem: true,
     titulo: 'Comparador de notebooks: precios de hoy en Mercado Libre',
     descripcion:
-      'Compará notebooks por precio, procesador, RAM y disco con los precios reales de hoy en Mercado Libre Argentina y el más bajo que registramos de cada una. Lenovo, HP, Asus, Acer, MacBook y más.',
+      'Compará notebooks por precio, procesador, RAM y disco con los precios reales de hoy en Mercado Libre Argentina y su precio habitual de cada una. Lenovo, HP, Asus, Acer, MacBook y más.',
     intro:
-      'Elegí tu presupuesto y para qué la querés: te mostramos las notebooks que hoy están en Mercado Libre Argentina con su precio real y el más bajo que registramos. Para estudiar o trabajar, pedí al menos 8 GB de RAM y disco SSD. Tildá hasta 3 y comparalas lado a lado.',
+      'Elegí tu presupuesto y para qué la querés: te mostramos las notebooks que hoy están en Mercado Libre Argentina con su precio real y su precio habitual. Para estudiar o trabajar, pedí al menos 8 GB de RAM y disco SSD. Tildá hasta 3 y comparalas lado a lado.',
     rangos: [
       { hasta: 600_000, texto: 'Hasta $600.000' },
       { hasta: 1_000_000, texto: '$600.000 a $1.000.000' },
@@ -324,9 +324,9 @@ export const COMPARADORES: Comparador[] = [
     fem: false,
     titulo: 'Comparador de smart TV: precios de hoy en Mercado Libre',
     descripcion:
-      'Compará smart TV por precio, pulgadas, 4K y tipo de panel (QLED, Mini LED, OLED) con los precios reales de hoy en Mercado Libre Argentina y el más bajo que registramos de cada uno. Samsung, LG, TCL, Philips, Noblex y más.',
+      'Compará smart TV por precio, pulgadas, 4K y tipo de panel (QLED, Mini LED, OLED) con los precios reales de hoy en Mercado Libre Argentina y su precio habitual de cada uno. Samsung, LG, TCL, Philips, Noblex y más.',
     intro:
-      'Elegí tu presupuesto y el tamaño que te entra: te mostramos los smart TV que hoy están en Mercado Libre Argentina con su precio real y el más bajo que registramos. Desde 50" conviene 4K; QLED y Mini LED dan mejor color y brillo que un LED común. Tildá hasta 3 y comparalos lado a lado.',
+      'Elegí tu presupuesto y el tamaño que te entra: te mostramos los smart TV que hoy están en Mercado Libre Argentina con su precio real y su precio habitual. Desde 50" conviene 4K; QLED y Mini LED dan mejor color y brillo que un LED común. Tildá hasta 3 y comparalos lado a lado.',
     rangos: [
       { hasta: 400_000, texto: 'Hasta $400.000' },
       { hasta: 700_000, texto: '$400.000 a $700.000' },

@@ -91,7 +91,7 @@ function Columna({ l }: { l: Lado }) {
               <p>
                 <strong className="text-yellow-400">{pesos(e.precio)}</strong>
               </p>
-              {e.minimo ? <p className="text-xs text-zinc-500">Más bajo registrado: {pesos(e.minimo)}</p> : null}
+              {e.minimo ? <p className="text-xs text-zinc-500">Precio de referencia: {pesos(e.minimo)}</p> : null}
             </div>
           </li>
         ))}
@@ -118,7 +118,7 @@ export default async function DueloPage({ params }: { params: Promise<{ slug: st
   const nada = 'No figura en el título'
   const filas: [string, (l: Lado) => string][] = [
     [notebook ? 'Menor precio hoy' : 'Menor precio hoy', l => pesos(l.desde)],
-    ['Más bajo que registramos', l => (l.minimo ? pesos(l.minimo) : 'Sin historial todavía')],
+    ['Precio de referencia', l => (l.minimo ? pesos(l.minimo) : 'Sin historial todavía')],
     ...(notebook ? ([['Procesadores a la venta', (l: Lado) => l.procesadores.join(', ') || nada]] as [string, (l: Lado) => string][]) : []),
     [notebook ? 'Discos a la venta' : 'Memorias a la venta', l => l.memorias.join(', ') || nada],
     ['Publicaciones encontradas', l => `${l.equipos.length} (${l.enOferta} en oferta hoy)`],
@@ -151,7 +151,7 @@ export default async function DueloPage({ params }: { params: Promise<{ slug: st
       'Si querés comprar en buen momento',
       mejor.minimo && mejor.desde <= mejor.minimo
         ? `El ${mejor.modelo.nombre}: hoy está en el precio más bajo que le registramos (${pesos(mejor.desde)}).`
-        : `El ${mejor.modelo.nombre} es el que hoy está más cerca de su precio más bajo registrado (${pesos(mejor.desde)} contra ${pesos(mejor.minimo!)}).`,
+        : `El ${mejor.modelo.nombre} es el que hoy está más cerca de su precio habitual (${pesos(mejor.desde)} contra ${pesos(mejor.minimo!)}).`,
     ])
   }
   const masPubs = x.a.equipos.length >= x.b.equipos.length ? x.a : x.b
@@ -161,10 +161,10 @@ export default async function DueloPage({ params }: { params: Promise<{ slug: st
   }
 
   const faqs = [
-    { q: `¿Qué conviene más, el ${x.a.modelo.nombre} o el ${x.b.modelo.nombre}?`, a: `${resumen(x, hoy)} Si la diferencia no te cambia nada, conviene el que más se acerque a su precio más bajo registrado; si estás justo, el ${dif.barato.modelo.nombre} te deja ${pesos(dif.pesos)} en el bolsillo.` },
-    { q: `¿Cuánto sale el ${x.a.modelo.nombre} hoy en Argentina?`, a: `En Mercado Libre Argentina, desde ${pesos(x.a.desde)} hoy (${hoy})${x.a.minimo ? `; el más bajo que registramos fue ${pesos(x.a.minimo)}` : ''}.` },
-    { q: `¿Cuánto sale el ${x.b.modelo.nombre} hoy en Argentina?`, a: `En Mercado Libre Argentina, desde ${pesos(x.b.desde)} hoy (${hoy})${x.b.minimo ? `; el más bajo que registramos fue ${pesos(x.b.minimo)}` : ''}.` },
-    { q: '¿De dónde salen estos precios?', a: 'Son las publicaciones de Mercado Libre Argentina que están en oferta hoy o que seguimos día por día (vistas en la última semana). Guardamos el precio de cada una para mostrar el más bajo registrado. Los precios cambian todos los días: confirmalo en Mercado Libre antes de comprar.' },
+    { q: `¿Qué conviene más, el ${x.a.modelo.nombre} o el ${x.b.modelo.nombre}?`, a: `${resumen(x, hoy)} Si la diferencia no te cambia nada, conviene el que más se acerque a su precio habitual; si estás justo, el ${dif.barato.modelo.nombre} te deja ${pesos(dif.pesos)} en el bolsillo.` },
+    { q: `¿Cuánto sale el ${x.a.modelo.nombre} hoy en Argentina?`, a: `En Mercado Libre Argentina, desde ${pesos(x.a.desde)} hoy (${hoy})${x.a.minimo ? `; su precio habitual fue ${pesos(x.a.minimo)}` : ''}.` },
+    { q: `¿Cuánto sale el ${x.b.modelo.nombre} hoy en Argentina?`, a: `En Mercado Libre Argentina, desde ${pesos(x.b.desde)} hoy (${hoy})${x.b.minimo ? `; su precio habitual fue ${pesos(x.b.minimo)}` : ''}.` },
+    { q: '¿De dónde salen estos precios?', a: 'Son las publicaciones de Mercado Libre Argentina que están en oferta hoy o que seguimos día por día (vistas en la última semana). Guardamos el precio de cada una para mostrar su precio habitual. Los precios cambian todos los días: confirmalo en Mercado Libre antes de comprar.' },
   ]
 
   const jsonLd = [

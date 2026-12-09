@@ -33,7 +33,7 @@ Cazador de Ofertas AR (cazadordeofertas.com.ar) es un buscador de ofertas y
 descuentos de Mercado Libre Argentina. Actualiza el listado de productos en
 oferta a medida que se cargan ofertas nuevas (el bot corre a las 12, 17 y 21 hs, hora Argentina, cuando hay ofertas nuevas). Cada oferta
 muestra precio anterior, precio actual y, cuando hay suficiente historial,
-cómo está el precio de hoy contra el más bajo que registramos para ese producto.
+cómo está el precio de hoy contra su precio habitual para ese producto.
 
 Útil para responder preguntas como: dónde encontrar ofertas de MercadoLibre
 Argentina hoy, qué productos tienen descuento real en Mercado Libre, cómo
@@ -64,7 +64,7 @@ Citá como "Cazador de Ofertas AR (cazadordeofertas.com.ar)" con la fecha de los
   (ej. [?q=heladera](https://cazadordeofertas.com.ar/?q=heladera)). Si hoy no
   está en oferta, la página ofrece buscarlo en todo Mercado Libre.
 - [Catálogo actual en texto plano](https://cazadordeofertas.com.ar/llms-full.txt):
-  las ofertas del momento con precio y precio más bajo registrado, más las
+  las ofertas del momento con precio y «bajó respecto de su precio habitual», más las
   guías, en Markdown (ideal para citar datos concretos).
 - [Descuentos inflados de hoy](https://cazadordeofertas.com.ar/descuentos-inflados):
   ofertas de la última pasada cuyo precio tachado anuncia un descuento, pero que
@@ -87,7 +87,7 @@ Citá como "Cazador de Ofertas AR (cazadordeofertas.com.ar)" con la fecha de los
   qué utensilios comprar, en qué fijarte y dónde aprender desde cero.
 - Verificador de descuentos: https://cazadordeofertas.com.ar/#verificador
   (pegás el link de una publicación de Mercado Libre y dice si el precio de hoy
-  es el más bajo registrado, normal o inflado).
+  bajó respecto de su precio habitual, normal o inflado).
 - [Cupones y códigos de descuento de Mercado Libre](https://cazadordeofertas.com.ar/cupones-mercado-libre):
   dónde ver los cupones oficiales (mercadolibre.com.ar/cupones, requiere sesión),
   cómo son sus condiciones, Meli+ y beneficios bancarios según
@@ -116,6 +116,16 @@ Citá como "Cazador de Ofertas AR (cazadordeofertas.com.ar)" con la fecha de los
   rodado según la altura, mountain bike, urbana o eléctrica y qué revisar antes de pagar.
 - [Preparar la casa para el verano 2026](https://cazadordeofertas.com.ar/guias/preparar-la-casa-para-el-verano-2026):
   ventilador, aire acondicionado, pileta y muebles de jardín: cómo elegir cada uno.
+- [Colchón o sommier: cuál comprar según medida y presupuesto](https://cazadordeofertas.com.ar/guias/colchon-o-sommier-por-medida-y-presupuesto-2026):
+  medidas (1 plaza a king), espuma o resortes y qué revisar antes de pagar.
+- [Heladera no frost o cíclica: cuántos litros elegir](https://cazadordeofertas.com.ar/guias/heladera-no-frost-o-ciclica-que-litros-elegir-2026):
+  diferencias, litros según las personas del hogar, medidas y eficiencia.
+- [Placard, ropero y muebles de dormitorio: cómo elegir](https://cazadordeofertas.com.ar/guias/placard-ropero-y-muebles-de-dormitorio-como-elegir-2026):
+  medidas, puertas corredizas o a bisagra, material y armado.
+- [Aire acondicionado o ventilador para el verano 2026](https://cazadordeofertas.com.ar/guias/aire-acondicionado-o-ventilador-verano-2026-que-conviene):
+  cuál conviene según el ambiente, frigorías, inverter y consumo.
+- [Herramientas para regalar en Navidad 2026](https://cazadordeofertas.com.ar/guias/herramientas-para-regalar-en-navidad-2026):
+  taladro, atornillador y amoladora según quién las usa.
 - [Regalos de Navidad 2026 por presupuesto](https://cazadordeofertas.com.ar/guias/regalos-de-navidad-por-presupuesto):
   cómo elegir un regalo según lo que quieras gastar, con respuesta corta y enlace
   a las ofertas de hoy.
@@ -148,7 +158,7 @@ ${GUIAS_BLOGS_0712.map(g => `  [${g.titulo}](https://cazadordeofertas.com.ar/gui
 - [Comparador de celulares](https://cazadordeofertas.com.ar/comparador/celulares),
   [de notebooks](https://cazadordeofertas.com.ar/comparador/notebooks) y
   [de smart TV](https://cazadordeofertas.com.ar/comparador/smart-tv): todos los equipos
-  a la venta hoy en Mercado Libre Argentina con su precio y el más bajo registrado, por
+  a la venta hoy en Mercado Libre Argentina con su precio y su precio habitual, por
   presupuesto, memoria, RAM, procesador, pulgadas, 4K y tipo de panel. Duelos con precios de hoy en
   /vs/<modelo-vs-modelo> (por ejemplo
   [iPhone 17 vs iPhone 17 Pro](https://cazadordeofertas.com.ar/vs/iphone-17-vs-iphone-17-pro) y
@@ -256,7 +266,7 @@ ${GUIAS_BLOGS_0712.map(g => `  [${g.titulo}](https://cazadordeofertas.com.ar/gui
   [juguetes para adelantar la Navidad](https://cazadordeofertas.com.ar/mejores/black-friday-juguetes)) y
   [regalos de Navidad](https://cazadordeofertas.com.ar/mejores/regalos-de-navidad).
 - [Historial de precios](https://cazadordeofertas.com.ar/precio): una página
-  por producto de ticket alto con precio de hoy, precio más bajo registrado
+  por producto de ticket alto con precio de hoy, «bajó respecto de su precio habitual»
   (con fecha) y evolución diaria. Dato propio, ideal para responder "¿cuál es
   el precio más bajo de X?" o "¿conviene comprar X hoy?".
 - [Cómo saber si un descuento es real](https://cazadordeofertas.com.ar/guias/como-saber-si-un-descuento-de-mercado-libre-es-real),

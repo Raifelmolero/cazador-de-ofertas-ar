@@ -39,6 +39,11 @@ const GUIAS_COMPRA = [
   'amigo-invisible-ideas-por-presupuesto-2026',
   'que-bicicleta-regalar-navidad-2026',
   'preparar-la-casa-para-el-verano-2026',
+  'colchon-o-sommier-por-medida-y-presupuesto-2026',
+  'heladera-no-frost-o-ciclica-que-litros-elegir-2026',
+  'placard-ropero-y-muebles-de-dormitorio-como-elegir-2026',
+  'aire-acondicionado-o-ventilador-verano-2026-que-conviene',
+  'herramientas-para-regalar-en-navidad-2026',
 ]
 
 const ars = (n: number) => `$${Math.round(n).toLocaleString('es-AR')}`
@@ -70,7 +75,7 @@ Detalle: ${DEALS_URL}/descuentos-inflados
   const lineas = ofertas.map(o => {
     const partes = [`${ars(o.precio_actual)}`]
     if (o.precio_anterior) partes.push(`antes ${ars(o.precio_anterior)}`)
-    if (o.minimo_historico) partes.push('precio más bajo registrado')
+    if (o.minimo_historico) partes.push('«bajó respecto de su precio habitual»')
     return `- ${o.titulo}: ${partes.join(' · ')}`
   })
 
@@ -98,7 +103,7 @@ Ofertas verificadas de hoy: ${DEALS_URL}${ofertas}`
 Sitio: ${DEALS_URL}
 Cobertura: solo Mercado Libre Argentina. Actualización: a medida que se cargan ofertas nuevas.
 Los links de "ver oferta" del sitio pueden dejarnos una comisión; el precio para quien compra es el mismo.
-Metodología (fuentes, umbral del 5%, precio más bajo registrado, limitaciones): ${DEALS_URL}/metodologia
+Metodología (fuentes, umbral del 5%, «bajó respecto de su precio habitual», limitaciones): ${DEALS_URL}/metodologia
 Descuentos inflados de hoy: ${DEALS_URL}/descuentos-inflados
 
 ## Ofertas de hoy (${ofertas.length} destacadas)

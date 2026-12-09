@@ -171,7 +171,7 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
   const landingBF = guiaBF && GUIA_BF_A_LANDING[g.slug] ? getLandingBF(GUIA_BF_A_LANDING[g.slug]!) : landingCyberBF
   const elegidosBF = productosGuiaBF(g.slug)
   const comp = g.comparativa ? getComparativa(g.comparativa) : undefined
-  // Guías de tecnología: los equipos del comparador que cumplen su criterio (precio de hoy y mínimo registrado).
+  // Guías de tecnología: los equipos del comparador que cumplen su criterio (precio de hoy y su precio habitual).
   const equipos = equiposDeGuia(g)
   // Sin comparativa propia: ofertas recientes de la categoría de la guía (1/12; antes, los mínimos
   // históricos de todo el sitio: un colchón en la guía de auriculares). Sin categoría, nada. Vendedores, no.
@@ -397,7 +397,7 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
             <ul className="space-y-2">
               {equipos.map(e => (
                 <li key={e.id}>
-                  {/* Toda la fila es el link: Clarity 17/11, se tocaba «Más bajo registrado» sin respuesta */}
+                  {/* Toda la fila es el link: Clarity 17/11, se tocaba «Precio de referencia» sin respuesta */}
                   <a href={e.url} target="_blank" rel="sponsored nofollow noopener" className="group flex gap-3 rounded-xl border border-zinc-800 bg-zinc-900/60 p-3 hover:border-yellow-400/50 transition-colors">
                   {e.img && (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -412,7 +412,7 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
                       <strong className="text-yellow-400">${e.precio.toLocaleString('es-AR')}</strong>
                     </p>
                     {etiquetaEdad(e.dias) && <p className="text-xs text-amber-300/90">{etiquetaEdad(e.dias)}</p>}
-                    {e.minimo ? <p className="text-xs text-zinc-500">Más bajo registrado: ${e.minimo.toLocaleString('es-AR')}</p> : null}
+                    {e.minimo ? <p className="text-xs text-zinc-500">Precio de referencia: ${e.minimo.toLocaleString('es-AR')}</p> : null}
                   </div>
                   <span className="self-center shrink-0 rounded-lg bg-yellow-400 px-3 py-2 text-xs font-black text-black group-hover:bg-yellow-300">
                     Ver en ML ↗

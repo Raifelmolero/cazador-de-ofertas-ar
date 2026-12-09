@@ -82,7 +82,7 @@ export function getEstudio(): Estudio {
 
 /**
  * Última pasada del bot (cualquiera, con o sin infladas): cuántas ofertas revisó y en cuántas
- * el precio era el más bajo registrado. Para el contador del hero de la home. null si no hay
+ * el precio era su precio habitual. Para el contador del hero de la home. null si no hay
  * registro o si la pasada tiene más de 3 días (no se muestra un «hoy» viejo).
  */
 export function ultimaPasada(ahora = Date.now()): { ts: string; revisadas: number; minimos: number } | null {

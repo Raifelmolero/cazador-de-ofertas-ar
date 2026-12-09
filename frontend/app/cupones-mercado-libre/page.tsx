@@ -315,7 +315,7 @@ export default function CuponesPage() {
             <ul className="mt-3 space-y-2 list-disc pl-5">
               <li>
                 <Link href="/#verificador" className={a}>El verificador</Link>: pegás el link de la publicación y te dice si el
-                precio de hoy es el más bajo que registramos, uno normal o un descuento inflado.
+                precio de hoy bajó respecto de su precio habitual, uno normal o un descuento inflado.
               </li>
               <li>
                 <Link href="/descuentos-inflados" className={a}>Descuentos inflados de hoy</Link>: las ofertas de

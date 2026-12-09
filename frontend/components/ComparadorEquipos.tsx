@@ -33,7 +33,7 @@ function Chip({ activo, onClick, children }: { activo: boolean; onClick: () => v
   )
 }
 
-/** Cuánto arriba de su mínimo registrado está hoy (null si no hay mínimo). */
+/** Cuánto arriba de su precio habitual está hoy (null si no hay mínimo). */
 const sobreMinimo = (e: Equipo) => (e.minimo ? Math.round((e.precio / e.minimo - 1) * 100) : null)
 
 export default function ComparadorEquipos({
@@ -198,7 +198,7 @@ export default function ComparadorEquipos({
                 ))}
               </tr>
               <tr className="border-b border-zinc-800">
-                <td className="p-3 text-zinc-500">Más bajo registrado</td>
+                <td className="p-3 text-zinc-500">Precio de referencia</td>
                 {elegidos.map(e => (
                   <td key={e.id} className="p-3 text-cyan-300">{e.minimo ? pesos(e.minimo) : '—'}</td>
                 ))}
@@ -254,7 +254,7 @@ export default function ComparadorEquipos({
                   {!e.enOferta && <span className="ml-1.5 text-zinc-500 text-xs">visto el {diaMes(e.visto)}</span>}
                 </p>
                 {e.enOferta && etiquetaEdad(e.dias) && <p className="text-xs text-amber-300/90">{etiquetaEdad(e.dias)}</p>}
-                {e.minimo ? <p className="text-xs text-zinc-400">Más bajo registrado: <span className="text-cyan-300">{pesos(e.minimo)}</span></p> : null}
+                {e.minimo ? <p className="text-xs text-zinc-400">Precio de referencia: <span className="text-cyan-300">{pesos(e.minimo)}</span></p> : null}
                 <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
                   <label className="inline-flex items-center gap-1.5 text-xs text-zinc-300 cursor-pointer">
                     <input type="checkbox" checked={tildado} disabled={!tildado && comparar.length >= MAX_COMPARAR} onChange={() => toggleComparar(e.id)} className="accent-cyan-400" />

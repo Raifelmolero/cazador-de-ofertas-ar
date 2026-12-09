@@ -69,7 +69,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Comparativa de los aires acondicionados split en oferta hoy en Mercado Libre Argentina: precio, descuento y historial de precios. Qué mirar antes de comprar.',
     intro:
-      'Los aires acondicionados en oferta hoy, comparados por precio, descuento y el precio más bajo que registramos para cada uno. La tabla se actualiza a medida que cargamos ofertas nuevas.',
+      'Los aires acondicionados en oferta hoy, comparados por precio, descuento su precio habitual para cada uno. La tabla se actualiza a medida que cargamos ofertas nuevas.',
     categoria: 'aire-acondicionado',
     criterios: [
       'Frigorías según el ambiente: volumen (m² × altura) × 50. Un cuarto de 20 m² necesita unas 2.600 frigorías.',
@@ -89,7 +89,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Comparativa de televisores smart TV en oferta hoy en Mercado Libre Argentina: 32 a 75 pulgadas, precio, descuento y historial de precios.',
     intro:
-      'Los smart TV en oferta hoy, comparados por precio, descuento y el precio más bajo que registramos. Se actualiza a medida que cargamos ofertas nuevas.',
+      'Los smart TV en oferta hoy, comparados por precio, descuento su precio habitual. Se actualiza a medida que cargamos ofertas nuevas.',
     categoria: 'smart-tv',
     criterios: [
       'Tamaño según la distancia: a 2 metros va bien uno de 50 a 55 pulgadas.',
@@ -107,7 +107,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Comparativa de lavarropas y lavasecarropas en oferta hoy en Mercado Libre Argentina: carga, centrifugado, precio y historial de precios.',
     intro:
-      'Los lavarropas en oferta hoy, comparados por precio, descuento y el precio más bajo que registramos. Se actualiza a medida que cargamos ofertas nuevas.',
+      'Los lavarropas en oferta hoy, comparados por precio, descuento su precio habitual. Se actualiza a medida que cargamos ofertas nuevas.',
     categoria: 'lavarropas',
     excluir: ['lavavajillas', 'lava vajillas', 'pastillas', 'protector', 'mueble', 'organizador', 'bolsa', 'canilla'],
     guia: 'que-lavarropas-comprar',
@@ -126,7 +126,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Comparativa de lavavajillas en oferta hoy en Mercado Libre Argentina: 45 o 60 cm, cubiertos, precio, descuento y historial de precios.',
     intro:
-      'Los lavavajillas en oferta hoy, comparados por precio, descuento y el precio más bajo que registramos para cada uno. La tabla se actualiza a medida que cargamos ofertas nuevas.',
+      'Los lavavajillas en oferta hoy, comparados por precio, descuento su precio habitual para cada uno. La tabla se actualiza a medida que cargamos ofertas nuevas.',
     categoria: 'lavarropas',
     keywords: ['lavavajillas', 'lava vajillas', 'lavaplatos'],
     excluir: ['detergente', 'pastillas', 'abrillantador', 'sal para', 'canasto', 'manguera', 'repuesto', 'taper', 'vasos'],
@@ -147,7 +147,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Las mejores heladeras en Argentina 2026 en oferta hoy en Mercado Libre: no frost o cíclica, litros, marcas, precio y el historial de precios que registramos.',
     intro:
-      'Las heladeras en oferta hoy, comparadas por precio, descuento y el precio más bajo que registramos. Se actualiza a medida que cargamos ofertas nuevas.',
+      'Las heladeras en oferta hoy, comparadas por precio, descuento su precio habitual. Se actualiza a medida que cargamos ofertas nuevas.',
     categoria: 'heladeras',
     guia: 'que-heladera-comprar',
     criterios: [
@@ -165,7 +165,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Comparativa de colchones en oferta hoy en Mercado Libre Argentina: espuma, resortes o viscoelástico, medidas, precio y historial de precios.',
     intro:
-      'Los colchones en oferta hoy, comparados por precio, descuento y el precio más bajo que registramos. Se actualiza a medida que cargamos ofertas nuevas.',
+      'Los colchones en oferta hoy, comparados por precio, descuento su precio habitual. Se actualiza a medida que cargamos ofertas nuevas.',
     categoria: 'colchones',
     criterios: [
       'Firmeza según tu peso y postura: de costado, algo menos firme.',
@@ -183,7 +183,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Comparativa de taladros, atornilladores y herramientas eléctricas en oferta hoy en Mercado Libre Argentina: precio, descuento y historial de precios.',
     intro:
-      'Taladros, atornilladores, amoladoras y más herramientas en oferta hoy, comparadas por precio, descuento y el precio más bajo que registramos.',
+      'Taladros, atornilladores, amoladoras y más herramientas en oferta hoy, comparadas por precio, descuento su precio habitual.',
     categoria: 'herramientas-electricas',
     criterios: [
       'Para la casa: percutor de 500-750 W o atornillador 18 V con percutor.',
@@ -201,7 +201,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Comparativa de amoladoras angulares en oferta hoy en Mercado Libre Argentina: 115 y 230 mm, precio, descuento y historial de precios.',
     intro:
-      'Las amoladoras en oferta hoy, comparadas por precio, descuento y el precio más bajo que registramos. La tabla se actualiza a medida que cargamos ofertas nuevas.',
+      'Las amoladoras en oferta hoy, comparadas por precio, descuento su precio habitual. La tabla se actualiza a medida que cargamos ofertas nuevas.',
     categoria: 'herramientas-electricas',
     keywords: ['amoladora', 'esmeril angular', 'amoladora angular'],
     criterios: [
@@ -220,7 +220,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Comparativa de soldadoras inverter y MIG en oferta hoy en Mercado Libre Argentina: precio, descuento y historial de precios.',
     intro:
-      'Las soldadoras en oferta hoy, comparadas por precio, descuento y el precio más bajo que registramos. La tabla se actualiza a medida que cargamos ofertas nuevas.',
+      'Las soldadoras en oferta hoy, comparadas por precio, descuento su precio habitual. La tabla se actualiza a medida que cargamos ofertas nuevas.',
     categoria: 'herramientas-electricas',
     keywords: ['soldadora'],
     criterios: [
@@ -239,7 +239,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Comparativa de hidrolavadoras en oferta hoy en Mercado Libre Argentina: presión, precio, descuento y historial de precios.',
     intro:
-      'Las hidrolavadoras en oferta hoy, comparadas por precio, descuento y el precio más bajo que registramos. La tabla se actualiza a medida que cargamos ofertas nuevas.',
+      'Las hidrolavadoras en oferta hoy, comparadas por precio, descuento su precio habitual. La tabla se actualiza a medida que cargamos ofertas nuevas.',
     categoria: 'herramientas-electricas',
     keywords: ['hidrolavadora'],
     criterios: [
@@ -258,7 +258,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Comparativa de neumáticos para auto y camioneta en oferta hoy en Mercado Libre Argentina: medida, precio, descuento y historial de precios.',
     intro:
-      'Los neumáticos en oferta hoy, comparados por precio, descuento y el precio más bajo que registramos para cada uno. La tabla se actualiza a medida que cargamos ofertas nuevas.',
+      'Los neumáticos en oferta hoy, comparados por precio, descuento su precio habitual para cada uno. La tabla se actualiza a medida que cargamos ofertas nuevas.',
     guia: 'como-leer-medida-neumatico',
     categoria: 'vehiculos',
     keywords: ['neumatico'],
@@ -308,7 +308,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Ofertas del Cyber Monday 2026 en Mercado Libre Argentina (lunes 2 al miércoles 4 de noviembre, fechas de la CACE): notebooks, celulares, smart TV, aires, electrodomésticos y herramientas, con el precio comparado contra el historial de precios.',
     intro:
-      'El Cyber Monday 2026 en Argentina va del lunes 2 al miércoles 4 de noviembre (fechas oficiales de la CACE) y muchas tiendas estiran las promos toda esa semana. Antes y durante el evento, cada producto de esta tabla se compara contra el precio más bajo que registramos, así distinguís una baja de verdad de un "antes" inflado. Se actualiza a medida que cargamos ofertas nuevas.',
+      'El Cyber Monday 2026 en Argentina va del lunes 2 al miércoles 4 de noviembre (fechas oficiales de la CACE) y muchas tiendas estiran las promos toda esa semana. Antes y durante el evento, cada producto de esta tabla se compara contra su precio habitual, así distinguís una baja de verdad de un "antes" inflado. Se actualiza a medida que cargamos ofertas nuevas.',
     keywords: [
       'notebook', 'celular', 'smart tv', 'aire acondicionado', 'heladera',
       'lavarropas', 'colchon', 'freidora de aire', 'taladro', 'amoladora',
@@ -319,7 +319,7 @@ const TODAS: Comparativa[] = [
       'Armá tu lista antes del lunes 2 y anotá cuánto sale cada cosa hoy: así, cuando arranque el evento, sabés en dos segundos si bajó o si solo le cambiaron el cartel.',
       'El "% de descuento" no dice nada si el precio de referencia subió las semanas previas. Lo que cuenta es el precio de hoy contra el historial de precios de ese mismo producto.',
       'Hacé la cuenta del precio final: envío, cuotas sin interés de verdad (no con recargo escondido) y reintegros o cupones del banco, que muchas veces tienen tope y fecha de acreditación.',
-      'Si lo que buscás ya está en su precio más bajo registrado, no hace falta esperar al evento. Y si se te pasa, el Black Friday (viernes 27 de noviembre) es otra oportunidad, aunque ahí cada tienda arma sus promos por su cuenta.',
+      'Si lo que buscás ya está por debajo de su precio habitual, no hace falta esperar al evento. Y si se te pasa, el Black Friday (viernes 27 de noviembre) es otra oportunidad, aunque ahí cada tienda arma sus promos por su cuenta.',
       'En compras grandes, priorizá tiendas oficiales o vendedores con reputación verde, y fijate que la garantía sea oficial en Argentina.',
     ],
     guia: 'hot-sale-cyber-monday-o-dia-comun-cuando-comprar-en-mercado-libre',
@@ -332,7 +332,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Smart TV en oferta en diciembre 2026 para regalar en Navidad: precio de hoy en Mercado Libre Argentina, comparado con el historial de cada modelo.',
     intro:
-      'El Cyber Monday 2026 de la CACE fue del 2 al 4 de noviembre, y el Black Friday, el viernes 27/11; ahora vienen Navidad y el verano.Los smart TV son de lo más buscado del evento y también de lo más inflado: esta tabla compara cada modelo contra el precio más bajo que registramos. Se actualiza a medida que cargamos ofertas nuevas.',
+      'El Cyber Monday 2026 de la CACE fue del 2 al 4 de noviembre, y el Black Friday, el viernes 27/11; ahora vienen Navidad y el verano.Los smart TV son de lo más buscado del evento y también de lo más inflado: esta tabla compara cada modelo contra su precio habitual. Se actualiza a medida que cargamos ofertas nuevas.',
     categoria: 'smart-tv',
     excluir: ['monitor', 'proyector', 'barra de sonido', 'barra sonido', 'convertidor', 'fire tv stick', 'tv box'],
     criterios: [
@@ -350,7 +350,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Aires acondicionados split en oferta en diciembre 2026, para el verano y las fiestas: precio de hoy en Mercado Libre Argentina, comparado con el historial de cada equipo.',
     intro:
-      'El Cyber Monday 2026 de la CACE fue del 2 al 4 de noviembre, y el Black Friday, el viernes 27/11; ahora vienen Navidad y el verano.Cae justo antes del verano, cuando los aires suben: comprarlo en noviembre suele salir más barato que en diciembre. Cada equipo se compara contra el precio más bajo que registramos.',
+      'El Cyber Monday 2026 de la CACE fue del 2 al 4 de noviembre, y el Black Friday, el viernes 27/11; ahora vienen Navidad y el verano.Cae justo antes del verano, cuando los aires suben: comprarlo en noviembre suele salir más barato que en diciembre. Cada equipo se compara contra su precio habitual.',
     categoria: 'aire-acondicionado',
     criterios: [
       'Compará el precio del evento contra el historial de precios de la tabla: si el "antes" subió las semanas previas, el % de descuento es de cartel.',
@@ -367,7 +367,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Notebooks en oferta en diciembre 2026 para regalar en Navidad: precio de hoy en Mercado Libre Argentina, comparado con el historial de cada modelo.',
     intro:
-      'El Cyber Monday 2026 de la CACE fue del 2 al 4 de noviembre, y el Black Friday, el viernes 27/11; ahora vienen Navidad y el verano.Las notebooks son la categoría estrella del evento. Esta tabla compara cada modelo contra el precio más bajo que registramos para que sepas si la baja es real.',
+      'El Cyber Monday 2026 de la CACE fue del 2 al 4 de noviembre, y el Black Friday, el viernes 27/11; ahora vienen Navidad y el verano.Las notebooks son la categoría estrella del evento. Esta tabla compara cada modelo contra su precio habitual para que sepas si la baja es real.',
     keywords: ['notebook', 'laptop', 'macbook'],
     excluir: ['monitor', 'mochila', 'cargador'],
     criterios: [
@@ -385,7 +385,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Celulares en oferta en diciembre 2026 para regalar en Navidad: Samsung, Motorola, iPhone y más en Mercado Libre Argentina, con el precio comparado con su historial.',
     intro:
-      'El Cyber Monday 2026 de la CACE fue del 2 al 4 de noviembre, y el Black Friday, el viernes 27/11; ahora vienen Navidad y el verano.Cada celular de esta tabla se compara contra el precio más bajo que registramos, así distinguís una baja de verdad de un precio de lista inflado.',
+      'El Cyber Monday 2026 de la CACE fue del 2 al 4 de noviembre, y el Black Friday, el viernes 27/11; ahora vienen Navidad y el verano.Cada celular de esta tabla se compara contra su precio habitual, así distinguís una baja de verdad de un precio de lista inflado.',
     keywords: ['celular', 'smartphone', 'iphone', 'samsung galaxy', 'motorola moto'],
     excluir: ['funda', 'cargador para', 'soporte', 'smartwatch', 'reloj', 'tablet', ...NO_CELULAR],
     criterios: [
@@ -422,7 +422,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Auriculares en oferta en diciembre 2026 para regalar en Navidad: inalámbricos, in-ear y over-ear en Mercado Libre Argentina, con el precio comparado con su historial.',
     intro:
-      'El Cyber Monday 2026 de la CACE fue del 2 al 4 de noviembre, y el Black Friday, el viernes 27/11; ahora vienen Navidad y el verano.Los auriculares son un regalo fácil y un clásico del evento. Cada modelo se compara contra el precio más bajo que registramos.',
+      'El Cyber Monday 2026 de la CACE fue del 2 al 4 de noviembre, y el Black Friday, el viernes 27/11; ahora vienen Navidad y el verano.Los auriculares son un regalo fácil y un clásico del evento. Cada modelo se compara contra su precio habitual.',
     keywords: ['auriculares', 'auricular'],
     excluir: ['smartphone', 'celular', 'telefono', 'parlante'],
     criterios: [
@@ -440,7 +440,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Cafeteras en oferta en diciembre 2026 para regalar en Navidad: espresso, de cápsulas y de filtro en Mercado Libre Argentina, con el precio comparado con su historial.',
     intro:
-      'El Cyber Monday 2026 de la CACE fue del 2 al 4 de noviembre, y el Black Friday, el viernes 27/11; ahora vienen Navidad y el verano.Las cafeteras suelen estar entre los electrodomésticos con más descuentos. Cada modelo se compara contra el precio más bajo que registramos.',
+      'El Cyber Monday 2026 de la CACE fue del 2 al 4 de noviembre, y el Black Friday, el viernes 27/11; ahora vienen Navidad y el verano.Las cafeteras suelen estar entre los electrodomésticos con más descuentos. Cada modelo se compara contra su precio habitual.',
     keywords: ['cafetera', 'espresso', 'nespresso', 'dolce gusto'],
     excluir: ['capsulas de cafe', 'cápsulas de café', 'filtro de papel', 'molinillo'],
     criterios: [
@@ -459,7 +459,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Heladeras en oferta en diciembre 2026, de cara a Navidad y al verano: no frost y cíclicas en Mercado Libre Argentina, con el precio comparado con su historial.',
     intro:
-      'El Cyber Monday 2026 de la CACE fue del 2 al 4 de noviembre, y el Black Friday, el viernes 27/11; ahora vienen Navidad y el verano.La heladera es de las compras más caras de la casa y conviene hacerla con una baja real: acá cada modelo se compara contra el precio más bajo que registramos.',
+      'El Cyber Monday 2026 de la CACE fue del 2 al 4 de noviembre, y el Black Friday, el viernes 27/11; ahora vienen Navidad y el verano.La heladera es de las compras más caras de la casa y conviene hacerla con una baja real: acá cada modelo se compara contra su precio habitual.',
     categoria: 'heladeras',
     keywords: ['heladera'],
     criterios: [
@@ -477,7 +477,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Colchones y sommiers en oferta en diciembre 2026, de cara a Navidad: espuma, resortes pocket y viscoelástico en Mercado Libre Argentina, con el precio comparado con su historial.',
     intro:
-      'El Cyber Monday 2026 de la CACE fue del 2 al 4 de noviembre, y el Black Friday, el viernes 27/11; ahora vienen Navidad y el verano.En colchones el precio de lista sube y baja mucho, así que el % de descuento solo no alcanza: cada modelo se compara contra el precio más bajo que registramos.',
+      'El Cyber Monday 2026 de la CACE fue del 2 al 4 de noviembre, y el Black Friday, el viernes 27/11; ahora vienen Navidad y el verano.En colchones el precio de lista sube y baja mucho, así que el % de descuento solo no alcanza: cada modelo se compara contra su precio habitual.',
     categoria: 'colchones',
     keywords: ['colchon', 'colchón', 'sommier'],
     criterios: [
@@ -495,7 +495,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Ofertas de diciembre 2026 en Mercado Libre Argentina, después del Black Friday (27/11): smart TV, notebooks, celulares, consolas y electro, con el precio comparado contra el historial.',
     intro:
-      'El Black Friday 2026 fue el viernes 27 de noviembre. Ahora, de cara a Navidad, lo que importa es el historial: cada oferta se compara contra el precio más bajo que registramos, para que no pagues un descuento inflado. La tabla se actualiza con cada carga de ofertas.',
+      'El Black Friday 2026 fue el viernes 27 de noviembre. Ahora, de cara a Navidad, lo que importa es el historial: cada oferta se compara contra su precio habitual, para que no pagues un descuento inflado. La tabla se actualiza con cada carga de ofertas.',
     keywords: [
       'smart tv', 'notebook', 'celular', 'consola', 'playstation', 'nintendo',
       'lavarropas', 'heladera', 'monitor', 'tablet', 'aire acondicionado',
@@ -518,7 +518,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Diciembre 2026 en Argentina, para Navidad: iPhone y Samsung Galaxy elegidos, con link directo a la publicación de Mercado Libre.',
     intro:
-      'El Black Friday fue el viernes 27/11; ahora, de cara a Navidad, conviene mirar el historial: cada celular se compara contra el precio más bajo que registramos. La tabla se actualiza con cada carga de ofertas.',
+      'El Black Friday fue el viernes 27/11; ahora, de cara a Navidad, conviene mirar el historial: cada celular se compara contra su precio habitual. La tabla se actualiza con cada carga de ofertas.',
     categoria: 'celulares',
     keywords: ['celular', 'smartphone', 'iphone', 'samsung galaxy', 'motorola moto', 'moto g'],
     excluir: ['vidrio templado', 'protector', 'cargador', 'soporte', 'reloj', 'smartwatch', 'auricular inalambrico', ...NO_CELULAR],
@@ -537,7 +537,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Diciembre 2026 en Argentina, para Navidad: notebooks elegidas para estudiar, trabajar y jugar, con link directo a Mercado Libre.',
     intro:
-      'El Black Friday fue el viernes 27/11; ahora, de cara a Navidad, conviene mirar el historial: cada notebook se compara contra el precio más bajo que registramos. La tabla se actualiza con cada carga de ofertas.',
+      'El Black Friday fue el viernes 27/11; ahora, de cara a Navidad, conviene mirar el historial: cada notebook se compara contra su precio habitual. La tabla se actualiza con cada carga de ofertas.',
     categoria: 'notebooks',
     keywords: ['notebook', 'laptop', 'macbook'],
     excluir: ['monitor', 'mochila', 'cargador', 'funda', 'soporte', 'base para'],
@@ -557,7 +557,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Diciembre 2026 en Argentina, para Navidad: smart TV 4K de 50 a 65 pulgadas elegidas, con link directo a Mercado Libre.',
     intro:
-      'El Black Friday fue el viernes 27/11; ahora, de cara a Navidad, conviene mirar el historial: cada smart TV se compara contra el precio más bajo que registramos. La tabla se actualiza con cada carga de ofertas.',
+      'El Black Friday fue el viernes 27/11; ahora, de cara a Navidad, conviene mirar el historial: cada smart TV se compara contra su precio habitual. La tabla se actualiza con cada carga de ofertas.',
     categoria: 'smart-tv',
     criterios: [
       'Compará el precio de hoy contra el historial de precios de la tabla: si el "antes" subió en noviembre, el % de descuento es de cartel.',
@@ -575,7 +575,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Diciembre 2026 en Argentina, para Navidad: heladeras no frost e inverter elegidas, con link directo a Mercado Libre.',
     intro:
-      'El Black Friday fue el viernes 27/11; ahora, de cara a Navidad, conviene mirar el historial: cada heladera se compara contra el precio más bajo que registramos. La tabla se actualiza con cada carga de ofertas.',
+      'El Black Friday fue el viernes 27/11; ahora, de cara a Navidad, conviene mirar el historial: cada heladera se compara contra su precio habitual. La tabla se actualiza con cada carga de ofertas.',
     categoria: 'heladeras',
     keywords: ['heladera'],
     criterios: [
@@ -798,7 +798,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Regalos de Navidad 2026 en oferta en Mercado Libre Argentina, por presupuesto: consolas, bicicletas, monopatines, auriculares, smartwatch, perfumes, parlantes y más, con el descuento verificado.',
     intro:
-      'Regalos para Navidad en oferta hoy, ordenados por presupuesto y con el descuento comparado contra el precio más bajo que registramos. Para que llegue antes del 24 de diciembre, comprá con al menos una semana de margen.',
+      'Regalos para Navidad en oferta hoy, ordenados por presupuesto y con el descuento comparado contra su precio habitual. Para que llegue antes del 24 de diciembre, comprá con al menos una semana de margen.',
     keywords: [
       'consola', 'playstation', 'nintendo', 'bicicleta', 'monopatin', 'monopatín',
       'auriculares', 'smartwatch', 'perfume', 'parlante', 'lego', 'tablet',
@@ -823,7 +823,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Comparativa de bicicletas eléctricas en oferta hoy en Mercado Libre Argentina: precio, descuento y historial de precios. Qué mirar en motor, batería y autonomía.',
     intro:
-      'Las bicicletas eléctricas en oferta hoy, comparadas por precio, descuento y el precio más bajo que registramos para cada una. La tabla se actualiza a medida que cargamos ofertas nuevas.',
+      'Las bicicletas eléctricas en oferta hoy, comparadas por precio, descuento su precio habitual para cada una. La tabla se actualiza a medida que cargamos ofertas nuevas.',
     keywords: ['bicicleta electrica', 'bici electrica', 'e-bike', 'ebike'],
     excluir: ['kit de conversion', 'kit conversion', 'repuesto', 'cubierta', 'camara de', 'cargador para', 'bateria para', 'infantil'],
     criterios: [
@@ -845,7 +845,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Comparativa de monopatines eléctricos para adultos en oferta hoy en Mercado Libre Argentina: precio, descuento y historial de precios. Potencia, autonomía y peso máximo.',
     intro:
-      'Los monopatines eléctricos para adultos en oferta hoy, comparados por precio, descuento y el precio más bajo que registramos para cada uno. La tabla se actualiza a medida que cargamos ofertas nuevas.',
+      'Los monopatines eléctricos para adultos en oferta hoy, comparados por precio, descuento su precio habitual para cada uno. La tabla se actualiza a medida que cargamos ofertas nuevas.',
     keywords: ['monopatin electrico', 'scooter electrico'],
     excluir: ['infantil', 'nino', 'repuesto', 'cubierta', 'camara de', 'cargador para', 'bateria para', 'guardabarro'],
     criterios: [
@@ -866,7 +866,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Comparativa de cocinas a gas, multigas, eléctricas y hornos en oferta hoy en Mercado Libre Argentina: precio, descuento y historial de precios.',
     intro:
-      'Las cocinas y hornos en oferta hoy, comparados por precio, descuento y el precio más bajo que registramos para cada uno. La tabla se actualiza a medida que cargamos ofertas nuevas.',
+      'Las cocinas y hornos en oferta hoy, comparados por precio, descuento su precio habitual para cada uno. La tabla se actualiza a medida que cargamos ofertas nuevas.',
     categoria: 'cocinas-y-hornos',
     guia: 'que-cocina-comprar',
     criterios: [
@@ -883,7 +883,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Comparativa de termotanques a gas y eléctricos en oferta hoy en Mercado Libre Argentina: precio, descuento, capacidad y historial de precios.',
     intro:
-      'Los termotanques en oferta hoy, comparados por precio, descuento y el precio más bajo que registramos para cada uno. La tabla se actualiza a medida que cargamos ofertas nuevas.',
+      'Los termotanques en oferta hoy, comparados por precio, descuento su precio habitual para cada uno. La tabla se actualiza a medida que cargamos ofertas nuevas.',
     categoria: 'termotanques',
     criterios: [
       'Capacidad según cuántos viven: como referencia, 50 litros para 1-2 personas, 80 litros para 3-4 y 120 litros o más para familias grandes.',
@@ -900,7 +900,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Comparativa de freezers horizontales y verticales en oferta hoy en Mercado Libre Argentina: precio, descuento, capacidad y historial de precios.',
     intro:
-      'Los freezers en oferta hoy, comparados por precio, descuento y el precio más bajo que registramos para cada uno. La tabla se actualiza a medida que cargamos ofertas nuevas.',
+      'Los freezers en oferta hoy, comparados por precio, descuento su precio habitual para cada uno. La tabla se actualiza a medida que cargamos ofertas nuevas.',
     categoria: 'freezers',
     criterios: [
       'Horizontal o vertical: el horizontal guarda más por el mismo precio; el vertical ocupa menos piso y es más fácil de ordenar.',
@@ -918,7 +918,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Comparativa de aspiradoras, robots aspiradores y aspiradoras de mano en oferta hoy en Mercado Libre Argentina: precio, descuento y historial de precios.',
     intro:
-      'Las aspiradoras en oferta hoy (robots, verticales, de mano y de arrastre), comparadas por precio, descuento y el precio más bajo que registramos. La tabla se actualiza a medida que cargamos ofertas nuevas.',
+      'Las aspiradoras en oferta hoy (robots, verticales, de mano y de arrastre), comparadas por precio, descuento su precio habitual. La tabla se actualiza a medida que cargamos ofertas nuevas.',
     categoria: 'aspiradoras',
     criterios: [
       'Robot: sirve para el mantenimiento diario sin esfuerzo; fijate si tiene mapeo (recorre ordenado) o navegación aleatoria, y si también pasa el trapo.',
@@ -934,7 +934,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Comparativa de perfumes de mujer y hombre en oferta hoy en Mercado Libre Argentina: precio, descuento y historial de precios. Consejos para comprar originales.',
     intro:
-      'Los perfumes en oferta hoy, comparados por precio, descuento y el precio más bajo que registramos. La tabla se actualiza a medida que cargamos ofertas nuevas.',
+      'Los perfumes en oferta hoy, comparados por precio, descuento su precio habitual. La tabla se actualiza a medida que cargamos ofertas nuevas.',
     categoria: 'perfumes',
     presupuestos: [50000, 150000],
     criterios: [
@@ -952,7 +952,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Comparativa de freidoras de aire (air fryer) en oferta hoy en Mercado Libre Argentina: precio, descuento, capacidad y historial de precios.',
     intro:
-      'Las freidoras de aire en oferta hoy, comparadas por precio, descuento y el precio más bajo que registramos para cada una. La tabla se actualiza a medida que cargamos ofertas nuevas.',
+      'Las freidoras de aire en oferta hoy, comparadas por precio, descuento su precio habitual para cada una. La tabla se actualiza a medida que cargamos ofertas nuevas.',
     categoria: 'freidoras-de-aire',
     guia: 'que-freidora-de-aire-comprar',
     criterios: [
@@ -969,7 +969,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Comparativa de ventiladores de pie, de techo, turbo y de pared en oferta hoy en Mercado Libre Argentina: precio, descuento y historial de precios.',
     intro:
-      'Los ventiladores en oferta hoy, comparados por precio, descuento y el precio más bajo que registramos. Conviene comprar antes de la ola de calor: en pleno verano los precios suben y el stock baja.',
+      'Los ventiladores en oferta hoy, comparados por precio, descuento su precio habitual. Conviene comprar antes de la ola de calor: en pleno verano los precios suben y el stock baja.',
     categoria: 'ventiladores',
     criterios: [
       'De techo para ambientes grandes y uso diario; de pie o turbo si lo querés mover de una habitación a otra.',
@@ -988,7 +988,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Cafeteras en oferta en Mercado Libre Argentina: espresso, de cápsulas y de filtro, con precio, descuento real e historial de precios. Actualizado hoy.',
     intro:
-      'Las cafeteras en oferta hoy, comparadas por precio, descuento y el precio más bajo que registramos para cada una. La tabla se actualiza a medida que cargamos ofertas nuevas.',
+      'Las cafeteras en oferta hoy, comparadas por precio, descuento su precio habitual para cada una. La tabla se actualiza a medida que cargamos ofertas nuevas.',
     categoria: 'electro-de-cocina',
     keywords: ['cafetera'],
     criterios: [
@@ -1008,7 +1008,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Comparativa de microondas en oferta hoy en Mercado Libre Argentina: precio, descuento, capacidad y historial de precios.',
     intro:
-      'Los microondas en oferta hoy, comparados por precio, descuento y el precio más bajo que registramos para cada uno. La tabla se actualiza a medida que cargamos ofertas nuevas.',
+      'Los microondas en oferta hoy, comparados por precio, descuento su precio habitual para cada uno. La tabla se actualiza a medida que cargamos ofertas nuevas.',
     categoria: 'electro-de-cocina',
     keywords: ['microondas'],
     criterios: [
@@ -1025,7 +1025,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Comparativa de licuadoras y minipimers (mixers de mano) en oferta hoy en Mercado Libre Argentina: precio, descuento y historial de precios.',
     intro:
-      'Las licuadoras y minipimers en oferta hoy, comparados por precio, descuento y el precio más bajo que registramos. La tabla se actualiza a medida que cargamos ofertas nuevas.',
+      'Las licuadoras y minipimers en oferta hoy, comparados por precio, descuento su precio habitual. La tabla se actualiza a medida que cargamos ofertas nuevas.',
     categoria: 'electro-de-cocina',
     keywords: ['licuadora', 'minipimer', 'mixer de mano'],
     criterios: [
@@ -1042,7 +1042,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Precio de batidoras hoy en Mercado Libre Argentina (2026): planetarias, de mano y de vaso en oferta, con descuento y el historial de precios.',
     intro:
-      'Las batidoras en oferta hoy, comparadas por precio, descuento y el precio más bajo que registramos para cada una. La tabla se actualiza a medida que cargamos ofertas nuevas.',
+      'Las batidoras en oferta hoy, comparadas por precio, descuento su precio habitual para cada una. La tabla se actualiza a medida que cargamos ofertas nuevas.',
     categoria: 'electro-de-cocina',
     keywords: ['batidora'],
     criterios: [
@@ -1060,7 +1060,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Comparativa de monitores para PC, gamer y oficina en oferta hoy en Mercado Libre Argentina: precio, descuento, pulgadas, Hz y historial de precios.',
     intro:
-      'Los monitores en oferta hoy, comparados por precio, descuento y el precio más bajo que registramos. La tabla se actualiza a medida que cargamos ofertas nuevas.',
+      'Los monitores en oferta hoy, comparados por precio, descuento su precio habitual. La tabla se actualiza a medida que cargamos ofertas nuevas.',
     categoria: 'monitores',
     criterios: [
       'Para oficina: 24 pulgadas Full HD con panel IPS alcanza y cuida la vista.',
@@ -1076,7 +1076,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Comparativa de monitores gamer en oferta hoy en Mercado Libre Argentina: pulgadas, Hz, precio, descuento y historial de precios.',
     intro:
-      'Los monitores gamer en oferta hoy, comparados por precio, descuento y el precio más bajo que registramos. La tabla se actualiza a medida que cargamos ofertas nuevas.',
+      'Los monitores gamer en oferta hoy, comparados por precio, descuento su precio habitual. La tabla se actualiza a medida que cargamos ofertas nuevas.',
     categoria: 'gamer',
     keywords: ['monitor'],
     criterios: [
@@ -1098,7 +1098,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Comparativa de sillas gamer en oferta hoy en Mercado Libre Argentina: precio, descuento y historial de precios. Qué mirar: peso máximo, tela o cuero sintético, reclinación y apoyabrazos.',
     intro:
-      'Las sillas gamer en oferta hoy, comparadas por precio, descuento y el precio más bajo que registramos. La tabla se actualiza a medida que cargamos ofertas nuevas.',
+      'Las sillas gamer en oferta hoy, comparadas por precio, descuento su precio habitual. La tabla se actualiza a medida que cargamos ofertas nuevas.',
     categoria: 'gamer',
     keywords: ['silla'],
     excluir: ['funda', 'repuesto', 'piston', 'rueda', 'almohad'],
@@ -1120,7 +1120,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Comparativa de notebooks en oferta hoy en Mercado Libre Argentina: precio, descuento y historial de precios. Qué mirar antes de comprar.',
     intro:
-      'Las notebooks en oferta hoy, comparadas por precio, descuento y el precio más bajo que registramos para cada una. La tabla se actualiza a medida que cargamos ofertas nuevas.',
+      'Las notebooks en oferta hoy, comparadas por precio, descuento su precio habitual para cada una. La tabla se actualiza a medida que cargamos ofertas nuevas.',
     keywords: ['notebook', 'laptop', 'macbook'],
     excluir: ['monitor', 'mochila', 'cargador', 'funda', 'soporte', 'base para'],
     criterios: [
@@ -1139,7 +1139,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Comparativa de celulares Samsung, Motorola, iPhone y otras marcas en oferta hoy en Mercado Libre Argentina: precio, descuento y historial de precios.',
     intro:
-      'Los celulares en oferta hoy, comparados por precio, descuento y el precio más bajo que registramos para cada uno. La tabla se actualiza a medida que cargamos ofertas nuevas.',
+      'Los celulares en oferta hoy, comparados por precio, descuento su precio habitual para cada uno. La tabla se actualiza a medida que cargamos ofertas nuevas.',
     keywords: ['celular', 'smartphone', 'iphone', 'samsung galaxy', 'motorola moto', 'moto g'],
     excluir: ['vidrio templado', 'protector', 'cargador', 'soporte', 'reloj', 'smartwatch', 'auricular inalambrico', ...NO_CELULAR],
     permitir: ['funda', 'cargador'],
@@ -1159,7 +1159,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Comparativa de celulares de gama alta en oferta hoy en Mercado Libre Argentina (iPhone, Samsung Galaxy S, Motorola Edge, Xiaomi tope de gama): precio, descuento y historial de precios.',
     intro:
-      'Los celulares de gama alta en oferta hoy, comparados por precio, descuento y el precio más bajo que registramos para cada uno. La tabla se actualiza a medida que cargamos ofertas nuevas.',
+      'Los celulares de gama alta en oferta hoy, comparados por precio, descuento su precio habitual para cada uno. La tabla se actualiza a medida que cargamos ofertas nuevas.',
     keywords: ['iphone', 'galaxy s2', 'galaxy z fold', 'galaxy z flip', 'motorola edge', 'moto edge', 'motorola razr', 'pixel 9', 'pixel 10', 'xiaomi 15', 'xiaomi 16'],
     excluir: ['vidrio templado', 'protector', 'cargador', 'soporte', 'reloj', 'smartwatch', 'cable', 'auricular', 'reacondicionado', ...NO_CELULAR],
     permitir: ['funda'],
@@ -1179,7 +1179,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Comparativa de tablets Android y iPad en oferta hoy en Mercado Libre Argentina: precio, descuento y historial de precios.',
     intro:
-      'Las tablets en oferta hoy, comparadas por precio, descuento y el precio más bajo que registramos para cada una. La tabla se actualiza a medida que cargamos ofertas nuevas.',
+      'Las tablets en oferta hoy, comparadas por precio, descuento su precio habitual para cada una. La tabla se actualiza a medida que cargamos ofertas nuevas.',
     keywords: ['tablet', 'tableta', 'ipad'],
     excluir: ['funda', 'vidrio templado', 'protector', 'soporte', 'teclado para', 'cargador', 'grafica', 'digitalizadora'],
     permitir: ['funda'],
@@ -1199,7 +1199,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Comparativa de smartwatch y smartbands en oferta hoy en Mercado Libre Argentina: precio, descuento y historial de precios. Qué mirar antes de comprar.',
     intro:
-      'Los smartwatch y smartbands en oferta hoy, comparados por precio, descuento y el precio más bajo que registramos para cada uno. La tabla se actualiza a medida que cargamos ofertas nuevas.',
+      'Los smartwatch y smartbands en oferta hoy, comparados por precio, descuento su precio habitual para cada uno. La tabla se actualiza a medida que cargamos ofertas nuevas.',
     keywords: ['smartwatch', 'smart watch', 'reloj inteligente', 'smartband', 'smart band'],
     excluir: ['malla', 'correa', 'vidrio templado', 'protector', 'cargador', 'funda'],
     criterios: [
@@ -1218,7 +1218,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Auriculares en oferta hoy en Mercado Libre Argentina: in-ear, vincha, gamer y con cancelación de ruido, comparados contra el historial de precios.',
     intro:
-      'Los auriculares en oferta hoy, comparados por precio, descuento y el precio más bajo que registramos para cada uno. Solo equipos nuevos: los reacondicionados quedan afuera de la tabla.',
+      'Los auriculares en oferta hoy, comparados por precio, descuento su precio habitual para cada uno. Solo equipos nuevos: los reacondicionados quedan afuera de la tabla.',
     keywords: ['auriculares', 'auricular', 'earbuds', 'headphones', 'airpods', 'galaxy buds', 'redmi buds', 'linkbuds'],
     excluir: ['smartphone', 'celular', 'telefono', 'parlante', 'reacondicionado', 'tablet', 'reloj', 'walkie', 'radio', 'gafas', 'kit ', 'zte', 'combo', 'para iphone', 'galaxy a', 'lenovo tab'],
     criterios: [
@@ -1242,7 +1242,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Comparativa de planchitas, secadores y rizadores de pelo en oferta hoy en Mercado Libre Argentina: precio, descuento y historial de precios.',
     intro:
-      'Las planchitas, secadores y rizadores de pelo en oferta hoy, comparados por precio, descuento y el precio más bajo que registramos. La tabla se actualiza a medida que cargamos ofertas nuevas.',
+      'Las planchitas, secadores y rizadores de pelo en oferta hoy, comparados por precio, descuento su precio habitual. La tabla se actualiza a medida que cargamos ofertas nuevas.',
     keywords: ['planchita', 'plancha de pelo', 'plancha pelo', 'alisador', 'secador de pelo', 'secador', 'rizador', 'buclera', 'ondulador'],
     excluir: ['secador de manos', 'secarropas', 'secador de ropa', 'plancha de ropa', 'plancha a vapor', 'plancha de vapor', 'protector termico para'],
     permitir: ['funda', 'protector'],
@@ -1261,7 +1261,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Comparativa de afeitadoras, cortadoras de pelo, trimmers y depiladoras en oferta hoy en Mercado Libre Argentina: precio, descuento y historial de precios.',
     intro:
-      'Las afeitadoras, cortadoras de pelo, trimmers y depiladoras en oferta hoy, comparadas por precio, descuento y el precio más bajo que registramos. Se actualiza a medida que cargamos ofertas nuevas.',
+      'Las afeitadoras, cortadoras de pelo, trimmers y depiladoras en oferta hoy, comparadas por precio, descuento su precio habitual. Se actualiza a medida que cargamos ofertas nuevas.',
     keywords: ['afeitadora', 'cortadora de pelo', 'cortadora de barba', 'maquina cortar pelo', 'maquina de cortar pelo', 'trimmer', 'patillera', 'clipper', 'shaver', 'depiladora'],
     excluir: ['cuchilla', 'repuesto', 'aceite para', 'peine para'],
     criterios: [
@@ -1279,7 +1279,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Colchones de 2 plazas, queen y king en oferta hoy en Mercado Libre Argentina: medida, material, precio y historial de precios.',
     intro:
-      'Los colchones de 2 plazas, queen y king en oferta hoy (solos o con sommier), comparados por precio, descuento y el precio más bajo que registramos. Se actualiza a medida que cargamos ofertas nuevas.',
+      'Los colchones de 2 plazas, queen y king en oferta hoy (solos o con sommier), comparados por precio, descuento su precio habitual. Se actualiza a medida que cargamos ofertas nuevas.',
     categoria: 'colchones',
     keywords: ['2 plazas', 'dos plazas', 'queen', 'king', '130x190', '140x190', '140x200', '160x200', '180x200', '200x200'],
     excluir: ['practicuna', 'cuna', 'funda', 'protector', 'almohada'],
@@ -1299,7 +1299,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Sommiers y conjuntos sommier + colchón en oferta hoy en Mercado Libre Argentina: medida, precio, descuento y historial de precios.',
     intro:
-      'Los sommiers y conjuntos sommier + colchón en oferta hoy, comparados por precio, descuento y el precio más bajo que registramos. Se actualiza a medida que cargamos ofertas nuevas.',
+      'Los sommiers y conjuntos sommier + colchón en oferta hoy, comparados por precio, descuento su precio habitual. Se actualiza a medida que cargamos ofertas nuevas.',
     categoria: 'colchones',
     keywords: ['sommier', 'somier', 'box spring'],
     excluir: ['funda', 'cubre sommier', 'pollera'],
@@ -1318,7 +1318,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Gazebos, reposeras, sillas, mesas y guardado de exterior en oferta hoy en Mercado Libre Argentina, con historial de precios.',
     intro:
-      'Gazebos, reposeras, sillas, mesas y guardado de exterior en oferta hoy, comparados por precio, descuento y el precio más bajo que registramos. Se actualiza a medida que cargamos ofertas nuevas.',
+      'Gazebos, reposeras, sillas, mesas y guardado de exterior en oferta hoy, comparados por precio, descuento su precio habitual. Se actualiza a medida que cargamos ofertas nuevas.',
     keywords: ['gazebo', 'glorieta', 'pergola', 'sombrilla', 'reposera', 'camastro', 'hamaca', 'jardin', 'exterior', 'gardenlife'],
     excluir: ['bordeadora', 'cortadora', 'desmalezadora', 'motosierra', 'bomba', 'manguera', 'tijera', 'hidrolavadora', 'sopladora', 'luz', 'lampara', 'camara'],
     criterios: [
@@ -1336,7 +1336,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Parrillas, asadores, fogoneros y parrillas eléctricas en oferta hoy en Mercado Libre Argentina: precio, descuento y historial de precios.',
     intro:
-      'Las parrillas y asadores en oferta hoy, comparados por precio, descuento y el precio más bajo que registramos. Se actualiza a medida que cargamos ofertas nuevas.',
+      'Las parrillas y asadores en oferta hoy, comparados por precio, descuento su precio habitual. Se actualiza a medida que cargamos ofertas nuevas.',
     categoria: 'parrillas',
     excluir: ['cocina', 'anafe', 'horno'],
     criterios: [
@@ -1354,7 +1354,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Bicicletas urbanas, mountain bike, de ruta, plegables y eléctricas en oferta hoy en Mercado Libre Argentina: precio, descuento y historial de precios.',
     intro:
-      'Las bicicletas en oferta hoy, comparadas por precio, descuento y el precio más bajo que registramos. Se actualiza a medida que cargamos ofertas nuevas.',
+      'Las bicicletas en oferta hoy, comparadas por precio, descuento su precio habitual. Se actualiza a medida que cargamos ofertas nuevas.',
     categoria: 'bicicletas',
     criterios: [
       'Tipo según el uso: urbana o paseo para ciudad, mountain bike para tierra y ripio, ruta para asfalto y distancia.',
@@ -1371,7 +1371,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Piletas de lona, estructurales e inflables, bombas y filtros en oferta hoy en Mercado Libre Argentina, con historial de precios.',
     intro:
-      'Piletas y equipamiento para la pileta en oferta hoy, comparados por precio, descuento y el precio más bajo que registramos. Se actualiza a medida que cargamos ofertas nuevas.',
+      'Piletas y equipamiento para la pileta en oferta hoy, comparados por precio, descuento su precio habitual. Se actualiza a medida que cargamos ofertas nuevas.',
     keywords: ['pileta', 'piscina', 'pelopincho'],
     excluir: ['termometro', 'cloro', 'pastilla', 'barrefondo', 'saca hojas', 'boya', 'ionizador', 'cubre pileta', 'cobertor', 'colchon', 'cooler'],
     criterios: [
@@ -1389,7 +1389,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Comparativa de iPhone en oferta hoy en Mercado Libre Argentina (el iPhone 17e aparece cuando tiene oferta verificada): modelo, almacenamiento, precio, descuento y historial de precios. Qué mirar antes de pagar un equipo de gama alta.',
     intro:
-      'Los iPhone en oferta hoy, comparados por precio, descuento y el precio más bajo que registramos para cada modelo y capacidad. La tabla se actualiza a medida que cargamos ofertas nuevas.',
+      'Los iPhone en oferta hoy, comparados por precio, descuento su precio habitual para cada modelo y capacidad. La tabla se actualiza a medida que cargamos ofertas nuevas.',
     keywords: ['iphone'],
     excluir: ['vidrio', 'templado', 'protector', 'cargador', 'cable', 'soporte', 'para iphone', 'case', 'carcasa', 'reacondicionado', ...NO_CELULAR],
     permitir: ['funda'],
@@ -1410,7 +1410,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Comparativa de celulares Samsung Galaxy (serie A, S y Z) en oferta hoy en Mercado Libre Argentina: precio, descuento y historial de precios. Cómo elegir entre las series.',
     intro:
-      'Los Samsung Galaxy en oferta hoy, comparados por precio, descuento y el precio más bajo que registramos. La tabla se actualiza a medida que cargamos ofertas nuevas.',
+      'Los Samsung Galaxy en oferta hoy, comparados por precio, descuento su precio habitual. La tabla se actualiza a medida que cargamos ofertas nuevas.',
     keywords: ['samsung galaxy', 'galaxy a', 'galaxy s', 'galaxy z', 'galaxy m'],
     excluir: ['vidrio', 'templado', 'protector', 'cargador', 'cable', 'soporte', 'para samsung', 'tablet', 'watch', 'buds', 'reloj', 'auricular', 'case', 'carcasa', ...NO_CELULAR],
     permitir: ['funda'],
@@ -1431,7 +1431,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       '¿Cuál es el mejor Moto G en 2026? Celulares Motorola (Moto G, Moto E, Edge) en oferta hoy en Mercado Libre Argentina, con precio, descuento y cuál conviene.',
     intro:
-      'Los Motorola en oferta hoy, comparados por precio, descuento y el precio más bajo que registramos. La tabla se actualiza a medida que cargamos ofertas nuevas.',
+      'Los Motorola en oferta hoy, comparados por precio, descuento su precio habitual. La tabla se actualiza a medida que cargamos ofertas nuevas.',
     keywords: ['motorola', 'moto g', 'moto e', 'moto edge', 'razr'],
     excluir: ['vidrio', 'templado', 'protector', 'cargador', 'cable', 'soporte', 'para moto', 'case', 'carcasa', 'tablet', 'auricular', ...NO_CELULAR],
     permitir: ['funda'],
@@ -1452,7 +1452,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Comparativa de aires acondicionados split inverter frío/calor en oferta hoy en Mercado Libre Argentina: frigorías, precio, descuento y historial de precios. Cuánto ahorran de verdad.',
     intro:
-      'Los aires acondicionados inverter en oferta hoy, comparados por precio, descuento y el precio más bajo que registramos. La tabla se actualiza a medida que cargamos ofertas nuevas.',
+      'Los aires acondicionados inverter en oferta hoy, comparados por precio, descuento su precio habitual. La tabla se actualiza a medida que cargamos ofertas nuevas.',
     keywords: ['inverter'],
     excluir: ['portatil'],
     criterios: [
@@ -1475,7 +1475,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Comparativa de smart TV de 55, 65 y 75 pulgadas en oferta hoy en Mercado Libre Argentina: panel, resolución, precio, descuento y historial de precios.',
     intro:
-      'Los smart TV grandes (55, 65 y 75 pulgadas) en oferta hoy, comparados por precio, descuento y el precio más bajo que registramos. La tabla se actualiza a medida que cargamos ofertas nuevas.',
+      'Los smart TV grandes (55, 65 y 75 pulgadas) en oferta hoy, comparados por precio, descuento su precio habitual. La tabla se actualiza a medida que cargamos ofertas nuevas.',
     keywords: ['55', '65', '70', '75', '85'],
     excluir: ['soporte', 'rack', 'mueble', 'control remoto', 'antena', 'cable'],
     criterios: [
@@ -1496,7 +1496,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Comparativa de heladeras no frost, inverter y side by side en oferta hoy en Mercado Libre Argentina: capacidad, precio, descuento y historial de precios.',
     intro:
-      'Las heladeras no frost, inverter y side by side en oferta hoy, comparadas por precio, descuento y el precio más bajo que registramos. La tabla se actualiza a medida que cargamos ofertas nuevas.',
+      'Las heladeras no frost, inverter y side by side en oferta hoy, comparadas por precio, descuento su precio habitual. La tabla se actualiza a medida que cargamos ofertas nuevas.',
     keywords: ['no frost', 'nofrost', 'side by side', 'french door', 'inverter'],
     excluir: ['exhibidora', 'bajo mesada', 'vitrina', 'burlete', 'repuesto'],
     criterios: [
@@ -1517,7 +1517,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Comparativa de aspiradoras robot que aspiran y trapean en oferta hoy en Mercado Libre Argentina: succión, navegación, precio, descuento y historial de precios.',
     intro:
-      'Las aspiradoras robot en oferta hoy, comparadas por precio, descuento y el precio más bajo que registramos. La tabla se actualiza a medida que cargamos ofertas nuevas.',
+      'Las aspiradoras robot en oferta hoy, comparadas por precio, descuento su precio habitual. La tabla se actualiza a medida que cargamos ofertas nuevas.',
     keywords: ['robot'],
     excluir: ['cortacesped', 'cortador', 'repuesto', 'cepillo', 'filtro', 'bolsa', 'mop', 'accesorio'],
     criterios: [
@@ -1536,7 +1536,7 @@ const TODAS: Comparativa[] = [
     descripcion:
       'Comparativa de cintas de correr, caminadoras plegables y bicicletas fijas en oferta hoy en Mercado Libre Argentina: motor, velocidad, precio, descuento y historial de precios.',
     intro:
-      'Las cintas de correr, caminadoras y bicicletas fijas en oferta hoy, comparadas por precio, descuento y el precio más bajo que registramos. La tabla se actualiza a medida que cargamos ofertas nuevas.',
+      'Las cintas de correr, caminadoras y bicicletas fijas en oferta hoy, comparadas por precio, descuento su precio habitual. La tabla se actualiza a medida que cargamos ofertas nuevas.',
     keywords: ['cinta de correr', 'caminadora', 'cinta caminadora', 'walking pad', 'bicicleta fija', 'spinning', 'eliptico'],
     excluir: ['alfombra', 'cubre', 'repuesto', 'correa', 'banda', 'lubricante', 'silicona'],
     criterios: [

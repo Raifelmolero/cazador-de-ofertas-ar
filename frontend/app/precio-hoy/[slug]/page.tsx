@@ -434,7 +434,7 @@ export default async function PrecioHoyPage({ params }: { params: Promise<{ slug
           <section className="mb-8">
             <h2 className="font-display text-xl sm:text-2xl font-black mb-3">Historial de precios</h2>
             <p className="text-sm text-zinc-500 mb-3">
-              Modelos que seguimos todos los días: último precio y el más bajo que registramos.
+              Modelos que seguimos todos los días: último precio y su precio habitual.
             </p>
             <div className="overflow-x-auto rounded-xl border border-zinc-800">
               <table className="w-full text-sm">
@@ -442,7 +442,7 @@ export default async function PrecioHoyPage({ params }: { params: Promise<{ slug
                   <tr>
                     <th className="px-3 py-2 font-semibold">Producto</th>
                     <th className="px-3 py-2 font-semibold whitespace-nowrap">Último precio</th>
-                    <th className="px-3 py-2 font-semibold whitespace-nowrap">Más bajo registrado</th>
+                    <th className="px-3 py-2 font-semibold whitespace-nowrap">Precio de referencia</th>
                   </tr>
                 </thead>
                 <tbody>

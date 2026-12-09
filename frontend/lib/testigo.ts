@@ -40,7 +40,7 @@ export const TESTIGO_MIN_DIAS = 3
 
 export type Veredicto = 'bajo' | 'igual' | 'subio'
 
-/** Compara el precio de hoy contra el más bajo registrado antes del evento.
+/** Compara el precio de hoy contra su precio habitual antes del evento.
  *  "bajo": al menos 3% más barato · "subio": más caro que ese mínimo. */
 export function veredictoTestigo(precioHoy: number, t: PrecioTestigo | undefined): Veredicto | null {
   if (!t || t.dias < TESTIGO_MIN_DIAS) return null

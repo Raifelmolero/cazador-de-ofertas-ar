@@ -72,7 +72,7 @@ export const CATEGORIAS: Categoria[] = [
         p: [
           'Conexiones: fijate que el monitor tenga una entrada que tu equipo pueda usar (HDMI, DisplayPort o USB-C) y que el cable venga incluido o lo consigas.',
           'Soporte: si querés regular la altura o montarlo en la pared, buscá que sea compatible con VESA. Muchos monitores económicos solo se inclinan.',
-          'Precio: comprobá que el descuento sea real. Un monitor puede figurar con "40% de descuento" sobre un precio de lista que nunca se cobró; por eso marcamos los que están en su precio más bajo registrado.',
+          'Precio: comprobá que el descuento sea real. Un monitor puede figurar con "40% de descuento" sobre un precio de lista que nunca se cobró; por eso marcamos los que están por debajo de su precio habitual.',
         ],
       },
     ],
@@ -446,7 +446,7 @@ export const CATEGORIAS: Categoria[] = [
         p: [
           'Sistema operativo: Google TV, webOS (LG), Tizen (Samsung) y otros traen las apps principales de streaming; fijate que tenga las que usás y que el fabricante lo siga actualizando.',
           'Conexiones: cantidad de entradas HDMI (dos o más si conectás consola o decodificador), wifi y bluetooth para auriculares o barra de sonido.',
-          'Precio: los televisores son de los productos con más "descuentos" inflados sobre un precio de lista que nunca se cobró. Por eso marcamos los que están en su precio más bajo registrado.',
+          'Precio: los televisores son de los productos con más "descuentos" inflados sobre un precio de lista que nunca se cobró. Por eso marcamos los que están por debajo de su precio habitual.',
         ],
       },
     ],

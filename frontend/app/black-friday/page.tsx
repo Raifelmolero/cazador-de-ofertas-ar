@@ -157,7 +157,7 @@ export default function BlackFridayPage() {
     },
     {
       q: '¿Conviene esperar al 27 o comprar ahora?',
-      a: 'Si lo que querés ya está hoy en su precio más bajo registrado, esperar no te suma nada y corrés el riesgo de que se agote. Si el precio de hoy no te cierra y no lo necesitás ya, esperar puede convenir. Mirá el historial del producto antes de decidir.',
+      a: 'Si lo que querés ya está hoy por debajo de su precio habitual, esperar no te suma nada y corrés el riesgo de que se agote. Si el precio de hoy no te cierra y no lo necesitás ya, esperar puede convenir. Mirá el historial del producto antes de decidir.',
     },
   ]
   const faqsDurante = [
@@ -370,8 +370,8 @@ export default function BlackFridayPage() {
             </li>
             <li>
               <strong className="text-zinc-100">Mirá el historial de precios.</strong> Si ya estuvo igual o más
-              barato en un día común, o en el Cyber Monday, el Black Friday no te ahorra nada. Marcamos «el precio más
-              bajo que registramos» cuando el de hoy es el menor que vimos y lo venimos siguiendo desde hace
+              barato en un día común, o en el Cyber Monday, el Black Friday no te ahorra nada. Marcamos «Bajó respecto
+              de su precio habitual» cuando el de hoy está por debajo del que vimos antes y lo venimos siguiendo desde hace
               al menos 3 días.
             </li>
             <li>

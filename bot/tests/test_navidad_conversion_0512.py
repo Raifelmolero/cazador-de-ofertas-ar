@@ -128,7 +128,7 @@ class TestCableado(unittest.TestCase):
     def test_titulos_de_diciembre_entran_en_google(self):
         # Tope que usa lib/seo.ts
         self.assertLessEqual(len("Regalos de Navidad 2026 por presupuesto — Cazador de Ofertas AR"), 65)
-        desc = "Ideas de regalos de Navidad 2026 en Mercado Libre: por presupuesto, para él, ella y chicos. Precio de hoy contra el más bajo que registramos."
+        desc = "Ideas de regalos de Navidad 2026 en Mercado Libre: por presupuesto, para él, ella y chicos. Precio de hoy y cuánto bajó respecto de su precio habitual."
         self.assertLessEqual(len(desc), 158)
         self.assertLessEqual(len("Qué regalar en Navidad 2026 según presupuesto"), 65)
         self.assertLessEqual(len("Qué regalarle a un chico en Navidad 2026"), 65)

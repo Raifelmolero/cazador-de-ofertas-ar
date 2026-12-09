@@ -98,7 +98,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 function Tarjeta({ e, destacado }: { e: Equipo; destacado?: string }) {
   return (
     // Toda la tarjeta es el link (Clarity 16-18/11: se tocaba el precio y el
-    // «más bajo registrado» y no pasaba nada; la tarjeta no tenía botón).
+    // «bajó respecto de su precio habitual» y no pasaba nada; la tarjeta no tenía botón).
     <li>
       <a href={e.url} target="_blank" rel="noopener noreferrer sponsored" className="group flex h-full gap-3 rounded-xl border border-zinc-800 bg-zinc-900/60 p-3 hover:border-yellow-400/50 transition-colors">
       {e.img && <Image src={e.img} alt="" width={64} height={64} className="h-16 w-16 shrink-0 rounded-lg bg-white object-contain" />}
@@ -113,7 +113,7 @@ function Tarjeta({ e, destacado }: { e: Equipo; destacado?: string }) {
           <strong className="text-yellow-400">{pesos(e.precio)}</strong>
         </p>
         {etiquetaEdad(e.dias) && <p className="text-xs text-amber-300/90">{etiquetaEdad(e.dias)}</p>}
-        {e.minimo ? <p className="text-xs text-zinc-500">Más bajo registrado: {pesos(e.minimo)}</p> : null}
+        {e.minimo ? <p className="text-xs text-zinc-500">Precio de referencia: {pesos(e.minimo)}</p> : null}
         <span className="mt-2 inline-block rounded-lg bg-yellow-400 px-3 py-1.5 text-xs font-black text-black group-hover:bg-yellow-300">Ver en Mercado Libre ↗</span>
       </div>
       </a>
@@ -141,7 +141,7 @@ export default async function PresupuestoPage({ params }: { params: Promise<{ sl
   const faqs = [
     { q: `¿Cuál es ${fem ? 'la mejor' : 'el mejor'} ${nombre(x)} hasta $${x.p.texto}?`, a: resumen(x, hoy) },
     { q: `¿Cómo elegimos ${fem ? 'la que más trae' : 'el que más trae'}?`, a: COMO_ELEGIMOS[x.p.comparador] },
-    { q: '¿De dónde salen los precios?', a: `Son los ${plural(x)} en oferta hoy en Mercado Libre Argentina y los que seguimos día por día (vistos en la última semana). Guardamos el precio de cada uno para mostrar el más bajo registrado. Los precios cambian todos los días: confirmalo en Mercado Libre antes de comprar.` },
+    { q: '¿De dónde salen los precios?', a: `Son los ${plural(x)} en oferta hoy en Mercado Libre Argentina y los que seguimos día por día (vistos en la última semana). Guardamos el precio de cada uno para mostrar su precio habitual. Los precios cambian todos los días: confirmalo en Mercado Libre antes de comprar.` },
     // Navidad: la misma FAQ de envíos en la página y en el JSON-LD (genérica, sin fechas de ML).
     ...(enlaceNavidadVigente() ? FAQ_ENVIO_NAVIDAD : []),
   ]
@@ -194,7 +194,7 @@ export default async function PresupuestoPage({ params }: { params: Promise<{ sl
           </nav>
           <h1 className="font-display text-3xl sm:text-5xl font-black leading-[1.05] tracking-tight mb-4 [text-wrap:balance]">{titulo(x)}</h1>
           <p className="max-w-3xl text-zinc-400 leading-relaxed [text-wrap:pretty]">
-            {x.equipos.length} {plural(x)} que hoy cuestan hasta ${x.p.texto} en Mercado Libre Argentina, ordenados por lo que trae cada {fem ? 'una' : 'uno'} según su publicación, con el precio más bajo que registramos.
+            {x.equipos.length} {plural(x)} que hoy cuestan hasta ${x.p.texto} en Mercado Libre Argentina, ordenados por lo que trae cada {fem ? 'una' : 'uno'} según su publicación, con su precio habitual.
           </p>
           <p className="mt-3 text-sm text-zinc-500">
             <LastUpdated scrapedAt={getScrapedAt().toISOString()} />.

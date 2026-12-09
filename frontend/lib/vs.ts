@@ -126,7 +126,7 @@ export interface Lado {
   modelo: Modelo
   equipos: Equipo[] // de menor a mayor precio
   desde: number
-  minimo: number | null // el más bajo registrado entre sus publicaciones
+  minimo: number | null // su precio habitual entre sus publicaciones
   memorias: string[] // celulares: memoria interna; notebooks: disco ("256 GB", "1 TB"...)
   procesadores: string[] // solo notebooks
   enOferta: number

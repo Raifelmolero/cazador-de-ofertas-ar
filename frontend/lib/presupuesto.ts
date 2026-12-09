@@ -72,7 +72,7 @@ export interface PresupuestoArmado {
   recomendado: Equipo // el que más trae entre las marcas conocidas
   franjaAlta: Equipo[] // lo mejor entre el 60 % y el tope del presupuesto (marcas conocidas)
   masBarato: Equipo
-  enMinimo: Equipo[] // los que hoy están en el precio más bajo que registramos
+  enMinimo: Equipo[] // los que hoy están por debajo de su precio habitual
 }
 
 /** Marca reconocida: las de marca "Otra" suelen inflar specs en el título.

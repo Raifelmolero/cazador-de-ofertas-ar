@@ -24,7 +24,7 @@ export function GET() {
         fecha,
         hora: '09:00',
         titulo: 'Hoy es el Black Friday: mirá cuáles bajaron de verdad',
-        detalle: 'Ofertas de Mercado Libre comparadas contra su precio más bajo registrado:',
+        detalle: 'Ofertas de Mercado Libre comparadas contra su precio habitual:',
       },
     ],
   })

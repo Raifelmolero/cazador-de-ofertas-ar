@@ -29,6 +29,7 @@ import { slugPorId, slugsSeguidos } from '@/lib/seguimiento'
 import { esMarcaExcluida, porGanancia } from '@/lib/prioridades'
 import { diasDesde, tramoEdad } from '@/lib/frescura'
 import { GUIAS_DICIEMBRE_2026 } from '@/lib/guias-diciembre-2026'
+import { GUIAS_DIC_0912 } from '@/lib/guias-dic-0912'
 import { gruposDecoracion } from '@/lib/decoracion-navidad'
 import { fichasPublicables, MIN_FICHAS_RALLY, ralliesNoTerminados, ralliesVigentes, ventanaRally } from '@/lib/rallies-navidad'
 import VentanaRally from '@/components/VentanaRally'
@@ -104,7 +105,7 @@ const COMPARATIVAS_REL = [
 ]
 
 const TITULO = `Regalos de Navidad ${AÑO} por presupuesto`
-const DESCRIPCION = `Regalos de Navidad ${AÑO} en Mercado Libre: ofertas de hoy por presupuesto y para él, ella y chicos. Colchones, bicicletas, celulares y más.`
+const DESCRIPCION = `Regalos de Navidad ${AÑO} en Mercado Libre: qué regalar por presupuesto, con el precio de hoy. Para él, ella y chicos: colchones, bicicletas, celulares y más.`
 
 export const metadata: Metadata = {
   title: tituloSeo(TITULO, [t => `${t} — Cazador de Ofertas AR`, t => t]),
@@ -205,17 +206,17 @@ export default function RegalosNavidadPage() {
     },
     {
       q: '¿Qué regalar en Navidad 2026?',
-      a: `En la guía https://cazadordeofertas.com.ar/guias/que-regalar-en-navidad-segun-presupuesto hay ideas por presupuesto. En esta página están las ofertas de hoy, con el descuento comparado contra el precio más bajo que registramos.`,
+      a: `En la guía https://cazadordeofertas.com.ar/guias/que-regalar-en-navidad-segun-presupuesto hay ideas por presupuesto. En esta página están las ofertas de hoy, con el descuento comparado contra su precio habitual.`,
     },
     {
       q: '¿Tienen árboles de Navidad, combos de luces y decoración?',
-      a: 'Sí: más abajo hay un bloque de decoración con árboles, combos árbol + luces + adornos, inflables y guirnaldas, tomados de las ofertas de hoy. Si un combo tiene historial, el enlace te lleva a su ficha en este sitio para ver el precio más bajo que registramos. No son los precios de diciembre: verificá el día que compres.',
+      a: 'Sí: más abajo hay un bloque de decoración con árboles, combos árbol + luces + adornos, inflables y guirnaldas, tomados de las ofertas de hoy. Si un combo tiene historial, el enlace te lleva a su ficha en este sitio para ver su precio habitual. No son los precios de diciembre: verificá el día que compres.',
     },
     ...FAQ_ENVIO_NAVIDAD,
     bfPasado
       ? {
           q: '¿Ya pasó el Black Friday? ¿Conviene esperar otra oferta?',
-          a: `El Black Friday ${BLACK_FRIDAY.año} fue el ${BLACK_FRIDAY.fechasTexto}. Que haya pasado no quiere decir que hoy esté caro: cada regalo de esta página está comparado contra el precio más bajo que registramos. Si el precio te cierra y llega a tiempo, comprá; si no, anotá el precio y compará antes de comprar.`,
+          a: `El Black Friday ${BLACK_FRIDAY.año} fue el ${BLACK_FRIDAY.fechasTexto}. Que haya pasado no quiere decir que hoy esté caro: cada regalo de esta página está comparado contra su precio habitual. Si el precio te cierra y llega a tiempo, comprá; si no, anotá el precio y compará antes de comprar.`,
         }
       : {
           q: '¿Conviene comprar en Black Friday para Navidad?',
@@ -235,7 +236,7 @@ export default function RegalosNavidadPage() {
     },
     {
       q: '¿Dónde veo el precio de hoy de un regalo?',
-      a: 'El botón de cada tarjeta abre la publicación en Mercado Libre, que es donde se paga. Si el producto tiene historial en este sitio, el enlace «Ver historial» muestra el precio más bajo que registramos.',
+      a: 'El botón de cada tarjeta abre la publicación en Mercado Libre, que es donde se paga. Si el producto tiene historial en este sitio, el enlace «Ver historial» muestra su precio habitual.',
     },
   ]
 
@@ -524,6 +525,11 @@ export default function RegalosNavidadPage() {
           <h2 className="font-display text-xl sm:text-2xl font-black mb-3">Guías para elegir el regalo grande</h2>
           <ul className="space-y-2">
             {GUIAS_DICIEMBRE_2026.map(g => (
+              <li key={g.slug}>
+                <Link href={`/guias/${g.slug}`} className="font-bold text-yellow-400 hover:underline">📘 {g.titulo} →</Link>
+              </li>
+            ))}
+            {GUIAS_DIC_0912.map(g => (
               <li key={g.slug}>
                 <Link href={`/guias/${g.slug}`} className="font-bold text-yellow-400 hover:underline">📘 {g.titulo} →</Link>
               </li>

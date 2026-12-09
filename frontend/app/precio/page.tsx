@@ -11,7 +11,7 @@ const DEALS_URL = 'https://cazadordeofertas.com.ar'
 export const metadata: Metadata = {
   title: 'Historial de precios Mercado Libre 2026: ¿el descuento es real?',
   description:
-    'Comprobá si el descuento de Mercado Libre es real: historial 2026 en Argentina y el precio más bajo que registramos. Notebooks, colchones, cafeteras y más.',
+    'Comprobá si el descuento de Mercado Libre es real: historial 2026 en Argentina su precio habitual. Notebooks, colchones, cafeteras y más.',
   keywords: [
     'historial de precios mercado libre',
     'precio más bajo mercado libre argentina',

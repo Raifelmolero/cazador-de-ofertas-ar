@@ -166,6 +166,8 @@ export const GUIAS_TICKET_ALTO: Guia[] = [
       { href: '/guias/que-colchon-comprar-firmeza-y-material', texto: 'Qué colchón comprar' },
       { href: '/mejores/mejores-colchones-2-plazas', texto: 'Mejores colchones 2 plazas' },
       { href: '/categoria/colchones', texto: 'Colchones y sommiers en oferta' },
+      { href: '/guias/colchon-o-sommier-por-medida-y-presupuesto-2026', texto: 'Colchón o sommier: cuál comprar' },
+      { href: '/guias/placard-ropero-y-muebles-de-dormitorio-como-elegir-2026', texto: 'Placard y muebles de dormitorio' },
     ],
   },
   {
@@ -198,7 +200,7 @@ export const GUIAS_TICKET_ALTO: Guia[] = [
         h: 'Cómo saber si el descuento es real',
         p: [
           'En colchones es muy común ver "40% de descuento" o más. Ese porcentaje se calcula contra un precio anterior que define el vendedor y no siempre fue el precio real.',
-          'Por eso en Cazador de Ofertas guardamos el historial: si el colchón ya estuvo igual de barato antes, descartamos la oferta. Los que quedan tienen la baja verificada, y a los que están en su precio más bajo registrado les ponemos el sello de precio más bajo registrado.',
+          'Por eso en Cazador de Ofertas guardamos el historial: si el colchón ya estuvo igual de barato antes, descartamos la oferta. Los que quedan tienen la baja verificada, y a los que están por debajo de su precio habitual les ponemos el sello de «bajó respecto de su precio habitual».',
         ],
       },
       {
@@ -485,6 +487,7 @@ export const GUIAS_TICKET_ALTO: Guia[] = [
       { href: '/calculadora-frigorias', texto: 'Calculadora de frigorías' },
       { href: '/calculadora-consumo-electrico', texto: 'Calculadora de consumo eléctrico' },
       { href: '/categoria/aire-acondicionado', texto: 'Aires en oferta' },
+      { href: '/guias/aire-acondicionado-o-ventilador-verano-2026-que-conviene', texto: 'Aire acondicionado o ventilador' },
     ],
   },
   {
@@ -564,6 +567,7 @@ export const GUIAS_TICKET_ALTO: Guia[] = [
       { href: '/calculadora-consumo-electrico', texto: 'Calculadora de consumo eléctrico' },
       { href: '/categoria/heladeras', texto: 'Heladeras en oferta' },
       { href: '/precio', texto: 'Precio de hoy' },
+      { href: '/guias/heladera-no-frost-o-ciclica-que-litros-elegir-2026', texto: 'Heladera no frost o cíclica y cuántos litros' },
     ],
   },
   {

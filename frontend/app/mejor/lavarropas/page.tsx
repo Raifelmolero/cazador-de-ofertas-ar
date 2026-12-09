@@ -187,7 +187,7 @@ export default function MejorLavarropasPage() {
                     <strong className="text-yellow-400">{pesos(h.precio)}</strong>
                     {h.visto && <span className="ml-1 text-xs text-zinc-500">(visto el {fechaAR(h.visto)})</span>}
                   </p>
-                  {h.minimoRegistrado && <p className="text-xs text-zinc-500">Es el precio más bajo que registramos.</p>}
+                  {h.minimoRegistrado && <p className="text-xs text-zinc-500">Bajó respecto de su precio habitual.</p>}
                   <a href={h.url} target="_blank" rel="noopener noreferrer sponsored" className="mt-2 inline-block text-xs font-bold text-black bg-yellow-400 hover:bg-yellow-300 px-3 py-1.5 rounded-full">Ver en Mercado Libre</a>
                 </li>
               ))}

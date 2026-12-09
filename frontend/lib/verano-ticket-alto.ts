@@ -63,7 +63,7 @@ export const LANDINGS_VERANO: LandingVerano[] = [
     titulo: 'El aire que elegimos para este verano',
     seoTitulo: 'Aires acondicionados 2026: precios para el verano',
     seoDescripcion:
-      'Aires acondicionados split e inverter para el verano 2026: frigorías según los m², consumo y el precio más bajo que registramos en Mercado Libre.',
+      'Aires acondicionados split e inverter para el verano 2026: frigorías según los m², consumo su precio habitual en Mercado Libre.',
     excluir: ['limpiadora', 'soporte', 'cobertor', 'funda', 'control remoto', 'kit de instalacion'],
   },
   {
@@ -73,7 +73,7 @@ export const LANDINGS_VERANO: LandingVerano[] = [
     titulo: 'Las heladeras que elegimos para el verano',
     seoTitulo: 'Mejores heladeras 2026: precios para el verano',
     seoDescripcion:
-      'Heladeras no frost, inverter y con freezer para el verano 2026: litros, consumo y el precio más bajo que registramos en Mercado Libre Argentina.',
+      'Heladeras no frost, inverter y con freezer para el verano 2026: litros, consumo su precio habitual en Mercado Libre Argentina.',
     excluir: ['frigobar', 'portatil', '12v', 'bajo mesada', 'exhibidora'],
   },
   {
@@ -83,7 +83,7 @@ export const LANDINGS_VERANO: LandingVerano[] = [
     titulo: 'Los colchones que elegimos hoy',
     seoTitulo: 'Mejores colchones 2026: precios de verano y Navidad',
     seoDescripcion:
-      'Colchones y sommiers de espuma, resortes pocket o híbridos: medidas, firmeza y el precio más bajo que registramos en Mercado Libre Argentina.',
+      'Colchones y sommiers de espuma, resortes pocket o híbridos: medidas, firmeza su precio habitual en Mercado Libre Argentina.',
     excluir: ['inflable', 'electrico', 'protector', 'cubre', 'cuna', 'colchoneta', 'antiescaras', 'carpa', 'practicuna', 'sillon', 'mat '],
   },
   {
@@ -93,7 +93,7 @@ export const LANDINGS_VERANO: LandingVerano[] = [
     titulo: 'La pileta que elegimos para este verano',
     seoTitulo: 'Piletas estructurales y de lona 2026: precios de verano',
     seoDescripcion:
-      'Piletas estructurales y de lona para el verano 2026: litros, medidas, bomba filtrante y el precio más bajo que registramos en Mercado Libre.',
+      'Piletas estructurales y de lona para el verano 2026: litros, medidas, bomba filtrante su precio habitual en Mercado Libre.',
     excluir: ['termometro', 'cloro', 'pastilla', 'barrefondo', 'saca hojas', 'inflable', 'cobertor', 'flotador'],
     // La bomba o el filtro sueltos son accesorios; una pileta «con bomba filtrante» sí entra.
     excluirSiEmpieza: ['bomba', 'filtro', 'kit', 'lona para', 'cubre'],
@@ -105,7 +105,7 @@ export const LANDINGS_VERANO: LandingVerano[] = [
     titulo: 'Para el jardín y el aire libre: lo que elegimos hoy',
     seoTitulo: 'Muebles de jardín, reposeras y gazebos 2026: precios',
     seoDescripcion:
-      'Reposeras, gazebos, juegos de jardín y sombrillas para el verano 2026, con el precio más bajo que registramos en Mercado Libre Argentina.',
+      'Reposeras, gazebos, juegos de jardín y sombrillas para el verano 2026, con su precio habitual en Mercado Libre Argentina.',
     // «exterior» trae puertas y calefactores: en el cuadro solo muebles, sombra y guardado de jardín.
     incluir: ['gazebo', 'glorieta', 'pergola', 'sombrilla', 'reposera', 'camastro', 'tumbona', 'hamaca', 'juego de jardin', 'set de jardin', 'sillon', 'silla', 'mesa', 'banco', 'cobertizo', 'galpon', 'deposito de jardin', 'armario exterior'],
     excluir: ['puerta', 'calefactor', 'estufa', 'camara', 'luz', 'lampara', 'reflector'],
@@ -118,7 +118,7 @@ export const LANDINGS_VERANO: LandingVerano[] = [
     titulo: 'El ventilador que elegimos para este verano',
     seoTitulo: 'Mejores ventiladores 2026: de pie, techo y turbo',
     seoDescripcion:
-      'Ventiladores de pie, de techo, turbo y de pared para el verano 2026: tamaño, velocidades, ruido y el precio más bajo que registramos en Mercado Libre.',
+      'Ventiladores de pie, de techo, turbo y de pared para el verano 2026: tamaño, velocidades, ruido su precio habitual en Mercado Libre.',
     excluir: ['repuesto', 'aspa', 'paleta', 'control remoto', 'soporte', 'cooler', 'notebook', 'usb', 'mano', 'cuello'],
   },
 ]

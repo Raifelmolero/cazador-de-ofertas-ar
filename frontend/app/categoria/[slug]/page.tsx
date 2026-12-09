@@ -389,7 +389,7 @@ export default async function CategoriaPage({ params }: { params: Promise<{ slug
             Cómo lo medimos: <Link href="/metodologia" className="text-yellow-400/80 hover:text-yellow-400">metodología</Link>
             {' · '}
             <Link href="/guias/que-es-el-minimo-historico-en-mercado-libre" className="text-yellow-400/80 hover:text-yellow-400">
-              qué es el más bajo registrado
+              qué significa «bajó respecto de su precio habitual»
             </Link>
             {' · '}
             <Link href="/descuentos-inflados" className="text-yellow-400/80 hover:text-yellow-400">descuentos inflados de hoy</Link>
@@ -402,7 +402,7 @@ export default async function CategoriaPage({ params }: { params: Promise<{ slug
               Precios de referencia: {c.nombre.toLowerCase()}
             </h2>
             <p className="text-sm text-zinc-500 mb-4">
-              Precio de hoy contra el más bajo que registramos desde que seguimos cada producto
+              Precio de hoy contra su precio habitual desde que seguimos cada producto
               (revisamos a mano las ofertas de Mercado Libre). Los precios pueden
               cambiar en cualquier momento.
             </p>
@@ -412,7 +412,7 @@ export default async function CategoriaPage({ params }: { params: Promise<{ slug
                   <tr>
                     <th className="px-3 py-2 font-semibold">Producto</th>
                     <th className="px-3 py-2 font-semibold whitespace-nowrap">Hoy</th>
-                    <th className="px-3 py-2 font-semibold whitespace-nowrap">Más bajo registrado</th>
+                    <th className="px-3 py-2 font-semibold whitespace-nowrap">Precio de referencia</th>
                     <th className="px-3 py-2 font-semibold whitespace-nowrap">Seguido desde</th>
                   </tr>
                 </thead>

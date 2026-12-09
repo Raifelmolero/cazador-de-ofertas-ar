@@ -696,7 +696,7 @@ export const SEGUIDOS_MANUALES: SeguidoManual[] = [
       'Consola Nintendo Switch 2: ver precio en Mercado Libre y entrar a la publicación. Fijate la edición y la tienda oficial.',
   },
   // Lote aires/pileta. Precio reconfirmado en ML vivo el 5/12 11:15 (tienda oficial Otero): $1.367.998 (el 4/12 era $1.367.998,86; se guarda entero, como el kit L'Oréal).
-  // Un solo punto: la ficha no dice «más bajo registrado» (ver precio/[slug]).
+  // Un solo punto: la ficha no dice «bajó respecto de su precio habitual» (ver precio/[slug]).
   {
     id: 'MLA22099002',
     slug: 'pileta-estructural-pelopincho-pxlrc16-16000-litros-mla22099002',
@@ -716,7 +716,7 @@ export const SEGUIDOS_MANUALES: SeguidoManual[] = [
     seoDescripcion:
       'Pileta estructural Pelopincho PXLRC16 de 16.000 litros: ver precio en Mercado Libre y entrar a la publicación.',
   },
-  // Precio confirmado en ML vivo el 4/12: $1.099.999. Un solo punto: la ficha no dice «más bajo registrado».
+  // Precio confirmado en ML vivo el 4/12: $1.099.999. Un solo punto: la ficha no dice «bajó respecto de su precio habitual».
   {
     id: 'MLA15236640',
     slug: 'aire-acondicionado-philco-ventana-5130w-mla15236640',
@@ -737,7 +737,7 @@ export const SEGUIDOS_MANUALES: SeguidoManual[] = [
       'Aire acondicionado Philco de ventana 5130W: ver precio en Mercado Libre y entrar a la publicación.',
   },
   // Lote 2/12: Noblex portátil 2650W NXP26HC9BN. Precio visto hoy en ML vivo ($549.999 a las 17:40),
-  // pero con un solo punto la ficha mostraría «Más bajo registrado»; va sin precio hasta que haya serie.
+  // pero con un solo punto la ficha mostraría «Precio de referencia»; va sin precio hasta que haya serie.
   {
     id: 'MLA80800299',
     slug: 'aire-acondicionado-portatil-noblex-2650w-nxp26hc9bn-mla80800299',
@@ -822,7 +822,7 @@ export const SEGUIDOS_MANUALES: SeguidoManual[] = [
       'Colchón Norden Signia híbrido de resortes, pillow top, 2 plazas, viene en caja. Mirá precio y cuotas hoy.',
   },
   // Lote 8/12. Precios confirmados en ML vivo (fecha_precio = ultimo_visto). Un solo punto por ficha:
-  // la página no dice «más bajo registrado» (ver precio/[slug]). Sin foto: no hay imagen verificada en el repo.
+  // la página no dice «bajó respecto de su precio habitual» (ver precio/[slug]). Sin foto: no hay imagen verificada en el repo.
   // Bici MTB Overtech: precio $710.000 confirmado el 5/12.
   {
     id: 'MLA47685739',

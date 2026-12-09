@@ -64,15 +64,16 @@ import RegalosPorPrecio from '@/components/RegalosPorPrecio'
 // (rewrite en next.config.mjs), así que el canonical consolida todo ahí.
 
 export const metadata: Metadata = {
-  title: 'Ofertas de Mercado Libre Argentina hoy — Cazador de Ofertas AR',
+  title: 'Ofertas de Mercado Libre hoy: precios y cuál conviene comprar',
   description:
-    'Ofertas y descuentos reales de Mercado Libre Argentina, cazados y verificados contra el historial de precios. Sin descuentos inflados.',
+    'Ofertas de Mercado Libre Argentina hoy, con el precio de cada producto y regalos de Navidad 2026 por presupuesto. Colchones, heladeras, aires, celulares y más.',
   keywords: [
     'ofertas mercado libre argentina',
     'descuentos mercadolibre hoy',
     'promociones mercado libre',
     'ofertas del día argentina',
-    'precio más bajo registrado mercado libre',
+    'ofertas mercado libre navidad 2026',
+    'qué comprar en mercado libre hoy',
   ],
   metadataBase: new globalThis.URL(DEALS_URL),
   alternates: {
@@ -80,7 +81,7 @@ export const metadata: Metadata = {
     types: { 'text/markdown': `${DEALS_URL}/llms-full.txt` },
   },
   openGraph: {
-    title: 'Ofertas de Mercado Libre Argentina hoy — Cazador de Ofertas AR',
+    title: 'Ofertas de Mercado Libre hoy: precios y cuál conviene comprar',
     description:
       'Ofertas y descuentos reales de Mercado Libre Argentina, verificados contra el historial de precios y revisados a mano.',
     url: DEALS_URL,
@@ -147,6 +148,12 @@ export default function HoyPage() {
     ['/guias/regalos-para-mama-navidad-2026', 'Para mamá'],
     ['/guias/regalos-gamer-navidad-2026', 'Gamer'],
     ['/guias/regalos-de-navidad-por-presupuesto', 'Por presupuesto'],
+    ['/guias/regalos-para-la-casa-navidad-2026', 'Para la casa'],
+    ['/guias/colchon-o-sommier-por-medida-y-presupuesto-2026', 'Colchón o sommier'],
+    ['/guias/heladera-no-frost-o-ciclica-que-litros-elegir-2026', 'Qué heladera'],
+    ['/guias/herramientas-para-regalar-en-navidad-2026', 'Herramientas'],
+    ['/guias/aire-acondicionado-o-ventilador-verano-2026-que-conviene', 'Aire o ventilador'],
+    ['/guias/que-bicicleta-regalar-navidad-2026', 'Bicicletas'],
     ['#lo-mas-vendido', '🛒 Lo más vendido'],
   ] as const
   const buscadorRegalos = [
@@ -228,7 +235,7 @@ export default function HoyPage() {
       item: {
         '@type': 'Product',
         name: o.titulo,
-        description: `${o.titulo} en oferta en Mercado Libre Argentina${o.minimo_historico ? ', en su precio más bajo registrado' : ''}.`,
+        description: `${o.titulo} en oferta en Mercado Libre Argentina${o.minimo_historico ? ', por debajo de su precio habitual' : ''}.`,
         ...(o.url_imagen ? { image: o.url_imagen } : {}),
         offers: {
           '@type': 'Offer',
@@ -275,7 +282,7 @@ export default function HoyPage() {
         areaServed: { '@type': 'Country', name: 'Argentina' },
         knowsAbout: [
           'Ofertas de Mercado Libre Argentina',
-          'Descuentos reales y precios más bajos registrados',
+          'Descuentos reales, verificados contra el historial de precios',
           'Descuentos inflados',
           'Historial de precios',
         ],
@@ -310,7 +317,7 @@ export default function HoyPage() {
     },
     {
       q: '¿Cómo sé si un descuento de Mercado Libre es real o está inflado?',
-      a: 'Registramos el historial de precios de cada producto. Si el precio "anterior" que muestra la oferta nunca se cobró de verdad (el precio venía más bajo en días anteriores), la descartamos. Las que quedan tienen la baja verificada, y marcamos las que están al precio más bajo que registramos. El criterio completo (umbral del 5%, qué páginas revisamos y limitaciones) está en la página de metodología.',
+      a: 'Registramos el historial de precios de cada producto. Si el precio "anterior" que muestra la oferta nunca se cobró de verdad (el precio venía más bajo en días anteriores), la descartamos. Las que quedan tienen la baja verificada, y marcamos las que están por debajo de su precio habitual. El criterio completo (umbral del 5%, qué páginas revisamos y limitaciones) está en la página de metodología.',
       link: { href: '/metodologia', texto: 'Ver la metodología completa →' },
     },
     {
@@ -324,7 +331,7 @@ export default function HoyPage() {
     {
       // 27/11: la home se rebuildea cada ~3 días; el texto vale antes y después del fin de semana del BF.
       q: '¿Cuándo fue el Black Friday y qué conviene ahora para Navidad?',
-      a: 'El Black Friday 2026 cayó el viernes 27 de noviembre y muchas tiendas lo estiraron el fin de semana. Ahora vienen las compras de Navidad: como en cualquier evento, muchos descuentos se calculan sobre un precio de lista inflado, así que lo más seguro es comparar contra el historial de precios. Si el regalo ya está en su precio más bajo registrado, esperar no aporta; para que llegue antes del 24/12, revisá la fecha de entrega en la publicación.',
+      a: 'El Black Friday 2026 cayó el viernes 27 de noviembre y muchas tiendas lo estiraron el fin de semana. Ahora vienen las compras de Navidad: como en cualquier evento, muchos descuentos se calculan sobre un precio de lista inflado, así que lo más seguro es comparar contra el historial de precios. Si el regalo ya está por debajo de su precio habitual, esperar no aporta; para que llegue antes del 24/12, revisá la fecha de entrega en la publicación.',
       link: { href: '/regalos-navidad', texto: 'Ver los regalos de Navidad por presupuesto →' },
     },
     {
@@ -404,7 +411,7 @@ export default function HoyPage() {
               <>
                 Última revisión: <strong className="text-zinc-50 tabular-nums">{pasada.revisadas.toLocaleString('es-AR')}</strong> ofertas →{' '}
                 <BotonMinimos className="font-bold text-emerald-300 underline decoration-emerald-400/50 underline-offset-4 hover:text-emerald-200">
-                  {minimos.toLocaleString('es-AR')} en su precio más bajo registrado
+                  {minimos.toLocaleString('es-AR')} por debajo de su precio habitual
                 </BotonMinimos>
                 .{' '}
               </>
@@ -412,7 +419,7 @@ export default function HoyPage() {
               minimos > 0 && (
                 <>
                   <BotonMinimos className="font-bold text-emerald-300 underline decoration-emerald-400/50 underline-offset-4 hover:text-emerald-200">
-                    {minimos.toLocaleString('es-AR')} ofertas en su precio más bajo registrado
+                    {minimos.toLocaleString('es-AR')} ofertas por debajo de su precio habitual
                   </BotonMinimos>
                   .{' '}
                 </>
@@ -617,7 +624,7 @@ export default function HoyPage() {
             [estudio.revisadas.toLocaleString('es-AR'), 'ofertas revisadas', `desde el ${estudio.desde.split('-').reverse().join('/')}`],
             [estudio.infladas.toLocaleString('es-AR'), 'descuentos inflados', 'detectados y descartados'],
             [conHistorial.toLocaleString('es-AR'), 'productos con historial', 'precio registrado en cada revisión'],
-            [ofertas.length.toLocaleString('es-AR'), 'ofertas reales hoy', minimos > 0 ? `${minimos} en su precio más bajo registrado` : 'verificadas contra el historial'],
+            [ofertas.length.toLocaleString('es-AR'), 'ofertas reales hoy', minimos > 0 ? `${minimos} por debajo de su precio habitual` : 'verificadas contra el historial'],
           ].map(([n, t, d]) => (
             <div key={t} className="px-4 py-4 sm:py-5">
               <dt className="sr-only">{t}</dt>

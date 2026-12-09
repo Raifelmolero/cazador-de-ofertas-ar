@@ -17,7 +17,7 @@ import { DEALS_URL, MARCA, ORG_ID, WEBSITE_ID } from '@/lib/marca'
 const URL = `${DEALS_URL}/metodologia`
 const TITULO = 'Metodología: cómo medimos precios y descuentos inflados'
 const DESCRIPCION =
-  'Cómo registra Cazador de Ofertas AR los precios de Mercado Libre Argentina: qué páginas recorre y cada cuánto, qué es un descuento inflado (umbral del 5% contra el mínimo registrado), qué es el más bajo registrado y qué limitaciones tienen los datos.'
+  'Cómo registra Cazador de Ofertas AR los precios de Mercado Libre Argentina: qué páginas recorre y cada cuánto, qué es un descuento inflado (umbral del 5% contra su precio habitual), qué bajó respecto de su precio habitual y qué limitaciones tienen los datos.'
 
 export const metadata: Metadata = {
   title: tituloSeo(TITULO, [t => `${t} — Cazador de Ofertas AR`, t => t]),
@@ -97,7 +97,7 @@ export default function MetodologiaPage() {
     author: { '@type': 'Organization', '@id': ORG_ID, name: MARCA, url: DEALS_URL },
     publisher: { '@type': 'Organization', '@id': ORG_ID, name: MARCA, url: DEALS_URL },
     isPartOf: { '@id': WEBSITE_ID },
-    about: ['Descuentos inflados en Mercado Libre Argentina', 'Historial de precios', 'Precio más bajo registrado'],
+    about: ['Descuentos inflados en Mercado Libre Argentina', 'Historial de precios', '«bajó respecto de su precio habitual»'],
   }
   const breadcrumbLd = {
     '@context': 'https://schema.org',
@@ -129,11 +129,11 @@ export default function MetodologiaPage() {
           <strong className="text-zinc-100">Respuesta corta:</strong> guardamos el precio de cada producto de
           Mercado Libre que revisamos. Una oferta cuenta como{' '}
           <em>descuento inflado</em> cuando ese mismo producto ya lo habíamos registrado al menos 5% más barato antes, y
-          lleva el sello de <em>precio más bajo registrado</em> cuando está en el precio más bajo que registramos. De{' '}
+          lleva el sello «Bajó respecto de su precio habitual» cuando está por debajo del precio que veníamos viendo. De{' '}
           {numero(e.revisadas)} ofertas revisadas, el {e.pctInfladas.toLocaleString('es-AR')}% estaba inflada.
         </p>
         <p className="text-lg text-zinc-300 leading-relaxed mb-8 [text-wrap:pretty]">
-          Todo lo que publicamos (las ofertas verificadas, el sello de precio más bajo registrado, los descuentos inflados y el
+          Todo lo que publicamos (las ofertas verificadas, el sello de «bajó respecto de su precio habitual», los descuentos inflados y el
           estudio) sale de un mismo registro de precios que armamos nosotros. Acá contamos cómo se arma, qué quiere decir
           cada etiqueta y qué cosas estos datos no pueden decir.
         </p>
@@ -238,16 +238,16 @@ export default function MetodologiaPage() {
             <Link href="/descuentos-inflados" className="font-bold text-yellow-400 hover:text-yellow-300">
               Descuentos inflados de hoy
             </Link>
-            , sin link con comisión. En esa lista no mostramos los casos en que el mínimo registrado es menos de la mitad
+            , sin link con comisión. En esa lista no mostramos los casos en que su precio habitual es menos de la mitad
             del precio de hoy: suelen ser otra variante del producto o una lectura con error. En el estudio sí se cuentan.
           </p>
           {e.desde && <p>Contamos descuentos inflados desde el {fecha(e.desde)}.</p>}
         </Seccion>
 
-        <Seccion id="minimo-historico" titulo="Qué es el más bajo registrado">
+        <Seccion id="minimo-historico" titulo="Qué significa «Bajó respecto de su precio habitual»">
           <p>
-            Una oferta lleva el sello de <strong className="text-yellow-300">precio más bajo registrado</strong> cuando su precio
-            de hoy es igual o menor al más bajo que registramos para ese producto, y lo venimos siguiendo desde hace al
+            Una oferta lleva el sello <strong className="text-yellow-300">Bajó respecto de su precio habitual</strong> cuando su precio
+            de hoy está por debajo del que veníamos viendo para ese producto, y lo venimos siguiendo desde hace al
             menos 3 días. Con menos historia todavía no sabemos si es barato de verdad.
           </p>
         </Seccion>
@@ -256,12 +256,12 @@ export default function MetodologiaPage() {
           <ul className="list-disc pl-5 space-y-2 text-zinc-300">
             <li>
               Solo vemos los productos que pasan por las páginas de ofertas que recorremos. Si un producto estuvo más
-              barato mientras no figuraba ahí, no lo registramos: el &quot;mínimo registrado&quot; puede ser más alto que
+              barato mientras no figuraba ahí, no lo registramos: el precio de referencia que mostramos puede ser más alto que
               el mínimo real, y probablemente haya más descuentos inflados de los que contamos.
             </li>
             <li>
               Un producto que vemos por primera vez no tiene historia: no se puede clasificar como inflado ni como
-              precio más bajo registrado.
+              «Bajó respecto de su precio habitual».
             </li>
             <li>Miramos el precio solo cuando revisamos el producto: lo que cambia entre una revisión y otra no queda registrado.</li>
             <li>
@@ -306,13 +306,13 @@ export default function MetodologiaPage() {
               <a href={`${DEALS_URL}/#verificador`} className="font-bold text-yellow-400 hover:text-yellow-300">
                 El verificador
               </a>
-              : pegás el link de una publicación y te dice si el precio es inflado, normal o el mínimo registrado.
+              : pegás el link de una publicación y te dice si el precio es inflado, normal o su precio habitual.
             </li>
             <li>
               <a href={DEALS_URL} className="font-bold text-yellow-400 hover:text-yellow-300">
                 Las ofertas de hoy
               </a>
-              : solo las que no están infladas, con el sello de precio más bajo registrado cuando corresponde.
+              : solo las que no están infladas, con el sello de «bajó respecto de su precio habitual» cuando corresponde.
             </li>
             <li>
               <Link href="/descuentos-inflados" className="font-bold text-yellow-400 hover:text-yellow-300">

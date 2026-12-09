@@ -28,7 +28,7 @@ export default function RegalosTicketAlto({
       <div className="max-w-3xl mb-2">
         <h2 className="font-display text-xl sm:text-2xl font-black">🎁 {titulo}</h2>
         <p className="mt-1 text-sm text-zinc-400 [text-wrap:pretty]">
-          Las ofertas de hoy de mayor precio en cada rubro, comparadas contra el precio más bajo que registramos. Son los
+          Las ofertas de hoy de mayor precio en cada rubro, comparadas contra su precio habitual. Son los
           regalos que más conviene comprar con tiempo: revisá la fecha de entrega en la publicación para que llegue antes
           del 24/12.
         </p>

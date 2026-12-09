@@ -1,7 +1,7 @@
 import { getOfertas } from '@/lib/productos'
 
 /**
- * Fila de ofertas del día en su precio más bajo registrado, con link de
+ * Fila de ofertas del día por debajo de su precio habitual, con link de
  * afiliado. Para páginas que no muestran productos propios (estudio,
  * datos, índices). Server component: no suma JS al cliente.
  */
@@ -18,7 +18,7 @@ export default function OfertasMinimoHoy({
     <section className="mx-auto max-w-5xl px-4 my-10" aria-label="Ofertas de hoy">
       <p className="text-xs font-bold tracking-widest text-yellow-400 mb-1">{titulo}</p>
       <p className="text-xs text-zinc-500 mb-3">
-        Ofertas reales: hoy están en el precio más bajo que registramos. Podemos cobrar comisión por estos links: no cambia tu precio.
+        Ofertas reales: hoy están por debajo de su precio habitual. Podemos cobrar comisión por estos links: no cambia tu precio.
       </p>
       <ul className="flex gap-3 overflow-x-auto pb-1 snap-x">
         {ofertas.map(p => (

@@ -15,10 +15,10 @@ export const GUIAS_NAVIDAD_TICKET_ALTO: Guia[] = [
     seoDescripcion:
       'Notebook para regalar en Navidad 2026: las de 16 GB de RAM y SSD que hoy están en oferta, con precio de hoy e historial. Cómo elegir y cuándo comprar.',
     descripcion:
-      'Las notebooks de gama media y alta para regalar en Navidad 2026: RAM, SSD, pantalla y garantía, con las ofertas de hoy comparadas contra su precio más bajo registrado.',
+      'Las notebooks de gama media y alta para regalar en Navidad 2026: RAM, SSD, pantalla y garantía, con las ofertas de hoy comparadas contra su precio habitual.',
     pregunta: '¿Qué notebook conviene regalar en Navidad 2026?',
     respuestaCorta:
-      'Para un regalo que dure, buscá una notebook con 16 GB de RAM y SSD de 512 GB o más, de una marca con servicio técnico en Argentina. Las de gama media alta (Ryzen 5 o 7, Core i5 o i7, Apple M) rinden varios años para estudiar, trabajar y editar. Comprala con tiempo para que llegue antes del 24/12 y compará el precio de hoy contra el más bajo que registramos.',
+      'Para un regalo que dure, buscá una notebook con 16 GB de RAM y SSD de 512 GB o más, de una marca con servicio técnico en Argentina. Las de gama media alta (Ryzen 5 o 7, Core i5 o i7, Apple M) rinden varios años para estudiar, trabajar y editar. Comprala con tiempo para que llegue antes del 24/12 y compará el precio de hoy contra su precio habitual.',
     secciones: [
       {
         h: 'Por qué regalar una de gama media alta',
@@ -38,7 +38,7 @@ export const GUIAS_NAVIDAD_TICKET_ALTO: Guia[] = [
       {
         h: 'Cómo saber si la oferta es real',
         p: [
-          'No te guíes por el precio tachado: lo pone quien vende. En la lista de abajo cada notebook muestra el precio de hoy y el más bajo que registramos, así ves si ya estuvo igual de barata.',
+          'No te guíes por el precio tachado: lo pone quien vende. En la lista de abajo cada notebook muestra el precio de hoy y su precio habitual, así ves si ya estuvo igual de barata.',
           'Si el precio de hoy te cierra frente a su historial, esperar no suele aportar nada. Para Navidad conviene decidir con tiempo: en diciembre los envíos se cargan.',
         ],
       },
@@ -90,10 +90,10 @@ export const GUIAS_NAVIDAD_TICKET_ALTO: Guia[] = [
     seoDescripcion:
       'Celular para regalar en Navidad 2026: iPhone, Galaxy S y gama media alta con el precio de hoy e historial. Qué mirar y cómo no pagar de más.',
     descripcion:
-      'Qué celular regalar en Navidad 2026: iPhone, Samsung Galaxy S y gama media alta, con memoria, cámara, batería y años de actualizaciones, y el precio de hoy contra el más bajo registrado.',
+      'Qué celular regalar en Navidad 2026: iPhone, Samsung Galaxy S y gama media alta, con memoria, cámara, batería y años de actualizaciones, y el precio de hoy contra su precio habitual.',
     pregunta: '¿Qué celular conviene regalar en Navidad 2026?',
     respuestaCorta:
-      'Para un regalo importante, un gama alta (iPhone o Samsung Galaxy S) o un gama media alta con 256 GB de almacenamiento, buena cámara y varios años de actualizaciones. Comprá nuevo, liberado y con garantía en Argentina, y compará el precio de hoy contra el más bajo que registramos antes de pagar.',
+      'Para un regalo importante, un gama alta (iPhone o Samsung Galaxy S) o un gama media alta con 256 GB de almacenamiento, buena cámara y varios años de actualizaciones. Comprá nuevo, liberado y con garantía en Argentina, y compará el precio de hoy contra su precio habitual antes de pagar.',
     secciones: [
       {
         h: 'iPhone o Galaxy: cómo elegir',
@@ -119,7 +119,7 @@ export const GUIAS_NAVIDAD_TICKET_ALTO: Guia[] = [
       {
         h: 'Cómo saber si el precio de hoy es bueno',
         p: [
-          'Compará contra el precio más bajo que registramos para ese modelo, no contra el tachado. Cada celular de la lista muestra las dos cifras.',
+          'Compará contra su precio habitual para ese modelo, no contra el tachado. Cada celular de la lista muestra las dos cifras.',
         ],
       },
     ],
@@ -145,7 +145,7 @@ export const GUIAS_NAVIDAD_TICKET_ALTO: Guia[] = [
       },
       {
         q: '¿Dónde veo el precio de hoy de un iPhone?',
-        a: 'En la página de precio de iPhone de hoy: tiene las ofertas vigentes con el precio más bajo registrado.',
+        a: 'En la página de precio de iPhone de hoy: tiene las ofertas vigentes con su precio habitual.',
       },
     ],
     enlaces: [
@@ -163,10 +163,10 @@ export const GUIAS_NAVIDAD_TICKET_ALTO: Guia[] = [
     seoDescripcion:
       'Smart TV para Navidad 2026: 4K, QLED y OLED de 55 pulgadas o más con el precio de hoy e historial. Tamaño según la distancia, panel y entrega antes del 24/12.',
     descripcion:
-      'Qué Smart TV comprar para Navidad 2026: tamaño según la distancia, 4K, QLED u OLED, sistema operativo y entrega, con las ofertas de hoy comparadas contra su precio más bajo registrado.',
+      'Qué Smart TV comprar para Navidad 2026: tamaño según la distancia, 4K, QLED u OLED, sistema operativo y entrega, con las ofertas de hoy comparadas contra su precio habitual.',
     pregunta: '¿Qué Smart TV conviene comprar para Navidad 2026?',
     respuestaCorta:
-      'Para la sala, un 4K de 55 pulgadas o más (QLED u OLED si querés mejor imagen) con un sistema operativo que tenga tus apps. A unos 2 metros del sillón alcanzan 50 a 55 pulgadas; a 3 metros, 65 o más. Un TV grande es el regalo que más cuesta reponer si llega tarde: comprá con tiempo y compará el precio de hoy contra el más bajo registrado.',
+      'Para la sala, un 4K de 55 pulgadas o más (QLED u OLED si querés mejor imagen) con un sistema operativo que tenga tus apps. A unos 2 metros del sillón alcanzan 50 a 55 pulgadas; a 3 metros, 65 o más. Un TV grande es el regalo que más cuesta reponer si llega tarde: comprá con tiempo y compará el precio de hoy contra su precio habitual.',
     secciones: [
       {
         h: 'Tamaño según la distancia',
@@ -197,7 +197,7 @@ export const GUIAS_NAVIDAD_TICKET_ALTO: Guia[] = [
       {
         h: 'Cómo saber si el precio es bueno',
         p: [
-          'Compará contra el precio más bajo que registramos para ese modelo: cada TV de la lista muestra las dos cifras. Si el precio de hoy te cierra, esperar no suele aportar.',
+          'Compará contra su precio habitual para ese modelo: cada TV de la lista muestra las dos cifras. Si el precio de hoy te cierra, esperar no suele aportar.',
         ],
       },
     ],

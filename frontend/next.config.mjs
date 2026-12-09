@@ -118,7 +118,7 @@ const nextConfig = {
       ...buscar,
       ...cyber,
       ...aOfertas,
-      ...Object.entries(guiasDuplicadas).map(([source, destination]) => ({ source, destination, permanent: true })),
+      ...Object.entries(guiasDuplicadas).map(([source, destination]) => ({ source, destination, statusCode: 301 })),
       ...Object.entries(cortos).map(([source, destination]) => ({ source, destination, permanent: false })),
     ]
   },

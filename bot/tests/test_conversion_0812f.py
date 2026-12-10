@@ -30,7 +30,7 @@ class TestConversion0812f(unittest.TestCase):
         hoy = leer("app/hoy/page.tsx")
         guias = leer("lib/guias-diciembre-2026.ts") + leer("lib/guias-regalos-0912.ts")
         slugs = re.findall(r"'/guias/(regalos-[a-z0-9-]+)'", hoy)
-        self.assertEqual(len(slugs), 5)  # + regalos-para-la-casa (9/12)
+        self.assertEqual(len(slugs), 10)  # 5 de main + 5 de regalos (PR #121)
         for slug in slugs:
             self.assertIn(f"slug: '{slug}'", guias)
 

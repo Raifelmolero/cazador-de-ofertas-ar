@@ -431,8 +431,211 @@ export const GUIAS_DIC_0912: Guia[] = [
       { href: '/regalos-navidad', texto: 'Regalos de Navidad por presupuesto' },
     ],
   },
+  // 10/12: máquinas de coser, decoración con luces LED, Reyes y vacaciones.
+  {
+    slug: 'que-maquina-de-coser-regalar-2026',
+    titulo: 'Qué máquina de coser regalar en Navidad: para empezar o para coser seguido (2026)',
+    seoTitulo: 'Qué máquina de coser comprar o regalar (2026)',
+    seoDescripcion:
+      'Máquina de coser para empezar o para coser seguido: familiar, portátil mini o de uso intensivo. Qué puntadas mirar y precios de hoy en Mercado Libre.',
+    descripcion:
+      'Guía para elegir una máquina de coser de regalo: diferencia entre mini, familiar y de uso intensivo, qué puntadas y accesorios mirar y qué revisar antes de comprar.',
+    pregunta: '¿Qué máquina de coser conviene regalar a alguien que está empezando?',
+    respuestaCorta:
+      'Para empezar conviene una máquina familiar con recta, zigzag y ojal: alcanza para arreglos, ruedos y proyectos simples. Las mini portátiles sirven para un arreglo ocasional, pero no para jean ni telas gruesas. Quien ya cose seguido necesita una máquina de uso intensivo, con motor más fuerte y estructura metálica.',
+    tabla: {
+      titulo: 'Qué tipo de máquina según quién la usa',
+      columnas: ['Tipo', 'Para quién', 'Qué esperar', 'Qué revisar'],
+      filas: [
+        ['Mini portátil', 'Arreglos sueltos', 'Liviana y simple; solo telas finas', 'Que venga con pedal y fuente'],
+        ['Familiar mecánica', 'Quien está aprendiendo', 'Recta, zigzag y ojal; telas comunes', 'Que traiga prensatelas, bobinas y agujas'],
+        ['Uso intensivo', 'Quien cose seguido o con jean', 'Motor más fuerte, más pesada', 'Que tenga repuestos y servicio técnico'],
+      ],
+      nota: 'Los precios cambian todos los días: mirá los de hoy en las ofertas de la guía.',
+    },
+    secciones: [
+      {
+        h: 'Qué puntadas hacen falta de verdad',
+        p: ['Recta y zigzag resuelven casi todo. El ojal automático o en cuatro pasos suma si va a hacer prendas. Tener decenas de puntadas decorativas no cambia mucho para quien empieza.'],
+      },
+      {
+        h: 'Telas gruesas: jean, lona y cortinas',
+        p: ['Para coser varias capas de jean o lona hace falta motor firme y estructura metálica. Las mini portátiles suelen trabarse o saltear puntadas.'],
+      },
+      {
+        h: 'Antes de pagar',
+        p: ['Confirmá que traiga pedal, manual en español y garantía. Preguntá dónde está el servicio técnico y mirá que la entrega llegue antes del 24 de diciembre.'],
+      },
+    ],
+    producto: { nombre: 'máquina de coser', patron: /maquina de coser/ },
+    faq: [
+      { q: '¿Sirve una mini máquina de coser para aprender?', a: 'Para probar y hacer arreglos chicos sí. Para aprender a hacer prendas conviene una familiar, que cose más parejo y admite más telas.' },
+      { q: '¿Qué conviene regalar junto con la máquina?', a: 'Hilos de colores básicos, agujas de repuesto, tijera de tela, alfileres, centímetro y bobinas del mismo modelo.' },
+      { q: '¿Cómo se mantiene?', a: 'Sacando la pelusa de la zona de la canilla, cambiando la aguja cuando falla y aceitando solo si el manual lo indica.' },
+    ],
+    enlaces: [
+      { href: '/guias/regalos-para-mama-navidad-2026', texto: 'Regalos para mamá en Navidad' },
+      { href: '/guias/regalos-para-la-casa-navidad-2026', texto: 'Regalos para la casa' },
+      { href: '/regalos-navidad', texto: 'Regalos de Navidad' },
+    ],
+  },
+  {
+    slug: 'arbol-de-navidad-y-luces-led-como-elegir-2026',
+    titulo: 'Árbol de Navidad y luces LED: qué altura elegir y cuántas luces poner (2026)',
+    seoTitulo: 'Árbol de Navidad y luces LED: altura y cantidad',
+    seoDescripcion:
+      'Qué altura de árbol de Navidad elegir, cuántas luces LED poner y cómo usar cortinas de luces en ventanas y balcón. Precios de hoy en Mercado Libre.',
+    descripcion:
+      'Guía para elegir árbol de Navidad, guirnaldas y cortinas LED: altura según el ambiente, cantidad de luces, uso en exterior y seguridad.',
+    pregunta: '¿Qué altura de árbol de Navidad conviene y cuántas luces LED lleva?',
+    respuestaCorta:
+      'En un departamento chico va bien un árbol de 1,20 a 1,50 m; en un living con techo normal, de 1,80 m. Como referencia, unas 100 luces LED por cada 60 cm de altura dan un buen efecto: cerca de 300 para un árbol de 1,80 m. Para balcón o jardín usá luces que digan que son para exterior.',
+    tabla: {
+      titulo: 'Árbol y luces según el lugar',
+      columnas: ['Lugar', 'Altura del árbol', 'Luces de referencia'],
+      filas: [
+        ['Mesa o cuarto chico', '60 a 90 cm', '100'],
+        ['Departamento', '1,20 a 1,50 m', '200 a 250'],
+        ['Living', '1,80 m', '300'],
+        ['Ambiente de techo alto', '2,10 m o más', '400 o más'],
+      ],
+      nota: 'Es una orientación: depende de cuán iluminado te guste. Mirá en la publicación cuántas luces y cuántos metros trae.',
+    },
+    secciones: [
+      {
+        h: 'Cortinas LED para ventana y balcón',
+        p: ['Medí el ancho de la ventana antes de comprar: la publicación indica el ancho y la caída de la cortina. Si la ventana es más ancha que una tira, buscá modelos que permitan conectar dos.'],
+      },
+      {
+        h: 'Exterior y seguridad',
+        p: [
+          'Afuera usá solo luces aptas para exterior (fijate la protección IP en la ficha) y dejá el enchufe a resguardo de la lluvia.',
+          'No enchufes varias tiras en una zapatilla vieja y apagá las luces cuando no haya nadie.',
+        ],
+      },
+      {
+        h: 'Para que llegue a tiempo',
+        p: ['El árbol se arma tradicionalmente el 8 de diciembre; si lo comprás después, elegí envío rápido y confirmá la fecha de entrega.'],
+      },
+    ],
+    producto: { nombre: 'árbol de Navidad y luces LED', patron: /arbol (de )?navidad|cortina.*led|guirnalda.*led/ },
+    faq: [
+      { q: '¿Luces cálidas o de colores?', a: 'La cálida combina con todo y queda más sobria; las de colores o RGB son más festivas. Las RGB suelen traer control para cambiar de efecto.' },
+      { q: '¿Gastan mucha electricidad las luces LED?', a: 'Muy poco comparadas con las lamparitas viejas, y calientan menos.' },
+      { q: '¿Conviene un árbol que ya trae luces?', a: 'Ahorra el armado de las guirnaldas, pero si falla una parte es más difícil cambiarla. Con luces aparte podés reemplazarlas.' },
+    ],
+    enlaces: [
+      { href: '/navidad-mercado-libre', texto: 'Navidad en Mercado Libre' },
+      { href: '/guias/regalos-para-la-casa-navidad-2026', texto: 'Regalos para la casa' },
+      { href: '/regalos-navidad', texto: 'Regalos de Navidad' },
+    ],
+  },
+  {
+    slug: 'regalos-de-reyes-2027-ideas-para-chicos',
+    titulo: 'Regalos de Reyes 2027 para chicos: ideas por edad',
+    seoTitulo: 'Regalos de Reyes 2027: ideas para chicos por edad',
+    seoDescripcion:
+      'Ideas de regalos de Reyes por edad: juguetes, bloques, bicicletas por rodado, monopatines y piletas inflables. Precios de hoy en Mercado Libre Argentina.',
+    descripcion:
+      'Guía de regalos para el Día de Reyes 2027 por edad, con medidas de rodado para bicicletas y consejos de seguridad y entrega.',
+    pregunta: '¿Qué regalar para Reyes 2027 según la edad?',
+    respuestaCorta:
+      'Hasta 3 años, juguetes grandes sin piezas chicas; de 4 a 7, bloques, juegos de mesa y bicicleta rodado 12 a 16; de 8 a 11, bicicleta rodado 20, monopatín y juegos para armar; desde 12, auriculares, tablet o consola. Los Reyes caen el miércoles 6 de enero de 2027: conviene comprar antes de fin de año.',
+    tabla: {
+      titulo: 'Ideas por edad',
+      columnas: ['Edad', 'Ideas', 'Ojo con'],
+      filas: [
+        ['1 a 3 años', 'Andadores, bloques grandes, juguetes de agua', 'Piezas chicas'],
+        ['4 a 7 años', 'Bloques, juegos de mesa, bici rodado 12 a 16', 'Casco y rueditas'],
+        ['8 a 11 años', 'Bici rodado 20, monopatín, sets para armar', 'Peso máximo y protecciones'],
+        ['12 o más', 'Auriculares, tablet, consola, pelota', 'Compatibilidad y garantía'],
+      ],
+      nota: 'La edad recomendada por el fabricante manda sobre cualquier lista.',
+    },
+    secciones: [
+      {
+        h: 'Bicicleta: elegir por altura, no solo por edad',
+        p: ['El chico tiene que poder apoyar los pies en el piso sentado en el asiento. Rodado 12 para los más chicos, 16 y 20 a medida que crecen.'],
+      },
+      {
+        h: 'Con el calor: juegos de agua y pileta',
+        p: ['En enero rinden las piletas inflables, los juguetes de agua y los juegos de exterior. Medí el espacio antes de comprar y no dejes a los chicos solos cerca del agua.'],
+      },
+      {
+        h: 'Entrega y cambios',
+        p: ['Mirá la fecha de entrega antes de pagar: entre las Fiestas hay días sin reparto. Guardá la caja por si hay que cambiarlo.'],
+      },
+    ],
+    producto: { nombre: 'juguetes', patron: /^(?!.*(perro|gato|mascota|electric|adulto)).*\b(lego|juguetes?|monopatin|pileta inflable|bicicleta (infantil|nin[oa]|rodado (12|16|20)))\b/ },
+    faq: [
+      { q: '¿Cuándo es el Día de Reyes 2027?', a: 'El miércoles 6 de enero. Los regalos se dejan la noche del 5.' },
+      { q: '¿Qué hay para regalar con poco presupuesto?', a: 'Juegos de mesa, libros, pelotas y juguetes de agua. Mirá el precio final con envío.' },
+    ],
+    enlaces: [
+      { href: '/guias/que-regalarle-a-un-chico-en-navidad', texto: 'Qué regalarle a un chico' },
+      { href: '/mejores/mejores-bicicletas', texto: 'Bicicletas comparadas' },
+      { href: '/bebes-y-jugueteria', texto: 'Juguetería y bebés' },
+    ],
+  },
+  {
+    slug: 'conservadora-carpa-y-reposera-para-las-vacaciones-2027',
+    titulo: 'Conservadora, carpa y reposera para las vacaciones: qué mirar antes de comprar (verano 2027)',
+    seoTitulo: 'Conservadora, carpa y reposera: cómo elegir (2027)',
+    seoDescripcion:
+      'Cuántos litros de conservadora, qué carpa según cuántos van y qué reposera aguanta la playa. Lo que conviene revisar y precios de hoy en Mercado Libre.',
+    descripcion:
+      'Guía de verano para armar el equipo de vacaciones: litros de la conservadora, tamaño de la carpa, tipo de reposera y qué revisar antes de comprar.',
+    pregunta: '¿Qué conservadora, carpa y reposera conviene llevar de vacaciones?',
+    respuestaCorta:
+      'Conservadora de unos 25 a 35 litros para dos o tres personas y de 45 o más para una familia. En carpas, elegí una con lugar para una o dos personas más de las que van a dormir, porque la capacidad que se publica es muy justa. Reposera con estructura de aluminio si la vas a cargar hasta la playa.',
+    tabla: {
+      titulo: 'Qué elegir según cuántos van',
+      columnas: ['Cuántos son', 'Conservadora', 'Carpa'],
+      filas: [
+        ['1 o 2', '15 a 30 litros', 'Para 3 personas'],
+        ['3 o 4', '35 a 50 litros', 'Para 5 o 6 personas'],
+        ['5 o más', '50 litros o más', 'Para 8, o dos carpas'],
+      ],
+      nota: 'Es una orientación: la ficha de cada publicación indica litros, medidas y peso.',
+    },
+    secciones: [
+      {
+        h: 'Conservadora: aislación y tapa',
+        p: ['Una tapa que cierre bien y paredes gruesas conservan más el frío. Con ruedas es más cómoda si va cargada. Las botellas congeladas enfrían sin mojar lo demás.'],
+      },
+      {
+        h: 'Carpa: columna de agua y ventilación',
+        p: ['Mirá la resistencia al agua (columna en milímetros: cuanto más alta, mejor aguanta la lluvia), que tenga doble techo y ventanas con mosquitero.'],
+      },
+      {
+        h: 'Reposera y sombra',
+        p: ['Revisá el peso máximo que soporta, las posiciones del respaldo y cuánto ocupa plegada. La sombrilla o el gazebo se anclan siempre: con viento se vuelan.'],
+      },
+    ],
+    producto: { nombre: 'conservadora, carpa y reposera', patron: /^(conservadora|carpa|reposera)\b/ },
+    faq: [
+      { q: '¿Conviene comprar el equipo antes de enero?', a: 'Sí por la entrega: en temporada alta los envíos grandes pueden demorar. Comprá con al menos una semana de margen antes de viajar.' },
+      { q: '¿Conservadora rígida o bolso térmico?', a: 'La rígida conserva el frío más tiempo; el bolso es liviano y sirve para salidas cortas.' },
+    ],
+    enlaces: [
+      { href: '/verano', texto: 'Ofertas de verano' },
+      { href: '/mejores/mejores-muebles-de-jardin', texto: 'Muebles de jardín' },
+      { href: '/guias/preparar-la-casa-para-el-verano-2026', texto: 'Preparar la casa para el verano' },
+      { href: '/guias/regalos-de-verano-piletas-aires-ventiladores', texto: 'Regalos de verano' },
+    ],
+  },
 ]
 
+const GUIAS_1012 = new Set([
+  'que-maquina-de-coser-regalar-2026',
+  'arbol-de-navidad-y-luces-led-como-elegir-2026',
+  'regalos-de-reyes-2027-ideas-para-chicos',
+  'conservadora-carpa-y-reposera-para-las-vacaciones-2027',
+])
+
 export const FECHAS_GUIAS_DIC_0912: Record<string, { publicada: string; modificada: string }> = Object.fromEntries(
-  GUIAS_DIC_0912.map(g => [g.slug, { publicada: '2026-12-09', modificada: '2026-12-09' }]),
+  GUIAS_DIC_0912.map(g => {
+    const dia = GUIAS_1012.has(g.slug) ? '2026-12-10' : '2026-12-09'
+    return [g.slug, { publicada: dia, modificada: dia }]
+  }),
 )

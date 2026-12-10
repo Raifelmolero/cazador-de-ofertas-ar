@@ -4,6 +4,7 @@
 import { getSeguidosPrincipales, precioActual } from '@/lib/seguimiento'
 import { getProductos } from '@/lib/productos'
 import { diasDesde, DIAS_PRECIO_VIEJO } from '@/lib/frescura'
+import { MARCAS_EXCLUIDAS_CTA } from '@/lib/cta-destacados'
 
 export const AIRES_VERIFICADO = '2026-12-06'
 const TAG = 'matt_word=web&matt_tool=37267219'
@@ -23,11 +24,11 @@ export interface AireHoy {
 const link = (id: string) => `https://www.mercadolibre.com.ar/p/${id}?${TAG}`
 
 export const AIRES_HOY: AireHoy[] = [
+  { id: 'MLA75793907', titulo: 'Aire Sansei split inverter frío/calor 3225F', capacidad: '3225 frigorías', precio: 729999, url: link('MLA75793907'), verificado: '2026-12-10' },
   { id: 'MLA45670320', titulo: 'Aire Hyundai split inverter con wifi 3200W', capacidad: '3200 W', precio: 779999, url: link('MLA45670320'), verificado: '2026-12-05' },
   { id: 'MLA63226247', titulo: 'Aire Philco split inverter frío/calor 3225 fg', capacidad: '3225 frigorías', precio: 799999, url: link('MLA63226247'), verificado: '2026-12-05' },
   { id: 'MLA60932288', titulo: 'Aire Samsung split inverter frío/calor 2580F', capacidad: '2580 frigorías', precio: 869999, url: link('MLA60932288'), verificado: '2026-12-06' },
   { id: 'MLA67586818', titulo: 'Aire Philco split inverter 4730F', capacidad: '4730 frigorías', precio: 1188831, url: link('MLA67586818'), verificado: '2026-12-05' },
-  { id: 'MLA77424204', titulo: 'Aire BGH split inverter 4600F con wifi', capacidad: '4600 frigorías', precio: 1327199, url: link('MLA77424204'), verificado: '2026-12-06', nota: 'El de mayor capacidad con precio verificado esta semana.' },
   { id: 'MLA15316559', titulo: 'Aire LG DualCool 4500 frío/calor inverter', capacidad: '4500 frigorías', precio: 1458329, url: link('MLA15316559'), verificado: '2026-11-18', nota: 'Precio del 18/11, sin reverificar: confirmalo en la publicación.' },
 ]
 
@@ -55,7 +56,7 @@ const fresco = (f?: string | null) => {
 
 export function getAiresSinInstalar(): AireSinInstalar[] {
   const seguidos: AireSinInstalar[] = getSeguidosPrincipales()
-    .filter(s => /^aire (acondicionado )?(port[aá]til|ventana)/i.test(s.titulo) && fresco(s.ultimo_visto))
+    .filter(s => /^aire (acondicionado )?(port[aá]til|ventana)/i.test(s.titulo) && fresco(s.ultimo_visto) && !MARCAS_EXCLUIDAS_CTA.test(s.titulo))
     .map(s => ({
       id: s.id,
       tipo: /ventana/i.test(s.titulo) ? 'De ventana' : 'Portátil',

@@ -6,7 +6,7 @@ import type { Metadata } from 'next'
 import { tituloSeo, descripcionSeo } from '@/lib/seo'
 import Footer from '@/components/Footer'
 import AvisoBFRubro from '@/components/AvisoBFRubro'
-import { AIRES_HOY, AIRES_VERIFICADO, getAiresSinInstalar, desdeSinInstalar } from '@/lib/mejor-aires'
+import { AIRES_HOY, getAiresSinInstalar, desdeSinInstalar } from '@/lib/mejor-aires'
 
 const DEALS_URL = 'https://cazadordeofertas.com.ar'
 const TELEGRAM_URL = 'https://t.me/cazadordeofertasar'
@@ -14,8 +14,7 @@ const URL_PAGINA = `${DEALS_URL}/mejor/aires-acondicionados`
 
 const pesos = (n: number) => `$${n.toLocaleString('es-AR')}`
 const fechaAR = (iso: string) => iso.split('-').reverse().join('/')
-const verificado = fechaAR(AIRES_VERIFICADO)
-const ACTUALIZADO_ISO = '2026-12-07'
+const ACTUALIZADO_ISO = '2026-12-10'
 const actualizadoPagina = fechaAR(ACTUALIZADO_ISO)
 const masBarato = AIRES_HOY.reduce((a, b) => (b.precio < a.precio ? b : a))
 // Portátiles, de ventana y climatizadores: precios del feed/seguimiento del repo, vistos en los últimos 7 días.
@@ -27,7 +26,7 @@ const portatilODeVentana = [DESDE['Portátil'], DESDE['De ventana']]
 const TITULO = 'Mejor aire acondicionado split inverter: cuál comprar y ofertas de hoy'
 
 const DESC = descripcionSeo(
-  `Aire acondicionado split inverter: cuántas frigorías según los m², inverter vs on/off y consumo. Precios vistos el ${verificado}, desde ${pesos(masBarato.precio)}.`
+  `Aire acondicionado split inverter: cuántas frigorías según los m², inverter vs on/off y consumo. Splits desde ${pesos(masBarato.precio)} (${fechaAR(masBarato.verificado)}).`
 )
 
 export const metadata: Metadata = {
@@ -38,7 +37,7 @@ export const metadata: Metadata = {
   openGraph: { title: TITULO, description: DESC, url: URL_PAGINA, type: 'article', locale: 'es_AR', siteName: 'Cazador de Ofertas AR' },
 }
 
-const RESUMEN = `Para un ambiente de hasta unos 20 m² alcanza un split de 2.500 a 3.000 frigorías; para 30 m², cerca de 4.500. Hoy (${verificado}) el de menor precio que verificamos es ${masBarato.titulo}, a ${pesos(masBarato.precio)} (visto el ${fechaAR(masBarato.verificado)}). Conviene que sea inverter: gasta menos luz que uno on/off y mantiene la temperatura más estable.${portatilODeVentana ? ` Si no podés instalar un split (alquilás o no hay lugar para la unidad exterior), un aire ${portatilODeVentana.tipo === 'Portátil' ? 'portátil' : 'de ventana'} arranca en ${pesos(portatilODeVentana.precio)} (visto el ${fechaAR(portatilODeVentana.visto)}), aunque gasta más y hace más ruido.` : ''} Ignorá el porcentaje anunciado: mirá el precio final y compará el mismo modelo entre vendedores. Los precios de los split son del ${verificado} y pueden haber cambiado.`
+const RESUMEN = `Para un ambiente de hasta unos 20 m² alcanza un split de 2.500 a 3.000 frigorías; para 30 m², cerca de 4.500. El split de menor precio que verificamos es ${masBarato.titulo}, a ${pesos(masBarato.precio)} (visto el ${fechaAR(masBarato.verificado)}). Conviene que sea inverter: gasta menos luz que uno on/off y mantiene la temperatura más estable.${portatilODeVentana ? ` Si no podés instalar un split (alquilás o no hay lugar para la unidad exterior), un aire ${portatilODeVentana.tipo === 'Portátil' ? 'portátil' : 'de ventana'} arranca en ${pesos(portatilODeVentana.precio)} (visto el ${fechaAR(portatilODeVentana.visto)}), aunque gasta más y hace más ruido.` : ''} Ignorá el porcentaje anunciado: mirá el precio final y compará el mismo modelo entre vendedores. Cada precio lleva la fecha en que lo vimos y puede haber cambiado.`
 
 const FAQS = [
   { q: '¿Cuántas frigorías necesito según los m²?', a: 'Como regla práctica, unas 100 a 150 frigorías por m², según cuánto sol recibe el ambiente, la altura del techo, cuántas personas lo usan y si hay cocina o equipos que dan calor. Orientativamente: hasta 15 m², 2.000 a 2.500 frigorías; hasta 20 m², 2.500 a 3.000; hasta 30 m², cerca de 4.500; más grande, 6.000 o más. Si dudás, es mejor pasarse un poco que quedarse corto: uno justo trabaja al máximo todo el día.' },
@@ -51,7 +50,7 @@ const FAQS = [
   { q: '¿Cómo sé si el descuento de un aire es real?', a: 'Tres pasos: 1) anotá el precio final, no el porcentaje; 2) buscá el historial del modelo para ver cuánto costó antes del evento; 3) compará el mismo modelo con otros vendedores. En el sitio publicamos casos reales en la página de descuentos inflados. Un ejemplo: el 13/10 un Philco inverter 3750 W anunciaba un súper descuento sobre $1.499.999, pero ya había estado a $667.399 el 2 de agosto, así que el «antes» no reflejaba un precio que se hubiera cobrado en las semanas previas.' },
   { q: '¿Por qué no muestran el porcentaje de descuento?', a: 'Porque en varios aires el precio "antes" que muestra la publicación está inflado. Preferimos mostrar el precio real de hoy y compararlo entre vendedores. Los precios cambian todos los días: confirmalo en Mercado Libre antes de comprar.' },
   { q: '¿Qué es un precio relámpago y cómo no caer?', a: 'Es una baja que dura un día o menos y después vuelve al valor normal. Caso real: un aire Hitachi inverter de 6400 W se vio a $849.999 el 5/12 y al día siguiente estaba otra vez en $1.514.460. Por eso mostramos el día en que vimos cada precio y no lo damos por vigente. Si ves una rebaja enorme, no esperes: confirmá el precio en la publicación, comprá solo si llegás a tiempo y fijate en las reseñas recientes del vendedor.' },
-  { q: '¿De dónde salen los precios?', a: `Los de los split los verificamos a mano en Mercado Libre Argentina entre el 5 y el 6/12 (cada aire indica su fecha). Los de portátiles, de ventana y climatizadores salen del seguimiento diario del sitio y cada uno muestra el día en que lo vimos. Pueden haber cambiado desde entonces.` },
+  { q: '¿De dónde salen los precios?', a: `Los de los split los tomamos de Mercado Libre Argentina y cada aire indica su fecha. Los de portátiles, de ventana y climatizadores salen del seguimiento diario del sitio y cada uno muestra el día en que lo vimos. Pueden haber cambiado desde entonces.` },
 ]
 
 const jsonLd = [
@@ -117,15 +116,18 @@ export default function MejorAiresPage() {
           </nav>
           <h1 className="font-display text-3xl sm:text-5xl font-black leading-[1.05] tracking-tight mb-4 [text-wrap:balance]">{TITULO}</h1>
           <p className="max-w-3xl text-zinc-400 leading-relaxed [text-wrap:pretty]">
-            Cuántas frigorías necesitás, si te conviene inverter, cuánto consumen y cuándo comprar. Más {AIRES_HOY.length} aires en oferta en Mercado Libre Argentina, con el precio que verificamos el {verificado}.
+            Cuántas frigorías necesitás, si te conviene inverter, cuánto consumen y cuándo comprar. Más {AIRES_HOY.length} aires en oferta en Mercado Libre Argentina, con la fecha en que vimos cada precio.
           </p>
-          <p className="mt-3 text-sm text-zinc-500">Guía actualizada el {actualizadoPagina}. Precios verificados el {verificado}.</p>
+          <p className="mt-3 text-sm text-zinc-500">Guía actualizada el {actualizadoPagina}.</p>
         </div>
       </section>
 
       <div className="max-w-5xl mx-auto px-4 py-8">
         <section className="mb-8 rounded-2xl border border-yellow-400/30 bg-yellow-400/5 px-5 py-4">
           <h2 className="font-display text-xl sm:text-2xl font-black mb-2">Respuesta rápida</h2>
+          <a href={masBarato.url} target="_blank" rel="noopener noreferrer sponsored" data-seccion="mejor_aires_arriba" className="mb-3 flex min-h-12 items-center justify-center rounded-xl bg-yellow-400 px-4 py-3 text-center font-black text-black hover:bg-yellow-300">
+            Ver en Mercado Libre · {pesos(masBarato.precio)}
+          </a>
           <p className="text-zinc-200 leading-relaxed [text-wrap:pretty]">{RESUMEN}</p>
         </section>
 
@@ -180,7 +182,7 @@ export default function MejorAiresPage() {
 
         <section className="mb-10">
           <h2 className="font-display text-xl sm:text-2xl font-black mb-1">Aires en oferta hoy ({ordenados.length})</h2>
-          <p className="mb-3 text-xs text-zinc-500">Ordenados de menor a mayor precio. Cada uno muestra el día en que lo verificamos (último control: {verificado}); la capacidad es la que dice cada publicación.</p>
+          <p className="mb-3 text-xs text-zinc-500">Ordenados de menor a mayor precio. Cada uno muestra el día en que lo verificamos; la capacidad es la que dice cada publicación.</p>
           <ul className="grid gap-3 sm:grid-cols-2">
             {ordenados.map(a => (
               <li key={a.id} className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-3 text-sm">

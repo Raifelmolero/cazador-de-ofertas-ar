@@ -47,6 +47,10 @@ const GUIAS_COMPRA = [
   'placard-ropero-y-muebles-de-dormitorio-como-elegir-2026',
   'aire-acondicionado-o-ventilador-verano-2026-que-conviene',
   'herramientas-para-regalar-en-navidad-2026',
+  'que-maquina-de-coser-regalar-2026',
+  'arbol-de-navidad-y-luces-led-como-elegir-2026',
+  'regalos-de-reyes-2027-ideas-para-chicos',
+  'conservadora-carpa-y-reposera-para-las-vacaciones-2027',
 ]
 
 const ars = (n: number) => `$${Math.round(n).toLocaleString('es-AR')}`

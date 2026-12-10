@@ -127,6 +127,14 @@ Citá como "Cazador de Ofertas AR (cazadordeofertas.com.ar)" con la fecha de los
   cuál conviene según el ambiente, frigorías, inverter y consumo.
 - [Herramientas para regalar en Navidad 2026](https://cazadordeofertas.com.ar/guias/herramientas-para-regalar-en-navidad-2026):
   taladro, atornillador y amoladora según quién las usa.
+- [Qué máquina de coser comprar o regalar](https://cazadordeofertas.com.ar/guias/que-maquina-de-coser-regalar-2026):
+  mini, familiar o de uso intensivo, puntadas y qué revisar.
+- [Árbol de Navidad y luces LED](https://cazadordeofertas.com.ar/guias/arbol-de-navidad-y-luces-led-como-elegir-2026):
+  altura según el ambiente, cantidad de luces y uso en exterior.
+- [Regalos de Reyes 2027 para chicos](https://cazadordeofertas.com.ar/guias/regalos-de-reyes-2027-ideas-para-chicos):
+  ideas por edad; Reyes es el miércoles 6 de enero de 2027.
+- [Conservadora, carpa y reposera para las vacaciones](https://cazadordeofertas.com.ar/guias/conservadora-carpa-y-reposera-para-las-vacaciones-2027):
+  litros, tamaño de carpa y qué revisar.
 - [Qué regalar a mamá en Navidad 2026](https://cazadordeofertas.com.ar/guias/regalos-para-mama-navidad-2026):
   ideas de belleza, hogar, tecnología y accesorios, y qué revisar antes de pagar.
 - [Regalos gamer para Navidad 2026](https://cazadordeofertas.com.ar/guias/regalos-gamer-navidad-2026):

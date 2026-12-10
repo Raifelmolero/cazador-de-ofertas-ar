@@ -223,6 +223,8 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
   const ctaHref = landingBF ? `/mejores/${landingBF.slug}` : g.cta ? g.cta.href : g.categoria ? `/categoria/${g.categoria.slug}` : DEALS_URL
   const ctaBoton = landingBF ? `${landingBF.emoji} Ver ${landingBF.rubro.toLowerCase()} del Black Friday 2026 →` : g.cta ? g.cta.boton : g.categoria ? `Ver ${g.categoria.nombre} en oferta 🎯` : 'Ver las ofertas de hoy 🎯'
 
+  const directo = !landingBF && !g.cta && !g.categoria ? destacado : undefined
+
   // Regalos de Navidad y verano: la respuesta va pegada al H1 (la citan los asistentes de IA).
   const respuestaArriba = /regal|verano/.test(g.slug)
   const cajaRespuesta = (
@@ -356,11 +358,14 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
         <CajaQueConviene items={queConviene} seccion="queconviene_guia" className="mb-6" />
         <CtaOfertaDestacada cta={destacadoGuia} className="mb-6" />
         {/* 8/12: el botón de la guía va antes del texto, para que se vea sin scrollear en celular. */}
+        {/* 10/12: sin rubro ni comparativa propia, el botón va directo a la publicación del producto del día. */}
+        {directo && <p className="mb-2 text-sm text-zinc-300 line-clamp-2">{directo.titulo}</p>}
         <a
-          href={ctaHref}
+          href={directo ? directo.url_producto : ctaHref}
+          {...(directo ? { target: '_blank', rel: 'sponsored nofollow noopener', 'data-seccion': 'guia_boton_directo' } : {})}
           className="mb-6 flex min-h-12 items-center justify-center rounded-xl bg-yellow-400 px-4 py-3 text-center font-black text-black hover:bg-yellow-300 transition-colors"
         >
-          {ctaBoton}
+          {directo ? `Ver en Mercado Libre · $${Math.round(directo.precio_actual).toLocaleString('es-AR')}` : ctaBoton}
         </a>
         {/* Guías de rubros que se regalan (notebooks, celulares, TV, juguetes…): link a /regalos-navidad */}
         {(guiaLlevaNavidad(g.slug) || conModoBF) && <EnlaceNavidad seccion={`navidad_guia_${g.slug}`} className="mb-6" />}

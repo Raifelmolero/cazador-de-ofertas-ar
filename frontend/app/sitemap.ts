@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { getScrapedAt } from '@/lib/productos'
-import { GUIAS } from '@/lib/guias'
+import { GUIAS, fechasGuia } from '@/lib/guias'
 import { CATEGORIAS } from '@/lib/categorias'
 import { categoriaIndexable } from '@/lib/categoria-indexable'
 import { COMPARATIVAS, indexable } from '@/lib/comparativas'
@@ -89,7 +89,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${DEALS_URL}/ofertas-de-la-semana`, lastModified, changeFrequency: 'daily' as const, priority: 0.8 },
     { url: `${DEALS_URL}/regalos-navidad`, lastModified, changeFrequency: 'daily' as const, priority: 0.9 },
     { url: `${DEALS_URL}/navidad-mercado-libre`, lastModified, changeFrequency: 'daily' as const, priority: 0.9 },
-    { url: `${DEALS_URL}/nintendo-switch-navidad`, lastModified: textoModificado, changeFrequency: 'weekly' as const, priority: 0.8 },
     { url: `${DEALS_URL}/verano`, lastModified, changeFrequency: 'daily' as const, priority: 0.9 },
     ...['hasta-300000', '300000-a-700000', '700000-a-1500000', 'mas-de-1500000'].map(s => ({ url: `${DEALS_URL}/regalos-navidad/${s}`, lastModified, changeFrequency: 'daily' as const, priority: 0.8 })),
     { url: `${DEALS_URL}/precio-hoy`, lastModified, changeFrequency: 'daily' as const, priority: 0.8 },
@@ -108,9 +107,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${DEALS_URL}/cursos`, lastModified: new Date('2026-12-08T00:00:00Z'), changeFrequency: 'monthly' as const, priority: 0.6 },
     { url: `${DEALS_URL}/guias/kit-de-reposteria-para-empezar`, lastModified: new Date('2026-12-08T00:00:00Z'), changeFrequency: 'monthly' as const, priority: 0.7 },
     // Las guías con equipos que hoy no llegan al mínimo quedan noindex: tampoco se anuncian.
-    ...GUIAS.filter(g => guiaIndexable(g) && guiaRallyIndexable(g.slug, new Date(), slugsFicha)).map(g => ({
+    // Las guías de selección por tiempo limitado no se anuncian (van con 301).
+    ...GUIAS.filter(g => guiaIndexable(g) && guiaRallyIndexable(g.slug, new Date(), slugsFicha) && !g.slug.includes('rally')).map(g => ({
       url: `${DEALS_URL}/guias/${g.slug}`,
-      lastModified: textoModificado,
+      lastModified: new Date(`${fechasGuia(g.slug).modificada}T00:00:00Z`),
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     })),

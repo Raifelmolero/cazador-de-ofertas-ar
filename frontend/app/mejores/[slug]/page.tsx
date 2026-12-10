@@ -90,7 +90,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const esCyber = c.slug === 'ofertas-cyber-monday' || c.slug.startsWith('cyber-monday-')
   // T-002 (15/11): las de Cyber (muchas vistas, pocos clics) llevan además el año 2026 antes del «:».
   const anio = (t: string) => (esCyber && !/20\d\d/.test(t) ? t.replace(/^([^:]+)/, '$1 2026') : t)
-  const base = anio((esCyber ? bf : (t: string) => t)(CONTENIDO[c.slug]?.titulo ?? c.titulo)).replace(/:\s*(comparativa de precios|precios y accesorios)$/i, '')
+  const base = anio((esCyber ? bf : (t: string) => t)(c.seoBase ?? CONTENIDO[c.slug]?.titulo ?? c.titulo)).replace(/:\s*(comparativa de precios|precios y accesorios)$/i, '')
   // Con menos de 3 modelos el "desde" engaña (el único que hay puede ser el más caro).
   // Si no entra, se acorta el título antes del ":" en vez de cortar el precio
   // (en Google salían títulos terminados en "…: desde").
@@ -102,7 +102,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   // Verano ticket alto (27/11): title y description de temporada (lib/verano-ticket-alto.ts).
   const verano = getLandingVerano(c.slug)
   const titulo = verano?.seoTitulo ?? c.seoTitulo ?? opciones.find(o => o.length <= max) ?? tituloSeo(base, [n => n], max)
-  const descripcionBase = esCyber ? bf(c.descripcion) : (verano?.seoDescripcion ?? c.descripcion)
+  const descripcionBase = esCyber ? bf(c.descripcion) : (verano?.seoDescripcion ?? c.seoDescripcion ?? c.descripcion)
   const descripcion = descripcionSeo(
     esCyber && precios.length >= MIN_PRODUCTOS_INDEXABLE && !/desde \$/.test(descripcionBase)
       ? `Desde ${precio(Math.min(...precios))} hoy en Mercado Libre. ${descripcionBase}`
@@ -381,7 +381,7 @@ export default async function ComparativaPage({ params }: { params: Promise<{ sl
                     <th className="px-3 py-2 font-semibold">#</th>
                     <th className="px-3 py-2 font-semibold">Producto</th>
                     <th className="px-3 py-2 font-semibold whitespace-nowrap">Precio hoy</th>
-                    <th className="px-3 py-2 font-semibold whitespace-nowrap">Más bajo registrado</th>
+                    <th className="px-3 py-2 font-semibold whitespace-nowrap">Precio de referencia</th>
                     <th className="px-3 py-2 font-semibold whitespace-nowrap">Comprar</th>
                   </tr>
                 </thead>
@@ -448,7 +448,7 @@ export default async function ComparativaPage({ params }: { params: Promise<{ sl
                   <a href={`/precio/${x.slug}`} className="text-yellow-400/80 hover:text-yellow-400">
                     {x.titulo.split(/\s+/).slice(0, 8).join(' ')}
                   </a>{' '}
-                  <span className="text-zinc-500">— más bajo registrado {precio(x.min)}</span>
+                  <span className="text-zinc-500">— precio de referencia {precio(x.min)}</span>
                 </li>
               ))}
             </ul>

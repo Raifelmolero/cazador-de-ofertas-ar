@@ -19,7 +19,7 @@ const TITULO = 'Regalos de Navidad 2026 en Mercado Libre: ofertas verificadas'
 // El pedido tenía 61 caracteres; el <title> va sin «de» para entrar en 60. H1 y JSON-LD usan el completo.
 const TITULO_SEO = 'Regalos Navidad 2026 en Mercado Libre: ofertas verificadas'
 const DESCRIPCION =
-  'Regalos de Navidad 2026 en Mercado Libre por presupuesto: hasta $50.000, $150.000, $500.000 y más. Precio de hoy comparado con el historial de cada producto.'
+  'Regalos de Navidad 2026 en Mercado Libre: qué regalar por presupuesto, con el precio de hoy de cada producto. Hasta $50.000, $150.000, $500.000 y más.'
 // Hora argentina (UTC-3): del 14/12 00:00 al 23/12 23:59.
 const INICIO = Date.parse('2026-12-14T03:00:00Z')
 const FIN = Date.parse('2026-12-24T03:00:00Z') - 1
@@ -186,8 +186,23 @@ export default function NavidadMercadoLibrePage() {
           <h2 className="font-display text-2xl font-black">Más ideas para regalar</h2>
           <ul className="mt-3 space-y-2 text-base font-bold">
             <li>
-              <Link href="/nintendo-switch-navidad" data-seccion="navidad-ml-a-nintendo-switch-navidad" className="underline underline-offset-4">
-                🎮 Nintendo Switch 2: precios y cuotas de hoy →
+              <Link href="/guias/regalos-gamer-navidad-2026" data-seccion="navidad-ml-a-regalos-gamer" className="underline underline-offset-4">
+                🎮 Regalos gamer: consolas y juegos →
+              </Link>
+            </li>
+            <li>
+              <Link href="/guias/regalos-para-la-casa-navidad-2026" data-seccion="navidad-ml-a-regalos-casa" className="underline underline-offset-4">
+                🏠 Regalos para la casa: colchón, heladera y placard →
+              </Link>
+            </li>
+            <li>
+              <Link href="/guias/herramientas-para-regalar-en-navidad-2026" data-seccion="navidad-ml-a-herramientas" className="underline underline-offset-4">
+                🔧 Herramientas para regalar →
+              </Link>
+            </li>
+            <li>
+              <Link href="/guias/colchon-o-sommier-por-medida-y-presupuesto-2026" data-seccion="navidad-ml-a-colchon" className="underline underline-offset-4">
+                🛏️ Colchón o sommier: cuál comprar →
               </Link>
             </li>
             <li>

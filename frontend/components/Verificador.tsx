@@ -155,7 +155,7 @@ function Veredicto({ url, fila, precio, ingresado }: { url: string; fila: Fila; 
       (dias(lastTs, new Date().toISOString().slice(0, 10)) > 7 ? '; si hoy es otro, cargalo en “Precio que ves” y verificá de nuevo' : '')
   const historia = (
     <>
-      Lo seguimos desde el {fecha(desde)}. El más bajo que registramos: <strong className="text-zinc-100">{pesos(min)}</strong> el {fecha(minTs)}.
+      Lo seguimos desde el {fecha(desde)}. Precio de referencia: <strong className="text-zinc-100">{pesos(min)}</strong> el {fecha(minTs)}.
       {slug && (
         <>
           {' '}
@@ -179,7 +179,7 @@ function Veredicto({ url, fila, precio, ingresado }: { url: string; fila: Fila; 
   }
   if (tipo === 'cazado') {
     return (
-      <Resultado sello="CAZADO" tono="green" titulo="Es el precio más bajo que registramos">
+      <Resultado sello="CAZADO" tono="green" titulo="Bajó respecto de su precio habitual">
         {base}. {historia} El descuento es real.
         <Comprar url={url} tipo={tipo} />
       </Resultado>

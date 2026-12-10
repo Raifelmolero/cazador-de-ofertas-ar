@@ -10,7 +10,7 @@ export const BOTON_ML =
 
 /**
  * Badge de veracidad (rediseño 27/11). Solo con datos propios:
- * - `minimo`: el bot lo marcó en su precio más bajo registrado (≥ 3 días de historial).
+ * - `minimo`: el bot lo marcó por debajo de su precio habitual (≥ 3 días de historial).
  * - `vsPromedio`: % por debajo de nuestro promedio (lib/lectura-precio, ≥ 5 %).
  * Sin ninguno de los dos, no hay badge: nunca uno «de relleno».
  */
@@ -18,7 +18,7 @@ export function BadgeVeracidad({ minimo, vsPromedio, className = '' }: { minimo?
   if (minimo)
     return (
       <span className={`brillo-minimo inline-flex items-center gap-1 rounded-md bg-emerald-400 px-1.5 py-0.5 text-[13px] font-black leading-tight text-emerald-950 ${className}`}>
-        Más bajo registrado
+        Precio de referencia
       </span>
     )
   if (vsPromedio)

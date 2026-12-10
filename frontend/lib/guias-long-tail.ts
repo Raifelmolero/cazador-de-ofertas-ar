@@ -930,6 +930,8 @@ export const GUIAS_LONG_TAIL: Guia[] = [
       { href: '/mejores/mejores-colchones-2-plazas', texto: 'Mejores colchones de 2 plazas' },
       { href: '/categoria/colchones', texto: 'Colchones en oferta' },
       { href: '/precio', texto: 'Precio de hoy de cada producto' },
+      { href: '/guias/colchon-o-sommier-por-medida-y-presupuesto-2026', texto: 'Colchón o sommier: cuál comprar' },
+      { href: '/guias/placard-ropero-y-muebles-de-dormitorio-como-elegir-2026', texto: 'Placard y muebles de dormitorio' },
     ],
   },
   {
@@ -992,12 +994,12 @@ export const GUIAS_LONG_TAIL: Guia[] = [
   },
   {
     slug: 'aire-acondicionado-solo-frio-o-frio-calor',
+    seoTitulo: 'Aire acondicionado frío calor o solo frío: diferencia',
+    seoDescripcion:
+      'El frío-calor también calefacciona en invierno; el solo frío suele costar menos. Mirá cuál te conviene y qué revisar antes de pagar el split.',
     titulo: 'Aire acondicionado solo frío o frío-calor: cuál conviene',
     descripcion:
       'Diferencia entre un split solo frío y uno frío-calor (bomba de calor): para qué sirve cada uno, qué clima te conviene y cuándo vale la pena pagar de más.',
-    seoTitulo: 'Aire acondicionado frío calor o solo frío: cuál conviene',
-    seoDescripcion:
-      'Aire acondicionado frío calor vs solo frío: diferencia, consumo y cuándo conviene. Con los split frío/calor inverter en oferta hoy en Mercado Libre.',
     pregunta: '¿Conviene un aire acondicionado solo frío o frío-calor?',
     respuestaCorta:
       'Un split frío-calor enfría en verano y también calefacciona en invierno usando la misma unidad; el solo frío únicamente enfría y suele costar menos. Si vas a usarlo todo el año o no tenés otra calefacción, el frío-calor suele convenir; si solo lo necesitás para el verano, el solo frío alcanza.',
@@ -1467,7 +1469,7 @@ export const GUIAS_LONG_TAIL: Guia[] = [
       { href: '/categoria/bebes-y-jugueteria', texto: 'Bebés y juguetería en oferta' },
       { href: '/hoy', texto: 'Ofertas del día en Mercado Libre' },
       { href: '/guias/como-saber-si-un-descuento-de-mercado-libre-es-real', texto: 'Cómo saber si un descuento es real' },
-      { href: '/guias/que-es-el-minimo-historico-en-mercado-libre', texto: 'Qué es el más bajo registrado' },
+      { href: '/guias/que-es-el-minimo-historico-en-mercado-libre', texto: 'Qué significa «bajó respecto de su precio habitual»' },
       { href: '/precio', texto: 'Precio de hoy de cada producto' },
     ],
   },
@@ -2349,7 +2351,7 @@ export const GUIAS_LONG_TAIL: Guia[] = [
         h: 'Cómo saber si el descuento es real',
         p: [
           'El porcentaje de descuento se calcula contra un precio de referencia que puede haber subido días antes. Lo que importa es el precio final comparado con lo que costaba el producto en las semanas previas.',
-          'En nuestras páginas de producto mostramos el historial y el precio más bajo registrado, para que veas si el precio de hoy es bueno de verdad.',
+          'En nuestras páginas de producto mostramos el historial su precio habitual, para que veas si el precio de hoy es bueno de verdad.',
         ],
       },
       {
@@ -2371,7 +2373,7 @@ export const GUIAS_LONG_TAIL: Guia[] = [
     faq: [
       {
         q: '¿Conviene esperar al Black Friday para comprar?',
-        a: 'Si el producto no es urgente y es de precio alto, conviene seguir el precio unas semanas y comparar en el evento. Si hoy ya está en su precio más bajo registrado, no hace falta esperar.',
+        a: 'Si el producto no es urgente y es de precio alto, conviene seguir el precio unas semanas y comparar en el evento. Si hoy ya está por debajo de su precio habitual, no hace falta esperar.',
       },
       {
         q: '¿Los descuentos del Black Friday son reales?',
@@ -2385,7 +2387,7 @@ export const GUIAS_LONG_TAIL: Guia[] = [
     enlaces: [
       { href: '/black-friday', texto: 'Ofertas de Black Friday' },
       { href: '/guias/como-saber-si-un-descuento-de-mercado-libre-es-real', texto: 'Cómo saber si un descuento es real' },
-      { href: '/guias/que-es-el-minimo-historico-en-mercado-libre', texto: 'Qué es el más bajo registrado' },
+      { href: '/guias/que-es-el-minimo-historico-en-mercado-libre', texto: 'Qué significa «bajó respecto de su precio habitual»' },
       { href: '/guias/hot-sale-cyber-monday-o-dia-comun-cuando-comprar-en-mercado-libre', texto: 'Hot Sale, Cyber Monday o día común' },
       { href: '/guias/que-bicicleta-comprar-black-friday', texto: 'Qué bicicleta comprar en el Black Friday' },
       { href: '/precio', texto: 'Precio de hoy de cada producto' },
@@ -2567,6 +2569,9 @@ export const GUIAS_LONG_TAIL: Guia[] = [
   },
   {
     slug: 'heladera-cuantos-litros-necesito',
+    seoTitulo: 'Medida de heladera: cuántos litros y qué medir',
+    seoDescripcion:
+      'Litros según cuántos son en casa y qué medir antes de comprar: alto, ancho, profundidad y lugar para ventilar. Entrá y elegí la tuya.',
     titulo: '¿De cuántos litros conviene la heladera? Según cuántos son en casa',
     descripcion:
       'Cuántos litros de heladera necesitás según la cantidad de personas, cómo se reparte la capacidad entre heladera y freezer, y qué medir antes de comprar para que entre.',
@@ -2615,6 +2620,7 @@ export const GUIAS_LONG_TAIL: Guia[] = [
       { href: '/guias/que-heladera-comprar', texto: 'Qué heladera comprar' },
       { href: '/guias/heladera-no-frost-o-con-freezer', texto: 'No frost o con freezer' },
       { href: '/guias/que-freezer-comprar', texto: 'Qué freezer comprar' },
+      { href: '/guias/heladera-no-frost-o-ciclica-que-litros-elegir-2026', texto: 'Heladera no frost o cíclica y cuántos litros' },
     ],
   },
   {
@@ -2906,6 +2912,9 @@ export const GUIAS_LONG_TAIL: Guia[] = [
   },
   {
     slug: 'ventilador-de-pie-de-techo-o-turbo',
+    seoTitulo: 'Diferencia entre ventilador y turbo: cuál conviene',
+    seoDescripcion:
+      'El turbo mueve mucho aire en una dirección y suele hacer más ruido. Comparalo con el de pie y el de techo y elegí el ideal para tu ambiente.',
     titulo: 'Ventilador de pie, de techo o turbo: cuál conviene',
     descripcion:
       'Diferencias entre ventilador de pie, de techo y turbo: cuánto aire mueven, ruido, instalación, consumo y cuál conviene para el dormitorio, el living o la oficina.',
@@ -3115,6 +3124,9 @@ export const GUIAS_LONG_TAIL: Guia[] = [
   },
   {
     slug: 'freidora-de-aire-cuantos-litros-conviene',
+    seoTitulo: 'Freidora de aire para 4 personas: cuántos litros',
+    seoDescripcion:
+      'Para 1 o 2 personas, de 3 a 4 litros; para 3 o 4, de 5 a 6; para más, 7 o doble canasto. Entrá y elegí la tuya antes de comprar.',
     titulo: 'Freidora de aire: cuántos litros conviene según la familia',
     descripcion:
       'Qué capacidad de freidora de aire elegir según cuántas personas comen en casa, diferencias entre canasto simple y doble, y qué mirar en la ficha.',
@@ -3296,6 +3308,9 @@ export const GUIAS_LONG_TAIL: Guia[] = [
   },
   {
     slug: 'cuanto-consume-un-aire-acondicionado',
+    seoTitulo: 'Cuánto consume un aire de 3000 frigorías: watts y kWh',
+    seoDescripcion:
+      'Un split de 3000 frigorías ronda 1 kW con el compresor a pleno. Mirá cómo calcular los kWh por mes y qué cambia con un inverter, y sacá tu cuenta.',
     titulo: 'Cuánto consume un aire acondicionado y cómo calcularlo',
     descripcion:
       'Cómo calcular cuánta luz gasta un aire acondicionado: potencia en watts, horas de uso, diferencia entre inverter y convencional, etiqueta de eficiencia y trucos para gastar menos.',

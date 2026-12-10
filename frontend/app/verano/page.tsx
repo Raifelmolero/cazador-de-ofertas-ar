@@ -29,7 +29,7 @@ const FICHAS_VERANO = [
 const URL = `${DEALS_URL}/verano`
 const TITULO = 'Ofertas de verano 2026: piletas, aires y ventiladores'
 const DESCRIPCION =
-  'Ofertas de verano 2026 en Mercado Libre: piletas estructurales, aires, ventiladores, gazebos, reposeras e inflables, con precios vistos en los últimos 7 días.'
+  'Ofertas de verano 2026 en Mercado Libre: aire acondicionado o ventilador, cuál conviene, piletas, gazebos y reposeras, con el precio de hoy.'
 
 export const metadata: Metadata = {
   title: tituloSeo(TITULO, [t => `${t} | Cazador`, t => t], 60),
@@ -39,6 +39,8 @@ export const metadata: Metadata = {
 }
 
 const GUIAS = [
+  ['/guias/aire-acondicionado-o-ventilador-verano-2026-que-conviene', 'Aire acondicionado o ventilador: cuál conviene'],
+  ['/guias/preparar-la-casa-para-el-verano-2026', 'Preparar la casa para el verano 2026'],
   ['/guias/mejor-aire-acondicionado-2026', 'Qué aire acondicionado comprar en 2026'],
   ['/guias/ventilador-o-aire-portatil', '¿Ventilador o aire portátil?'],
   ['/guias/mejor-pileta-estructural', 'Cómo elegir una pileta estructural'],

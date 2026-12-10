@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-09T21:52:42+00:00",
+  "generado": "2026-12-10T11:01:36+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -10,33 +10,21 @@
       "frecuencia": "3 veces por día (12:00, 17:00 y 21:00)",
       "badge": "Automático · 3×/día",
       "ventana_horas": 18,
-      "ultima_actividad": "2026-12-09T09:24:30+00:00",
+      "ultima_actividad": "2026-12-10T05:36:23+00:00",
       "agentes": [
         {
           "nombre": "Cazador (bot)",
-          "tarea": "Revisó 6435 productos en la última corrida"
+          "tarea": "Revisó 6044 productos en la última corrida"
         }
       ],
       "metricas": [
         {
-          "label": "whatsapp_kit",
-          "valor": 3
-        },
-        {
           "label": "Telegram",
-          "valor": 2
-        },
-        {
-          "label": "Facebook",
-          "valor": 2
-        },
-        {
-          "label": "Threads",
           "valor": 1
         }
       ],
       "metricas_titulo": "Publicaciones en las últimas 24 h",
-      "ultimo_trabajo": "Apple iPhone 17 (256 GB) - Negro - Distribuidor Autorizado"
+      "ultimo_trabajo": "Apple iPhone 18 Pro (256 GB) - Glaciar - Distribuidor Autorizado"
     },
     {
       "id": "investigacion",
@@ -78,7 +66,7 @@
       "automatico": false,
       "frecuencia": "A demanda",
       "badge": "A demanda",
-      "ultima_actividad": "2026-12-09T02:11:48Z",
+      "ultima_actividad": "2026-12-10T03:33:05Z",
       "agentes": [
         {
           "nombre": "marketing-seo",
@@ -88,7 +76,7 @@
       "metricas": [
         {
           "label": "Guías publicadas",
-          "valor": 183
+          "valor": 190
         },
         {
           "label": "Comparativas",
@@ -198,7 +186,7 @@
       "automatico": true,
       "frecuencia": "Diario (08:00)",
       "badge": "Diario 08:00",
-      "ultima_actividad": "2026-12-08T22:12:40+00:00",
+      "ultima_actividad": "2026-12-10T01:17:18+00:00",
       "ventana_horas": 26,
       "agentes": [
         {
@@ -210,7 +198,7 @@
       "entregas": [
         {
           "fecha": "",
-          "titulo": "✖ Última publicación hace 13 h"
+          "titulo": "✖ Última publicación hace 16 h"
         },
         {
           "fecha": "",

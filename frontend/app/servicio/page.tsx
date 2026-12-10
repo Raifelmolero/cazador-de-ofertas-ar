@@ -30,7 +30,7 @@ const FUNCIONES = [
   {
     titulo: 'Historial de precios propio',
     texto:
-      'Guarda el precio de cada producto en cada pasada. Con eso sabe si una oferta está en el precio más bajo que registró y la marca con el sello de precio más bajo registrado.',
+      'Guarda el precio de cada producto en cada pasada. Con eso sabe si una oferta está por debajo de su precio habitual y la marca con el sello de «bajó respecto de su precio habitual».',
   },
   {
     titulo: 'Filtro de descuentos inflados',
@@ -40,7 +40,7 @@ const FUNCIONES = [
   {
     titulo: 'Ranking por lo que más conviene publicar',
     texto:
-      'Ordena las ofertas por ganancia esperada: precio, comisión estimada de la categoría y fechas comerciales, con prioridad para precios más bajos registrados y relámpago.',
+      'Ordena las ofertas por ganancia esperada: precio, comisión estimada de la categoría y fechas comerciales, con prioridad para los que bajaron respecto de su precio habitual y relámpago.',
   },
   {
     titulo: 'Links de afiliado etiquetados por canal',

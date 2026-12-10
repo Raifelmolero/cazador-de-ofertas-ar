@@ -1,3 +1,4 @@
+import LdSitio from '@/components/LdSitio'
 import SeguirRedes from '@/components/SeguirRedes'
 
 const BRANDS = {
@@ -21,6 +22,7 @@ export default function Footer({ brand = 'calculadora', sinCupones = false }: { 
   return (
     <footer className="border-t border-zinc-900 mt-12 py-10 px-4">
       {/* Seguinos (rediseño 27/11): solo en el sitio de ofertas; los links salen de lib/marca (REDES_SEGUIR) */}
+      {brand === 'ofertas' && <LdSitio />}
       {brand === 'ofertas' && (
         <div className="max-w-md mx-auto mb-8 text-center">
           <p className="font-display text-base font-black text-zinc-100">Te avisamos antes que nadie</p>

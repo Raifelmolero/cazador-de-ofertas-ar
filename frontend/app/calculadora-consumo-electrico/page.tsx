@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import GuiasNavidad from '@/components/GuiasNavidad'
 import Link from 'next/link'
 import CalculadoraConsumo, { type OfertaEquipo } from '@/components/CalculadoraConsumo'
 import Footer from '@/components/Footer'
@@ -18,9 +19,9 @@ const DEALS_URL = 'https://cazadordeofertas.com.ar'
 const URL = `${DEALS_URL}/calculadora-consumo-electrico`
 // 24/11 (ctr-cta): 1.510 impresiones y 0,33 % de CTR en 28 días. El título nombra lo que se busca
 // («cuánto gasta / consume cada aparato») además de kWh.
-const TITULO = 'Calculadora de consumo eléctrico: cuánto gasta cada aparato'
+const TITULO = 'Calculadora de consumo eléctrico: cuánto gasta en pesos'
 const DESCRIPCION =
-  'Calculá gratis cuántos kWh consume cada aparato (aire, heladera, estufa) y cuánto pagás por mes. Y los equipos que gastan menos, para este verano.'
+  'Poné watts y horas de uso y mirá cuántos kWh gasta tu aire, heladera o estufa y cuánto pagás por mes. Gratis: calculalo en segundos.'
 
 export const metadata: Metadata = {
   title: tituloSeo(TITULO, [t => `${t} | Cazador de Ofertas`, t => t]),
@@ -145,6 +146,7 @@ export default function CalculadoraConsumoPage() {
             (lote ctr-cta 24/11: 1.510 impresiones y 0,33 % de CTR en 28 días). Desde el 25/11
             con precio vigente, como los cuadros de oferta destacada (lib/calc-ofertas.ts). */}
         <CtaOfertaDestacada cta={ctaConsumo()} className="mt-6 max-w-3xl" />
+        <GuiasNavidad ruta="/calculadora-consumo-electrico" className="mt-6 max-w-3xl" />
 
         {/* Verano ticket alto (27/11): los equipos que más luz gastan en verano, con su comparativa. */}
         <nav aria-label="Comparativas para el verano" data-seccion="consumo_verano" className="mt-6 max-w-3xl">

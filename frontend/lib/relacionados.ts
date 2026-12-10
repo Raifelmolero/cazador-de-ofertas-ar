@@ -126,7 +126,7 @@ export function relacionadosDePrecioHoy(
 
 /**
  * Las n ofertas con más descuento (mínimo histórico primero, que es el dato más
- * fuerte para comprar). Solo con descuento real o mínimo registrado.
+ * fuerte para comprar). Solo con descuento real o su precio habitual.
  */
 export function topDescuento<T extends OfertaLight>(ofertas: T[], n = 3): T[] {
   return ofertas

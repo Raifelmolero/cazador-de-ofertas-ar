@@ -186,7 +186,12 @@ export default function HoyPage() {
   const tecnoIds = new Set(tecno.map(o => o.id_ml))
   const premiumIds = [...verificadasIds, ...notebooks.map(o => o.id_ml), ...tecnoIds]
   const top5 = porGanancia(elegirMezcla(ofertasLight, 5, premiumIds))
-  const anclaHome = elegirAncla(top5, ofertasLight.filter(o => precioReciente(o.precio_visto)))
+  // 9/12: la portada ofrecía lo más caro (un celular de $3,8 M). Primero va una notebook o un
+  // destacado del rango que de verdad se vende; si no hay, queda el criterio anterior.
+  const rangoQueVende = [...notebooks, ...top5].filter(
+    o => o.precio_actual >= 300_000 && o.precio_actual <= 1_500_000 && precioReciente(o.precio_visto),
+  )
+  const anclaHome = elegirAncla(rangoQueVende, top5, ofertasLight.filter(o => precioReciente(o.precio_visto)))
   const top3Ids = new Set(top5.map(o => o.id_ml))
   const mezclaTendencia = porGanancia(elegirMezcla(ofertasLight, 6, [...top3Ids, ...premiumIds]))
   const sacarIds = ofertasLight.filter(esExcluidaDeDestacados).map(o => o.id_ml)

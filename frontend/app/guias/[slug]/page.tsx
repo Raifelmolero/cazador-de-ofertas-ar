@@ -528,7 +528,8 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
           </section>
         )}
 
-        {cta && (
+        {/* Si la caja del medio quedó a una sola sección y no hay preguntas, el botón se repetía pegado. */}
+        {cta && !(g.secciones.length > 1 && g.secciones.length - medio === 2 && !g.faq?.length) && (
           <CtaCalculadora
             className="mb-8"
             titulo={`Pasá de la guía a la compra: ${cta.nombre} en Mercado Libre`}
@@ -700,16 +701,8 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
           </ul>
         </nav>
       </article>
-      {/* Celular: el botón de compra siempre a mano mientras lee */}
-      {/* Barra fija en celular: producto principal directo a ML si la guía tiene
-          ofertas del día; si no, botón a las ofertas de su categoría. Una sola barra. */}
-      {!destacado && !equipoFijo && (
-        <div className="sm:hidden fixed inset-x-0 bottom-0 z-20 border-t border-zinc-800 bg-zinc-950/95 backdrop-blur-md px-4 py-3">
-          <a href={ctaHref} className="block rounded-xl bg-yellow-400 px-4 py-3 text-center font-black text-black">
-            {ctaBoton}
-          </a>
-        </div>
-      )}
+      {/* Barra fija en celular (CtaFijoML): solo con producto del día. Sin producto no va: repetía
+          pegado el botón de arriba de la guía. */}
       <div className="sm:hidden h-20" aria-hidden="true" />
       <Footer brand="ofertas" />
       {!destacado && equipoFijo && (

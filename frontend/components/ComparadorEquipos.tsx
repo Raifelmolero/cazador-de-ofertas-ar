@@ -145,7 +145,7 @@ export default function ComparadorEquipos({
               <option value="precio">Menor precio primero</option>
               <option value="precio-desc">Más caro primero</option>
               <option value="descuento">Mayor descuento</option>
-              <option value="minimo">Más cerca de su precio más bajo</option>
+              <option value="minimo">Más cerca de su precio habitual</option>
             </select>
           </label>
           {hayFiltros && (

@@ -488,7 +488,7 @@ export const GUIAS_TECNO: Guia[] = [
     slug: 'notebook-para-la-facultad',
     titulo: 'Notebook para la facultad: qué comprar según tu carrera',
     descripcion:
-      'Qué notebook comprar para la facultad según tu carrera: procesador, RAM, SSD, peso y batería. Con las de hoy en Mercado Libre y su precio más bajo.',
+      'Qué notebook comprar para la facultad según tu carrera: procesador, RAM, SSD, peso y batería. Con las de hoy en Mercado Libre y su precio habitual.',
     pregunta: '¿Qué notebook comprar para la facultad?',
     respuestaCorta:
       'Para la mayoría de las carreras alcanza una notebook con Intel Core i3 o AMD Ryzen 3 (mejor i5 o Ryzen 5), 8 GB de RAM y disco SSD de 256 GB o más. Si estudiás ingeniería, arquitectura o sistemas, apuntá a Ryzen 5 o i5 con 16 GB de RAM y 512 GB. Evitá las de Celeron con memoria eMMC: arrancan bien y al año se vuelven lentas.',
@@ -940,7 +940,7 @@ export const GUIAS_TECNO: Guia[] = [
       'Qué TV de 50 pulgadas comprar en Argentina: 4K, sistema, HDMI, medidas y distancia al sillón. Mirá los modelos con precio de hoy y elegí.',
     titulo: 'Smart TV de 50 pulgadas: cuál comprar y qué mirar en 2026',
     descripcion:
-      'Qué smart TV de 50 pulgadas comprar: 4K, sistema operativo, HDMI, distancia al sillón y medidas. Con los 50" de hoy en Mercado Libre y su precio más bajo.',
+      'Qué smart TV de 50 pulgadas comprar: 4K, sistema operativo, HDMI, distancia al sillón y medidas. Con los 50" de hoy en Mercado Libre y su precio habitual.',
     pregunta: '¿Qué smart TV de 50 pulgadas conviene comprar?',
     respuestaCorta:
       'Un TV de 50 pulgadas tiene que ser 4K: en esa medida el Full HD ya se nota. Después elegí el sistema operativo que te resulte cómodo (Google TV, Roku, Tizen de Samsung o webOS de LG), que tenga al menos 3 entradas HDMI si conectás consola o decodificador, y una marca con service en tu zona. Es el tamaño justo para una distancia de unos 2 metros entre el sillón y la pantalla.',
@@ -1003,7 +1003,7 @@ export const GUIAS_TECNO: Guia[] = [
     slug: 'notebook-ryzen-5-o-ryzen-7',
     titulo: 'Notebook con Ryzen 5 o Ryzen 7: cuál conviene y cuándo',
     descripcion:
-      'Ryzen 5 o Ryzen 7 en una notebook: núcleos, qué significa cada número del modelo y para qué uso conviene cada uno. Con las de hoy y su precio más bajo.',
+      'Ryzen 5 o Ryzen 7 en una notebook: núcleos, qué significa cada número del modelo y para qué uso conviene cada uno. Con las de hoy y su precio habitual.',
     pregunta: '¿Conviene una notebook con Ryzen 5 o con Ryzen 7?',
     respuestaCorta:
       'Para estudiar, trabajar con Office, navegar y videollamadas, un Ryzen 5 alcanza y sobra. El Ryzen 7 vale la diferencia si programás, editás video, usás programas de ingeniería o querés que la notebook dure muchos años. Pero el número solo no alcanza: un Ryzen 7 de una generación nueva le gana a uno viejo, y algunos Ryzen 5 (como el 7520U) tienen 4 núcleos y la RAM soldada. Mirá el modelo completo y que tenga 16 GB de RAM.',
@@ -1268,7 +1268,7 @@ export const GUIAS_TECNO: Guia[] = [
       {
         h: 'Cómo no caer en un descuento inflado',
         p: [
-          'Mirá el historial del producto: si estuvo igual o más barato hace unas semanas, el "40 % de descuento" no es real. En cada equipo de la lista ves su precio habitual.',
+          'Mirá el historial del producto: si estuvo igual o más barato hace unas semanas, el "súper descuento" no es real. En cada equipo de la lista ves su precio habitual.',
           'Compará a igual memoria y procesador: muchas "ofertas" son la versión con menos memoria al precio de la otra.',
           'Calculá el costo final con cuotas y envío. El Black Friday ya pasó (fue el 27 de noviembre): si no encontrás lo que buscás, ahora las ofertas siguen todos los días y en Navidad y verano se suman más.',
         ],
@@ -1625,7 +1625,7 @@ export const GUIAS_TECNO: Guia[] = [
         h: '¿Conviene esperar al Black Friday?',
         p: [
           'El Black Friday 2026 es el viernes 27 de noviembre y el Cyber Monday el lunes 30. Los joysticks suelen entrar en promoción junto con las consolas, y algunos combos de PS5 traen un segundo DualSense: si vas a comprar consola, compará el combo contra la consola sola más el joystick aparte.',
-          'Si el joystick es un regalo de fin de año, comprarlo en el Black Friday te deja margen para el envío. Mirá el historial de precios: un «40 % de descuento» sobre un precio que nunca se cobró no es ahorro real.',
+          'Si el joystick es un regalo de fin de año, comprarlo en el Black Friday te deja margen para el envío. Mirá el historial de precios: un «súper descuento» sobre un precio que nunca se cobró no es ahorro real.',
         ],
       },
     ],
@@ -1688,7 +1688,7 @@ export const GUIAS_TECNO: Guia[] = [
         h: 'Conviene comprar el aire en el Black Friday o esperar',
         p: [
           'El Black Friday 2026 cae el viernes 27 de noviembre, justo cuando en Argentina ya se siente el calor y mucha gente se acuerda del aire. Eso tiene dos caras. De un lado, hay más publicaciones en oferta, más cuotas y más atención sobre el rubro. Del otro, sube la demanda: los instaladores se empiezan a llenar y, si dejás todo para diciembre o enero, podés terminar con el equipo comprado y sin fecha de instalación para los días de más calor.',
-          'La fecha sola no alcanza para decidir. En climatización es bastante común ver un precio tachado alto y un “30 % de descuento” que no se sostiene cuando lo comparás con lo que ese mismo producto venía saliendo en las semanas anteriores. El dato útil no es el porcentaje de la ficha: es cómo se compara el precio de hoy con el historial de ese modelo, o si está más caro que hace diez días con un cartel de descuento.',
+          'La fecha sola no alcanza para decidir. En climatización es bastante común ver un precio tachado alto y un “súper descuento” que no se sostiene cuando lo comparás con lo que ese mismo producto venía saliendo en las semanas anteriores. El dato útil no es el porcentaje de la ficha: es cómo se compara el precio de hoy con el historial de ese modelo, o si está más caro que hace diez días con un cartel de descuento.',
           'Una forma simple de resolverlo: elegí el equipo (frigorías, inverter, frío-calor), anotá el precio actual y mirá el historial. Si el precio de hoy te cierra y el resto te cierra (envío, garantía, instalación), conviene comprarlo ahora, aunque falten días para el 27/11. Esperar solo tiene sentido cuando el precio de hoy está claramente por encima de lo que venía saliendo y no te urge instalarlo esta semana. En la página de Black Friday están las ofertas del evento; el precio de los inverter, en la página de precio de aire inverter.',
           'A veces el evento suma cuotas sin interés o un cupón que baja el costo final sin que el precio de lista se mueva. Eso puede mejorar la compra, pero no convierte en ofertón a un equipo que ya se vendía a ese valor. El Black Friday es un buen momento para mirar aires, no una fecha en la que todo baja. La decisión correcta es modelo, frigorías, historial e instalación, no el calendario solo.',
         ],

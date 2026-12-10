@@ -72,7 +72,7 @@ export const CATEGORIAS: Categoria[] = [
         p: [
           'Conexiones: fijate que el monitor tenga una entrada que tu equipo pueda usar (HDMI, DisplayPort o USB-C) y que el cable venga incluido o lo consigas.',
           'Soporte: si querés regular la altura o montarlo en la pared, buscá que sea compatible con VESA. Muchos monitores económicos solo se inclinan.',
-          'Precio: comprobá que el descuento sea real. Un monitor puede figurar con "40% de descuento" sobre un precio de lista que nunca se cobró; por eso marcamos los que están por debajo de su precio habitual.',
+          'Precio: comprobá que el descuento sea real. Un monitor puede figurar con "súper descuento" sobre un precio de lista que nunca se cobró; por eso marcamos los que están por debajo de su precio habitual.',
         ],
       },
     ],

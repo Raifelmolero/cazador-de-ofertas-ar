@@ -76,7 +76,7 @@ export const GUIAS: Guia[] = [
       'Cómo detectar en 1 minuto si un descuento de Mercado Libre Argentina es real o inflado: historial de precios, precio "anterior" y «bajó respecto de su precio habitual». 2026.',
     pregunta: '¿Cómo sé si un descuento de Mercado Libre es real?',
     respuestaCorta:
-      'Un descuento es real si el precio "anterior" que se muestra fue efectivamente el precio de venta en días previos. Si el producto ya se vendía al precio actual (o más barato) la semana pasada, el "40% de descuento" es solo un precio de lista inflado. La forma de comprobarlo es mirar el historial de precios del producto.',
+      'Un descuento es real si el precio "anterior" que se muestra fue efectivamente el precio de venta en días previos. Si el producto ya se vendía al precio actual (o más barato) la semana pasada, el "súper descuento" es solo un precio de lista inflado. La forma de comprobarlo es mirar el historial de precios del producto.',
     enlaces: [
       { href: '/descuentos-inflados', texto: 'Descuentos inflados de hoy 🔎' },
       { href: '/regalos-navidad', texto: 'Regalos de Navidad con el precio verificado 🎄' },
@@ -88,7 +88,7 @@ export const GUIAS: Guia[] = [
         h: 'Por qué existen los descuentos inflados',
         p: [
           'El porcentaje de descuento que muestra una publicación se calcula contra un precio "anterior" que define el vendedor. Ese precio no siempre refleja lo que el producto costó de verdad: a veces se sube unos días antes de una promoción para que el descuento se vea más grande.',
-          'Por eso un "50% de descuento" no dice nada por sí solo. Lo que importa es cuánto costaba el producto realmente antes de la oferta.',
+          'Por eso un "súper descuento" no dice nada por sí solo. Lo que importa es cuánto costaba el producto realmente antes de la oferta.',
         ],
       },
       {
@@ -162,7 +162,7 @@ export const GUIAS: Guia[] = [
           '4) Mirar las cuotas sin interés: a veces cuesta lo mismo pagar en cuotas que de contado.',
           '5) Filtrar por vendedores con buena reputación para evitar problemas con devoluciones.',
           '6) No comprar por impulso una oferta "que se termina": las buenas bajan de nuevo.',
-          '7) Seguir un canal de ofertas verificadas (por ejemplo el de Telegram de Cazador de Ofertas AR) para enterarte cuando algo llega a su precio más bajo.',
+          '7) Seguir un canal de ofertas verificadas (por ejemplo el de Telegram de Cazador de Ofertas AR) para enterarte cuando algo baja de precio de verdad.',
         ],
       },
       {
@@ -192,7 +192,7 @@ export const GUIAS: Guia[] = [
       {
         h: 'Por qué el "% de descuento" solo no alcanza',
         p: [
-          'El porcentaje de descuento se calcula contra un precio "anterior" que define el vendedor, y ese precio no siempre refleja lo que el producto costaba de verdad antes. Un "45% de descuento" puede ser un precio de lista inflado que nunca se cobró, mientras un "15% de descuento" puede ser una baja real sobre el precio habitual.',
+          'El porcentaje de descuento se calcula contra un precio "anterior" que define el vendedor, y ese precio no siempre refleja lo que el producto costaba de verdad antes. Un "súper descuento" puede ser un precio de lista inflado que nunca se cobró, mientras un "descuento chico" puede ser una baja real sobre el precio habitual.',
           'Por eso conviene comparar el precio actual contra el historial reciente del producto, no solo mirar el porcentaje que muestra la publicación (ver la guía sobre cómo detectar descuentos inflados).',
         ],
       },
@@ -218,7 +218,7 @@ export const GUIAS: Guia[] = [
         h: 'Por qué es mejor señal que el % de descuento',
         p: [
           'El "% de descuento" que muestra una publicación se calcula contra un precio "anterior" elegido por el vendedor, que a veces se infla unos días antes para que el descuento se vea más grande. La baja respecto de su precio habitual, en cambio, compara el precio actual contra los precios reales que tuvo el producto en el tiempo, sin depender de lo que diga la etiqueta de la oferta.',
-          'Un producto puede tener "10% de descuento" y estar por debajo de su precio habitual (una baja real, aunque chica), mientras otro puede tener "50% de descuento" y no estarlo (ya se vio más barato antes con otro cartel).',
+          'Un producto puede tener un "descuento chico" y estar por debajo de su precio habitual (una baja real, aunque chica), mientras otro puede tener "súper descuento" y no estarlo (ya se vio más barato antes con otro cartel).',
         ],
       },
       {
@@ -1337,7 +1337,7 @@ export const GUIAS: Guia[] = [
       {
         h: 'Cómo aprovechar el Cyber Monday sin caer en descuentos inflados',
         p: [
-          'Antes del evento anotá el precio de hoy del modelo que te interesa: si el lunes 2 aparece con un "40% de descuento" pero cuesta lo mismo que ahora, el descuento es de cartel. En cazadordeofertas.com.ar cada oferta se compara contra su precio habitual.',
+          'Antes del evento anotá el precio de hoy del modelo que te interesa: si el lunes 2 aparece con un "súper descuento" pero cuesta lo mismo que ahora, el descuento es de cartel. En cazadordeofertas.com.ar cada oferta se compara contra su precio habitual.',
           'Compará el precio final en cuotas sin interés contra el precio en un pago y sumá el envío. Si el precio del modelo te cierra antes del evento, no hace falta esperar.',
         ],
       },
@@ -1376,7 +1376,7 @@ export const GUIAS: Guia[] = [
       {
         h: 'Cómo aprovechar el Cyber Monday',
         p: [
-          'Antes del evento anotá el precio de hoy del modelo que te interesa: si el lunes 2 aparece con un "40% de descuento" pero cuesta lo mismo que ahora, el descuento es de cartel. En cazadordeofertas.com.ar cada oferta se compara contra su precio habitual.',
+          'Antes del evento anotá el precio de hoy del modelo que te interesa: si el lunes 2 aparece con un "súper descuento" pero cuesta lo mismo que ahora, el descuento es de cartel. En cazadordeofertas.com.ar cada oferta se compara contra su precio habitual.',
           'En los televisores de 32 y 43 pulgadas es común ver porcentajes de descuento grandes: mirá siempre el historial de precios antes de comprar.',
         ],
       },
@@ -1415,7 +1415,7 @@ export const GUIAS: Guia[] = [
       {
         h: 'Cómo aprovechar el Cyber Monday',
         p: [
-          'Antes del evento anotá el precio de hoy del modelo que te interesa: si el lunes 2 aparece con un "40% de descuento" pero cuesta lo mismo que ahora, el descuento es de cartel. En cazadordeofertas.com.ar cada oferta se compara contra su precio habitual.',
+          'Antes del evento anotá el precio de hoy del modelo que te interesa: si el lunes 2 aparece con un "súper descuento" pero cuesta lo mismo que ahora, el descuento es de cartel. En cazadordeofertas.com.ar cada oferta se compara contra su precio habitual.',
           'Los combos con regalo (funda, auriculares, cargador) no siempre valen más: compará el precio del equipo solo.',
         ],
       },
@@ -1494,7 +1494,7 @@ export const GUIAS: Guia[] = [
       {
         h: 'Cómo aprovechar el Cyber Monday',
         p: [
-          'Antes del evento anotá el precio de hoy del modelo que te interesa: si el lunes 2 aparece con un "40% de descuento" pero cuesta lo mismo que ahora, el descuento es de cartel. En cazadordeofertas.com.ar cada oferta se compara contra su precio habitual.',
+          'Antes del evento anotá el precio de hoy del modelo que te interesa: si el lunes 2 aparece con un "súper descuento" pero cuesta lo mismo que ahora, el descuento es de cartel. En cazadordeofertas.com.ar cada oferta se compara contra su precio habitual.',
           'Muchas publicaciones de lavarropas incluyen lavavajillas o secarropas en los resultados: fijate que el modelo sea el que buscás antes de comparar precios.',
         ],
       },
@@ -1533,7 +1533,7 @@ export const GUIAS: Guia[] = [
       {
         h: 'Cómo aprovechar el Cyber Monday',
         p: [
-          'Antes del evento anotá el precio de hoy del modelo que te interesa: si el lunes 2 aparece con un "40% de descuento" pero cuesta lo mismo que ahora, el descuento es de cartel. En cazadordeofertas.com.ar cada oferta se compara contra su precio habitual.',
+          'Antes del evento anotá el precio de hoy del modelo que te interesa: si el lunes 2 aparece con un "súper descuento" pero cuesta lo mismo que ahora, el descuento es de cartel. En cazadordeofertas.com.ar cada oferta se compara contra su precio habitual.',
           'Desconfiá de marcas conocidas a un precio muy por debajo del habitual en vendedores sin reputación: preferí tiendas oficiales.',
         ],
       },

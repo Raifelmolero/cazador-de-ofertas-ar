@@ -199,7 +199,7 @@ export const GUIAS_TICKET_ALTO: Guia[] = [
       {
         h: 'Cómo saber si el descuento es real',
         p: [
-          'En colchones es muy común ver "40% de descuento" o más. Ese porcentaje se calcula contra un precio anterior que define el vendedor y no siempre fue el precio real.',
+          'En colchones es muy común ver un "súper descuento". Ese porcentaje se calcula contra un precio anterior que define el vendedor y no siempre fue el precio real.',
           'Por eso en Cazador de Ofertas guardamos el historial: si el colchón ya estuvo igual de barato antes, descartamos la oferta. Los que quedan tienen la baja verificada, y a los que están por debajo de su precio habitual les ponemos el sello de «bajó respecto de su precio habitual».',
         ],
       },

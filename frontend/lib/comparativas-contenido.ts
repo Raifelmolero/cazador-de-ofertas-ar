@@ -1546,7 +1546,7 @@ export const CONTENIDO: Record<string, ContenidoComparativa> = {
       {
         titulo: 'Smart TV en el Cyber Monday: cómo juzgar el precio',
         parrafos: [
-          'Los televisores son de lo más buscado del Cyber Monday (lunes 2 al miércoles 4 de noviembre) y también donde más se ven precios de referencia armados. Un mismo modelo puede aparecer con distintos descuentos según la publicación, y un equipo con "50% de descuento" puede costar lo mismo que hace un mes. Antes de decidir, mirá el historial del modelo exacto: el nombre comercial no alcanza, hay que comparar la sigla completa porque marcas iguales tienen versiones distintas año tras año.',
+          'Los televisores son de lo más buscado del Cyber Monday (lunes 2 al miércoles 4 de noviembre) y también donde más se ven precios de referencia armados. Un mismo modelo puede aparecer con distintos descuentos según la publicación, y un equipo con "súper descuento" puede costar lo mismo que hace un mes. Antes de decidir, mirá el historial del modelo exacto: el nombre comercial no alcanza, hay que comparar la sigla completa porque marcas iguales tienen versiones distintas año tras año.',
           'Anotá hoy el valor de los dos o tres modelos que te interesan; el día del evento sabés al instante si hubo baja real.',
         ],
       },

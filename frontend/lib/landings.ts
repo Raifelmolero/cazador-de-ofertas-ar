@@ -669,7 +669,7 @@ export const LANDINGS: Landing[] = [
     faq: [
       { q: '¿Conviene esperar al Cyber Monday?', a: 'Solo si el precio del Cyber mejora el de hoy. Si el precio de hoy te cierra, esperar no garantiza mejorar.' },
       { q: '¿Cuándo es el próximo evento de ofertas en Mercado Libre?', a: 'El Cyber de la CACE fue del 2 al 4 de noviembre y el Black Friday 2026 cayó el viernes 27 de noviembre. Lo que sigue son las compras de Navidad (25/12) y Reyes (6/1): mirá los regalos de Navidad por presupuesto.' },
-      { q: '¿Qué es el precio de referencia?', a: 'El precio más bajo que vimos para ese producto desde que lo seguimos (3 revisiones por día).' },
+      { q: '¿Qué es el precio de referencia?', a: 'El que usamos para comparar, según lo que fuimos viendo para ese producto desde que lo seguimos.' },
       { q: '¿Se infla el precio antes del Cyber?', a: 'A veces sube el precio "anterior" para que el porcentaje de descuento se vea mayor. Por eso comparamos con nuestro propio historial.' },
     ],
     enlaces: [

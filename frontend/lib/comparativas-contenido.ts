@@ -42,7 +42,7 @@ export const CONTENIDO: Record<string, ContenidoComparativa> = {
       {
         titulo: 'Cuándo conviene comprarla',
         parrafos: [
-          'La demanda sube desde octubre y se dispara en diciembre y enero; en esa época los precios casi nunca bajan. Comprar a fines de septiembre u octubre, o aprovechar eventos como el Cyber Monday, suele salir mejor. En cada oferta de esta página mostramos el precio más bajo que registramos para que veas si el descuento es real.',
+          'La demanda sube desde octubre y se dispara en diciembre y enero; en esa época los precios casi nunca bajan. Comprar a fines de septiembre u octubre, o aprovechar eventos como el Cyber Monday, suele salir mejor. En cada oferta de esta página mostramos su precio habitual para que veas si el descuento es real.',
         ],
       },
     ],
@@ -65,7 +65,7 @@ export const CONTENIDO: Record<string, ContenidoComparativa> = {
       },
       {
         q: '¿Cada cuánto cambian los precios de las piletas en Mercado Libre?',
-        a: 'Cambian varias veces por semana y suben en temporada alta. Revisamos a mano las ofertas de Mercado Libre y guardamos el precio más bajo registrado de cada modelo para que compares.',
+        a: 'Cambian varias veces por semana y suben en temporada alta. Revisamos a mano las ofertas de Mercado Libre y guardamos su precio habitual de cada modelo para que compares.',
       },
     ],
   },
@@ -353,11 +353,11 @@ export const CONTENIDO: Record<string, ContenidoComparativa> = {
       },
       {
         q: '¿Cuál es el mejor aire split inverter en Argentina en 2026?',
-        a: 'No hay uno solo: depende de los m² del ambiente y del uso. Para un dormitorio o living chico alcanza uno de 2.250 a 3.000 frigorías; para ambientes grandes o con mucho sol, 4.500 o más. Entre los modelos comparables elegí el inverter con mejor eficiencia energética (etiqueta A) y revisá en esta página el precio más bajo que registramos antes de pagar.',
+        a: 'No hay uno solo: depende de los m² del ambiente y del uso. Para un dormitorio o living chico alcanza uno de 2.250 a 3.000 frigorías; para ambientes grandes o con mucho sol, 4.500 o más. Entre los modelos comparables elegí el inverter con mejor eficiencia energética (etiqueta A) y revisá en esta página su precio habitual antes de pagar.',
       },
       {
         q: '¿Cuánto sale un aire acondicionado en Argentina?',
-        a: 'El precio varía mucho según frigorías, marca y si es inverter o frío/calor, y cambia seguido en Mercado Libre. Por eso mostramos el precio de hoy junto al más bajo que registramos: si el de hoy está cerca, es un buen momento; si está muy arriba, conviene esperar o poner una alerta.',
+        a: 'El precio varía mucho según frigorías, marca y si es inverter o frío/calor, y cambia seguido en Mercado Libre. Por eso mostramos el precio de hoy junto por debajo de su precio habitual: si el de hoy está cerca, es un buen momento; si está muy arriba, conviene esperar o poner una alerta.',
       },
     ],
   },
@@ -422,7 +422,7 @@ export const CONTENIDO: Record<string, ContenidoComparativa> = {
       },
       {
         q: '¿Cuánto sale un colchón queen en Argentina?',
-        a: 'Depende de la densidad de la espuma o de si es de resortes, del grosor y de la marca. Un queen de espuma de alta densidad suele ser más barato que uno de resortes con pillow top. Compará el precio de hoy con el más bajo que registramos antes de comprar: en colchones los descuentos del evento suelen ser sobre listas infladas.',
+        a: 'Depende de la densidad de la espuma o de si es de resortes, del grosor y de la marca. Un queen de espuma de alta densidad suele ser más barato que uno de resortes con pillow top. Compará el precio de hoy con su precio habitual antes de comprar: en colchones los descuentos del evento suelen ser sobre listas infladas.',
       },
     ],
   },
@@ -595,7 +595,7 @@ export const CONTENIDO: Record<string, ContenidoComparativa> = {
       },
       {
         q: '¿Cuánto sale una notebook en Argentina hoy?',
-        a: 'Depende del procesador, la memoria RAM y el almacenamiento. Para estudio y oficina alcanza con 8 GB de RAM y un SSD; para trabajo pesado o edición conviene 16 GB o más. En esta página ves el precio de hoy de cada modelo comparado con el más bajo que registramos, y la comisión no cambia lo que pagás.',
+        a: 'Depende del procesador, la memoria RAM y el almacenamiento. Para estudio y oficina alcanza con 8 GB de RAM y un SSD; para trabajo pesado o edición conviene 16 GB o más. En esta página ves el precio de hoy de cada modelo comparado con su precio habitual, y la comisión no cambia lo que pagás.',
       },
       {
         q: '¿Qué notebook conviene para estudiar o trabajar?',
@@ -1516,7 +1516,7 @@ export const CONTENIDO: Record<string, ContenidoComparativa> = {
       {
         titulo: 'Las herramientas del sitio para verificar',
         parrafos: [
-          'En /precio buscás un producto y ves su evolución y su historial de precios. En /descuentos-inflados listamos las ofertas cuyo precio de referencia no se sostiene. Con esas dos páginas armás una lista corta: producto, precio de hoy y precio más bajo registrado. Si el precio del evento no mejora el de hoy, no hay apuro.',
+          'En /precio buscás un producto y ves su evolución y su historial de precios. En /descuentos-inflados listamos las ofertas cuyo precio de referencia no se sostiene. Con esas dos páginas armás una lista corta: producto, precio de hoy y «bajó respecto de su precio habitual». Si el precio del evento no mejora el de hoy, no hay apuro.',
         ],
       },
       {
@@ -1546,7 +1546,7 @@ export const CONTENIDO: Record<string, ContenidoComparativa> = {
       {
         titulo: 'Smart TV en el Cyber Monday: cómo juzgar el precio',
         parrafos: [
-          'Los televisores son de lo más buscado del Cyber Monday (lunes 2 al miércoles 4 de noviembre) y también donde más se ven precios de referencia armados. Un mismo modelo puede aparecer con distintos descuentos según la publicación, y un equipo con "50% de descuento" puede costar lo mismo que hace un mes. Antes de decidir, mirá el historial del modelo exacto: el nombre comercial no alcanza, hay que comparar la sigla completa porque marcas iguales tienen versiones distintas año tras año.',
+          'Los televisores son de lo más buscado del Cyber Monday (lunes 2 al miércoles 4 de noviembre) y también donde más se ven precios de referencia armados. Un mismo modelo puede aparecer con distintos descuentos según la publicación, y un equipo con "súper descuento" puede costar lo mismo que hace un mes. Antes de decidir, mirá el historial del modelo exacto: el nombre comercial no alcanza, hay que comparar la sigla completa porque marcas iguales tienen versiones distintas año tras año.',
           'Anotá hoy el valor de los dos o tres modelos que te interesan; el día del evento sabés al instante si hubo baja real.',
         ],
       },
@@ -1750,7 +1750,7 @@ export const CONTENIDO: Record<string, ContenidoComparativa> = {
         titulo: 'Originales y reacondicionados',
         parrafos: [
           'En auriculares de marca circulan muchas copias: un AirPods o un Galaxy Buds muy por debajo del precio de la tienda oficial casi nunca es original. Las publicaciones que dicen "para iPhone" o "compatibles" sin marca suelen ser genéricos.',
-          'Esta tabla deja afuera los reacondicionados: recomendamos auriculares nuevos, con garantía y la batería sin uso. Antes de pagar, compará el precio de hoy con el más bajo que registramos.',
+          'Esta tabla deja afuera los reacondicionados: recomendamos auriculares nuevos, con garantía y la batería sin uso. Antes de pagar, compará el precio de hoy con su precio habitual.',
         ],
       },
     ],
@@ -1868,7 +1868,7 @@ export const CONTENIDO: Record<string, ContenidoComparativa> = {
     faq: [
       {
         q: '¿Cuándo fue el Black Friday 2026 y qué conviene ahora?',
-        a: 'Fue el viernes 27 de noviembre de 2026. Ahora, de cara a Navidad, conviene mirar el historial de precios: si el producto está en el precio más bajo que registramos, esperar no aporta; para que llegue antes del 24/12, revisá la fecha de entrega en la publicación.',
+        a: 'Fue el viernes 27 de noviembre de 2026. Ahora, de cara a Navidad, conviene mirar el historial de precios: si el producto está por debajo de su precio habitual, esperar no aporta; para que llegue antes del 24/12, revisá la fecha de entrega en la publicación.',
       },
       {
         q: '¿Es mejor el Black Friday o el Cyber Monday?',
@@ -2057,8 +2057,8 @@ export const CONTENIDO: Record<string, ContenidoComparativa> = {
         a: 'Depende del modelo y suele ser menos que en la gama alta de otras marcas. Revisá en la ficha o en el sitio de Motorola cuántas actualizaciones promete el equipo.',
       },
       {
-        q: '¿Cómo sé si está en su precio más bajo?',
-        a: 'En cada oferta mostramos el historial de precios que registramos para ese producto: si el actual está cerca, es un buen momento.',
+        q: '¿Cómo sé si bajó respecto de su precio habitual?',
+        a: 'En cada oferta mostramos el historial de precios que registramos para ese producto: si el actual está por debajo del habitual, puede ser un buen momento.',
       },
     ],
   },
@@ -2155,7 +2155,7 @@ export const CONTENIDO: Record<string, ContenidoComparativa> = {
       },
       {
         q: '¿Cómo sé si el descuento es real?',
-        a: 'En cada oferta mostramos el historial de precios que registramos; si el actual está cerca, es un buen momento. Los eventos como Cyber Monday suelen traer los mejores precios del año.',
+        a: 'En cada oferta mostramos el historial de precios que registramos; si el actual está por debajo del habitual, puede ser un buen momento. Los eventos como Cyber Monday suelen traer los mejores precios del año.',
       },
     ],
   },

@@ -15,9 +15,9 @@ export default function EstadoTestigo({ f, etapa }: { f: FilaTecno; etapa: 'ante
       <span>
         Hoy <strong className="text-zinc-100">{pesos(hoy)}</strong>{' '}
         {pct <= 2 ? (
-          <span className="text-emerald-300">· en su precio más bajo</span>
+          <span className="text-emerald-300">· por debajo de su precio habitual</span>
         ) : (
-          <span className="text-amber-300">· {pct} % arriba del más bajo registrado</span>
+          <span className="text-amber-300">· {pct} % arriba de su precio habitual</span>
         )}
       </span>
     )

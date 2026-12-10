@@ -92,11 +92,11 @@ export default async function ComparadorPage({ params }: { params: Promise<{ slu
   const faqs = [
     ...rapidas.slice(0, 4).map(({ q, e }) => ({
       q: `¿Cuál es ${q} hoy en Mercado Libre?`,
-      a: `Hoy (${hoy}) ${q} que encontramos es ${e.titulo}, a ${pesos(e.precio)}${e.minimo ? `; el más bajo que registramos fue ${pesos(e.minimo)}` : ''}. Los precios cambian todos los días: confirmalo en Mercado Libre antes de comprar.`,
+      a: `Hoy (${hoy}) ${q} que encontramos es ${e.titulo}, a ${pesos(e.precio)}${e.minimo ? `; su precio habitual fue ${pesos(e.minimo)}` : ''}. Los precios cambian todos los días: confirmalo en Mercado Libre antes de comprar.`,
     })),
     {
       q: `¿De dónde salen estos precios?`,
-      a: `Son los ${c.plural} en oferta hoy en Mercado Libre Argentina y los que seguimos día por día (vistos en la última semana). Guardamos el precio de cada uno para mostrar el más bajo registrado; las características salen del título de la publicación.`,
+      a: `Son los ${c.plural} en oferta hoy en Mercado Libre Argentina y los que seguimos día por día (vistos en la última semana). Guardamos el precio de cada uno para mostrar su precio habitual; las características salen del título de la publicación.`,
     },
   ]
 

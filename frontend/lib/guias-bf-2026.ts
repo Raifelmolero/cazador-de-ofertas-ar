@@ -19,7 +19,7 @@ const FAQ_PRECIO = {
 
 const FAQ_FECHA = {
   q: '¿Cuándo fue el Black Friday 2026 y qué conviene ahora?',
-  a: 'Fue el viernes 27 de noviembre de 2026. Ahora, de cara a Navidad, conviene mirar el historial de precios antes de comprar: si el producto está en el precio más bajo que registramos, esperar no aporta.',
+  a: 'Fue el viernes 27 de noviembre de 2026. Ahora, de cara a Navidad, conviene mirar el historial de precios antes de comprar: si el producto está por debajo de su precio habitual, esperar no aporta.',
 }
 
 export const GUIAS_BF_2026: Guia[] = [

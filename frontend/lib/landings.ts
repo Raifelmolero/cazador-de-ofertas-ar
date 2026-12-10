@@ -93,28 +93,28 @@ export const LANDINGS: Landing[] = [
     ],
     faq: [
       { q: '¿Desde qué monto consideramos "ticket alto"?', a: 'Desde $250.000. Son las compras donde más importa comparar precios y mirar el historial.' },
-      { q: '¿Cómo sé si el precio es bueno?', a: 'Mirá si figura como precio más bajo registrado y abrí el historial de precios del producto cuando esté disponible.' },
+      { q: '¿Cómo sé si el precio es bueno?', a: 'Mirá si figura como «bajó respecto de su precio habitual» y abrí el historial de precios del producto cuando esté disponible.' },
     ],
   },
   {
     slug: 'minimos-historicos-hoy',
-    nombre: 'productos en su precio más bajo registrado',
-    titulo: 'Productos en su precio más bajo registrado hoy — Mercado Libre',
+    nombre: 'productos por debajo de su precio habitual',
+    titulo: 'Productos por debajo de su precio habitual hoy — Mercado Libre',
     descripcion:
-      'Productos de Mercado Libre Argentina que hoy están en el precio más bajo que registramos, con descuento y link directo a la oferta.',
-    h1: 'Productos en su precio más bajo registrado hoy',
+      'Productos de Mercado Libre Argentina que hoy están por debajo de su precio habitual, con descuento y link directo a la oferta.',
+    h1: 'Productos por debajo de su precio habitual hoy',
     intro:
-      'Estos productos están hoy en el precio más bajo que registramos desde que los seguimos (revisamos cada precio). Es el mejor momento que vimos para comprarlos, aunque no sabemos qué pasó antes de empezar a seguirlos.',
+      'Estos productos están hoy por debajo de su precio habitual desde que los seguimos (revisamos cada precio). Es el mejor momento que vimos para comprarlos, aunque no sabemos qué pasó antes de empezar a seguirlos.',
     tipo: 'ofertas',
     filtrar: p => !!p.minimo_historico,
     ordenar: porDescuento,
     criterios: [
-      '"Precio más bajo registrado" significa el precio más bajo desde que empezamos a seguir ese producto, no desde que existe.',
+      '«Bajó respecto de su precio habitual» compara contra el precio que vimos desde que empezamos a seguir ese producto, no desde que existe.',
       'Un precio puede durar horas: los precios cambian varias veces por día.',
       'Confirmá en la publicación el precio final con envío y cuotas.',
     ],
     faq: [
-      { q: '¿Qué significa precio más bajo registrado?', a: 'Que el precio de hoy es igual o menor al más bajo que registramos para ese producto desde que lo seguimos.' },
+      { q: '¿Qué significa «bajó respecto de su precio habitual»?', a: 'Que el precio de hoy está por debajo de su precio habitual para ese producto desde que lo seguimos.' },
       { q: '¿Cuánto dura ese precio?', a: 'Puede ser de horas o de días. La lista se actualiza a medida que cargamos ofertas nuevas.' },
     ],
   },
@@ -405,7 +405,7 @@ export const LANDINGS: Landing[] = [
     ],
     faq: [
       { q: '¿Cuánta RAM necesito?', a: 'Para estudiar y navegar, 8 GB alcanzan. Para trabajo con muchos programas, edición o programación, conviene 16 GB.' },
-      { q: '¿Cómo sé si el precio es bueno?', a: 'Mirá si figura como precio más bajo registrado y abrí el historial de precios del producto cuando esté disponible.' },
+      { q: '¿Cómo sé si el precio es bueno?', a: 'Mirá si figura como «bajó respecto de su precio habitual» y abrí el historial de precios del producto cuando esté disponible.' },
     ],
   },
   {
@@ -429,7 +429,7 @@ export const LANDINGS: Landing[] = [
     ],
     faq: [
       { q: '¿Cuántos GB conviene?', a: 'Desde 128 GB: la mayoría de los equipos actuales no acepta tarjeta microSD y 64 GB se llenan rápido.' },
-      { q: '¿Cómo sé si el descuento es real?', a: 'Mirá si figura como precio más bajo registrado y abrí el historial de precios del producto cuando esté disponible.' },
+      { q: '¿Cómo sé si el descuento es real?', a: 'Mirá si figura como «bajó respecto de su precio habitual» y abrí el historial de precios del producto cuando esté disponible.' },
     ],
   },
   {
@@ -448,10 +448,10 @@ export const LANDINGS: Landing[] = [
     criterios: [
       'Confirmá que sea el modelo exacto: Samsung vende variantes parecidas con distinta memoria y año.',
       'Verificá que figure la garantía oficial en Argentina.',
-      'Mirá si el precio es precio más bajo registrado antes de decidir.',
+      'Mirá si el precio bajó respecto de su precio habitual antes de decidir.',
     ],
     faq: [
-      { q: '¿Cómo sé si una oferta de Samsung es real?', a: 'Mirá si figura como precio más bajo registrado y compará con el historial de precios del producto.' },
+      { q: '¿Cómo sé si una oferta de Samsung es real?', a: 'Mirá si figura como «bajó respecto de su precio habitual» y compará con el historial de precios del producto.' },
       { q: '¿Los Samsung de Mercado Libre tienen garantía?', a: 'Depende del vendedor: priorizá los que indican garantía oficial en Argentina y revisá la ficha.' },
     ],
   },
@@ -475,7 +475,7 @@ export const LANDINGS: Landing[] = [
     ],
     faq: [
       { q: '¿Qué Motorola conviene?', a: 'Depende del presupuesto: los Moto G cubren la gama media y los Edge la alta. Compará RAM, almacenamiento y cámara entre las ofertas de hoy.' },
-      { q: '¿Cómo sé si el precio es bueno?', a: 'Mirá si figura como precio más bajo registrado y abrí el historial de precios cuando esté disponible.' },
+      { q: '¿Cómo sé si el precio es bueno?', a: 'Mirá si figura como «bajó respecto de su precio habitual» y abrí el historial de precios cuando esté disponible.' },
     ],
   },
   {
@@ -521,7 +521,7 @@ export const LANDINGS: Landing[] = [
     ],
     faq: [
       { q: '¿Cómo elijo un aire Philco?', a: 'Calculá las frigorías según los metros cuadrados y el sol del ambiente; la calculadora de frigorías del sitio lo hace por vos.' },
-      { q: '¿Cómo sé si el descuento es real?', a: 'Mirá si figura como precio más bajo registrado en el historial de precios del producto.' },
+      { q: '¿Cómo sé si el descuento es real?', a: 'Mirá si figura como «bajó respecto de su precio habitual» en el historial de precios del producto.' },
     ],
   },
   {
@@ -544,7 +544,7 @@ export const LANDINGS: Landing[] = [
     ],
     faq: [
       { q: '¿Qué pulgadas necesito?', a: 'Depende de la distancia de visión; la guía de smart TV del sitio tiene la regla práctica.' },
-      { q: '¿Cómo sé si el precio es bueno?', a: 'Mirá si figura como precio más bajo registrado y compará con otros modelos similares.' },
+      { q: '¿Cómo sé si el precio es bueno?', a: 'Mirá si figura como «bajó respecto de su precio habitual» y compará con otros modelos similares.' },
     ],
   },
   {
@@ -569,7 +569,7 @@ export const LANDINGS: Landing[] = [
     faq: [
       { q: '¿Cuándo es el Día de la Madre en Argentina?', a: 'El tercer domingo de octubre: en 2026 es el domingo 18 de octubre.' },
       { q: '¿Qué regalar si el presupuesto es de más de $150.000?', a: 'Algo durable y de uso diario: un electrodoméstico, un celular, una TV o un colchón. Compará siempre con el historial de precios.' },
-      { q: '¿Cómo sé si el descuento es real?', a: 'Fijate si figura como precio más bajo registrado y abrí el historial de precios del producto cuando esté disponible.' },
+      { q: '¿Cómo sé si el descuento es real?', a: 'Fijate si figura como «bajó respecto de su precio habitual» y abrí el historial de precios del producto cuando esté disponible.' },
       { q: '¿Llega a tiempo si pido la semana anterior?', a: 'Depende del vendedor y de tu zona. Priorizá publicaciones con envío Full o con fecha de entrega confirmada en la ficha.' },
     ],
     enlaces: [
@@ -638,7 +638,7 @@ export const LANDINGS: Landing[] = [
     faq: [
       { q: '¿Qué electrodoméstico es buen regalo para mamá?', a: 'Los que usa a diario: cafetera, freidora de aire, licuadora o aspiradora. Evitá lo que ya tiene salvo que lo quiera mejorar.' },
       { q: '¿Freidora de aire o horno eléctrico?', a: 'La freidora cocina más rápido y consume menos; el horno eléctrico tiene más capacidad. Depende de cuántas personas cocinen.' },
-      { q: '¿Cómo sé si el precio es bueno?', a: 'Mirá si figura como precio más bajo registrado y abrí el historial de precios del producto cuando esté disponible.' },
+      { q: '¿Cómo sé si el precio es bueno?', a: 'Mirá si figura como «bajó respecto de su precio habitual» y abrí el historial de precios del producto cuando esté disponible.' },
       { q: '¿Cuándo es el Día de la Madre?', a: 'El domingo 18 de octubre de 2026.' },
     ],
     enlaces: [
@@ -649,13 +649,13 @@ export const LANDINGS: Landing[] = [
   },
   {
     slug: 'descuentos-reales-cyber-monday-mas-de-100000',
-    nombre: 'productos en su precio más bajo registrado de más de $100.000',
-    titulo: 'Productos en su precio más bajo registrado de más de $100.000 para el Cyber Monday',
+    nombre: 'productos por debajo de su precio habitual de más de $100.000',
+    titulo: 'Productos por debajo de su precio habitual de más de $100.000 para el Cyber Monday',
     descripcion:
-      'Productos de más de $100.000 que hoy están en su precio más bajo registrado en Mercado Libre Argentina: referencia para saber qué es un descuento real en el próximo evento de ofertas (Navidad, Reyes o Hot Sale).',
-    h1: 'Precios más bajos registrados de más de $100.000: la vara para el Cyber Monday',
+      'Productos de más de $100.000 que hoy están por debajo de su precio habitual en Mercado Libre Argentina: referencia para saber qué es un descuento real en el próximo evento de ofertas (Navidad, Reyes o Hot Sale).',
+    h1: 'Ofertas de más de $100.000 por debajo de su precio habitual: la vara para el Cyber Monday',
     intro:
-      'Antes de cualquier evento de ofertas (Navidad, Reyes, Hot Sale) conviene saber cuánto cuestan hoy las cosas. Estos productos de más de $100.000 están en su precio más bajo registrado desde que los seguimos: si en el Cyber cuestan más que esto, no es una oferta.',
+      'Antes de cualquier evento de ofertas (Navidad, Reyes, Hot Sale) conviene saber cuánto cuestan hoy las cosas. Estos productos de más de $100.000 están por debajo de su precio habitual desde que los seguimos: si en el Cyber cuestan más que esto, no es una oferta.',
     tipo: 'ofertas',
     filtrar: p => !!p.minimo_historico && p.precio_actual >= 100000,
     ordenar: porDescuento,
@@ -663,13 +663,13 @@ export const LANDINGS: Landing[] = [
     criterios: [
       'Anotá el precio de hoy de lo que querés comprar y usalo de vara cuando llegue el Cyber.',
       'Si en el Cyber el precio es igual o mayor al que venía teniendo, el descuento es solo un porcentaje contra un precio inflado.',
-      '"Precio más bajo registrado" es el más bajo desde que seguimos ese producto, no desde que existe.',
+      '«Bajó respecto de su precio habitual» compara contra el precio que vimos desde que seguimos ese producto, no desde que existe.',
       'Si el precio de hoy te cierra y lo necesitás, no hace falta esperar al Cyber.',
     ],
     faq: [
       { q: '¿Conviene esperar al Cyber Monday?', a: 'Solo si el precio del Cyber mejora el de hoy. Si el precio de hoy te cierra, esperar no garantiza mejorar.' },
       { q: '¿Cuándo es el próximo evento de ofertas en Mercado Libre?', a: 'El Cyber de la CACE fue del 2 al 4 de noviembre y el Black Friday 2026 cayó el viernes 27 de noviembre. Lo que sigue son las compras de Navidad (25/12) y Reyes (6/1): mirá los regalos de Navidad por presupuesto.' },
-      { q: '¿Qué es un mínimo registrado?', a: 'El precio más bajo que registramos para ese producto desde que lo seguimos (3 revisiones por día).' },
+      { q: '¿Qué es el precio de referencia?', a: 'El que usamos para comparar, según lo que fuimos viendo para ese producto desde que lo seguimos.' },
       { q: '¿Se infla el precio antes del Cyber?', a: 'A veces sube el precio "anterior" para que el porcentaje de descuento se vea mayor. Por eso comparamos con nuestro propio historial.' },
     ],
     enlaces: [

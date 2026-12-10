@@ -424,7 +424,7 @@ export default function DiaDeLaMadrePage() {
           </h1>
           <p className="hidden sm:block text-zinc-400 leading-relaxed [text-wrap:pretty]">
             Desde perfumes y electro de cocina hasta notebooks, celulares, smart TV, lavarropas y colchones, separados por presupuesto. Cada regalo está
-            comparado contra el precio más bajo que registramos, así sabés si el descuento es de verdad.
+            comparado contra su precio habitual, así sabés si el descuento es de verdad.
           </p>
 
           <div className="mt-3 sm:mt-6 rounded-2xl border border-pink-400/30 bg-pink-500/[0.07] p-4 sm:p-6">
@@ -755,7 +755,7 @@ export default function DiaDeLaMadrePage() {
 
         <section className="rounded-2xl border border-zinc-800 bg-zinc-900 px-6 py-8 text-center mb-10">
           <h2 className="font-display text-xl font-black mb-2">¿Querés los regalos que bajan de verdad?</h2>
-          <p className="text-sm text-zinc-400 mb-5">Publicamos las ofertas verificadas a diario, con alerta de precios más bajos registrados.</p>
+          <p className="text-sm text-zinc-400 mb-5">Publicamos las ofertas verificadas a diario, con alerta de baja de precio.</p>
           <div className="flex flex-wrap justify-center gap-3">
             <a
               href={WHATSAPP_URL}

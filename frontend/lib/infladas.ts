@@ -20,7 +20,7 @@ export interface CasoInflado {
   precio_tachado: number
   /** % OFF que anuncia la publicación */
   descuento_anunciado: number
-  /** Precio más bajo que registramos antes de la corrida de hoy */
+  /** Precio de referencia: el más bajo visto antes de la corrida de hoy */
   minimo_registrado: number
   minimo_fecha: string
   /** Primera vez que vimos el producto en las ofertas */

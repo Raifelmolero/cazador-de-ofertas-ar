@@ -13,7 +13,9 @@ def leer(ruta):
 class TestConversion0812f(unittest.TestCase):
     def test_boton_de_guia_antes_de_la_respuesta(self):
         p = leer("app/guias/[slug]/page.tsx")
-        self.assertLess(p.index("href={ctaHref}"), p.index("RESPUESTA CORTA</p>"))
+        # 9/12: en regalos y verano la respuesta va bajo el H1; en el resto, el botón sigue antes.
+        jsx = p[p.index("<article"):]
+        self.assertLess(jsx.index("href={ctaHref}"), jsx.index("{!respuestaArriba && cajaRespuesta}"))
 
     def test_regalos_por_precio(self):
         comp = leer("components/RegalosPorPrecio.tsx")
@@ -28,7 +30,7 @@ class TestConversion0812f(unittest.TestCase):
         hoy = leer("app/hoy/page.tsx")
         guias = leer("lib/guias-diciembre-2026.ts") + leer("lib/guias-regalos-0912.ts")
         slugs = re.findall(r"'/guias/(regalos-[a-z0-9-]+)'", hoy)
-        self.assertEqual(len(slugs), 9)  # 9/12: pareja, abuelos, tiene todo y dos presupuestos
+        self.assertEqual(len(slugs), 10)  # 5 de main + 5 de regalos (PR #121)
         for slug in slugs:
             self.assertIn(f"slug: '{slug}'", guias)
 

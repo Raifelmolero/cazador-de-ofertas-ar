@@ -13,7 +13,7 @@ export interface HeladeraHoy {
   url: string
   litros: number | null
   tipo: string
-  /** El precio de hoy es el más bajo que registramos (solo si hubo seguimiento previo). */
+  /** El precio de hoy bajó respecto de su precio habitual (solo si hubo seguimiento previo). */
   minimoRegistrado: boolean
 }
 

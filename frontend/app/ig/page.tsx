@@ -116,7 +116,7 @@ export default function InstagramPage() {
           <div className="min-w-0">
             <h1 className="font-display text-xl font-black leading-tight">Las ofertas de hoy 👇</h1>
             <p className="text-xs text-zinc-400 flex flex-wrap items-center gap-x-2">
-              <span>{todas.length} verificadas{enMinimo > 0 ? ` · ${enMinimo} en su precio más bajo registrado` : ''}</span>
+              <span>{todas.length} verificadas{enMinimo > 0 ? ` · ${enMinimo} por debajo de su precio habitual` : ''}</span>
               <LastUpdated scrapedAt={getScrapedAt().toISOString()} />
             </p>
           </div>

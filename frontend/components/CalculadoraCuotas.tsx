@@ -1,5 +1,6 @@
 'use client'
 
+import { TarjetaOfertasCalc } from '@/components/AvisoOfertasCalculadora'
 import { useState } from 'react'
 import { CARGO_MAX, CARGO_MIN, CARGO_REFERENCIA, CUOTAS } from '@/lib/costosml'
 import { calcularCuotas } from '@/lib/cuotas'
@@ -93,6 +94,7 @@ export default function CalculadoraCuotas() {
         ) : (
           <p className="text-zinc-400">Poné un precio mayor a 0.</p>
         )}
+        <TarjetaOfertasCalc />
         <p className="text-xs text-zinc-600 mt-4 [text-wrap:pretty]">
           Antes del envío y de tus impuestos. Incluye el cargo por vender y el costo fijo por unidad (tabla de Envíos Flex, solo
           debajo de $33.000). El costo de las cuotas puede variar por categoría y promociones: confirmalo en el simulador de ML.

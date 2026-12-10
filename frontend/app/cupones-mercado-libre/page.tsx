@@ -196,7 +196,7 @@ export default function CuponesPage() {
 
         <VidrieraTecno
           items={tecno}
-          titulo={cupon ? `🎟️ Usá el cupón ${cupon.codigo} en estos` : '📱💻 Celulares y notebooks en oferta'}
+          titulo={cupon ? `🎟️ Usá el cupón ${cupon.codigo} en estos` : '📱💻 Celulares y notebooks que bajaron de precio'}
           bajada={cupon ? `Celulares y notebooks que superan la compra mínima del cupón ($${cupon.minimo.toLocaleString('es-AR')}), con su precio de hoy en Mercado Libre.` : undefined}
           seccion="cupones-ticket-alto"
           id="cupones-tecno"
@@ -326,7 +326,7 @@ export default function CuponesPage() {
             <ul className="mt-3 space-y-2 list-disc pl-5">
               <li>
                 <Link href="/#verificador" className={a}>El verificador</Link>: pegás el link de la publicación y te dice si el
-                precio de hoy es el más bajo que registramos, uno normal o un descuento inflado.
+                precio de hoy bajó respecto de su precio habitual, uno normal o un descuento inflado.
               </li>
               <li>
                 <Link href="/descuentos-inflados" className={a}>Descuentos inflados de hoy</Link>: las ofertas de

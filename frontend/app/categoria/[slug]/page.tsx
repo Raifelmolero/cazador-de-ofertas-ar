@@ -1,3 +1,4 @@
+import { diasDesde, edadVieja } from '@/lib/frescura'
 import type { Metadata } from 'next'
 import { descripcionSeo, tituloSeo } from '@/lib/seo'
 import Link from 'next/link'
@@ -118,9 +119,9 @@ export default async function CategoriaPage({ params }: { params: Promise<{ slug
   // El destacado solo va aparte si no está ya entre las 3 de arriba (no duplicar)
   const destacadoAparte = destacado && !top3.some(o => o.id_ml === destacado.id_ml)
 
-  // Igual que /hoy: página estática, build + 30 días para que no quede vencido entre deploys
+  // Igual que /hoy: página estática, build + 7 días; precio de más de 7 días no declara Offer
   const validUntil = new Date()
-  validUntil.setDate(validUntil.getDate() + 30)
+  validUntil.setDate(validUntil.getDate() + 7)
   const priceValidUntil = validUntil.toISOString().slice(0, 10)
 
   const jsonLd = [
@@ -150,7 +151,9 @@ export default async function CategoriaPage({ params }: { params: Promise<{ slug
             url,
             numberOfItems: ofertas.length,
             dateModified: scrapedAt,
-            itemListElement: ofertas.slice(0, 20).map((o, i) => ({
+            itemListElement: ofertas.slice(0, 20).map((o, i) => edadVieja(diasDesde(o.precio_visto))
+              ? { '@type': 'ListItem', position: i + 1, name: o.titulo, url: conEtiqueta(o.url_producto, ETIQUETA_JSONLD) }
+              : {
               '@type': 'ListItem',
               position: i + 1,
               item: {
@@ -169,7 +172,7 @@ export default async function CategoriaPage({ params }: { params: Promise<{ slug
                   url: conEtiqueta(o.url_producto, ETIQUETA_JSONLD),
                 },
               },
-            })),
+            }),
           },
         ]
       : []),
@@ -389,7 +392,7 @@ export default async function CategoriaPage({ params }: { params: Promise<{ slug
             Cómo lo medimos: <Link href="/metodologia" className="text-yellow-400/80 hover:text-yellow-400">metodología</Link>
             {' · '}
             <Link href="/guias/que-es-el-minimo-historico-en-mercado-libre" className="text-yellow-400/80 hover:text-yellow-400">
-              qué es el más bajo registrado
+              qué significa «bajó respecto de su precio habitual»
             </Link>
             {' · '}
             <Link href="/descuentos-inflados" className="text-yellow-400/80 hover:text-yellow-400">descuentos inflados de hoy</Link>
@@ -402,7 +405,7 @@ export default async function CategoriaPage({ params }: { params: Promise<{ slug
               Precios de referencia: {c.nombre.toLowerCase()}
             </h2>
             <p className="text-sm text-zinc-500 mb-4">
-              Precio de hoy contra el más bajo que registramos desde que seguimos cada producto
+              Precio de hoy contra su precio habitual desde que seguimos cada producto
               (revisamos a mano las ofertas de Mercado Libre). Los precios pueden
               cambiar en cualquier momento.
             </p>
@@ -412,7 +415,7 @@ export default async function CategoriaPage({ params }: { params: Promise<{ slug
                   <tr>
                     <th className="px-3 py-2 font-semibold">Producto</th>
                     <th className="px-3 py-2 font-semibold whitespace-nowrap">Hoy</th>
-                    <th className="px-3 py-2 font-semibold whitespace-nowrap">Más bajo registrado</th>
+                    <th className="px-3 py-2 font-semibold whitespace-nowrap">Precio de referencia</th>
                     <th className="px-3 py-2 font-semibold whitespace-nowrap">Seguido desde</th>
                   </tr>
                 </thead>

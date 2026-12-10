@@ -42,10 +42,10 @@ export const CTAS_DESTACADOS: Record<string, CtaDestacadoDef> = {
     seccion: 'cta_guia_samsung',
     evento: 'cta_guia_samsung',
     items: [
-      { id: 'MLA47114363', nombre: 'Samsung Galaxy A56 5G', detalle: '256 GB · 8 GB de RAM · Dual SIM', nota: 'Galaxy A: la gama media que más rinde.' },
+      { id: 'MLA47113930', nombre: 'Samsung Galaxy A56 5G', detalle: '256 GB · 8 GB de RAM · verde', nota: 'Galaxy A: la gama media que más rinde.' },
       { id: 'MLA78803238', nombre: 'Samsung Galaxy S26 FE', detalle: '256 GB · Graphite', nota: 'Galaxy S a un precio más bajo.' },
       { id: 'MLA65503984', nombre: 'Samsung Galaxy S26 Ultra', detalle: '256 GB', nota: 'El tope de la línea S.' },
-      { id: 'MLA62751899', nombre: 'Samsung Galaxy A17', detalle: '128 GB · 4 GB de RAM · negro', nota: 'El Galaxy A más barato.' },
+      { id: 'MLA68212479', nombre: 'Samsung Galaxy A57 5G', detalle: 'gris', nota: 'Galaxy A más nuevo, con 5G.' },
     ],
     verMas: { href: '/mejores/black-friday-celulares', texto: 'Más celulares para el Black Friday' },
   },
@@ -54,14 +54,14 @@ export const CTAS_DESTACADOS: Record<string, CtaDestacadoDef> = {
     seccion: 'cta_guia_motorola',
     evento: 'cta_guia_motorola',
     items: [
-      { id: 'MLA65683670', nombre: 'Motorola Moto G15 Power', detalle: '256 GB · 8 GB de RAM · verde', nota: 'Moto G para el uso de todos los días.' },
-      { id: 'MLA68413833', nombre: 'Motorola Moto G67 5G', detalle: '256 GB · 8 GB de RAM · dual SIM · IP68', nota: 'Moto G de gama media, con 5G.' },
+      { id: 'MLA45697705', nombre: 'Motorola Moto G15', detalle: '128 GB · 4 GB de RAM · dual SIM', nota: 'Moto G para el uso de todos los días.' },
+      { id: 'MLA65282626', nombre: 'Motorola Moto G67 5G', detalle: 'gama media, con 5G', nota: 'Moto G de gama media, con 5G.' },
       // 24/11 (lote 2): la publicación del Edge 70 Fusion con el precio visto más reciente del catálogo.
       // 26/11: MLA74346728 (visto 26/11) en lugar de MLA79114940 (visto 22/11, sin precio desde el 30/11).
       // 7/12: MLA65919756 (visto 7/12) en lugar de MLA80106770 (visto 29/11).
-      // 9/12: MLA80106770 (visto 29/11) es hoy la publicación con precio más reciente.
-      { id: 'MLA80106770', nombre: 'Motorola Edge 70 Fusion', detalle: '256 GB · 12 GB de RAM · dual SIM', nota: 'La línea Edge: gama media-alta.' },
-      { id: 'MLA76204388', nombre: 'Motorola Moto G17', detalle: '128 GB · 4 GB de RAM · azul', nota: 'Moto G de entrada.' },
+      // 9/12: MLA80106770 (visto 10/12) en lugar de MLA65919756 (visto 7/12).
+      { id: 'MLA80106770', nombre: 'Motorola Edge 70 Fusion', detalle: '256 GB · 12 GB de RAM', nota: 'La línea Edge: gama media-alta.' },
+      { id: 'MLA67709156', nombre: 'Motorola Moto G17', detalle: 'bordó', nota: 'Moto G de entrada.' },
     ],
     verMas: { href: '/mejores/black-friday-celulares-baratos', texto: 'Celulares baratos para el Black Friday' },
   },
@@ -70,9 +70,9 @@ export const CTAS_DESTACADOS: Record<string, CtaDestacadoDef> = {
     seccion: 'cta_guia_xiaomi',
     evento: 'cta_guia_xiaomi',
     items: [
-      { id: 'MLA61418385', nombre: 'Xiaomi Redmi 15C', detalle: '256 GB · 8 GB de RAM · negro', nota: 'El Redmi más barato de la lista.' },
-      { id: 'MLA64361840', nombre: 'Xiaomi Redmi Note 15', detalle: '4G · 256 GB · 8 GB de RAM · azul', nota: 'La línea Note: mejor pantalla y cámara.' },
-      { id: 'MLA64362084', nombre: 'Xiaomi Redmi Note 15 Pro 5G', detalle: '256 GB · 8 GB de RAM · azul', nota: 'El Note con 5G.' },
+      { id: 'MLA76534603', nombre: 'Xiaomi Redmi 17', detalle: '256 GB · 6 GB de RAM · negro', nota: 'El Redmi más barato de la lista.' },
+      { id: 'MLA64371761', nombre: 'Xiaomi Redmi Note 15', detalle: '4G · 256 GB · 8 GB de RAM · negro', nota: 'La línea Note: mejor pantalla y cámara.' },
+      { id: 'MLA30994269', nombre: 'Xiaomi Redmi Note 13 Pro 5G', detalle: '512 GB · 12 GB de RAM · negro', nota: 'El Note con 5G.' },
     ],
     verMas: { href: '/mejores/black-friday-celulares-baratos', texto: 'Celulares baratos para el Black Friday' },
   },
@@ -81,9 +81,9 @@ export const CTAS_DESTACADOS: Record<string, CtaDestacadoDef> = {
     seccion: 'cta_guia_jugar',
     evento: 'cta_guia_jugar',
     items: [
-      { id: 'MLA73964895', nombre: 'Samsung Galaxy A57 5G', detalle: '256 GB · 8 GB de RAM', nota: 'Gama media alta de Samsung.' },
-      { id: 'MLA65919756', nombre: 'Motorola Edge 70 Fusion', detalle: '256 GB · 8 GB de RAM · verde', nota: 'El Edge Fusion que nombra la guía.' },
-      { id: 'MLA64294419', nombre: 'Xiaomi Redmi Note 15 Pro 5G', detalle: '512 GB · 8 GB de RAM · negro', nota: 'La opción de Xiaomi.' },
+      { id: 'MLA68212479', nombre: 'Samsung Galaxy A57 5G', detalle: 'gris', nota: 'Gama media alta de Samsung.' },
+      { id: 'MLA80106770', nombre: 'Motorola Edge 70 Fusion', detalle: '256 GB · 12 GB de RAM', nota: 'El Edge Fusion que nombra la guía.' },
+      { id: 'MLA30994269', nombre: 'Xiaomi Redmi Note 13 Pro 5G', detalle: '512 GB · 12 GB de RAM · negro', nota: 'La opción de Xiaomi.' },
     ],
     verMas: { href: '/mejores/black-friday-gaming', texto: 'PC gamer y monitores para el Black Friday' },
   },
@@ -94,7 +94,7 @@ export const CTAS_DESTACADOS: Record<string, CtaDestacadoDef> = {
     items: [
       { id: 'MLA1040287808', nombre: 'Apple iPhone 16', detalle: '128 GB · Negro · Distribuidor autorizado', nota: 'El que más recomendamos hoy.' },
       { id: 'MLA27172677', nombre: 'Apple iPhone 15', detalle: '128 GB · Negro', nota: 'La puerta de entrada a iPhone.' },
-      { id: 'MLA55309009', nombre: 'Apple iPhone 17', detalle: '256 GB · Blanco', nota: 'El más nuevo, con el doble de memoria.' },
+      { id: 'MLA77855518', nombre: 'Apple iPhone 18 Pro', detalle: '256 GB · Plata', nota: 'El más nuevo, con el doble de memoria.' },
     ],
     verMas: { href: '/mejores/black-friday-celulares', texto: 'iPhone y Galaxy para el Black Friday' },
   },
@@ -191,63 +191,63 @@ export const SEO_CTA: Record<string, SeoCta> = {
   // 1.514 imp / 28 días en posición 5,3 con 0,79 por ciento de CTR: el título no decía año ni precio.
   '/guias/samsung-galaxy-a-o-s-cual-conviene': {
     titulo: desde => [
-      () => `Samsung Galaxy A o S: cuál conviene en 2026${coma(desde)}`,
-      () => `Galaxy A o S: cuál conviene en 2026${coma(desde)}`,
-      () => 'Samsung Galaxy A o Galaxy S: cuál conviene en 2026',
+      () => `Samsung Galaxy A o S: cuál es mejor en 2026${coma(desde)}`,
+      () => `Galaxy A o S: cuál es mejor en 2026${coma(desde)}`,
+      () => 'Samsung Galaxy A o S: cuál es mejor en 2026',
     ],
     descripcion: desde =>
-      `Galaxy A56, S26 FE o S26 Ultra: qué cambia en cámara, pantalla y actualizaciones, y cuál conviene.${hoyEnML(desde)}`,
+      `¿Samsung Galaxy A o S? Compará cámara, pantalla y actualizaciones del A56, S26 FE y S26 Ultra y elegí.${hoyEnML(desde)}`,
   },
   // 1.494 imp / 28 días, 0,40 por ciento de CTR. El automático armaba «…comprar (2026): desde $X» (doble dos puntos).
   '/guias/que-motorola-comprar-moto-g-o-edge': {
     titulo: desde => [
-      () => `Moto G o Motorola Edge: cuál comprar en 2026${coma(desde)}`,
-      () => `Moto G o Edge: cuál comprar en 2026${coma(desde)}`,
-      () => 'Motorola Moto G o Edge: cuál comprar en 2026',
+      () => `Moto G o Edge: diferencia y cuál comprar${coma(desde)}`,
+      () => `Moto G o Edge en 2026${coma(desde)}`,
+      () => 'Moto G o Edge: diferencia y cuál comprar en 2026',
     ],
     descripcion: desde =>
-      `Moto G15 Power, G67 5G o Edge 70 Fusion: qué cambia en RAM, memoria, 5G y batería, y cuál conviene.${hoyEnML(desde)}`,
+      `Moto G es gama de entrada y media; Edge, media-alta. Compará RAM, memoria, 5G y batería y elegí.${hoyEnML(desde)}`,
   },
   // 1.170 imp / 28 días, 0,43 por ciento de CTR.
   '/guias/que-xiaomi-redmi-comprar': {
     titulo: desde => [
-      () => `Qué Xiaomi comprar en 2026: Redmi o Note${coma(desde)}`,
-      () => `Qué Xiaomi Redmi comprar en 2026${coma(desde)}`,
-      () => 'Qué Xiaomi comprar en 2026: Redmi, Redmi Note o Poco',
+      () => `Cuál es el mejor Redmi en 2026${coma(desde)}`,
+      () => `Mejor Redmi 2026${coma(desde)}`,
+      () => 'Cuál es el mejor Redmi en 2026: Redmi o Redmi Note',
     ],
     descripcion: desde =>
-      `Redmi 15C, Redmi Note 15 o Note 15 Pro 5G: qué cambia, cuánta memoria conviene y cuál comprar.${hoyEnML(desde)}`,
+      `Redmi, Redmi Note o Poco: cuál conviene según tu uso y cuánta memoria elegir. Entrá y compará.${hoyEnML(desde)}`,
   },
   // 3.024 imp / 28 días, 0,13 por ciento de CTR. El title del PR #85 había perdido «mejor celular para jugar».
   '/guias/mejor-celular-para-jugar': {
     titulo: desde => [
-      () => `Mejor celular para jugar (Free Fire, COD) 2026${coma(desde)}`,
+      () => `Mejor celular para jugar Free Fire${coma(desde)}`,
       () => `Mejor celular para jugar en 2026${coma(desde)}`,
-      () => 'Mejor celular para jugar 2026: Free Fire, COD y Genshin',
+      () => 'Mejor celular para jugar Free Fire en 2026',
     ],
     descripcion: desde =>
-      `Qué celular comprar para jugar Free Fire, COD y Genshin: procesador, RAM real y 120 Hz. Galaxy A57, Edge 70 Fusion o Redmi Note 15 Pro+.${desde ? ` Hoy${desde}.` : ''}`,
+      `Qué mirar para jugar Free Fire: procesador, RAM y 120 Hz. Compará Galaxy A57, Edge 70 Fusion y Redmi Note 15 Pro+.${desde ? ` Hoy${desde}.` : ''}`,
   },
   // Lote 2 (24/11): 2.017 imp / 28 días en posición 9,4 con 0,10 por ciento de CTR. El seoTitulo
   // («¿Qué es una cocina multigas?») era informativo; ahora pide la compra y sigue nombrando multigas.
   '/guias/que-cocina-comprar': {
     titulo: desde => [
-      () => `Qué cocina comprar en 2026: multigas o gas${coma(desde)}`,
-      () => `Qué cocina comprar en 2026${coma(desde)}`,
-      () => 'Qué cocina comprar en 2026: multigas, gas o eléctrica',
+      () => 'Cocina multigas: qué significa y cuál comprar en 2026',
+      () => 'Cocina multigas: qué significa y cuál comprar',
+      () => 'Cocina multigas: cuál comprar en 2026',
     ],
     descripcion: desde =>
-      `Cocina multigas, a gas o eléctrica: qué mirar en medidas, horno y válvula de seguridad, y cuál comprar en 2026.${hoyEnML(desde)}`,
+      `Multigas sirve para gas natural o garrafa. Mirá qué cocina comprar, qué medir y qué revisar antes de pagar.${hoyEnML(desde)}`,
   },
   // Lote 2 (24/11): 1.198 imp / 28 días en posición 6,0.
   '/guias/google-tv-roku-tizen-o-webos-cual-conviene': {
     titulo: desde => [
-      () => `Google TV, Roku, Tizen o webOS: cuál comprar${coma(desde)}`,
-      () => `Google TV, Roku, Tizen o webOS en 2026${coma(desde)}`,
-      () => 'Google TV, Roku, Tizen o webOS: cuál conviene en 2026',
+      () => 'Roku, webOS, Google TV o Tizen: cuál es mejor en 2026',
+      () => 'Roku, webOS, Google TV o Tizen: cuál es mejor',
+      () => 'Roku, webOS o Google TV: cuál es mejor en 2026',
     ],
     descripcion: desde =>
-      `Google TV, Roku, Tizen (Samsung) o webOS (LG): qué sistema de smart TV conviene por apps y Chromecast.${hoyEnML(desde)}`,
+      `¿Qué sistema de smart TV conviene? Apps, facilidad de uso y Chromecast de cada uno, para elegir bien.${hoyEnML(desde)}`,
   },
 }
 

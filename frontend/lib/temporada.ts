@@ -47,7 +47,7 @@ export const TEMPORADAS: Temporada[] = [
     id: 'cyber',
     href: '/black-friday',
     titulo: `💻 Cyber Monday: ${CYBER_MONDAY.oficial ? CYBER_MONDAY.fechasTexto : 'fechas a confirmar'}`,
-    bajada: 'Cada oferta contra su precio más bajo registrado → ver cuáles bajaron de verdad',
+    bajada: 'Cada oferta contra su precio habitual → ver cuáles bajaron de verdad',
     caja: 'border-cyan-400/30 bg-cyan-500/10 hover:border-cyan-400/60',
     texto: 'text-cyan-200',
     desde: '2026-10-19',

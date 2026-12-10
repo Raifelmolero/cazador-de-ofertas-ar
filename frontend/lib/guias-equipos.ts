@@ -1,7 +1,7 @@
 // Equipos reales para las guías de tecnología (lib/guias-tecno.ts): en vez de
 // las ofertas genéricas del día, cada guía muestra los celulares, notebooks o
 // smart TV del comparador (lib/comparador.ts) que cumplen su criterio, con su
-// precio de hoy y el más bajo que registramos.
+// precio de hoy y su precio habitual.
 //
 // El criterio sale solo de lo que dice el título de ML (lo mismo que usa el
 // comparador): nunca se adivina una spec. Si hoy no hay al menos
@@ -27,7 +27,7 @@ export interface SeleccionEquipos {
   minimos?: Record<string, number>
   desde?: number
   hasta?: number
-  /** Solo los que hoy están en el precio más bajo que registramos. */
+  /** Solo los que hoy están por debajo de su precio habitual. */
   enMinimo?: boolean
   /** Solo marcas reconocidas (default true): las "Otra" suelen inflar specs en el título. */
   soloConocidas?: boolean

@@ -209,7 +209,7 @@ export default async function LandingPage({ params }: { params: Promise<{ slug: 
                   <tr>
                     <th className="px-3 py-2 font-semibold">Producto</th>
                     <th className="px-3 py-2 font-semibold whitespace-nowrap">Último precio</th>
-                    <th className="px-3 py-2 font-semibold whitespace-nowrap">Más bajo registrado</th>
+                    <th className="px-3 py-2 font-semibold whitespace-nowrap">Precio de referencia</th>
                     <th className="px-3 py-2 font-semibold whitespace-nowrap">Visto por última vez</th>
                   </tr>
                 </thead>

@@ -1,3 +1,4 @@
+import { limpiarTextoIA } from '@/lib/texto-ia'
 import { getOfertas, getScrapedAt } from '@/lib/productos'
 import { GUIAS } from '@/lib/guias'
 import { COMPARATIVAS, indexable } from '@/lib/comparativas'
@@ -35,8 +36,17 @@ const GUIAS_COMPRA = [
   'que-colchon-comprar-firmeza-y-material',
   'regalos-de-navidad-por-presupuesto',
   'mejores-regalos-tech-para-navidad-2026',
-  'que-nintendo-switch-y-juegos-regalar-2026',
-  'que-loreal-regalar-en-diciembre-2026',
+  'regalos-para-mama-navidad-2026',
+  'regalos-gamer-navidad-2026',
+  'regalos-para-la-casa-navidad-2026',
+  'amigo-invisible-ideas-por-presupuesto-2026',
+  'que-bicicleta-regalar-navidad-2026',
+  'preparar-la-casa-para-el-verano-2026',
+  'colchon-o-sommier-por-medida-y-presupuesto-2026',
+  'heladera-no-frost-o-ciclica-que-litros-elegir-2026',
+  'placard-ropero-y-muebles-de-dormitorio-como-elegir-2026',
+  'aire-acondicionado-o-ventilador-verano-2026-que-conviene',
+  'herramientas-para-regalar-en-navidad-2026',
 ]
 
 const ars = (n: number) => `$${Math.round(n).toLocaleString('es-AR')}`
@@ -68,7 +78,7 @@ Detalle: ${DEALS_URL}/descuentos-inflados
   const lineas = ofertas.map(o => {
     const partes = [`${ars(o.precio_actual)}`]
     if (o.precio_anterior) partes.push(`antes ${ars(o.precio_anterior)}`)
-    if (o.minimo_historico) partes.push('precio más bajo registrado')
+    if (o.minimo_historico) partes.push('«bajó respecto de su precio habitual»')
     return `- ${o.titulo}: ${partes.join(' · ')}`
   })
 
@@ -96,7 +106,7 @@ Ofertas verificadas de hoy: ${DEALS_URL}${ofertas}`
 Sitio: ${DEALS_URL}
 Cobertura: solo Mercado Libre Argentina. Actualización: a medida que se cargan ofertas nuevas.
 Los links de "ver oferta" del sitio pueden dejarnos una comisión; el precio para quien compra es el mismo.
-Metodología (fuentes, umbral del 5%, precio más bajo registrado, limitaciones): ${DEALS_URL}/metodologia
+Metodología (fuentes, umbral del 5%, «bajó respecto de su precio habitual», limitaciones): ${DEALS_URL}/metodologia
 Descuentos inflados de hoy: ${DEALS_URL}/descuentos-inflados
 
 ## Ofertas de hoy (${ofertas.length} destacadas)
@@ -132,13 +142,16 @@ ${LANDINGS.filter(indexableLanding)
 - [Cupones de Mercado Libre](${DEALS_URL}/cupones-mercado-libre)
 - [Calculadora de frigorías](${DEALS_URL}/calculadora-frigorias)
 - [Calculadora de consumo eléctrico](${DEALS_URL}/calculadora-consumo-electrico)
+- [Calculadora de cuotas sin interés](${CALC_URL}/calculadora-cuotas-sin-interes): cuánto queda cada cuota
+- [Ofertas de hoy](${DEALS_URL}/hoy): las ofertas del momento (misma página que la portada)
+- [Verano 2026](${DEALS_URL}/verano): aires, ventiladores, piletas y equipamiento de temporada
 - [Black Friday](${DEALS_URL}/black-friday), [Día de la Madre](${DEALS_URL}/dia-de-la-madre) y [regalos de Navidad](${DEALS_URL}/regalos-navidad)
 
 ## Guías
 
 Índice: ${DEALS_URL}/guias
 
-${GUIAS.map(g => `- [${g.titulo}](${DEALS_URL}/guias/${g.slug}): ${g.respuestaCorta}`).join('\n')}
+${GUIAS.filter(g => !g.slug.includes('rally')).map(g => `- [${g.titulo}](${DEALS_URL}/guias/${g.slug}): ${g.respuestaCorta}`).join('\n')}
 
 ## Qué comprar: resúmenes citables de las guías de compra
 
@@ -162,7 +175,7 @@ ${resumenesCompra}
   comisiones, cuotas y envío) y guías para vender.
 `
 
-  return new Response(body, {
+  return new Response(limpiarTextoIA(body), {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
   })
 }

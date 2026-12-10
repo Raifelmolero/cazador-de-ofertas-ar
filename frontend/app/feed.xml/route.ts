@@ -38,7 +38,7 @@ export async function GET() {
       const titulo = nombre + cola
       const desc =
         `${s.titulo}. Hoy ${precio(hoy)} en Mercado Libre` +
-        `. Precio más bajo que registramos: ${precio(s.min)}. Mirá el historial y si conviene comprar hoy.`
+        `. Precio de referencia: ${precio(s.min)}. Mirá el historial y si conviene comprar hoy.`
       const link = `${DEALS_URL}/precio/${s.slug}?utm_source=pinterest&utm_medium=social`
       return `    <item>
       <title>${xml(titulo)}</title>

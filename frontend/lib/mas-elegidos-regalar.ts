@@ -34,8 +34,8 @@ export const MAS_ELEGIDOS_REGALAR: ElegidoRegalo[] = [
     etiqueta: 'iPhone 17 Pro 512 GB',
   },
   {
-    slug: 'macbook-air-13-m5-cpu-10-core-512gb-ssd-mlau4158332881',
-    etiqueta: 'MacBook Air 13" M5',
+    slug: 'apple-2026-macbook-neo-de-13-pulgadas-chip-a18-mla1066172678',
+    etiqueta: 'MacBook Neo 13"',
   },
   {
     slug: 'reloj-apple-watch-ultra-3-49mm-titanio-gps-cellular-mla2044328997',

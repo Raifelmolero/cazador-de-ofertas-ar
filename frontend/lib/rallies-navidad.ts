@@ -27,7 +27,7 @@ export const RALLIES: Rally[] = [
     hasta: '2026-12-12',
     masDe: 'Más del grupo L’Oréal',
     chip: '💄 L’Oréal: pelo, piel y maquillaje',
-    guia: { slug: 'que-loreal-regalar-en-diciembre-2026', texto: 'Guía: qué L’Oréal comprar para regalar' },
+    guia: { slug: 'regalos-para-mama-navidad-2026', texto: 'Guía: regalos para mamá en Navidad' },
     intro: 'Cuidado del pelo, la piel y maquillaje del grupo L’Oréal. Entrá a la ficha para ver el historial y el precio de hoy.',
     fichas: [
       { slug: 'kit-loreal-absolut-repair-molecular-shampoo-mascara-serum-mla66686778', nombre: 'Kit Absolut Repair Molecular' },
@@ -52,7 +52,7 @@ export const RALLIES: Rally[] = [
     hasta: '2026-12-19',
     masDe: 'Más de Nintendo',
     chip: '🎮 Nintendo Switch 2 para Navidad',
-    guia: { slug: 'que-nintendo-switch-y-juegos-regalar-2026', texto: 'Guía: qué Nintendo Switch regalar' },
+    guia: { slug: 'regalos-gamer-navidad-2026', texto: 'Guía: regalos gamer para Navidad' },
     intro: 'Consolas y juegos de Nintendo para regalar. Entrá a la ficha para ver el historial y el precio de hoy.',
     fichas: [
       { slug: 'consola-nintendo-switch-2-juego-descargable-mario-kart-world-mla80242025', nombre: 'Switch 2 + Mario Kart World' },
@@ -113,8 +113,9 @@ export function fichasPublicables(r: Rally, slugs?: ReadonlySet<string>): Rally[
   return slugs ? r.fichas.filter(f => slugs.has(f.slug)) : r.fichas
 }
 
-export function rallyPorGuia(slug: string): Rally | undefined {
-  return RALLIES.find(r => r.guia.slug === slug)
+// Las guías propias de los rallies se eliminaron (301 a guías neutras): ya ninguna guía es «de rally».
+export function rallyPorGuia(_slug: string): Rally | undefined {
+  return undefined
 }
 
 /** Estado de la guía de un rally. `null` si el slug no es de un rally. */

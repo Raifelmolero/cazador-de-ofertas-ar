@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import GuiasNavidad from '@/components/GuiasNavidad'
 import { MAX_DESCRIPCION, MAX_DESCRIPCION_TOP, conDiferencia, diferenciadores, esFichaTop, recortar, tituloPrecioHoy, tituloSeo } from '@/lib/seo'
 import AlertaCTA from '@/components/AlertaCTA'
 import TambienTeServira from '@/components/TambienTeServira'
@@ -102,10 +103,13 @@ function busquedaDe(s: Seguido) {
   return busquedas.get(s.id)
 }
 
+/** Nombre «como se busca» para fichas puntuales con CTR bajo (9/12); la meta pide entrar. */
+const NOMBRE_CTR: Record<string, string> = { MLA2000081745: 'iPhone 14 128 GB reacondicionado' }
+
 /** Nombre para title/GEO de las fichas top: el de la ficha manual (antes de «:»), el de búsqueda o el título de ML. */
 function nombreTop(s: Seguido, dif?: string) {
   const m = seoManual(s.id)
-  return m ? m.seoTitulo.split(':')[0] : busquedaDe(s) ?? (dif ? `${s.titulo} ${dif}` : s.titulo)
+  return m ? m.seoTitulo.split(':')[0] : NOMBRE_CTR[s.id] ?? busquedaDe(s) ?? (dif ? `${s.titulo} ${dif}` : s.titulo)
 }
 
 /** Foto de la ficha; sin foto, la imagen que ya genera /hoy (no hay generador por ficha: inflaría el build). */
@@ -141,7 +145,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const piso = minimoDe(s.serie, s.min, s.min_ts)
   // Top: precio primero (el recorte a 155 come la cola, no el monto). «Tienda oficial» solo con el dato del catálogo.
   const oficial = getProductoById(s.id)?.tienda_oficial ? ' (tienda oficial)' : ''
-  const descripcion = top && manual?.metaPropia
+  const descripcion = top && NOMBRE_CTR[s.id]
+    ? recortar(`${NOMBRE_CTR[s.id]}: ${precio(ultimo[1])} en Mercado Libre, precio del ${fecha(ultimo[0])}. Mirá su historial diario y decidí antes de comprar.`, MAX_DESCRIPCION_TOP)
+    : top && manual?.metaPropia
     ? recortar(manual.seoDescripcion, MAX_DESCRIPCION_TOP)
     : top
     ? recortar(
@@ -151,8 +157,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     : manual
     ? recortar(`${manual.seoDescripcion} Último precio visto: ${precio(ultimo[1])} el ${fecha(ultimo[0])}.`, MAX_DESCRIPCION)
     : tituloSeo(s.titulo, conDiferencia(dif, [
-    n => `Precio de hoy e historial de ${n} en Mercado Libre Argentina. Más bajo registrado: ${precio(piso.min)} el ${fecha(piso.min_ts)}. Seguido desde ${fecha(s.desde)}.`,
-    n => `Precio de hoy e historial de ${n} en Mercado Libre. Más bajo registrado: ${precio(piso.min)} el ${fecha(piso.min_ts)}.`,
+    n => `Precio de hoy e historial de ${n} en Mercado Libre Argentina. Precio de referencia: ${precio(piso.min)} el ${fecha(piso.min_ts)}. Seguido desde ${fecha(s.desde)}.`,
+    n => `Precio de hoy e historial de ${n} en Mercado Libre. Precio de referencia: ${precio(piso.min)} el ${fecha(piso.min_ts)}.`,
   ]), MAX_DESCRIPCION)
   return {
     title: titulo,
@@ -188,7 +194,7 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
   const enOferta = vigente(s)
   const piso = minimoDe(s.serie, s.min, s.min_ts)
   const puntosSerie = s.serie.filter(([, n]) => Number.isFinite(n) && n > 0).length
-  // Con un solo día no hay historial: no decir que es el más bajo registrado.
+  // Con un solo día no hay historial: no decir que bajó respecto de su precio habitual.
   const historialCorto = puntosSerie < 2
   const enMinimo = enOferta && !historialCorto && hoy <= piso.min
   const cat = categoriaDeSeguido(s)
@@ -237,15 +243,15 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
     : !enOferta
       ? `El último precio que registramos fue ${precio(hoy)} (${fecha(s.ultimo_visto)}); el más bajo, ${precio(piso.min)} el ${fecha(piso.min_ts)}. Mirá el precio de hoy en la publicación de Mercado Libre.`
       : enMinimo
-        ? `El último precio que vimos, ${precio(hoy)}, es el más bajo que registramos desde que lo seguimos (${fecha(s.desde)}).`
-        : `El último precio que vimos, ${precio(hoy)}, está por encima del más bajo que registramos (${precio(piso.min)} el ${fecha(piso.min_ts)}).`
+        ? `El último precio que vimos, ${precio(hoy)}, bajó respecto de su precio habitual (seguimos el producto desde el ${fecha(s.desde)}).`
+        : `El último precio que vimos, ${precio(hoy)}, está por encima del precio de referencia (${precio(piso.min)} el ${fecha(piso.min_ts)}).`
 
   const faqs = [
     {
       q: historialCorto ? `¿Cuál es el precio de ${nombre}?` : `¿Cuál es el precio más bajo de ${nombre}?`,
       a: historialCorto
         ? `El precio que registramos en Mercado Libre Argentina es ${precio(hoy)}, el ${fecha(s.ultimo_visto)}.`
-        : `El precio más bajo que registramos en Mercado Libre Argentina es ${precio(piso.min)}, el ${fecha(piso.min_ts)}. Seguimos el precio desde el ${fecha(s.desde)}.`,
+        : `El precio de referencia en Mercado Libre Argentina es ${precio(piso.min)}, el ${fecha(piso.min_ts)}. Seguimos el precio desde el ${fecha(s.desde)}.`,
     },
     {
       q: `¿Conviene comprar ${nombre} hoy?`,
@@ -270,7 +276,8 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
       '@type': 'FAQPage',
       mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
     },
-    ...(typeof hoy === 'number' && hoy > 0
+    // Product/Offer solo con precio visto hace 2 días o menos: no se declaran precios viejos.
+    ...(typeof hoy === 'number' && hoy > 0 && diasPrecio !== null && diasPrecio <= 2
       ? [
           {
             '@context': 'https://schema.org',
@@ -280,19 +287,18 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
             url,
             description: historialCorto
               ? `Precio de ${s.titulo} en Mercado Libre Argentina: ${precio(hoy)} el ${fecha(s.ultimo_visto)}.`
-              : `Historial de precios de ${s.titulo} en Mercado Libre Argentina. Más bajo registrado: ${precio(piso.min)} el ${fecha(piso.min_ts)}.`,
+              : `Historial de precios de ${s.titulo} en Mercado Libre Argentina. Precio de referencia: ${precio(piso.min)} el ${fecha(piso.min_ts)}.`,
             ...(s.img ? { image: s.img } : {}),
             ...(marca ? { brand: { '@type': 'Brand', name: marca } } : {}),
             offers: {
               '@type': 'Offer',
               price: hoy,
               priceCurrency: 'ARS',
-              // Precio visto en los últimos 7 días (la regla de frescura del sitio) también cuenta como en stock.
-              ...(enOferta || !precioViejo ? { availability: disponibilidadLD(hoy) } : {}),
+              availability: disponibilidadLD(hoy),
               url: conEtiqueta(s.url, ETIQUETA_JSONLD),
-              validFrom: s.ultimo_visto,
+              validFrom: fechaPrecio,
               // el precio lo seguimos a diario: se declara válido 2 días desde la última vez que se vio
-              priceValidUntil: new Date(new Date(s.ultimo_visto).getTime() + 2 * 86400000).toISOString().slice(0, 10),
+              priceValidUntil: new Date(new Date(fechaPrecio).getTime() + 2 * 86400000).toISOString().slice(0, 10),
               description: veredicto,
             },
           },
@@ -422,6 +428,7 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
             </Link>
           </p>
         )}
+        <GuiasNavidad ruta={`/precio/${s.slug}`} className="mb-4" />
         <MomentoDeCompra lectura={lectura} enOferta={enOferta} min={piso.min} url={s.url} />
 
         <section
@@ -439,7 +446,7 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
               className="h-14 w-14 shrink-0 object-contain"
             />
             <p className="font-bold text-zinc-100">
-              {enMinimo ? '📉 El más bajo que registramos' : enOferta ? '¿Es buen precio?' : 'Precio en Mercado Libre'}
+              {enMinimo ? '📉 Bajó respecto de su precio habitual' : enOferta ? '¿Es buen precio?' : 'Precio en Mercado Libre'}
             </p>
           </div>
           <p className="text-zinc-300 leading-relaxed">{veredicto}</p>
@@ -490,7 +497,7 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
 
         <dl className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-8 text-sm">
           <Dato label="Último precio" valor={precio(hoy)} />
-          <Dato label={historialCorto ? 'Precio registrado' : 'Más bajo registrado'} valor={precio(piso.min)} sub={fecha(piso.min_ts)} />
+          <Dato label={historialCorto ? 'Precio registrado' : 'Precio de referencia'} valor={precio(piso.min)} sub={fecha(piso.min_ts)} />
           <Dato label="Seguido desde" valor={fecha(s.desde)} />
         </dl>
 
@@ -572,7 +579,7 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
                   <a href={`/precio/${r.slug}`} className="text-yellow-400/80 hover:text-yellow-400">
                     {nombreCorto(r)}
                   </a>{' '}
-                  <span className="text-zinc-500">— más bajo registrado {precio(r.min)}</span>
+                  <span className="text-zinc-500">— precio de referencia {precio(r.min)}</span>
                 </li>
               ))}
             </ul>
@@ -688,7 +695,7 @@ function Dato({ label, valor, sub }: { label: string; valor: string; sub?: strin
 function MomentoDeCompra({ lectura, enOferta, min, url }: { lectura: Lectura | null; enOferta: boolean; min: number; url: string }) {
   if (!lectura || !enOferta) return null
   const v = {
-    minimo: { tono: 'border-emerald-400/50 bg-emerald-400/10 text-emerald-200', titulo: 'Sí: es el precio más bajo que registramos', icono: '🟢' },
+    minimo: { tono: 'border-emerald-400/50 bg-emerald-400/10 text-emerald-200', titulo: 'Sí: bajó respecto de su precio habitual', icono: '🟢' },
     bueno: { tono: 'border-sky-400/50 bg-sky-400/10 text-sky-200', titulo: 'Buen momento: abajo de su promedio', icono: '🔵' },
     normal: { tono: 'border-zinc-700 bg-zinc-900 text-zinc-200', titulo: 'Precio normal: cerca de su promedio', icono: '⚪' },
     caro: { tono: 'border-amber-400/50 bg-amber-400/10 text-amber-200', titulo: 'Si no te urge, esperá: arriba de su promedio', icono: '🟠' },

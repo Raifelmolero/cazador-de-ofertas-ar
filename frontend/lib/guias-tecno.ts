@@ -47,7 +47,7 @@ export const GUIAS_TECNO: Guia[] = [
       {
         h: 'Cuánto gastar',
         p: [
-          'Con un Moto G o un Galaxy A de entrada alcanza: la lista de abajo muestra los de hoy con su precio y el más bajo que registramos. Por encima de eso estás pagando cámara o potencia que una persona mayor difícilmente va a aprovechar.',
+          'Con un Moto G o un Galaxy A de entrada alcanza: la lista de abajo muestra los de hoy con su precio y su precio habitual. Por encima de eso estás pagando cámara o potencia que una persona mayor difícilmente va a aprovechar.',
           'Comprá a un vendedor con factura y garantía oficial: si el celular falla, el trámite lo vas a hacer vos.',
         ],
       },
@@ -88,7 +88,7 @@ export const GUIAS_TECNO: Guia[] = [
     slug: 'celular-con-mejor-bateria',
     titulo: 'Celular con mejor batería: qué mirar además de los mAh',
     descripcion:
-      'Cómo elegir un celular con batería que dure: mAh, procesador, pantalla de 120 Hz y carga rápida. Con los modelos de hoy y su precio más bajo registrado.',
+      'Cómo elegir un celular con batería que dure: mAh, procesador, pantalla de 120 Hz y carga rápida. Con los modelos de hoy su precio habitual.',
     pregunta: '¿Qué celular tiene mejor batería?',
     respuestaCorta:
       'La duración depende de tres cosas: la capacidad (hoy 5000 mAh es lo normal y más de 6000 mAh es mucho), un procesador eficiente y la pantalla. Los Motorola Moto G y los Xiaomi Redmi de entrada suelen ser los que más duran por su precio porque combinan baterías grandes con pantallas y procesadores que consumen poco. Más mAh no sirve si el celular tiene un procesador viejo o una pantalla que consume mucho.',
@@ -119,7 +119,7 @@ export const GUIAS_TECNO: Guia[] = [
         p: [
           'Evitá dejarlo al sol o cargándolo debajo de la almohada: el calor es lo que más desgasta la batería.',
           'Si tu celular tiene la opción de limitar la carga al 80 % o "carga optimizada", activala: alarga la vida útil de la batería.',
-          'Cuando compres, mirá en la ficha los mAh y la potencia de carga, no solo el título. En la lista de abajo están los que hoy tienen mejor relación entre batería y precio, con el más bajo que registramos de cada uno.',
+          'Cuando compres, mirá en la ficha los mAh y la potencia de carga, no solo el título. En la lista de abajo están los que hoy tienen mejor relación entre batería y precio, con su precio habitual de cada uno.',
         ],
       },
     ],
@@ -256,7 +256,7 @@ export const GUIAS_TECNO: Guia[] = [
         p: [
           'En gama media, el 5G suele venir con mejor procesador y pantalla, y eso es lo que más vas a notar. Compará siempre a igual memoria (128 o 256 GB).',
           'El 5G consume algo más de batería, sobre todo con señal débil: si no lo necesitás en algún momento, se puede desactivar desde los ajustes de red.',
-          'La lista de abajo muestra los celulares que hoy dicen 5G en su publicación, de marcas conocidas, con su precio y el más bajo que registramos.',
+          'La lista de abajo muestra los celulares que hoy dicen 5G en su publicación, de marcas conocidas, con su precio y su precio habitual.',
         ],
       },
     ],
@@ -409,7 +409,7 @@ export const GUIAS_TECNO: Guia[] = [
       },
       {
         q: '¿Conviene un iPhone del año pasado o un Samsung nuevo?',
-        a: 'Depende de la diferencia de precio de hoy. En el duelo iPhone 16 vs Galaxy S26 ves cuánto cuesta cada uno en Mercado Libre y el más bajo que registramos.',
+        a: 'Depende de la diferencia de precio de hoy. En el duelo iPhone 16 vs Galaxy S26 ves cuánto cuesta cada uno en Mercado Libre y su precio habitual.',
       },
     ],
     enlaces: [
@@ -425,7 +425,7 @@ export const GUIAS_TECNO: Guia[] = [
     slug: 'mejor-celular-para-jugar',
     titulo: 'Mejor celular para jugar: Free Fire, COD y Genshin',
     descripcion:
-      'Qué celular comprar para jugar: procesador, RAM real, pantalla de 120 Hz, batería y temperatura. Con los modelos de hoy y su precio más bajo registrado.',
+      'Qué celular comprar para jugar: procesador, RAM real, pantalla de 120 Hz, batería y temperatura. Con los modelos de hoy su precio habitual.',
     seoTitulo: 'Celular para jugar Free Fire y COD: cuál comprar (2026)',
     seoDescripcion:
       'Qué celular comprar para jugar Free Fire, COD y Genshin: procesador, RAM y 120 Hz. Opciones baratas y gama alta, con ofertas de hoy en Mercado Libre.',
@@ -488,7 +488,7 @@ export const GUIAS_TECNO: Guia[] = [
     slug: 'notebook-para-la-facultad',
     titulo: 'Notebook para la facultad: qué comprar según tu carrera',
     descripcion:
-      'Qué notebook comprar para la facultad según tu carrera: procesador, RAM, SSD, peso y batería. Con las de hoy en Mercado Libre y su precio más bajo.',
+      'Qué notebook comprar para la facultad según tu carrera: procesador, RAM, SSD, peso y batería. Con las de hoy en Mercado Libre y su precio habitual.',
     pregunta: '¿Qué notebook comprar para la facultad?',
     respuestaCorta:
       'Para la mayoría de las carreras alcanza una notebook con Intel Core i3 o AMD Ryzen 3 (mejor i5 o Ryzen 5), 8 GB de RAM y disco SSD de 256 GB o más. Si estudiás ingeniería, arquitectura o sistemas, apuntá a Ryzen 5 o i5 con 16 GB de RAM y 512 GB. Evitá las de Celeron con memoria eMMC: arrancan bien y al año se vuelven lentas.',
@@ -935,9 +935,12 @@ export const GUIAS_TECNO: Guia[] = [
   // ── Tanda 23/10: auriculares, smart TV de 50" y Ryzen 5 o 7 ──────────────────
   {
     slug: 'smart-tv-50-pulgadas-cual-comprar',
+    seoTitulo: 'Mejor smart TV de 50 pulgadas: cuál comprar en 2026',
+    seoDescripcion:
+      'Qué TV de 50 pulgadas comprar en Argentina: 4K, sistema, HDMI, medidas y distancia al sillón. Mirá los modelos con precio de hoy y elegí.',
     titulo: 'Smart TV de 50 pulgadas: cuál comprar y qué mirar en 2026',
     descripcion:
-      'Qué smart TV de 50 pulgadas comprar: 4K, sistema operativo, HDMI, distancia al sillón y medidas. Con los 50" de hoy en Mercado Libre y su precio más bajo.',
+      'Qué smart TV de 50 pulgadas comprar: 4K, sistema operativo, HDMI, distancia al sillón y medidas. Con los 50" de hoy en Mercado Libre y su precio habitual.',
     pregunta: '¿Qué smart TV de 50 pulgadas conviene comprar?',
     respuestaCorta:
       'Un TV de 50 pulgadas tiene que ser 4K: en esa medida el Full HD ya se nota. Después elegí el sistema operativo que te resulte cómodo (Google TV, Roku, Tizen de Samsung o webOS de LG), que tenga al menos 3 entradas HDMI si conectás consola o decodificador, y una marca con service en tu zona. Es el tamaño justo para una distancia de unos 2 metros entre el sillón y la pantalla.',
@@ -1000,7 +1003,7 @@ export const GUIAS_TECNO: Guia[] = [
     slug: 'notebook-ryzen-5-o-ryzen-7',
     titulo: 'Notebook con Ryzen 5 o Ryzen 7: cuál conviene y cuándo',
     descripcion:
-      'Ryzen 5 o Ryzen 7 en una notebook: núcleos, qué significa cada número del modelo y para qué uso conviene cada uno. Con las de hoy y su precio más bajo.',
+      'Ryzen 5 o Ryzen 7 en una notebook: núcleos, qué significa cada número del modelo y para qué uso conviene cada uno. Con las de hoy y su precio habitual.',
     pregunta: '¿Conviene una notebook con Ryzen 5 o con Ryzen 7?',
     respuestaCorta:
       'Para estudiar, trabajar con Office, navegar y videollamadas, un Ryzen 5 alcanza y sobra. El Ryzen 7 vale la diferencia si programás, editás video, usás programas de ingeniería o querés que la notebook dure muchos años. Pero el número solo no alcanza: un Ryzen 7 de una generación nueva le gana a uno viejo, y algunos Ryzen 5 (como el 7520U) tienen 4 núcleos y la RAM soldada. Mirá el modelo completo y que tenga 16 GB de RAM.',
@@ -1154,7 +1157,7 @@ export const GUIAS_TECNO: Guia[] = [
         p: [
           'Para viajar, estudiar en un lugar con ruido o si te gustan los graves: Anker Soundcore Q20i.',
           'Para usar en casa o en la oficina tranquila, si querés lo más liviano y la batería más larga: Sony WH-CH520.',
-          'Comprá en la tienda oficial o en un vendedor con reputación verde: de los dos circulan copias. La tabla de abajo muestra los auriculares en oferta hoy con el precio más bajo que registramos.',
+          'Comprá en la tienda oficial o en un vendedor con reputación verde: de los dos circulan copias. La tabla de abajo muestra los auriculares en oferta hoy con su precio habitual.',
         ],
       },
     ],
@@ -1245,7 +1248,7 @@ export const GUIAS_TECNO: Guia[] = [
       '¿Esperar a la próxima fecha de ofertas o comprar ya celular, notebook o TV? Cuotas, descuentos inflados y cómo mirar el precio de hoy.',
     pregunta: '¿Conviene esperar al Cyber Monday para comprar tecnología?',
     respuestaCorta:
-      'Conviene esperar si lo que querés no está hoy en su precio más bajo registrado y no lo necesitás ya: en el Cyber Monday 2026 (del 2 al 4 de noviembre) suelen sumarse cuotas sin interés y cupones que bajan el costo final de celulares, notebooks y TV. Si el precio de hoy te cierra, comprarlo ahora no te hace perder nada y evitás el riesgo de que se agote o de un "descuento" inflado. Antes de pagar, compará el precio contra el historial, no contra el "antes".',
+      'Conviene esperar si lo que querés no está hoy por debajo de su precio habitual y no lo necesitás ya: en el Cyber Monday 2026 (del 2 al 4 de noviembre) suelen sumarse cuotas sin interés y cupones que bajan el costo final de celulares, notebooks y TV. Si el precio de hoy te cierra, comprarlo ahora no te hace perder nada y evitás el riesgo de que se agote o de un "descuento" inflado. Antes de pagar, compará el precio contra el historial, no contra el "antes".',
     secciones: [
       {
         h: 'Qué cambia en el Cyber Monday para la tecnología',
@@ -1257,7 +1260,7 @@ export const GUIAS_TECNO: Guia[] = [
       {
         h: 'Cuándo esperar y cuándo comprar ya',
         p: [
-          'Esperá si el equipo hoy está lejos de su precio más bajo registrado, si no te urge y si vas a pagar en cuotas (es cuando más se notan las promos).',
+          'Esperá si el equipo hoy está lejos de su precio habitual, si no te urge y si vas a pagar en cuotas (es cuando más se notan las promos).',
           'Comprá ya si el precio de hoy te cierra, si lo necesitás para trabajar o estudiar, o si es un modelo que suele agotarse.',
           'Si sale un modelo nuevo (por ejemplo una generación nueva de iPhone o Galaxy), el anterior suele bajar: los duelos /vs muestran la diferencia de precio de hoy entre generaciones.',
         ],
@@ -1265,7 +1268,7 @@ export const GUIAS_TECNO: Guia[] = [
       {
         h: 'Cómo no caer en un descuento inflado',
         p: [
-          'Mirá el historial del producto: si estuvo igual o más barato hace unas semanas, el "40 % de descuento" no es real. En cada equipo de la lista ves el precio más bajo que registramos.',
+          'Mirá el historial del producto: si estuvo igual o más barato hace unas semanas, el "súper descuento" no es real. En cada equipo de la lista ves su precio habitual.',
           'Compará a igual memoria y procesador: muchas "ofertas" son la versión con menos memoria al precio de la otra.',
           'Calculá el costo final con cuotas y envío. El Black Friday ya pasó (fue el 27 de noviembre): si no encontrás lo que buscás, ahora las ofertas siguen todos los días y en Navidad y verano se suman más.',
         ],
@@ -1273,7 +1276,7 @@ export const GUIAS_TECNO: Guia[] = [
     ],
     equipos: {
       comparador: ['celulares', 'notebooks', 'smart-tv'],
-      titulo: 'Tecnología que hoy está en su precio más bajo registrado',
+      titulo: 'Tecnología que hoy está por debajo de su precio habitual',
       enMinimo: true,
       orden: 'precio-desc',
       max: 8,
@@ -1307,7 +1310,7 @@ export const GUIAS_TECNO: Guia[] = [
     slug: 'smart-tv-55-pulgadas-cual-comprar',
     titulo: 'Smart TV de 55 pulgadas: cuál comprar en el Black Friday 2026',
     descripcion:
-      'Qué smart TV de 55 pulgadas comprar: LED, QLED, Mini LED u OLED, distancia, medidas y HDMI. Con los 55" 4K de hoy en Mercado Libre y su precio más bajo registrado.',
+      'Qué smart TV de 55 pulgadas comprar: LED, QLED, Mini LED u OLED, distancia, medidas y HDMI. Con los 55" 4K de hoy en Mercado Libre su precio habitual.',
     pregunta: '¿Qué smart TV de 55 pulgadas conviene comprar?',
     respuestaCorta:
       'Un smart TV de 55 pulgadas tiene que ser 4K con HDR, y es el tamaño justo para ver a entre 2,2 y 3 metros del sillón. Si el ambiente tiene mucha luz o vas a jugar con consola, conviene un QLED o Mini LED; para series y fútbol de noche alcanza un buen LED 4K. Antes del Black Friday (viernes 27 de noviembre de 2026), compará el precio de hoy con su historial: si te cierra, no hace falta esperar.',
@@ -1342,7 +1345,7 @@ export const GUIAS_TECNO: Guia[] = [
       {
         h: 'Cómo comprarlo bien en el Black Friday',
         p: [
-          'Mirá el precio más bajo que registramos de cada modelo (está en la lista de arriba): si el de hoy está igual o por debajo, el descuento es real.',
+          'Mirá su precio habitual de cada modelo (está en la lista de arriba): si el de hoy está igual o por debajo, el descuento es real.',
           'Desconfiá de los porcentajes enormes sobre un precio "de antes" que nunca existió: compará siempre contra el historial, no contra el tachado.',
           'Calculá el costo final con cuotas y envío. En un televisor de ticket alto, unas cuotas sin interés pueden valer tanto como un descuento.',
         ],
@@ -1371,7 +1374,7 @@ export const GUIAS_TECNO: Guia[] = [
       },
       {
         q: '¿Conviene esperar al Black Friday para comprar un TV de 55"?',
-        a: 'Si el modelo que querés ya está en su precio más bajo registrado, no hace falta esperar. Si está caro frente a su historial y no te urge, el Black Friday (27 de noviembre de 2026) suele sumar cuotas y promociones.',
+        a: 'Si el modelo que querés ya está por debajo de su precio habitual, no hace falta esperar. Si está caro frente a su historial y no te urge, el Black Friday (27 de noviembre de 2026) suele sumar cuotas y promociones.',
       },
     ],
     enlaces: [
@@ -1391,7 +1394,7 @@ export const GUIAS_TECNO: Guia[] = [
       'Qué aire acondicionado comprar en 2026: cuántas frigorías por m², inverter u on-off, frío o frío-calor, instalación y si conviene esperar al Black Friday. Con los precios de hoy en Mercado Libre.',
     pregunta: '¿Qué aire acondicionado conviene comprar en 2026?',
     respuestaCorta:
-      'Para la mayoría de los hogares conviene un split inverter frío-calor con las frigorías justas para el ambiente: unas 2.250 frigorías hasta 15 m², 3.000 hasta 25 m² y 4.500 hasta 40 m², sumando un 10 a 20 % si da al sol. El inverter cuesta algo más pero gasta bastante menos luz y hace menos ruido. En noviembre los aires son lo que más se vende y los precios suben antes del calor: si el modelo que querés ya está en su precio más bajo registrado, no conviene esperar al Black Friday (27 de noviembre de 2026).',
+      'Para la mayoría de los hogares conviene un split inverter frío-calor con las frigorías justas para el ambiente: unas 2.250 frigorías hasta 15 m², 3.000 hasta 25 m² y 4.500 hasta 40 m², sumando un 10 a 20 % si da al sol. El inverter cuesta algo más pero gasta bastante menos luz y hace menos ruido. En noviembre los aires son lo que más se vende y los precios suben antes del calor: si el modelo que querés ya está por debajo de su precio habitual, no conviene esperar al Black Friday (27 de noviembre de 2026).',
     tabla: {
       titulo: 'Frigorías según el ambiente',
       columnas: ['Ambiente', 'Superficie aprox.', 'Frigorías', 'Equipo típico'],
@@ -1427,7 +1430,7 @@ export const GUIAS_TECNO: Guia[] = [
       {
         h: 'Cuándo baja el precio',
         p: [
-          'En noviembre las ventas de aires crecen fuerte y varios modelos ya subieron de precio en los días previos al Black Friday. El tachado de "antes" muchas veces está inflado: compará siempre el precio de hoy con el más bajo que registramos, no con el porcentaje.',
+          'En noviembre las ventas de aires crecen fuerte y varios modelos ya subieron de precio en los días previos al Black Friday. El tachado de "antes" muchas veces está inflado: compará siempre el precio de hoy con su precio habitual, no con el porcentaje.',
           'Si el precio del modelo que querés te cierra, comprá. Si está lejos y no te urge, el Black Friday suele sumar cuotas sin interés; el pico de calor de diciembre, en cambio, suele empujar los precios para arriba.',
         ],
       },
@@ -1450,7 +1453,7 @@ export const GUIAS_TECNO: Guia[] = [
       },
       {
         q: '¿Conviene esperar al Black Friday para comprar el aire?',
-        a: 'Solo si el modelo está lejos de su precio más bajo registrado y no te urge. En noviembre los aires son lo que más se vende y varios precios ya están subiendo antes del calor.',
+        a: 'Solo si el modelo está lejos de su precio habitual y no te urge. En noviembre los aires son lo que más se vende y varios precios ya están subiendo antes del calor.',
       },
     ],
     enlaces: [
@@ -1514,7 +1517,7 @@ export const GUIAS_TECNO: Guia[] = [
       {
         h: 'Cómo comprarla bien en el Black Friday',
         p: [
-          'Compará el precio de hoy con el más bajo que registramos de esa misma versión: si está igual o por debajo, el descuento es real.',
+          'Compará el precio de hoy con su precio habitual de esa misma versión: si está igual o por debajo, el descuento es real.',
           'Desconfiá de los porcentajes enormes sobre un precio "de antes" que nunca existió, y de las publicaciones que piden pagar por fuera de Mercado Libre.',
           'Si es un regalo de fin de año, comprar en el Black Friday (27 de noviembre de 2026) te da margen para el envío antes de las fiestas.',
         ],
@@ -1545,7 +1548,7 @@ export const GUIAS_TECNO: Guia[] = [
       },
       {
         q: '¿Conviene esperar al Black Friday para comprar la consola?',
-        a: 'Si la versión que querés ya está en su precio más bajo registrado, no hace falta esperar. Si está caro frente a su historial, el Black Friday suele sumar cuotas sin interés y combos con juegos.',
+        a: 'Si la versión que querés ya está por debajo de su precio habitual, no hace falta esperar. Si está caro frente a su historial, el Black Friday suele sumar cuotas sin interés y combos con juegos.',
       },
     ],
     enlaces: [
@@ -1622,7 +1625,7 @@ export const GUIAS_TECNO: Guia[] = [
         h: '¿Conviene esperar al Black Friday?',
         p: [
           'El Black Friday 2026 es el viernes 27 de noviembre y el Cyber Monday el lunes 30. Los joysticks suelen entrar en promoción junto con las consolas, y algunos combos de PS5 traen un segundo DualSense: si vas a comprar consola, compará el combo contra la consola sola más el joystick aparte.',
-          'Si el joystick es un regalo de fin de año, comprarlo en el Black Friday te deja margen para el envío. Mirá el historial de precios: un «40 % de descuento» sobre un precio que nunca se cobró no es ahorro real.',
+          'Si el joystick es un regalo de fin de año, comprarlo en el Black Friday te deja margen para el envío. Mirá el historial de precios: un «súper descuento» sobre un precio que nunca se cobró no es ahorro real.',
         ],
       },
     ],
@@ -1685,7 +1688,7 @@ export const GUIAS_TECNO: Guia[] = [
         h: 'Conviene comprar el aire en el Black Friday o esperar',
         p: [
           'El Black Friday 2026 cae el viernes 27 de noviembre, justo cuando en Argentina ya se siente el calor y mucha gente se acuerda del aire. Eso tiene dos caras. De un lado, hay más publicaciones en oferta, más cuotas y más atención sobre el rubro. Del otro, sube la demanda: los instaladores se empiezan a llenar y, si dejás todo para diciembre o enero, podés terminar con el equipo comprado y sin fecha de instalación para los días de más calor.',
-          'La fecha sola no alcanza para decidir. En climatización es bastante común ver un precio tachado alto y un “30 % de descuento” que no se sostiene cuando lo comparás con lo que ese mismo producto venía saliendo en las semanas anteriores. El dato útil no es el porcentaje de la ficha: es cómo se compara el precio de hoy con el historial de ese modelo, o si está más caro que hace diez días con un cartel de descuento.',
+          'La fecha sola no alcanza para decidir. En climatización es bastante común ver un precio tachado alto y un “súper descuento” que no se sostiene cuando lo comparás con lo que ese mismo producto venía saliendo en las semanas anteriores. El dato útil no es el porcentaje de la ficha: es cómo se compara el precio de hoy con el historial de ese modelo, o si está más caro que hace diez días con un cartel de descuento.',
           'Una forma simple de resolverlo: elegí el equipo (frigorías, inverter, frío-calor), anotá el precio actual y mirá el historial. Si el precio de hoy te cierra y el resto te cierra (envío, garantía, instalación), conviene comprarlo ahora, aunque falten días para el 27/11. Esperar solo tiene sentido cuando el precio de hoy está claramente por encima de lo que venía saliendo y no te urge instalarlo esta semana. En la página de Black Friday están las ofertas del evento; el precio de los inverter, en la página de precio de aire inverter.',
           'A veces el evento suma cuotas sin interés o un cupón que baja el costo final sin que el precio de lista se mueva. Eso puede mejorar la compra, pero no convierte en ofertón a un equipo que ya se vendía a ese valor. El Black Friday es un buen momento para mirar aires, no una fecha en la que todo baja. La decisión correcta es modelo, frigorías, historial e instalación, no el calendario solo.',
         ],
@@ -1713,7 +1716,7 @@ export const GUIAS_TECNO: Guia[] = [
         p: [
           '“Calidad-precio” en un aire no es el de menor precio del listado. Es el que tiene las frigorías correctas, inverter si lo vas a usar seguido, frío-calor si el ambiente se usa todo el año, garantía y servicio técnico en el país, y un precio de hoy que se sostiene contra el historial. Un equipo sin garantía clara o con una publicación que no detalla frigorías ni si es inverter puede ser barato en la tarjeta y caro después, cuando hay que instalarlo o reclamar.',
           'No tiene sentido copiar acá un ranking fijo de modelos: los precios y el stock cambian varias veces por semana, y esa foto ya está en la comparativa de aires y en la categoría, que se actualizan con el catálogo del día. Lo que sí conviene llevar al Black Friday es una lista corta según el ambiente, y chequear ese día (o antes, si el precio te cierra) estos perfiles:',
-          'Dormitorio chico (hasta unos 15 m²): split inverter frío-calor de alrededor de 2.250 frigorías, de una marca con garantía oficial en Argentina. Mirá abajo los aires con mejor precio hoy y priorizá el que esté en oferta o en su precio más bajo registrado.',
+          'Dormitorio chico (hasta unos 15 m²): split inverter frío-calor de alrededor de 2.250 frigorías, de una marca con garantía oficial en Argentina. Mirá abajo los aires con mejor precio hoy y priorizá el que esté en oferta o por debajo de su precio habitual.',
           'Dormitorio grande o living chico: split inverter frío-calor de 3.000 a 3.200 frigorías, que es el corte más buscado para departamentos. En la tira de ofertas de aires de abajo vas a ver cuáles están más baratos hoy.',
           'Living comedor: split inverter frío-calor de alrededor de 4.500 frigorías. Antes de comprar fijate que la publicación aclare las frigorías, si es inverter y si incluye la instalación o no.',
           'Ambiente integrado de más de 40 m²: split inverter de unas 6.000 frigorías, o dos equipos más chicos. Revisá abajo los aires con mejor precio del día y compará contra el historial antes de decidir.',
@@ -1724,7 +1727,7 @@ export const GUIAS_TECNO: Guia[] = [
         h: 'El truco del precio “de lista” en climatización',
         p: [
           'En los meses previos al verano, los aires son de los rubros donde más se ve el descuento de cartelería: un precio “anterior” alto, un porcentaje llamativo y un precio actual que, en realidad, ya se venía cobrando o incluso estaba más barato la semana pasada. No hace falta discutir si todos los descuentos son falsos. Alcanza con no creerle al tachado y contrastar cada modelo con su historial.',
-          'El criterio que usamos en Cazador de Ofertas AR es ese: si el precio anterior que muestra la oferta nunca se sostuvo (o el producto ya se había vendido al menos un 5 % más barato antes), el descuento está inflado y no entra en el listado de ofertas reales. Cuando hay historial suficiente y el precio de hoy es el más bajo que registramos, lo marcamos como precio más bajo registrado. El detalle está en la página de metodología, y los casos del día aparecen en descuentos inflados.',
+          'El criterio que usamos en Cazador de Ofertas AR es ese: si el precio anterior que muestra la oferta nunca se sostuvo (o el producto ya se había vendido al menos un 5 % más barato antes), el descuento está inflado y no entra en el listado de ofertas reales. Cuando hay historial suficiente y el precio de hoy bajó respecto de su precio habitual, lo marcamos como «bajó respecto de su precio habitual». El detalle está en la página de metodología, y los casos del día aparecen en descuentos inflados.',
           'Antes de pagar, hacé este recorrido corto. Confirmá frigorías, inverter y frío-calor. Sumá instalación, envío y si hay que subir el equipo al piso. Compará el precio de hoy con el historial, no con el “antes” de la ficha. Si hace falta, pegá el link de la publicación en el verificador de la home. Si el 27/11 el número no es mejor que el de esta semana, no es un mal negocio perderte el Black Friday: es evitar pagar un cartel. Las ofertas del evento están en la página de Black Friday; las de este rubro, en la categoría de aires.',
         ],
       },
@@ -1851,7 +1854,7 @@ export const GUIAS_TECNO: Guia[] = [
         h: 'Cómo verificar el descuento contra el historial',
         p: [
           'En electrodomésticos grandes es habitual el descuento de cartelería: un precio “anterior” alto, un porcentaje llamativo y un precio actual que ya se venía cobrando, o que incluso estaba más barato la semana pasada. No hace falta discutir si todos los descuentos son falsos. Alcanza con no creerle al tachado y contrastar cada equipo con su historial.',
-          'El criterio que usamos en Cazador de Ofertas AR es ese: si el precio anterior que muestra la oferta nunca se sostuvo (o el producto ya se había vendido al menos un 5 % más barato antes), el descuento está inflado y no entra en el listado de ofertas reales. Cuando hay historial suficiente y el precio de hoy es el más bajo que registramos, lo marcamos como precio más bajo registrado. El detalle está en la página de metodología, y los casos del día aparecen en descuentos inflados.',
+          'El criterio que usamos en Cazador de Ofertas AR es ese: si el precio anterior que muestra la oferta nunca se sostuvo (o el producto ya se había vendido al menos un 5 % más barato antes), el descuento está inflado y no entra en el listado de ofertas reales. Cuando hay historial suficiente y el precio de hoy bajó respecto de su precio habitual, lo marcamos como «bajó respecto de su precio habitual». El detalle está en la página de metodología, y los casos del día aparecen en descuentos inflados.',
           'Antes de pagar, confirmá kilos, tipo de carga, si es automático y, en un lavasecarropas, la capacidad de secado. Medí el lugar y preguntá si el envío incluye subirlo al piso. Compará el precio de hoy con el historial, no con el “antes” de la ficha. Si hace falta, pegá el link en el verificador de la home. Si el 27/11 el número no es mejor que el de esta semana, no es un mal negocio perderte el Black Friday: es evitar pagar un cartel. Las ofertas del evento están en la página de Black Friday; las de este rubro, en la categoría de lavarropas.',
         ],
       },
@@ -1878,7 +1881,7 @@ export const GUIAS_TECNO: Guia[] = [
       },
       {
         q: '¿Cómo sé si el precio de hoy es el mínimo que registraron?',
-        a: 'En Cazador de Ofertas AR comparamos cada oferta contra el historial del producto. Si el precio de hoy es el más bajo que registramos, lo marcamos como precio más bajo registrado. Si el tachado anuncia un descuento pero el producto ya estuvo más barato, lo consideramos inflado. También podés pegar el link en el verificador de la home.',
+        a: 'En Cazador de Ofertas AR comparamos cada oferta contra el historial del producto. Si el precio de hoy bajó respecto de su precio habitual, lo marcamos como «bajó respecto de su precio habitual». Si el tachado anuncia un descuento pero el producto ya estuvo más barato, lo consideramos inflado. También podés pegar el link en el verificador de la home.',
       },
       {
         q: '¿Conviene un lavasecarropas o un lavarropas solo?',
@@ -1988,7 +1991,7 @@ export const GUIAS_TECNO: Guia[] = [
       },
       {
         q: '¿Conviene comprar la PS5 en el Black Friday?',
-        a: 'Es una de las categorías que más crece en esas semanas, con combos con juegos y cuotas. Compará siempre contra el precio más bajo registrado de esa misma versión y fijate qué incluye el combo. El Black Friday 2026 es el 27 de noviembre.',
+        a: 'Es una de las categorías que más crece en esas semanas, con combos con juegos y cuotas. Compará siempre contra su precio habitual de esa misma versión y fijate qué incluye el combo. El Black Friday 2026 es el 27 de noviembre.',
       },
     ],
     enlaces: [

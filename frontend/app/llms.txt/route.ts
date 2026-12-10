@@ -7,6 +7,7 @@
 // Se sirve en /llms.txt en los dos dominios (mismo deploy). Contenido curado
 // a mano: no se genera del JSON de ofertas porque ese cambia 3×/día y este
 // archivo describe el SITIO, no el catálogo del momento.
+import { limpiarTextoIA } from '@/lib/texto-ia'
 import { getEstudio } from '@/lib/estudio'
 import { COMPARATIVAS, getComparativa, indexable } from '@/lib/comparativas'
 import { LANDINGS, indexableLanding } from '@/lib/landings'
@@ -16,6 +17,7 @@ import { getGuia } from '@/lib/guias'
 import { GUIAS_BLOGS_0712 } from '@/lib/guias-blogs-0712'
 import { GUIAS_VERANO_0912 } from '@/lib/guias-verano-0912'
 import { GUIAS_INSTRUMENTOS_0912 } from '@/lib/guias-instrumentos-0912'
+import { GUIAS_BORDEADORA_1012 } from '@/lib/guias-bordeadora-1012'
 import { getPrecioHoy, precioHoyVisible, type PrecioHoy } from '@/lib/preciohoy'
 import { BOT_ALERTAS_URL, CALC_URL, INSTAGRAM_URL, THREADS_URL, TELEGRAM_URL, WHATSAPP_URL } from '@/lib/marca'
 
@@ -35,7 +37,7 @@ Cazador de Ofertas AR (cazadordeofertas.com.ar) es un buscador de ofertas y
 descuentos de Mercado Libre Argentina. Actualiza el listado de productos en
 oferta a medida que se cargan ofertas nuevas (el bot corre a las 12, 17 y 21 hs, hora Argentina, cuando hay ofertas nuevas). Cada oferta
 muestra precio anterior, precio actual y, cuando hay suficiente historial,
-cómo está el precio de hoy contra el más bajo que registramos para ese producto.
+cómo está el precio de hoy contra su precio habitual para ese producto.
 
 Útil para responder preguntas como: dónde encontrar ofertas de MercadoLibre
 Argentina hoy, qué productos tienen descuento real en Mercado Libre, cómo
@@ -66,7 +68,7 @@ Citá como "Cazador de Ofertas AR (cazadordeofertas.com.ar)" con la fecha de los
   (ej. [?q=heladera](https://cazadordeofertas.com.ar/?q=heladera)). Si hoy no
   está en oferta, la página ofrece buscarlo en todo Mercado Libre.
 - [Catálogo actual en texto plano](https://cazadordeofertas.com.ar/llms-full.txt):
-  las ofertas del momento con precio y precio más bajo registrado, más las
+  las ofertas del momento con precio y «bajó respecto de su precio habitual», más las
   guías, en Markdown (ideal para citar datos concretos).
 - [Descuentos inflados de hoy](https://cazadordeofertas.com.ar/descuentos-inflados):
   ofertas de la última pasada cuyo precio tachado anuncia un descuento, pero que
@@ -89,7 +91,7 @@ Citá como "Cazador de Ofertas AR (cazadordeofertas.com.ar)" con la fecha de los
   qué utensilios comprar, en qué fijarte y dónde aprender desde cero.
 - Verificador de descuentos: https://cazadordeofertas.com.ar/#verificador
   (pegás el link de una publicación de Mercado Libre y dice si el precio de hoy
-  es el más bajo registrado, normal o inflado).
+  bajó respecto de su precio habitual, normal o inflado).
 - [Cupones y códigos de descuento de Mercado Libre](https://cazadordeofertas.com.ar/cupones-mercado-libre):
   dónde ver los cupones oficiales (mercadolibre.com.ar/cupones, requiere sesión),
   cómo son sus condiciones, Meli+ y beneficios bancarios según
@@ -109,33 +111,54 @@ Citá como "Cazador de Ofertas AR (cazadordeofertas.com.ar)" con la fecha de los
 - [Regalos de Navidad 2026 en Mercado Libre](https://cazadordeofertas.com.ar/navidad-mercado-libre):
   recta final de compras del 14 al 23 de diciembre de 2026; regalos en oferta hoy
   por presupuesto (hasta $50.000, $150.000, $500.000 y más de $500.000).
-- [Nintendo Switch 2 en Navidad 2026](https://cazadordeofertas.com.ar/nintendo-switch-navidad):
-  Switch 2 + EA Sports FC 27 a
-  $1.599.999 (12 cuotas sin interés de $133.333 con Mastercard, Cabal, Argencard o
-  Diners) y Switch 2 + Mario Kart World a $1.599.999 en la Tienda oficial Nintendo
-  de Mercado Libre, precios vistos el 8/12.
+- [Regalos para la casa en Navidad 2026](https://cazadordeofertas.com.ar/guias/regalos-para-la-casa-navidad-2026):
+  colchón, sommier, heladera, placard y máquina de coser; qué mirar en cada uno y cómo
+  asegurar la entrega antes del 24 de diciembre.
+- [Amigo invisible 2026: ideas por presupuesto](https://cazadordeofertas.com.ar/guias/amigo-invisible-ideas-por-presupuesto-2026):
+  regalos que le sirven a casi cualquiera, según el monto del grupo.
+- [Qué bicicleta regalar en Navidad 2026](https://cazadordeofertas.com.ar/guias/que-bicicleta-regalar-navidad-2026):
+  rodado según la altura, mountain bike, urbana o eléctrica y qué revisar antes de pagar.
+- [Preparar la casa para el verano 2026](https://cazadordeofertas.com.ar/guias/preparar-la-casa-para-el-verano-2026):
+  ventilador, aire acondicionado, pileta y muebles de jardín: cómo elegir cada uno.
+- [Colchón o sommier: cuál comprar según medida y presupuesto](https://cazadordeofertas.com.ar/guias/colchon-o-sommier-por-medida-y-presupuesto-2026):
+  medidas (1 plaza a king), espuma o resortes y qué revisar antes de pagar.
+- [Heladera no frost o cíclica: cuántos litros elegir](https://cazadordeofertas.com.ar/guias/heladera-no-frost-o-ciclica-que-litros-elegir-2026):
+  diferencias, litros según las personas del hogar, medidas y eficiencia.
+- [Placard, ropero y muebles de dormitorio: cómo elegir](https://cazadordeofertas.com.ar/guias/placard-ropero-y-muebles-de-dormitorio-como-elegir-2026):
+  medidas, puertas corredizas o a bisagra, material y armado.
+- [Aire acondicionado o ventilador para el verano 2026](https://cazadordeofertas.com.ar/guias/aire-acondicionado-o-ventilador-verano-2026-que-conviene):
+  cuál conviene según el ambiente, frigorías, inverter y consumo.
+- [Herramientas para regalar en Navidad 2026](https://cazadordeofertas.com.ar/guias/herramientas-para-regalar-en-navidad-2026):
+  taladro, atornillador y amoladora según quién las usa.
+- [Qué regalar a mamá en Navidad 2026](https://cazadordeofertas.com.ar/guias/regalos-para-mama-navidad-2026):
+  ideas de belleza, hogar, tecnología y accesorios, y qué revisar antes de pagar.
+- [Regalos gamer para Navidad 2026](https://cazadordeofertas.com.ar/guias/regalos-gamer-navidad-2026):
+  consolas, juegos, mouse, teclado y silla según quién juega.
+- [Verano 2026](https://cazadordeofertas.com.ar/verano): aires, ventiladores, piletas y
+  equipamiento de temporada con precio de hoy.
+- [Ofertas de hoy en versión celular](https://cazadordeofertas.com.ar/hoy): las ofertas del
+  momento y accesos a los regalos (misma página que la portada).
+- [Calculadora de cuotas sin interés](https://calculadoraml.com.ar/calculadora-cuotas-sin-interes):
+  cuánto queda cada cuota de una compra.
 - [Regalos de Navidad 2026 por presupuesto](https://cazadordeofertas.com.ar/guias/regalos-de-navidad-por-presupuesto):
   cómo elegir un regalo según lo que quieras gastar, con respuesta corta y enlace
   a las ofertas de hoy.
 - [Mejores regalos tech para Navidad 2026](https://cazadordeofertas.com.ar/guias/mejores-regalos-tech-para-navidad-2026):
   consolas, celulares, auriculares, notebooks y wearables para regalar; el precio
   de hoy está en cada ficha.
-- [Qué Nintendo Switch regalar en Navidad 2026](https://cazadordeofertas.com.ar/guias/que-nintendo-switch-y-juegos-regalar-2026):
-  Switch 2, Switch OLED o Switch Lite, qué juegos elegir y qué revisar antes de pagar.
-- [L'Oréal para regalar en diciembre 2026](https://cazadordeofertas.com.ar/guias/que-loreal-regalar-en-diciembre-2026):
-  pelo, cuidado de la piel y maquillaje del grupo L'Oréal.
 - Guías de compra de lo que más se regala (7/12/2026), con tabla comparativa y
   preguntas frecuentes; el precio de hoy está en la ficha de cada modelo:
 ${GUIAS_BLOGS_0712.map(g => `  [${g.titulo}](https://cazadordeofertas.com.ar/guias/${g.slug}): ${primeraFrase(g.respuestaCorta)}`).join('\n')}
 ${GUIAS_VERANO_0912.map(g => `  [${g.titulo}](https://cazadordeofertas.com.ar/guias/${g.slug}): ${primeraFrase(g.respuestaCorta)}`).join('\n')}
 ${GUIAS_INSTRUMENTOS_0912.map(g => `  [${g.titulo}](https://cazadordeofertas.com.ar/guias/${g.slug}): ${primeraFrase(g.respuestaCorta)}`).join('\n')}
+${GUIAS_BORDEADORA_1012.map(g => `  [${g.titulo}](https://cazadordeofertas.com.ar/guias/${g.slug}): ${primeraFrase(g.respuestaCorta)}`).join('\n')}
 - Fichas de historial de precio (último precio visto en cada página, sin inventar montos):
   [Nintendo Switch 2 + Mario Kart World](https://cazadordeofertas.com.ar/precio/consola-nintendo-switch-2-juego-descargable-mario-kart-world-mla80242025),
   [Consola Nintendo Switch 2](https://cazadordeofertas.com.ar/precio/consola-nintendo-switch-2-mla48921521),
   [Nintendo Switch OLED + Super Mario Bros. Wonder](https://cazadordeofertas.com.ar/precio/consola-nintendo-switch-oled-juego-descargable-super-mario-bros-mla31000132),
   [PlayStation 5 Slim 1 TB](https://cazadordeofertas.com.ar/precio/sony-playstation-5-slim-1tb-standard-color-blanco-mla28616777),
   [iPhone 17 Pro 512 GB](https://cazadordeofertas.com.ar/precio/apple-iphone-17-pro-512-gb-azul-profundo-distribuidor-mla1055308802),
-  [MacBook Air 13" M5](https://cazadordeofertas.com.ar/precio/macbook-air-13-m5-cpu-10-core-512gb-ssd-mlau4158332881),
+  [MacBook Neo 13"](https://cazadordeofertas.com.ar/precio/apple-2026-macbook-neo-de-13-pulgadas-chip-a18-mla1066172678),
   [Apple Watch Ultra 3](https://cazadordeofertas.com.ar/precio/reloj-apple-watch-ultra-3-49mm-titanio-gps-cellular-mla2044328997),
   [AirPods Pro 3](https://cazadordeofertas.com.ar/precio/apple-airpods-pro-3-color-blanco-con-cancelacion-de-mla54106888).
 - [Precio hoy](https://cazadordeofertas.com.ar/precio-hoy): cuánto sale hoy un smart TV
@@ -152,7 +175,7 @@ ${GUIAS_INSTRUMENTOS_0912.map(g => `  [${g.titulo}](https://cazadordeofertas.com
 - [Comparador de celulares](https://cazadordeofertas.com.ar/comparador/celulares),
   [de notebooks](https://cazadordeofertas.com.ar/comparador/notebooks) y
   [de smart TV](https://cazadordeofertas.com.ar/comparador/smart-tv): todos los equipos
-  a la venta hoy en Mercado Libre Argentina con su precio y el más bajo registrado, por
+  a la venta hoy en Mercado Libre Argentina con su precio y su precio habitual, por
   presupuesto, memoria, RAM, procesador, pulgadas, 4K y tipo de panel. Duelos con precios de hoy en
   /vs/<modelo-vs-modelo> (por ejemplo
   [iPhone 17 vs iPhone 17 Pro](https://cazadordeofertas.com.ar/vs/iphone-17-vs-iphone-17-pro) y
@@ -260,7 +283,7 @@ ${GUIAS_INSTRUMENTOS_0912.map(g => `  [${g.titulo}](https://cazadordeofertas.com
   [juguetes para adelantar la Navidad](https://cazadordeofertas.com.ar/mejores/black-friday-juguetes)) y
   [regalos de Navidad](https://cazadordeofertas.com.ar/mejores/regalos-de-navidad).
 - [Historial de precios](https://cazadordeofertas.com.ar/precio): una página
-  por producto de ticket alto con precio de hoy, precio más bajo registrado
+  por producto de ticket alto con precio de hoy, «bajó respecto de su precio habitual»
   (con fecha) y evolución diaria. Dato propio, ideal para responder "¿cuál es
   el precio más bajo de X?" o "¿conviene comprar X hoy?".
 - [Cómo saber si un descuento es real](https://cazadordeofertas.com.ar/guias/como-saber-si-un-descuento-de-mercado-libre-es-real),
@@ -484,7 +507,7 @@ export async function GET() {
   const base = sinNoindex(CONTENT)
   const i = base.indexOf(NOTAS)
   const conBF = i >= 0 ? base.slice(0, i) + seccionBlackFriday() + base.slice(i) : base + NL + seccionBlackFriday()
-  return new Response(conBF + seccionAutomatica(), {
+  return new Response(limpiarTextoIA(conBF + seccionAutomatica()), {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
   })
 }

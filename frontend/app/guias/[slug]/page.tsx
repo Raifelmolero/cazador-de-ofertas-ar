@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import GuiasNavidad from '@/components/GuiasNavidad'
 import Link from 'next/link'
 import { descripcionSeo, tituloSeo } from '@/lib/seo'
 import { notFound } from 'next/navigation'
@@ -172,7 +173,7 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
   const landingBF = guiaBF && GUIA_BF_A_LANDING[g.slug] ? getLandingBF(GUIA_BF_A_LANDING[g.slug]!) : landingCyberBF
   const elegidosBF = productosGuiaBF(g.slug)
   const comp = g.comparativa ? getComparativa(g.comparativa) : undefined
-  // Guías de tecnología: los equipos del comparador que cumplen su criterio (precio de hoy y mínimo registrado).
+  // Guías de tecnología: los equipos del comparador que cumplen su criterio (precio de hoy y su precio habitual).
   const equipos = equiposDeGuia(g)
   // Sin comparativa propia: ofertas recientes de la categoría de la guía (1/12; antes, los mínimos
   // históricos de todo el sitio: un colchón en la guía de auriculares). Sin categoría, nada. Vendedores, no.
@@ -223,6 +224,36 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
   const ctaHref = landingBF ? `/mejores/${landingBF.slug}` : g.cta ? g.cta.href : g.categoria ? `/categoria/${g.categoria.slug}` : DEALS_URL
   const ctaBoton = landingBF ? `${landingBF.emoji} Ver ${landingBF.rubro.toLowerCase()} del Black Friday 2026 →` : g.cta ? g.cta.boton : g.categoria ? `Ver ${g.categoria.nombre} en oferta 🎯` : 'Ver las ofertas de hoy 🎯'
 
+  // Regalos de Navidad y verano: la respuesta va pegada al H1 (la citan los asistentes de IA).
+  const respuestaArriba = /regal|verano/.test(g.slug)
+  const cajaRespuesta = (
+    <div className="rounded-2xl border border-yellow-400/30 bg-yellow-400/5 px-5 py-4 mb-8">
+      <p className="text-xs font-bold text-yellow-400 mb-1">RESPUESTA CORTA</p>
+      <p className="text-zinc-200 leading-relaxed">
+        <strong>{g.pregunta}</strong> {g.respuestaCorta}
+      </p>
+      <p className="mt-2 text-xs text-zinc-500">
+        Actualizado el <time dateTime={fechas.modificada}>{fechaAR(fechas.modificada)}</time>
+      </p>
+      {conModoBF && (
+        <a href="/black-friday" data-seccion="guia_link_black_friday" className="mt-2 flex min-h-11 items-center justify-center text-sm font-bold text-yellow-400 underline underline-offset-2 hover:text-yellow-300">
+          Todo el Black Friday 2026 →
+        </a>
+      )}
+    </div>
+  )
+
+  const recomendados: { name: string; url?: string }[] = equipos.length > 0
+    ? equipos.map(e => ({ name: e.titulo, url: e.url }))
+    : [
+        ...queConviene.map(c => ({ name: c.titulo, url: c.url })),
+        ...(destacadoGuia?.productos ?? []).map(c => ({ name: c.nombre, url: c.url })),
+        ...ofertas.map(p => ({ name: p.titulo, url: p.url_producto })),
+        ...(g.tabla?.filas ?? []).map(f => ({ name: String(f[0]) })),
+      ].filter((r, i, a) => !esMarcaExcluida(r.name) && a.findIndex(x => x.name === r.name) === i)
+  // Regalos sin lista de productos (mamá): las recomendaciones son sus secciones visibles.
+  if (!recomendados.length && respuestaArriba) recomendados.push(...g.secciones.map(s => ({ name: s.h })))
+
   const jsonLd = [
     {
       '@context': 'https://schema.org',
@@ -260,13 +291,13 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
         ...(g.faq ?? []).map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
       ],
     },
-    ...(equipos.length > 0
+    ...(recomendados.length > 0
       ? [
           {
             '@context': 'https://schema.org',
             '@type': 'ItemList',
-            name: g.equipos!.titulo,
-            itemListElement: equipos.map((e, i) => ({ '@type': 'ListItem', position: i + 1, name: e.titulo, url: e.url })),
+            name: equipos.length > 0 ? g.equipos!.titulo : `Recomendados: ${g.titulo}`,
+            itemListElement: recomendados.map((r, i) => ({ '@type': 'ListItem', position: i + 1, ...r })),
           },
         ]
       : []),
@@ -301,6 +332,7 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
         <h1 className="font-display text-3xl sm:text-5xl font-black leading-[1.05] tracking-tight mb-6 [text-wrap:balance]">
           {g.titulo}
         </h1>
+        {respuestaArriba && cajaRespuesta}
         {estadoRally === 'termino' && (
           <p className="mb-6 rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-3 text-sm text-zinc-300">
             Esta selección ya no está disponible. Las ofertas de hoy están en{' '}
@@ -334,18 +366,7 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
         {/* Guías de rubros que se regalan (notebooks, celulares, TV, juguetes…): link a /regalos-navidad */}
         {(guiaLlevaNavidad(g.slug) || conModoBF) && <EnlaceNavidad seccion={`navidad_guia_${g.slug}`} className="mb-6" />}
 
-        <div className="rounded-2xl border border-yellow-400/30 bg-yellow-400/5 px-5 py-4 mb-8">
-          <p className="text-xs font-bold text-yellow-400 mb-1">RESPUESTA CORTA</p>
-          <p className="text-zinc-200 leading-relaxed">{g.respuestaCorta}</p>
-          <p className="mt-2 text-xs text-zinc-500">
-            Actualizado el <time dateTime={fechas.modificada}>{fechaAR(fechas.modificada)}</time>
-          </p>
-          {conModoBF && (
-            <a href="/black-friday" data-seccion="guia_link_black_friday" className="mt-2 flex min-h-11 items-center justify-center text-sm font-bold text-yellow-400 underline underline-offset-2 hover:text-yellow-300">
-              Todo el Black Friday 2026 →
-            </a>
-          )}
-        </div>
+        {!respuestaArriba && cajaRespuesta}
 
         {/* Enlazado interno a /black-friday y sus landings (lib/bf-enlaces.ts, guías top de GSC). */}
         <EnlacesBF ruta={`/guias/${g.slug}`} className="-mt-4 mb-8" />
@@ -398,7 +419,7 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
             <ul className="space-y-2">
               {equipos.map(e => (
                 <li key={e.id}>
-                  {/* Toda la fila es el link: Clarity 17/11, se tocaba «Más bajo registrado» sin respuesta */}
+                  {/* Toda la fila es el link: Clarity 17/11, se tocaba «Precio de referencia» sin respuesta */}
                   <a href={e.url} target="_blank" rel="sponsored nofollow noopener" className="group flex gap-3 rounded-xl border border-zinc-800 bg-zinc-900/60 p-3 hover:border-yellow-400/50 transition-colors">
                   {e.img && (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -413,7 +434,7 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
                       <strong className="text-yellow-400">${e.precio.toLocaleString('es-AR')}</strong>
                     </p>
                     {etiquetaEdad(e.dias) && <p className="text-xs text-amber-300/90">{etiquetaEdad(e.dias)}</p>}
-                    {e.minimo ? <p className="text-xs text-zinc-500">Más bajo registrado: ${e.minimo.toLocaleString('es-AR')}</p> : null}
+                    {e.minimo ? <p className="text-xs text-zinc-500">Precio de referencia: ${e.minimo.toLocaleString('es-AR')}</p> : null}
                   </div>
                   <span className="self-center shrink-0 rounded-lg bg-yellow-400 px-3 py-2 text-xs font-black text-black group-hover:bg-yellow-300">
                     Ver en ML ↗
@@ -492,6 +513,8 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
           </div>
         ))}
 
+        <GuiasNavidad ruta={`/guias/${g.slug}`} className="mb-8" />
+
         {g.faq && g.faq.length > 0 && (
           <section className="mb-8">
             <h2 className="font-display text-xl sm:text-2xl font-black mb-3">Preguntas frecuentes</h2>
@@ -506,7 +529,8 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
           </section>
         )}
 
-        {cta && (
+        {/* Si la caja del medio quedó a una sola sección y no hay preguntas, el botón se repetía pegado. */}
+        {cta && !(g.secciones.length > 1 && g.secciones.length - medio === 2 && !g.faq?.length) && (
           <CtaCalculadora
             className="mb-8"
             titulo={`Pasá de la guía a la compra: ${cta.nombre} en Mercado Libre`}
@@ -691,16 +715,8 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
           </ul>
         </nav>
       </article>
-      {/* Celular: el botón de compra siempre a mano mientras lee */}
-      {/* Barra fija en celular: producto principal directo a ML si la guía tiene
-          ofertas del día; si no, botón a las ofertas de su categoría. Una sola barra. */}
-      {!destacado && !equipoFijo && (
-        <div className="sm:hidden fixed inset-x-0 bottom-0 z-20 border-t border-zinc-800 bg-zinc-950/95 backdrop-blur-md px-4 py-3">
-          <a href={ctaHref} className="block rounded-xl bg-yellow-400 px-4 py-3 text-center font-black text-black">
-            {ctaBoton}
-          </a>
-        </div>
-      )}
+      {/* Barra fija en celular (CtaFijoML): solo con producto del día. Sin producto no va: repetía
+          pegado el botón de arriba de la guía. */}
       <div className="sm:hidden h-20" aria-hidden="true" />
       <Footer brand="ofertas" />
       {!destacado && equipoFijo && (

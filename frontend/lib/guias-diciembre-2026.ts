@@ -49,7 +49,7 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
       {
         h: 'Cómo saber si el precio de hoy es bueno',
         p: [
-          'No te guíes por el precio tachado: lo pone quien vende. Compará contra el precio más bajo que registramos para ese modelo. En la página de precio de notebooks de hoy y en la comparativa tenés las ofertas vigentes con su historial.',
+          'No te guíes por el precio tachado: lo pone quien vende. Compará contra su precio habitual para ese modelo. En la página de precio de notebooks de hoy y en la comparativa tenés las ofertas vigentes con su historial.',
         ],
       },
     ],
@@ -732,7 +732,7 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
       {
         h: 'Cómo hacer rendir el presupuesto',
         p: [
-          'No te guíes por el precio tachado: compará contra el precio más bajo que registramos. Revisá el costo de envío y la fecha de entrega antes de pagar.',
+          'No te guíes por el precio tachado: compará contra su precio habitual. Revisá el costo de envío y la fecha de entrega antes de pagar.',
         ],
       },
     ],
@@ -744,7 +744,7 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
       },
       {
         q: '¿Cómo sé si una oferta es real?',
-        a: 'Compará contra el precio más bajo que registramos para ese producto. El precio tachado lo pone quien vende.',
+        a: 'Compará contra su precio habitual para ese producto. El precio tachado lo pone quien vende.',
       },
       {
         q: '¿Llega antes de Navidad?',
@@ -837,9 +837,9 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
       { href: '/precio/kit-descubrimiento-kerastase-genesis-anti-caida-mla43767552', texto: 'Kit Kérastase Génesis anti-caída: ver precio en Mercado Libre' },
       { href: '/precio/maybelline-mascara-lash-sensational-sky-high-very-black-mla50186822', texto: 'Maybelline Sky High máscara de pestañas: ver precio en Mercado Libre' },
       { href: '/precio/kit-elvive-dream-liso-mla53514934', texto: 'Kit Elvive Dream Liso: ver precio en Mercado Libre' },
-      { href: '/guias/que-nintendo-switch-y-juegos-regalar-2026', texto: 'Qué Nintendo Switch regalar en Navidad 2026' },
-      { href: '/guias/que-loreal-regalar-en-diciembre-2026', texto: 'L’Oréal para regalar: pelo, piel y maquillaje' },
       { href: '/precio-hoy', texto: 'Precios de hoy por categoría' },
+      { href: '/guias/regalos-para-la-casa-navidad-2026', texto: 'Regalos para la casa en Navidad' },
+      { href: '/guias/herramientas-para-regalar-en-navidad-2026', texto: 'Herramientas para regalar' },
     ],
   },
   {
@@ -925,150 +925,7 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
       { href: '/guias/mejores-auriculares-para-regalar', texto: 'Mejores auriculares para regalar' },
       { href: '/guias/regalos-tecnologicos-para-hombre', texto: 'Regalos tecnológicos para hombre' },
       { href: '/mejores/mejores-smartwatch', texto: 'Relojes inteligentes, comparados' },
-      { href: '/guias/que-nintendo-switch-y-juegos-regalar-2026', texto: 'Qué Nintendo Switch regalar en Navidad 2026' },
-      { href: '/guias/que-loreal-regalar-en-diciembre-2026', texto: 'L’Oréal para regalar: pelo, piel y maquillaje' },
       { href: '/precio-hoy', texto: 'Precios de hoy por categoría' },
-    ],
-  },
-  {
-    slug: 'que-nintendo-switch-y-juegos-regalar-2026',
-    titulo: 'Qué Nintendo Switch regalar en Navidad 2026',
-    seoTitulo: 'Qué consola Nintendo regalar en 2026: Switch 2, OLED o Lite',
-    seoDescripcion:
-      'Switch 2, Switch OLED o Switch Lite: cuál regalar según quién juega, qué juegos elegir y qué chequear antes de pagar. Fichas para ver el precio de hoy.',
-    descripcion:
-      'Cómo elegir una consola Nintendo para regalar en Navidad: diferencias entre Switch 2, Switch OLED y Switch Lite, qué juegos conviene sumar, edición correcta y qué revisar antes de pagar.',
-    pregunta: '¿Qué consola de Nintendo conviene regalar en diciembre de 2026?',
-    respuestaCorta:
-      'Si la persona juega en el living y en familia, la Switch 2 o la Switch OLED; si juega sobre todo sola y en movimiento, la Switch Lite, que es solo portátil. Fijate que el juego sea de la edición de esa consola, que el pack traiga lo que esperás y que la publicación sea de tienda oficial con garantía en Argentina. El precio de hoy está en cada ficha.',
-    secciones: [
-      {
-        h: 'Switch 2, Switch OLED o Switch Lite: cuál elegir',
-        p: [
-          'La Switch 2 es la consola más nueva de Nintendo. Muchos juegos de la Switch anterior también funcionan en ella, pero los juegos hechos para Switch 2 solo se juegan en Switch 2.',
-          'La Switch OLED es de la generación anterior, con pantalla OLED, y se usa en la tele o como portátil. Sigue teniendo el catálogo más grande de juegos de Switch.',
-          'La Switch Lite es más chica y liviana, pero es solo portátil: no se conecta a la tele. Sirve para quien juega en el colectivo o en el cuarto, y no para jugar en familia en el living.',
-        ],
-      },
-      {
-        h: 'Qué juegos suman más para regalar',
-        p: [
-          'Para jugar de a varios, buscá Mario Kart (hay una versión para Switch 2 y otra, Mario Kart 8 Deluxe, para Switch) o Super Mario Party Jamboree. Para jugar solo, Zelda, Pokémon y los juegos de aventura.',
-          'Revisá siempre en la publicación para qué consola es el juego. Hay ediciones para Switch y para Switch 2 con nombres parecidos, y no es lo mismo.',
-        ],
-      },
-      {
-        h: 'Físico o digital, y qué más hace falta',
-        p: [
-          'El juego físico se puede prestar y revender, y es más fácil de regalar envuelto. El digital se descarga y queda en la cuenta de quien lo canjea.',
-          'Si van a jugar de a dos, fijate si hace falta un segundo joystick. Una tarjeta de saldo o una suscripción online también son regalos útiles.',
-        ],
-      },
-      {
-        h: 'Antes de pagar: tienda oficial, garantía y entrega',
-        p: [
-          'Elegí tienda oficial o vendedor con buena reputación y garantía en Argentina. Con consolas, un precio muy por debajo del resto de las publicaciones merece una segunda mirada.',
-          'Mirá la fecha de entrega en la publicación y elegí una que llegue antes del 24 de diciembre.',
-        ],
-      },
-    ],
-    cta: { href: '/regalos-navidad#nintendo-switch-navidad', titulo: 'Nintendo Switch para Navidad', boton: 'Ver consolas Nintendo 🎮' },
-    faq: [
-      {
-        q: '¿Cuál es la diferencia entre la Switch 2 y la Switch OLED?',
-        a: 'La Switch 2 es la consola más nueva y corre los juegos hechos para Switch 2; la Switch OLED es de la generación anterior y tiene pantalla OLED. Revisá para qué consola es cada juego antes de comprarlo.',
-      },
-      {
-        q: '¿La Switch Lite se puede conectar a la tele?',
-        a: 'No: es solo portátil. Si querés jugar en el televisor, elegí la Switch OLED o la Switch 2.',
-      },
-      {
-        q: '¿Qué juego conviene regalar si van a jugar varios?',
-        a: 'Mario Kart y Super Mario Party Jamboree son de los más elegidos para jugar de a varios. Fijate si necesitan un segundo joystick.',
-      },
-    ],
-    enlaces: [
-      { href: '/regalos-navidad#nintendo-switch-navidad', texto: 'Nintendo Switch para Navidad' },
-      { href: '/precio/consola-nintendo-switch-2-juego-descargable-mario-kart-world-mla80242025', texto: 'Nintendo Switch 2 + Mario Kart World: ver el precio de hoy' },
-      { href: '/precio/consola-nintendo-switch-2-mla48921521', texto: 'Consola Nintendo Switch 2: ver precio en Mercado Libre' },
-      { href: '/precio/consola-nintendo-switch-oled-juego-descargable-super-mario-bros-mla31000132', texto: 'Nintendo Switch OLED + Super Mario Bros. Wonder: ver el precio de hoy' },
-      { href: '/precio/nintendo-switch-lite-32gb-azul-mla17974763', texto: 'Nintendo Switch Lite 32 GB azul: ver precio en Mercado Libre' },
-      { href: '/precio/mario-kart-world-nintendo-switch-2-fisico-mla51929491', texto: 'Mario Kart World para Switch 2: ver precio en Mercado Libre' },
-      { href: '/precio/mario-kart-8-deluxe-nintendo-switch-fisico-mla6407334', texto: 'Mario Kart 8 Deluxe para Switch: ver precio en Mercado Libre' },
-      { href: '/precio/zelda-tears-of-the-kingdom-switch-2-edition-fisico-mla49823187', texto: 'Zelda Tears of the Kingdom para Switch 2: ver precio en Mercado Libre' },
-      { href: '/precio/pokemon-legends-z-a-nintendo-switch-mla53220256', texto: 'Pokémon Legends Z-A para Switch: ver precio en Mercado Libre' },
-      { href: '/precio/super-mario-party-jamboree-nintendo-switch-mla47224089', texto: 'Super Mario Party Jamboree para Switch: ver precio en Mercado Libre' },
-      { href: '/guias/mejores-regalos-tech-para-navidad-2026', texto: 'Mejores regalos tech para Navidad 2026' },
-      { href: '/guias/regalos-de-navidad-por-presupuesto', texto: 'Regalos de Navidad por presupuesto' },
-    ],
-  },
-  {
-    slug: 'que-loreal-regalar-en-diciembre-2026',
-    titulo: 'L’Oréal para regalar en Navidad 2026: pelo, piel y maquillaje',
-    seoTitulo: 'L’Oréal para regalar 2026: pelo, piel y maquillaje',
-    seoDescripcion:
-      'Cómo elegir L’Oréal para regalar: pelo, cuidado de la piel y maquillaje. Qué mirar en cada uno y fichas para ver el precio de hoy en Mercado Libre.',
-    descripcion:
-      'Guía para elegir productos del grupo L’Oréal para regalar: tratamiento capilar, cuidado de la piel y maquillaje, qué mirar en cada rubro y cómo comprar con garantía de originalidad.',
-    pregunta: '¿Qué producto L’Oréal conviene regalar en diciembre de 2026?',
-    respuestaCorta:
-      'Elegí según lo que necesita la persona: para el pelo, un kit de tratamiento (reparación, antifrizz o anticaída); para la piel, una crema hidratante o un sérum acorde a su tipo de piel; para maquillaje, productos básicos de uso diario. Comprá en tienda oficial de la marca para asegurarte de que sea original, y mirá la fecha de entrega si es para regalar.',
-    secciones: [
-      {
-        h: 'Pelo: reparación, antifrizz o anticaída',
-        p: [
-          'Un kit con shampoo y máscara o sérum rinde más que un producto suelto. Elegí según el problema: pelo seco o dañado, frizz o caída.',
-          'Las líneas profesionales como Série Expert y Kérastase se venden en distintos formatos; revisá los mililitros para comparar de verdad entre publicaciones.',
-        ],
-      },
-      {
-        h: 'Piel: hidratar primero, activos después',
-        p: [
-          'Una crema hidratante como la de CeraVe sirve para piel seca y se usa todos los días. Para un cuidado más específico hay cremas y sérums de Vichy y La Roche-Posay.',
-          'Con productos que llevan retinol conviene empezar de a poco y usar protector solar de día. Ante dudas o piel sensible, consultá con un dermatólogo antes de regalarlo.',
-        ],
-      },
-      {
-        h: 'Maquillaje: básicos que se usan seguido',
-        p: [
-          'Una máscara de pestañas, un polvo compacto o un labial líquido son regalos que se usan seguido. Elegí el tono con cuidado: en el caso de bases, labiales y polvos, si dudás, regalá un producto sin tono o pedí que incluyan el ticket de cambio.',
-        ],
-      },
-      {
-        h: 'Cómo comprar sin errores',
-        p: [
-          'Priorizá tienda oficial de la marca: en cosmética y perfumería es la forma de asegurarte de que el producto sea original y esté en fecha.',
-          'Antes de pagar, mirá los mililitros, el contenido del kit y la fecha de entrega. Si es para Navidad, elegí una entrega que llegue antes del 24 de diciembre.',
-        ],
-      },
-    ],
-    cta: { href: '/regalos-navidad#loreal-navidad', titulo: 'L’Oréal: pelo, piel y maquillaje', boton: 'Ver ofertas L’Oréal 💄' },
-    faq: [
-      {
-        q: '¿Llegan estos productos antes de Navidad?',
-        a: 'La fecha de entrega aparece en la publicación antes de pagar. Elegí una que llegue antes del 24 de diciembre.',
-      },
-      {
-        q: '¿Cómo sé si un producto de cosmética es original?',
-        a: 'Comprá en la tienda oficial de la marca en Mercado Libre y revisá las opiniones y la fecha de vencimiento que figure en la publicación.',
-      },
-      {
-        q: '¿Qué conviene para regalar: pelo, piel o maquillaje?',
-        a: 'El tratamiento capilar y las cremas hidratantes son los más fáciles de acertar. El maquillaje conviene si conocés el tono que usa la persona.',
-      },
-    ],
-    enlaces: [
-      { href: '/regalos-navidad#loreal-navidad', texto: 'L’Oréal: pelo, piel y maquillaje' },
-      { href: '/precio/kit-loreal-absolut-repair-molecular-shampoo-mascara-serum-mla66686778', texto: 'Kit L’Oréal Absolut Repair Molecular: ver el precio de hoy' },
-      { href: '/precio/shampoo-l-oreal-x-1500-serie-expert-absolut-repair-p-secos-mla46498757', texto: 'Shampoo Série Expert Absolut Repair: ver el precio de hoy' },
-      { href: '/precio/kerastase-aceite-antifrizz-elixir-ultime-75ml-mla73089380', texto: 'Kérastase Elixir Ultime aceite antifrizz: ver precio en Mercado Libre' },
-      { href: '/precio/kit-descubrimiento-kerastase-genesis-anti-caida-mla43767552', texto: 'Kit Kérastase Génesis anti-caída: ver precio en Mercado Libre' },
-      { href: '/precio/crema-redensificante-de-dia-vichy-neovadiol-dia-para-piel-mla21459156', texto: 'Vichy Neovadiol: ver el precio de hoy' },
-      { href: '/precio/la-roche-posay-retinol-b3-serum-facial-antiarrugas-profundas-mla73447678', texto: 'La Roche-Posay Retinol B3: ver el precio de hoy' },
-      { href: '/precio/crema-hidratante-cerave-rostro-y-cuerpo-piel-seca-454g-mla19309318', texto: 'CeraVe crema hidratante: ver el precio de hoy' },
-      { href: '/precio/maybelline-mascara-lash-sensational-sky-high-very-black-mla50186822', texto: 'Maybelline Sky High máscara de pestañas: ver precio en Mercado Libre' },
-      { href: '/precio/kit-elvive-dream-liso-mla53514934', texto: 'Kit Elvive Dream Liso: ver precio en Mercado Libre' },
-      { href: '/guias/regalos-de-navidad-por-presupuesto', texto: 'Regalos de Navidad por presupuesto' },
     ],
   },
   {
@@ -1298,6 +1155,8 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
       { href: '/precio/cafetera-nescafe-dolce-gusto-230v-blanca-genio-s-blanco-mla18060098', texto: 'Cafetera Dolce Gusto Genio S: precio hoy' },
       { href: '/guias/regalos-tecnologicos-para-hombre', texto: 'Regalos tecnológicos para hombre' },
       { href: '/regalos-navidad', texto: 'Regalos de Navidad por presupuesto' },
+      { href: '/guias/herramientas-para-regalar-en-navidad-2026', texto: 'Herramientas para regalar' },
+      { href: '/guias/regalos-para-la-casa-navidad-2026', texto: 'Regalos para la casa en Navidad' },
     ],
   },
   {
@@ -1528,19 +1387,297 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
       { href: '/hoy', texto: 'Ofertas de hoy' },
     ],
   },
+  {
+    slug: 'regalos-para-la-casa-navidad-2026',
+    titulo: 'Regalos para la casa en Navidad 2026: colchón, heladera, placard y más',
+    seoTitulo: 'Regalos para la casa en Navidad 2026: qué elegir',
+    seoDescripcion:
+      'Regalos para la casa en Navidad 2026: colchón, sommier, heladera, placard y máquina de coser. Qué mirar en cada uno y el precio de hoy en Mercado Libre.',
+    descripcion:
+      'Ideas de regalo para el hogar en Navidad 2026: colchones y sommiers, heladeras, placards y máquinas de coser. Qué revisar antes de comprar y cómo asegurar que llegue antes del 24 de diciembre.',
+    pregunta: '¿Qué conviene regalar para la casa en Navidad 2026?',
+    respuestaCorta:
+      'Un colchón o un sommier si el actual tiene años, una heladera si la de la casa está al límite, un placard para ordenar o una máquina de coser para quien arregla ropa en casa. Son regalos grandes: conviene regalarlos entre varios, elegir tienda oficial o vendedor con garantía y confirmar en la publicación que la entrega llegue antes del 24 de diciembre. El precio de hoy está en cada comparativa.',
+    secciones: [
+      {
+        h: 'Colchón o sommier: el regalo que se usa todas las noches',
+        p: [
+          'Un colchón se cambia cada varios años y casi nunca se compra por gusto: por eso es un buen regalo grupal. Elegí la medida de la cama (1 plaza, 2 plazas, queen o king) y fijate la densidad y el tipo: resortes pocket para más soporte, espuma para un precio más contenido.',
+          'Si es un sommier, confirmá que incluya la base y las patas, y que la medida entre por la puerta y la escalera de la casa.',
+        ],
+        link: { href: '/mejores/mejores-colchones', texto: 'Colchones comparados' },
+      },
+      {
+        h: 'Heladera: capacidad y consumo',
+        p: [
+          'Para una pareja alcanza con 250 a 300 litros; una familia de cuatro o más va mejor con 350 litros o más. El No Frost evita descongelar a mano y la tecnología inverter gasta menos luz.',
+          'Medí el hueco donde va y el ancho de la puerta de entrada antes de pagar. Revisá si el envío incluye el flete a domicilio y la instalación.',
+        ],
+        link: { href: '/mejores/mejores-heladeras', texto: 'Heladeras comparadas' },
+      },
+      {
+        h: 'Placard, máquina de coser y otros útiles',
+        p: [
+          'Un placard o ropero armable ordena un cuarto sin obra. Fijate el material, el peso que aguantan las barras y si llega armado o para armar.',
+          'Una máquina de coser doméstica sirve para ajustar ropa, hacer cortinas o empezar un emprendimiento. Revisá que traiga las puntadas básicas, el ojalador automático y los accesorios en la caja.',
+        ],
+      },
+      {
+        h: 'Antes de pagar: entrega y garantía',
+        p: [
+          'Los artículos grandes tienen entregas más lentas. Mirá la fecha en la publicación antes de pagar y elegí una que llegue antes del 24 de diciembre.',
+          'Priorizá tienda oficial o vendedores con buena reputación, factura y garantía en Argentina.',
+        ],
+      },
+    ],
+    cta: { href: '/mejores/mejores-colchones', titulo: 'Colchones en oferta hoy, comparados', boton: 'Ver colchones comparados 🛏️' },
+    categoria: { slug: 'colchones', nombre: 'colchones' },
+    comparativa: 'mejores-colchones',
+    faq: [
+      {
+        q: '¿Qué regalo grande conviene hacer entre varios?',
+        a: 'Un colchón, un sommier o una heladera: son compras que la persona suele postergar y que se usan todos los días.',
+      },
+      {
+        q: '¿Cuántos litros de heladera conviene elegir?',
+        a: 'Entre 250 y 300 litros para una pareja; 350 litros o más para una familia de cuatro. Medí el espacio antes de comprar.',
+      },
+      {
+        q: '¿Llega antes de Navidad un artículo grande?',
+        a: 'La fecha de entrega figura en la publicación antes de pagar. Elegí una que llegue antes del 24 de diciembre y confirmá si el envío es a domicilio.',
+      },
+    ],
+    enlaces: [
+      { href: '/mejores/mejores-colchones', texto: 'Colchones comparados' },
+      { href: '/mejores/mejores-colchones-2-plazas', texto: 'Colchones de 2 plazas' },
+      { href: '/mejores/mejores-heladeras', texto: 'Heladeras comparadas' },
+      { href: '/categoria/colchones', texto: 'Ofertas de colchones hoy' },
+      { href: '/categoria/heladeras', texto: 'Ofertas de heladeras hoy' },
+      { href: '/regalos-navidad', texto: 'Regalos de Navidad por presupuesto' },
+      { href: '/hogar', texto: 'Hogar en oferta' },
+      { href: '/guias/colchon-o-sommier-por-medida-y-presupuesto-2026', texto: 'Colchón o sommier: cuál comprar' },
+      { href: '/guias/heladera-no-frost-o-ciclica-que-litros-elegir-2026', texto: 'Heladera no frost o cíclica y cuántos litros' },
+      { href: '/guias/placard-ropero-y-muebles-de-dormitorio-como-elegir-2026', texto: 'Placard y muebles de dormitorio' },
+      { href: '/guias/herramientas-para-regalar-en-navidad-2026', texto: 'Herramientas para regalar' },
+    ],
+  },
+  {
+    slug: 'amigo-invisible-ideas-por-presupuesto-2026',
+    titulo: 'Amigo invisible 2026: ideas de regalo por presupuesto',
+    seoTitulo: 'Amigo invisible 2026: ideas de regalo por presupuesto',
+    seoDescripcion:
+      'Ideas de regalo para el amigo invisible 2026: qué comprar según el monto del grupo, regalos que sirven para todos y cómo asegurar que llegue a tiempo.',
+    descripcion:
+      'Qué regalar en el amigo invisible 2026 según el presupuesto del grupo: ideas que le sirven a casi cualquiera, qué evitar y cómo comprar a tiempo en Mercado Libre.',
+    pregunta: '¿Qué regalar en un amigo invisible en 2026?',
+    respuestaCorta:
+      'Algo útil y neutro que le sirva a casi cualquiera: un perfume o una crema, auriculares, una botella térmica, un pequeño electrodoméstico de cocina o un juego de mesa. Primero definí el monto del grupo y buscá dentro de ese rango; si no conocés a la persona, evitá talles y tonos. Comprá con unos días de margen y confirmá la fecha de entrega en la publicación.',
+    secciones: [
+      {
+        h: 'Si conocés poco a la persona',
+        p: [
+          'Elegí algo de uso diario y sin talle: una botella térmica, una taza, un set de mate, una crema de manos o un perfume en tamaño chico.',
+          'Evitá ropa y maquillaje con tono: acertar es más difícil y cambiarlo cuesta más.',
+        ],
+      },
+      {
+        h: 'Si le gusta la tecnología',
+        p: [
+          'Auriculares inalámbricos, un parlante portátil, un cargador de buena marca o un soporte para el celular suelen sumar a casi todos.',
+          'Revisá que el accesorio sea compatible con su celular y que la publicación tenga garantía.',
+        ],
+        link: { href: '/guias/mejores-auriculares-para-regalar', texto: 'Auriculares para regalar' },
+      },
+      {
+        h: 'Si le gusta la cocina o la casa',
+        p: [
+          'Una freidora de aire chica, una licuadora portátil, una cafetera de cápsulas o un juego de cuchillos se usan seguido.',
+          'Fijate el tamaño: un electrodoméstico grande no entra en todas las cocinas.',
+        ],
+        link: { href: '/categoria/freidoras-de-aire', texto: 'Freidoras de aire en oferta' },
+      },
+      {
+        h: 'Cómo comprar sin apuro',
+        p: [
+          'Con el monto definido, filtrá por presupuesto y mirá la fecha de entrega de cada publicación. Elegí una que llegue antes del día del sorteo o de la reunión.',
+        ],
+      },
+    ],
+    cta: { href: '/regalos-navidad', titulo: 'Regalos de Navidad por presupuesto', boton: 'Ver regalos por presupuesto 🎁' },
+    faq: [
+      {
+        q: '¿Qué regalar si no sé el gusto de la persona?',
+        a: 'Algo de uso diario y sin talle: una botella térmica, una crema o un perfume en tamaño chico, un set de mate.',
+      },
+      {
+        q: '¿Cómo me organizo con el monto del grupo?',
+        a: 'Fijá el monto antes de buscar y comprá dentro de ese rango. En la página de regalos de Navidad podés ver las ofertas de hoy por presupuesto.',
+      },
+      {
+        q: '¿Hasta cuándo conviene comprar el regalo?',
+        a: 'Con unos días de margen: la fecha de entrega aparece en la publicación antes de pagar.',
+      },
+    ],
+    enlaces: [
+      { href: '/regalos-navidad', texto: 'Regalos de Navidad por presupuesto' },
+      { href: '/regalos-navidad/hasta-300000', texto: 'Regalos hasta 300.000 pesos' },
+      { href: '/guias/regalos-de-navidad-por-presupuesto', texto: 'Regalos de Navidad según presupuesto' },
+      { href: '/guias/regalos-de-navidad-hasta-100000-pesos', texto: 'Regalos de Navidad hasta 100.000 pesos' },
+      { href: '/mejores/mejores-perfumes', texto: 'Perfumes, comparados' },
+      { href: '/hoy', texto: 'Ofertas de hoy' },
+      { href: '/guias/regalos-para-la-casa-navidad-2026', texto: 'Regalos para la casa en Navidad' },
+      { href: '/guias/herramientas-para-regalar-en-navidad-2026', texto: 'Herramientas para regalar' },
+    ],
+  },
+  {
+    slug: 'que-bicicleta-regalar-navidad-2026',
+    titulo: '¿Qué bicicleta regalar en Navidad 2026? Rodado, tipo y qué revisar',
+    seoTitulo: 'Qué bicicleta regalar en Navidad 2026: guía rápida',
+    seoDescripcion:
+      'Qué bicicleta regalar en Navidad 2026: rodado según la altura, mountain bike, urbana o eléctrica, qué revisar antes de pagar y el precio de hoy.',
+    descripcion:
+      'Cómo elegir una bicicleta para regalar en Navidad 2026: el rodado según quién la usa, mountain bike, urbana o eléctrica, y qué revisar en la publicación antes de pagar.',
+    pregunta: '¿Qué bicicleta conviene regalar en Navidad 2026?',
+    respuestaCorta:
+      'Primero el rodado, que depende de la altura: rodado 12 a 16 para chicos chicos, 20 para chicos más grandes, 26 o 29 para adultos. Después el uso: mountain bike para tierra y salidas, urbana para ir a trabajar, eléctrica si hay cuestas o distancia. Revisá si llega armada o por armar y la fecha de entrega antes del 24 de diciembre. El precio de hoy está en la comparativa.',
+    secciones: [
+      {
+        h: 'El rodado según la altura',
+        p: [
+          'En chicos, el rodado se elige por la altura y no por la edad: el chico tiene que llegar al piso con los pies al sentarse. Si dudás, medí la altura de la entrepierna.',
+          'En adultos, el rodado 29 rinde mejor en calle y camino parejo; el 26 es más ágil y más fácil de manejar en espacios chicos.',
+        ],
+      },
+      {
+        h: 'Mountain bike, urbana o eléctrica',
+        p: [
+          'La mountain bike sirve para salir a pedalear por tierra o parques. La urbana, con guardabarros y portaequipaje, es más cómoda para ir a trabajar.',
+          'La eléctrica ayuda en cuestas y distancias largas; revisá la autonomía de la batería y que tenga garantía y repuestos en el país.',
+        ],
+        link: { href: '/categoria/bicicletas', texto: 'Ver bicicletas en oferta hoy' },
+      },
+      {
+        h: 'Armada o por armar, y el casco',
+        p: [
+          'Muchas bicicletas llegan en caja y hay que armarlas: confirmá si la publicación incluye el armado o hacelo en un taller.',
+          'Sumale un casco: es un accesorio que conviene regalar junto con la bicicleta, sobre todo en chicos.',
+        ],
+      },
+    ],
+    cta: { href: '/mejores/mejores-bicicletas', titulo: 'Bicicletas en oferta hoy, comparadas', boton: 'Ver bicicletas comparadas 🚲' },
+    categoria: { slug: 'bicicletas', nombre: 'bicicletas' },
+    comparativa: 'mejores-bicicletas',
+    faq: [
+      {
+        q: '¿Cómo sé qué rodado necesita un chico?',
+        a: 'Por la altura: tiene que apoyar los pies en el piso al sentarse. A modo orientativo, rodado 12 a 16 para los más chicos y 20 para los de 6 a 9 años.',
+      },
+      {
+        q: '¿Qué conviene para ir a trabajar?',
+        a: 'Una bicicleta urbana con guardabarros y portaequipaje, o una eléctrica si hay cuestas o más de unos pocos kilómetros.',
+      },
+      {
+        q: '¿La bicicleta llega armada?',
+        a: 'Depende de la publicación: muchas llegan por armar. Está indicado en la ficha antes de pagar.',
+      },
+    ],
+    enlaces: [
+      { href: '/mejores/mejores-bicicletas', texto: 'Bicicletas comparadas' },
+      { href: '/categoria/bicicletas', texto: 'Ofertas de bicicletas hoy' },
+      { href: '/regalos-navidad', texto: 'Regalos de Navidad por presupuesto' },
+      { href: '/guias/regalos-para-papa-navidad-2026', texto: 'Regalos para papá' },
+      { href: '/guias/que-auto-a-bateria-comprar-para-chicos', texto: 'Autos a batería para chicos' },
+      { href: '/guias/regalos-para-la-casa-navidad-2026', texto: 'Regalos para la casa en Navidad' },
+      { href: '/guias/herramientas-para-regalar-en-navidad-2026', texto: 'Herramientas para regalar' },
+    ],
+  },
+  {
+    slug: 'preparar-la-casa-para-el-verano-2026',
+    titulo: 'Preparar la casa para el verano 2026: pileta, ventilador y aire acondicionado',
+    seoTitulo: 'Preparar la casa para el verano 2026: qué comprar',
+    seoDescripcion:
+      'Qué comprar para el verano 2026: pileta, ventilador, aire acondicionado y muebles de jardín. Cómo elegir cada uno y el precio de hoy en Mercado Libre.',
+    descripcion:
+      'Guía para equipar la casa para el verano 2026: piletas, ventiladores, aires acondicionados y muebles de jardín. Cómo elegir según el espacio y cuándo comprar.',
+    pregunta: '¿Qué conviene comprar para el verano 2026?',
+    respuestaCorta:
+      'Lo que primero se agota con el calor es el ventilador y el aire acondicionado, y en piletas conviene elegir antes de que llegue la ola de calor. Elegí el ventilador por tipo (de pie, de techo o turbo), el aire por frigorías según los metros del ambiente y la pileta por capacidad y por el espacio del patio. Mirá la fecha de entrega: en pleno calor las entregas se demoran.',
+    secciones: [
+      {
+        h: 'Ventilador: de pie, de techo o turbo',
+        p: [
+          'El de pie es el más versátil y se mueve de cuarto en cuarto; el de techo libera espacio y mueve más aire; el turbo es potente pero ruidoso.',
+          'Fijate la cantidad de velocidades, si oscila y el nivel de ruido, sobre todo si es para el dormitorio.',
+        ],
+        link: { href: '/mejores/mejores-ventiladores', texto: 'Ventiladores comparados' },
+      },
+      {
+        h: 'Aire acondicionado: frigorías y consumo',
+        p: [
+          'Las frigorías dependen de los metros cuadrados, del sol y de cuánta gente haya en el ambiente. Para saber cuántas necesitás, usá la calculadora de frigorías del sitio.',
+          'El inverter consume menos energía y mantiene la temperatura más estable. Confirmá si el precio incluye la instalación.',
+        ],
+        link: { href: '/calculadora-frigorias', texto: 'Calculadora de frigorías' },
+      },
+      {
+        h: 'Pileta: estructural, inflable o de lona',
+        p: [
+          'La estructural dura más y aguanta mejor el uso; la inflable es más económica y se guarda fácil. Medí el patio y nivelá el piso antes de armarla.',
+          'Revisá que incluya bomba y filtro, y sumá los productos de mantenimiento al presupuesto.',
+        ],
+        link: { href: '/mejores/mejores-piletas', texto: 'Piletas comparadas' },
+      },
+      {
+        h: 'Muebles de jardín y sombra',
+        p: [
+          'Una reposera, un juego de jardín o una sombrilla completan el patio. Elegí materiales que aguanten el sol y la lluvia, y fijate si traen cubierta.',
+        ],
+        link: { href: '/categoria/muebles-de-jardin', texto: 'Muebles de jardín en oferta' },
+      },
+    ],
+    cta: { href: '/mejores/mejores-ventiladores', titulo: 'Ventiladores en oferta hoy, comparados', boton: 'Ver ventiladores comparados 🌀' },
+    categoria: { slug: 'ventiladores', nombre: 'ventiladores' },
+    comparativa: 'mejores-ventiladores',
+    faq: [
+      {
+        q: '¿Conviene un ventilador o un aire acondicionado?',
+        a: 'El ventilador es más económico y alcanza para días templados; el aire es la opción para noches de mucho calor o ambientes cerrados.',
+      },
+      {
+        q: '¿Cuántas frigorías necesito?',
+        a: 'Depende de los metros cuadrados y del sol que reciba el ambiente. La calculadora de frigorías del sitio te da un número orientativo.',
+      },
+      {
+        q: '¿Cuándo conviene comprar una pileta?',
+        a: 'Antes de que llegue el calor fuerte: las entregas se demoran en pleno verano y el armado lleva tiempo.',
+      },
+    ],
+    enlaces: [
+      { href: '/mejores/mejores-ventiladores', texto: 'Ventiladores comparados' },
+      { href: '/mejores/mejores-aires-acondicionados', texto: 'Aires acondicionados comparados' },
+      { href: '/mejores/mejores-piletas', texto: 'Piletas comparadas' },
+      { href: '/calculadora-frigorias', texto: 'Calculadora de frigorías' },
+      { href: '/verano', texto: 'Ofertas para el verano' },
+      { href: '/guias/ventilador-o-aire-portatil', texto: 'Ventilador o aire portátil' },
+      { href: '/guias/mejor-pileta-estructural', texto: 'La mejor pileta estructural' },
+      { href: '/guias/aire-acondicionado-o-ventilador-verano-2026-que-conviene', texto: 'Aire acondicionado o ventilador' },
+    ],
+  },
 ]
 
 export const FECHAS_GUIAS_DICIEMBRE_2026: Record<string, { publicada: string; modificada: string }> = Object.fromEntries(
   GUIAS_DICIEMBRE_2026.map(g => [
     g.slug,
     // Las dos guías del 1/12 (presupuesto y tech), las de los rallies y la de iPhone (2/12) salen con fecha propia; el resto, 30/11.
-    ['que-auto-a-bateria-comprar-para-chicos'].includes(g.slug)
+    ['regalos-para-la-casa-navidad-2026', 'amigo-invisible-ideas-por-presupuesto-2026', 'que-bicicleta-regalar-navidad-2026', 'preparar-la-casa-para-el-verano-2026'].includes(g.slug)
+      ? { publicada: '2026-12-09', modificada: '2026-12-09' }
+      : ['que-auto-a-bateria-comprar-para-chicos'].includes(g.slug)
       ? { publicada: '2026-12-06', modificada: '2026-12-06' }
       : ['regalos-gamer-navidad-2026', 'regalos-para-papa-navidad-2026', 'regalos-para-mama-navidad-2026', 'regalos-de-navidad-hasta-100000-pesos'].includes(g.slug)
       ? { publicada: '2026-12-05', modificada: '2026-12-05' }
       : ['regalos-de-navidad-por-presupuesto', 'mejores-regalos-tech-para-navidad-2026'].includes(g.slug)
       ? { publicada: '2026-12-01', modificada: '2026-12-01' }
-      : ['que-nintendo-switch-y-juegos-regalar-2026', 'que-loreal-regalar-en-diciembre-2026', 'que-iphone-regalar-en-navidad'].includes(g.slug)
+      : ['que-iphone-regalar-en-navidad'].includes(g.slug)
         ? { publicada: '2026-12-02', modificada: '2026-12-02' }
         : { publicada: '2026-11-30', modificada: '2026-11-30' },
   ]),

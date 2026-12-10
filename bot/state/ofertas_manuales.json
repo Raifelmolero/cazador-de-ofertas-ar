@@ -29514,17 +29514,6 @@
    "agregada": "2026-12-03"
   },
   {
-   "id": "MLA80006988",
-   "title": "Mochila Urbana Impermeable Levys Bazar para Notebook de 18\" con Tiras Acolchadas y Bolsillos Porta Botellas",
-   "url": "https://www.mercadolibre.com.ar/mochila-urbana-impermeable-levys-bazar-para-notebook-de-18-con-tiras-acolchadas-y-bolsillos-porta-botellas/p/MLA80006988",
-   "price_prev": 29999,
-   "price_cur": 22899,
-   "discount": 24,
-   "img": "https://http2.mlstatic.com/D_NQ_NP_2X_642473-MLA116941909358_092026-F.webp",
-   "cuotas": null,
-   "agregada": "2026-12-03"
-  },
-  {
    "id": "MLA67306973",
    "title": "Cargador Portátil GrnOas.E de 10000 mAh con 2 USB y USB-C para iPhone, Samsung y Xiaomi",
    "url": "https://www.mercadolibre.com.ar/cargador-portatil-grnoase-de-10000-mah-con-2-usb-y-usb-c-para-iphone-samsung-y-xiaomi/p/MLA67306973",
@@ -29532,17 +29521,6 @@
    "price_cur": 21999,
    "discount": 31,
    "img": "https://http2.mlstatic.com/D_NQ_NP_2X_753422-MLA109635664077_032026-F.webp",
-   "cuotas": null,
-   "agregada": "2026-12-03"
-  },
-  {
-   "id": "MLA27872307",
-   "title": "Secador Pelo Cabello Spica Sp-1900 2 Velocidades Color Rosa",
-   "url": "https://www.mercadolibre.com.ar/secador-pelo-cabello-spica-sp-1900-2-velocidades-color-rosa/p/MLA27872307",
-   "price_prev": 29099,
-   "price_cur": 21499,
-   "discount": 26,
-   "img": "https://http2.mlstatic.com/D_NQ_NP_2X_639035-MLA105898854547_012026-F.webp",
    "cuotas": null,
    "agregada": "2026-12-03"
   },
@@ -70453,6 +70431,39 @@
    "price_cur": 24999,
    "discount": 50,
    "img": "https://http2.mlstatic.com/D_NQ_NP_2X_981523-MLA78185588882_082024-F.webp",
+   "cuotas": null,
+   "agregada": "2026-12-10"
+  },
+  {
+   "id": "MLA80006988",
+   "title": "Mochila Urbana Impermeable Levys Bazar para Notebook de 18\" con Tiras Acolchadas y Bolsillos Porta Botellas",
+   "url": "https://www.mercadolibre.com.ar/mochila-urbana-impermeable-levys-bazar-para-notebook-de-18-con-tiras-acolchadas-y-bolsillos-porta-botellas/p/MLA80006988",
+   "price_prev": 29999,
+   "price_cur": 22899,
+   "discount": 24,
+   "img": "https://http2.mlstatic.com/D_NQ_NP_2X_642473-MLA116941909358_092026-F.webp",
+   "cuotas": null,
+   "agregada": "2026-12-10"
+  },
+  {
+   "id": "MLA27872307",
+   "title": "Secador Pelo Cabello Spica Sp-1900 2 Velocidades Color Rosa",
+   "url": "https://www.mercadolibre.com.ar/secador-pelo-cabello-spica-sp-1900-2-velocidades-color-rosa/p/MLA27872307",
+   "price_prev": 29099,
+   "price_cur": 21499,
+   "discount": 26,
+   "img": "https://http2.mlstatic.com/D_NQ_NP_2X_639035-MLA105898854547_012026-F.webp",
+   "cuotas": null,
+   "agregada": "2026-12-10"
+  },
+  {
+   "id": "MLA20083342",
+   "title": "Cepillo Plancha Pelo Alisador Secador Electrico Cabello",
+   "url": "https://www.mercadolibre.com.ar/cepillo-plancha-pelo-alisador-secador-electrico-cabello/p/MLA20083342",
+   "price_prev": 32459,
+   "price_cur": 20830,
+   "discount": 36,
+   "img": "https://http2.mlstatic.com/D_NQ_NP_2X_624230-MLA100007273471_122025-F.webp",
    "cuotas": null,
    "agregada": "2026-12-10"
   }

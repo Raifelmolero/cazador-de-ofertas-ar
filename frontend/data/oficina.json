@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-10T14:25:59+00:00",
+  "generado": "2026-12-11T02:44:16+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -14,7 +14,7 @@
       "agentes": [
         {
           "nombre": "Cazador (bot)",
-          "tarea": "Revisó 6406 productos en la última corrida"
+          "tarea": "Revisó 5977 productos en la última corrida"
         }
       ],
       "metricas": [
@@ -66,7 +66,7 @@
       "automatico": false,
       "frecuencia": "A demanda",
       "badge": "A demanda",
-      "ultima_actividad": "2026-12-10T03:33:05Z",
+      "ultima_actividad": "2026-12-11T01:53:55Z",
       "agentes": [
         {
           "nombre": "marketing-seo",
@@ -76,7 +76,7 @@
       "metricas": [
         {
           "label": "Guías publicadas",
-          "valor": 190
+          "valor": 194
         },
         {
           "label": "Comparativas",

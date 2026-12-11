@@ -12,6 +12,7 @@ import TerminoBF from '@/components/black-friday/TerminoBF'
 import EnlaceNavidad from '@/components/EnlaceNavidad'
 import { ETIQUETA_MODO_BF, modoBF } from '@/lib/cybermonday'
 import { excluidoDeCta } from '@/lib/cta-destacados'
+import { enlazarModelos } from '@/lib/enlazar-modelos'
 import CanalWhatsAppBF from '@/components/black-friday/CanalWhatsAppBF'
 import { breadcrumbLD, faqLD, itemListLD } from '@/lib/bf-jsonld'
 import { getLandingBF, productosDeItems } from '@/lib/black-friday-landings'
@@ -30,6 +31,25 @@ export default function GuiaBFPage({ g }: { g: Guia }) {
   const fechas = fechasGuia(g.slug)
   const org = { '@type': 'Organization', '@id': ORG_ID, name: MARCA, url: DEALS_URL }
   const seccion = `guiabf_${g.slug}`
+  // Celdas de la tabla: cada modelo nombrado es link a su publicación.
+  const celda = (v: string) =>
+    enlazarModelos(v, productos).map((t, i) =>
+      t.url ? (
+        <a
+          key={i}
+          href={t.url}
+          target="_blank"
+          rel="sponsored nofollow noopener"
+          aria-label={`Ver ${t.nombre} en Mercado Libre`}
+          data-seccion={`${seccion}_tabla`}
+          className="inline-block py-1 font-bold text-yellow-400 underline underline-offset-2 hover:text-yellow-300"
+        >
+          {t.texto} ↗
+        </a>
+      ) : (
+        t.texto
+      ),
+    )
 
   const jsonLd = [
     {
@@ -158,11 +178,11 @@ export default function GuiaBFPage({ g }: { g: Guia }) {
                       {f.map((v, j) =>
                         j === 0 ? (
                           <th key={j} scope="row" className="px-3 py-2 font-semibold text-zinc-200">
-                            {v}
+                            {celda(v)}
                           </th>
                         ) : (
                           <td key={j} className="px-3 py-2">
-                            {v}
+                            {celda(v)}
                           </td>
                         ),
                       )}

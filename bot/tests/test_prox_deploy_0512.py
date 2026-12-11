@@ -114,10 +114,10 @@ console.log(JSON.stringify(out));
 """
 
 INSTANTES = {
-    "2026-12-02T12:00:00-03:00": ["rally-loreal", "rally-nintendo"],
-    "2026-12-12T23:59:00-03:00": ["rally-loreal", "rally-nintendo"],
-    "2026-12-13T00:00:00-03:00": ["rally-nintendo"],
-    "2026-12-19T23:59:00-03:00": ["rally-nintendo"],
+    "2026-12-02T12:00:00-03:00": ["loreal-navidad", "nintendo-switch-navidad"],
+    "2026-12-12T23:59:00-03:00": ["loreal-navidad", "nintendo-switch-navidad"],
+    "2026-12-13T00:00:00-03:00": ["nintendo-switch-navidad"],
+    "2026-12-19T23:59:00-03:00": ["nintendo-switch-navidad"],
     "2026-12-20T00:00:00-03:00": [],
 }
 
@@ -136,7 +136,7 @@ class TestRalliesNoTerminados(unittest.TestCase):
         # Nintendo: del 5/12 00:00 al 19/12 23:59:59.999, hora argentina (UTC-3).
         self.assertEqual(out["ventana"]["inicio"], 1796439600000)
         self.assertEqual(out["ventana"]["fin"], 1797735599999)
-        self.assertEqual(out["ficha"], ["rally-nintendo", "rally-loreal", None])
+        self.assertEqual(out["ficha"], ["nintendo-switch-navidad", "loreal-navidad", None])
 
 
 if __name__ == "__main__":

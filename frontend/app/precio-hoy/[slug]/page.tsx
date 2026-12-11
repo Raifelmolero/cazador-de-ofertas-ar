@@ -81,7 +81,7 @@ const SEO_CTR: Record<string, { titulo: (desde: string, cuando: string) => ((n: 
   // «precio hoy») con el menor precio real de hoy; sin variantes de Black Friday.
   iphone: {
     titulo: (desde, cuando) => [
-      () => `¿Cuánto sale un iPhone? Precio hoy${desde}`,
+      () => `¿Cuánto sale un iPhone en 2026? Hoy${desde}`,
       () => `iPhone nuevo: precio hoy${desde}`,
       () => 'Cuánto sale un iPhone nuevo hoy en Argentina',
     ],

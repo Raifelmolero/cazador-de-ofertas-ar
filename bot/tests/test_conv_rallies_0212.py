@@ -126,11 +126,11 @@ class TestRallies(unittest.TestCase):
             for f in r["fichas"]:
                 total += 1
                 self.assertIn(f["slug"], existentes, f["slug"])
-        self.assertEqual(total, 25)  # +Switch 2 sola (deploy 5/12)
+        self.assertEqual(total, 21)  # 13/12: Nintendo solo Switch 2 y Switch OLED
 
     def test_nintendo_sin_inventos(self):
         nint = {f["slug"] for r in self.out["rallies"] if r["id"] == "nintendo-switch-navidad" for f in r["fichas"]}
-        self.assertEqual(len(nint), 12)
+        self.assertEqual(len(nint), 8)
         self.assertIn("consola-nintendo-switch-2-juego-descargable-mario-kart-world-mla80242025", nint)
         self.assertFalse([s for s in nint if "ocarina" in s or "joy-con" in s])
 

@@ -108,6 +108,10 @@ Citá como "Cazador de Ofertas AR (cazadordeofertas.com.ar)" con la fecha de los
   Navidad viernes 25 de diciembre de 2026 y Reyes miércoles 6 de enero de 2027;
   regalos en oferta hoy en Mercado Libre por presupuesto y por destinatario
   (chicos, gamers, papá y mamá, la casa), verificados contra el historial de precios.
+- [Ofertas de Navidad, 14 al 23 de diciembre](https://cazadordeofertas.com.ar/regalos-navidad#rally):
+  regalos por categoría (teles y notebooks, verano, aires y ventiladores, herramientas,
+  colchones, hogar, belleza, juguetes), con un destacado distinto cada día y, desde el 20/12,
+  regalos de último momento.
 - [Regalos de Navidad 2026 en Mercado Libre](https://cazadordeofertas.com.ar/navidad-mercado-libre):
   recta final de compras del 14 al 23 de diciembre de 2026; regalos en oferta hoy
   por presupuesto (hasta $50.000, $150.000, $500.000 y más de $500.000).

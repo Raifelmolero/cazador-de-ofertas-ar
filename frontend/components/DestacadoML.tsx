@@ -68,7 +68,8 @@ export default function DestacadoML({
       className="mb-6 rounded-2xl border border-yellow-400/40 bg-yellow-400/5 p-3 sm:p-4"
     >
       <p className="mb-2 text-base font-extrabold leading-tight text-yellow-400">{rotulo}</p>
-      <div className="flex gap-3 sm:gap-4">
+      {/* Clarity 8-9/12: 9 clics muertos en /precio-hoy/notebook-16gb-ram (celular): foto, nombre y precio no llevaban a ML. */}
+      <a href={p.url_producto} target="_blank" rel="sponsored nofollow noopener" className="flex gap-3 sm:gap-4">
         <div className="h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-white sm:h-36 sm:w-36">
           {p.url_imagen && (
             // eslint-disable-next-line @next/next/no-img-element
@@ -80,7 +81,7 @@ export default function DestacadoML({
           <p className="mt-1 font-display text-2xl font-black leading-tight tabular-nums text-yellow-400 sm:text-3xl">{precio(p.precio_actual)}</p>
           <UltVerificacion fecha={p.precio_visto} />
         </div>
-      </div>
+      </a>
       <a href={p.url_producto} target="_blank" rel="sponsored nofollow noopener" className={`${BOTON_ML} mt-3`}>
         Ver en Mercado Libre
       </a>

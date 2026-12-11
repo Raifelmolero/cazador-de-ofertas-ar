@@ -33,12 +33,12 @@ console.log(JSON.stringify(out));
 INSTANTES = {
     "2026-12-02T12:00:00-03:00": [],
     "2026-12-02T23:59:59-03:00": [],
-    "2026-12-03T00:00:00-03:00": ["rally-loreal"],
-    "2026-12-04T12:00:00-03:00": ["rally-loreal"],
-    "2026-12-05T00:00:00-03:00": ["rally-loreal", "rally-nintendo"],
-    "2026-12-12T23:59:00-03:00": ["rally-loreal", "rally-nintendo"],
-    "2026-12-13T00:00:00-03:00": ["rally-nintendo"],
-    "2026-12-19T23:59:00-03:00": ["rally-nintendo"],
+    "2026-12-03T00:00:00-03:00": ["loreal-navidad"],
+    "2026-12-04T12:00:00-03:00": ["loreal-navidad"],
+    "2026-12-05T00:00:00-03:00": ["loreal-navidad", "nintendo-switch-navidad"],
+    "2026-12-12T23:59:00-03:00": ["loreal-navidad", "nintendo-switch-navidad"],
+    "2026-12-13T00:00:00-03:00": ["nintendo-switch-navidad"],
+    "2026-12-19T23:59:00-03:00": ["nintendo-switch-navidad"],
     "2026-12-20T00:00:00-03:00": [],
 }
 
@@ -129,7 +129,7 @@ class TestRallies(unittest.TestCase):
         self.assertEqual(total, 25)  # +Switch 2 sola (deploy 5/12)
 
     def test_nintendo_sin_inventos(self):
-        nint = {f["slug"] for r in self.out["rallies"] if r["id"] == "rally-nintendo" for f in r["fichas"]}
+        nint = {f["slug"] for r in self.out["rallies"] if r["id"] == "nintendo-switch-navidad" for f in r["fichas"]}
         self.assertEqual(len(nint), 12)
         self.assertIn("consola-nintendo-switch-2-juego-descargable-mario-kart-world-mla80242025", nint)
         self.assertFalse([s for s in nint if "ocarina" in s or "joy-con" in s])

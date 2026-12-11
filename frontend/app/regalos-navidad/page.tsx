@@ -187,6 +187,13 @@ export default function RegalosNavidadPage() {
   const slugsPrecio = slugsSeguidos()
   const decoracion = gruposDecoracion(4)
   const hayDecoracion = decoracion.some(g => g.productos.length > 0)
+  // Para chicos va arriba (con más productos) y no se repite abajo.
+  const chicos = (() => {
+    const d = destinatarios.find(x => x.id === 'para-chicos')
+    if (!d) return undefined
+    const todos = regalos.filter(p => d.categorias.includes(deCategoria.get(p.id_ml) ?? ''))
+    return { ...d, productos: todos.slice(0, POR_RANGO) }
+  })()
   const mostrados = rangos.flatMap(r => r.productos)
   const comparativas = COMPARATIVAS_REL.map(s => getComparativa(s)).filter(c => c !== undefined)
   const pct = estudio.pctInfladas.toLocaleString('es-AR')
@@ -391,10 +398,36 @@ export default function RegalosNavidadPage() {
         )
       })}
 
+      {/* Estratega: juguetes primero; es la categoría que más crece en ML en diciembre. */}
+      {chicos && chicos.productos.length > 0 && (
+        <section id={chicos.id} data-seccion="navidad_chicos_arriba" className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 scroll-mt-20">
+          <div className="max-w-3xl mb-4">
+            <h2 className="font-display text-xl sm:text-2xl font-black">
+              {chicos.emoji} Juguetes y regalos para chicos en oferta hoy
+            </h2>
+            <p className="mt-1 text-sm text-zinc-400">
+              {chicos.total > chicos.productos.length
+                ? `Las ${chicos.productos.length} mejores de ${chicos.total} ofertas de hoy. `
+                : `${chicos.total} ${chicos.total === 1 ? 'oferta' : 'ofertas'} de hoy. `}
+              Desde {pesos(Math.min(...chicos.productos.map(p => p.precio_actual)))}. Revisá para qué edad es y la
+              fecha de entrega antes del 24/12.
+            </p>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+            {chicos.productos.map((o, i) => (
+              <OfertaCard key={o.id_ml} producto={light(o)} priority={i < 4} />
+            ))}
+          </div>
+          <Link href="/bebes-y-jugueteria" className="mt-3 inline-block text-sm font-bold text-yellow-400 hover:text-yellow-300">
+            Ver todas las ofertas de juguetería →
+          </Link>
+        </section>
+      )}
+
       <RegalosTicketAlto bloques={ticketAlto} seccion="navidad_ticket_alto" />
 
       {rangos.filter(r => r.productos.length > 0).map(r => (
-        <section key={r.id} id={r.id} className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 scroll-mt-20">
+        <section key={r.id} id={r.id} data-seccion={`navidad_rango_${r.id}`} className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 scroll-mt-20">
           <div className="max-w-3xl mb-4">
             <h2 className="font-display text-xl sm:text-2xl font-black">🎄 Regalos {r.titulo.toLowerCase()}</h2>
             <p className="mt-1 text-sm text-zinc-400">
@@ -422,8 +455,8 @@ export default function RegalosNavidadPage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-10">
         <h2 className="font-display text-xl sm:text-2xl font-black mb-1">Regalos según para quién es</h2>
         <p className="text-sm text-zinc-400">Agrupados por la categoría del producto: las mejores ofertas de hoy de cada grupo.</p>
-        {destinatarios.filter(d => d.productos.length > 0).map(d => (
-          <div key={d.id} id={d.id} className="pt-6 scroll-mt-20">
+        {destinatarios.filter(d => d.productos.length > 0 && !(d.id === 'para-chicos' && chicos && chicos.productos.length > 0)).map(d => (
+          <div key={d.id} id={d.id} data-seccion={`navidad_${d.id.replace(/-/g, '_')}`} className="pt-6 scroll-mt-20">
             <h3 className="font-display text-lg font-black mb-3">
               {d.emoji} {d.titulo} <span className="text-sm font-semibold text-zinc-500">({d.total} hoy)</span>
             </h3>

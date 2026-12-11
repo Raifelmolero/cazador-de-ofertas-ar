@@ -183,6 +183,17 @@ export default function CuponesPage() {
           </div>
         ))}
 
+        {cupones.length === 0 && (
+          <a
+            href={paginaML('https://www.mercadolibre.com.ar/cupones')}
+            target="_blank"
+            rel="sponsored nofollow noopener"
+            className="flex items-center justify-center rounded-xl bg-yellow-400 px-4 py-3 mb-6 font-black text-black hover:bg-yellow-300 transition-colors"
+          >
+            Ver mis cupones en Mercado Libre ↗
+          </a>
+        )}
+
         <VidrieraTecno
           items={tecno}
           titulo={cupon ? `🎟️ Usá el cupón ${cupon.codigo} en estos` : '📱💻 Celulares y notebooks que bajaron de precio'}
@@ -391,7 +402,7 @@ export default function CuponesPage() {
         <ul className="text-sm space-y-1 list-disc pl-5 text-zinc-400">
           {FUENTES.map(f => (
             <li key={f.href}>
-              <a href={f.href} rel="nofollow noopener" target="_blank" className={a}>{f.txt}</a>
+              <a href={f.href.startsWith('https://www.') ? paginaML(f.href) : f.href} rel="sponsored nofollow noopener" target="_blank" className={a}>{f.txt}</a>
             </li>
           ))}
         </ul>

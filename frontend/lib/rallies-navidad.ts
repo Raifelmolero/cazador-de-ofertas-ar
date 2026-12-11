@@ -5,7 +5,7 @@
 // Módulo puro (sin imports): lo prueba bot/tests/test_conv_rallies_0212.py con node.
 
 export interface Rally {
-  id: 'rally-loreal' | 'rally-nintendo'
+  id: 'loreal-navidad' | 'nintendo-switch-navidad'
   titulo: string
   desde: string
   hasta: string
@@ -21,7 +21,7 @@ export interface Rally {
 
 export const RALLIES: Rally[] = [
   {
-    id: 'rally-loreal',
+    id: 'loreal-navidad',
     titulo: 'Ofertas L’Oréal para regalar',
     desde: '2026-12-03',
     hasta: '2026-12-12',
@@ -46,7 +46,7 @@ export const RALLIES: Rally[] = [
     ],
   },
   {
-    id: 'rally-nintendo',
+    id: 'nintendo-switch-navidad',
     titulo: 'Nintendo Switch 2 para Navidad',
     desde: '2026-12-05',
     hasta: '2026-12-19',

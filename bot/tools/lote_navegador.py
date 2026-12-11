@@ -13,7 +13,8 @@ Cómo se usa (lo hace Claude con Claude in Chrome):
 2. Volcar todo a un <textarea>, Ctrl+C, y en PowerShell `Get-Clipboard -Raw` a un
    archivo (las herramientas del navegador cortan a ~50.000 caracteres).
 3. python bot/tools/lote_navegador.py <archivo> <carpeta_salida> [--aires-hasta 3000]
-   (--aires-hasta: deja pasar aires acondicionados de hasta esa potencia en frigorías,
+   (--verano: deja pasar aires, ventiladores y piletas (diciembre a marzo).
+   --aires-hasta: deja pasar aires acondicionados de hasta esa potencia en frigorías,
    leída del título en Fg, kcal, BTU o W; sin la opción los aires quedan afuera por el frío)
    → lote_N.json listos para: gh workflow run oferta_manual.yml --json < lote_N.json
    (por stdin: Windows no acepta argumentos de más de 32 KB). De a uno: el
@@ -46,6 +47,8 @@ EXTRACTOR_JS = r"""(function(){const out=[];document.querySelectorAll('.poly-car
 # Clima frío (feedback de Raifel): nada de aires/verano; tampoco industrial ni repuestos.
 FUERA = re.compile(r"aire acondicionado|aire acond|\bsplit\b|ventilador|pileta|piscina|industrial|"
                    r"gastron|exhibidor|comercial|repuesto|cartucho", re.I)
+# En verano (--verano) aires, ventiladores y piletas sí entran: es lo que se vende.
+DE_VERANO = re.compile(r"aire acondicionado|aire acond|split|ventilador|pileta|piscina", re.I)
 AIRE = re.compile(r"aire acond|aire port[aá]til|\bsplit\b", re.I)
 NO_ES_AIRE = re.compile(r"compresor|bomba de vac|mecha|mini aire|humidificador|repuesto|soporte", re.I)
 # Celulares de gama alta (OK de Raifel 20/10): casi nunca llegan a 20 % OFF y una
@@ -80,7 +83,8 @@ def es_celular_en_minimo(titulo: str, cur: int, h) -> bool:
 
 
 def armar(lineas: list[str], vigentes: dict[str, str], historial: dict,
-          hoy: date | None = None, aires_hasta: int | None = None) -> tuple[list[str], dict[str, int]]:
+          hoy: date | None = None, aires_hasta: int | None = None,
+          verano: bool = False) -> tuple[list[str], dict[str, int]]:
     """Devuelve (líneas de lote ordenadas por precio, conteo de descartes).
 
     aires_hasta: si viene, los aires acondicionados de hasta esas frigorías no se excluyen.
@@ -116,7 +120,7 @@ def armar(lineas: list[str], vigentes: dict[str, str], historial: dict,
             if fg is None or fg > aires_hasta:
                 descartar("aire fuera de potencia")
                 continue
-        elif FUERA.search(titulo):
+        elif FUERA.search(DE_VERANO.sub("", titulo) if verano else titulo):
             descartar("rubro excluido")
             continue
         pct = round((prev - cur) / prev * 100)
@@ -144,12 +148,15 @@ def main() -> None:
         i = args.index("--aires-hasta")
         aires_hasta = int(args[i + 1])
         del args[i:i + 2]
+    verano = "--verano" in args
+    if verano:
+        args.remove("--verano")
     crudo, salida = Path(args[0]), Path(args[1])
     items = json.loads((BASE / "state/ofertas_manuales.json").read_text(encoding="utf-8"))["items"]
     vigentes = {i["id"]: i["agregada"] for i in items}
     historial = json.loads((BASE / "state/price_history.json").read_text(encoding="utf-8"))
     lineas, desc = armar(crudo.read_text(encoding="utf-8").splitlines(), vigentes, historial,
-                         aires_hasta=aires_hasta)
+                         aires_hasta=aires_hasta, verano=verano)
     if lineas:
         om.parsear_lote("\n".join(lineas))  # valida todo antes de mandar nada
     salida.mkdir(parents=True, exist_ok=True)

@@ -28,7 +28,7 @@ const out = {};
 for (const c of casos) out[c.id] = R.guiaRallyIndexable(c.slug, new Date(c.cuando));
 const pocos = new Set(['solo-una']);
 out.poco = R.guiaRallyIndexable(
-  'rally-loreal-que-comprar-en-diciembre-2026',
+  'que-loreal-regalar-en-diciembre-2026',
   new Date('2026-12-05T15:00:00-03:00'),
   pocos,
 );

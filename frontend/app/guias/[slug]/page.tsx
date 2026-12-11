@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation'
 import Footer from '@/components/Footer'
 import AvisoBFRubro from '@/components/AvisoBFRubro'
 import GuiaBFPage from '@/components/black-friday/GuiaBF'
+import { GUIAS_REGALOS_0912 } from '@/lib/guias-regalos-0912'
 import { GUIAS, fechasGuia, getGuia as getGuiaBase } from '@/lib/guias'
 import {
   ETIQUETA_MODO_BF,
@@ -681,6 +682,19 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
             </a>
           </div>
         </section>
+        {(guiaLlevaNavidad(g.slug) || /regal|navidad/.test(g.slug)) && (
+          <nav aria-label="Más regalos de Navidad" className="mt-10">
+            <p className="font-bold text-zinc-100 mb-2">Más regalos de Navidad</p>
+            <ul className="list-disc pl-5 space-y-1">
+              {GUIAS_REGALOS_0912.filter(x => x.slug !== g.slug).map(x => (
+                <li key={x.slug}>
+                  <Link href={`/guias/${x.slug}`} className="underline">{x.titulo}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+
         <nav aria-label="Guías relacionadas" className="mt-10">
           <p className="font-bold text-zinc-100 mb-2">Guías relacionadas</p>
           <ul className="grid gap-2 sm:grid-cols-3">

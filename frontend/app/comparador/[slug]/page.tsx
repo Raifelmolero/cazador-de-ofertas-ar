@@ -147,7 +147,7 @@ export default async function ComparadorPage({ params }: { params: Promise<{ slu
             <span className="text-zinc-300">Comparador de {c.plural}</span>
           </nav>
           <h1 className="font-display text-3xl sm:text-5xl font-black leading-[1.05] tracking-tight mb-4 [text-wrap:balance]">{c.titulo}</h1>
-          <p className="max-w-3xl text-zinc-400 leading-relaxed [text-wrap:pretty]">{c.intro}</p>
+          <p className="max-w-3xl text-zinc-400 leading-relaxed [text-wrap:pretty] line-clamp-3 sm:line-clamp-none">{c.intro}</p>
           <p className="mt-3 text-sm text-zinc-500">
             {equipos.length} {c.plural} · {enOferta} en oferta hoy · <LastUpdated scrapedAt={getScrapedAt().toISOString()} />.
           </p>

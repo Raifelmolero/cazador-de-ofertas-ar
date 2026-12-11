@@ -713,6 +713,17 @@ def slug_producto(title: str, deal_id: str) -> str:
     return f"{t}-{deal_id.lower()}"
 
 
+_SLUG_ENLAZADO = re.compile(r"""['"`/]([a-z0-9-]+-mlau?\d{6,})(?=['"`?#])""")
+
+
+def slugs_enlazados(front: Path = BASE_DIR.parent / "frontend") -> set[str]:
+    """Slugs de fichas /precio/ escritos a mano en el sitio (guías, bloques del inicio).
+    Esas fichas no se recortan: si se borran, el enlace da 404."""
+    return {s for carpeta in ("app", "components", "lib")
+            for f in (front / carpeta).rglob("*.ts*")
+            for s in _SLUG_ENLAZADO.findall(f.read_text(encoding="utf-8"))}
+
+
 def update_seguimiento(deals: list[dict], history: dict, affiliate_id: str,
                        path: Path = SEGUIMIENTO_PATH, today: str | None = None) -> dict:
     today = today or datetime.now(timezone.utc).strftime("%Y-%m-%d")
@@ -750,10 +761,11 @@ def update_seguimiento(deals: list[dict], history: dict, affiliate_id: str,
             serie.append([today, d["price_cur"]])
         del serie[:-SEGUIMIENTO_MAX_PUNTOS]
     limite = (datetime.fromisoformat(today) - timedelta(days=SEGUIMIENTO_MAX_DIAS)).strftime("%Y-%m-%d")
-    vivos = [(k, v) for k, v in items.items() if v["ultimo_visto"] >= limite]
+    enlazados = slugs_enlazados()
+    vivos = [(k, v) for k, v in items.items() if v["ultimo_visto"] >= limite or v["slug"] in enlazados]
     # Al recortar, quedan las vistas más recientemente y, entre ellas, las de
     # más historial: son las páginas que Google ya conoce.
-    vivos.sort(key=lambda kv: (kv[1]["ultimo_visto"], len(kv[1]["serie"])), reverse=True)
+    vivos.sort(key=lambda kv: (kv[1]["slug"] in enlazados, kv[1]["ultimo_visto"], len(kv[1]["serie"])), reverse=True)
     data["items"] = dict(vivos[:SEGUIMIENTO_MAX_ITEMS])
     data["actualizado"] = today
     path.parent.mkdir(parents=True, exist_ok=True)

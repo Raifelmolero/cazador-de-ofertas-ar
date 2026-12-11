@@ -130,12 +130,12 @@ export const PAGINAS_REGALO: PaginaRegalo[] = [
     min: 0,
     max: 500000,
     grupos: [
-      /^(lego|bloques)/,
-      /^(muneca|muneco)(?!.*bebe reborn)/,
+      /^(lego|bloques)(?!.*(\+9|norbert|venator|cuadro|diorama))/,
+      /^(muneca|muneco)(?!.*taza)/,
       /^(pista|set pista|auto a control|auto control)/,
       /^(cocinita|cocina de juguete|cocina infantil|supermercado)/,
       /^(masas?\b|set de masas|play-?doh)/,
-      /^bicicleta.*(rodado 1[246]|r1[246]\b|infantil|nene|nena)/,
+      /^bicicleta(?!.*(rodado 2|r2\d)).*(rodado 1[246]|r1[246]\b|infantil|nene|nena)/,
       /^(auto|moto|cuatriciclo).*(bateria).*(nin|chico|infantil)/,
       /^(juego de mesa)/,
     ],
@@ -156,10 +156,10 @@ export const PAGINAS_REGALO: PaginaRegalo[] = [
     grupos: [
       /^lego/,
       /^(juego de mesa)/,
-      /^(monopatin|skate|patineta|rollers|patines)(?!.*(adulto|electric|bebe|3-8))/,
+      /^(monopatin|skate|patineta|rollers|patines)(?!.*(adulto|electric|bebe|3-8|43-46))/,
       /^bicicleta.*(rodado 2[04]|r2[04]\b)/,
-      /^consola/,
-      /^auricular.*gamer/,
+      /^consola(?!.*(mixer|grabacion))/,
+      /^auricular(?!.*\bmono\b).*gamer/,
       /^(drone|microscopio|telescopio)/,
       /^pelota/,
     ],
@@ -189,7 +189,7 @@ export const PAGINAS_REGALO: PaginaRegalo[] = [
 export const paginaRegalo = (slug: string) => PAGINAS_REGALO.find(p => p.slug === slug)
 
 // Repuestos, accesorios y cosas que matchean un patrón pero no son un regalo.
-const NO_REGALO = /repuesto|reemplazo|funda|protector|cargador|soporte|almohadilla|\bmalla\b|correa|estuche|adaptador|usado|reacondicionado|portabebe|%/
+const NO_REGALO = /repuesto|reemplazo|funda|protector|cargador|soporte|almohadilla|\bmalla\b|correa|estuche|adaptador|usado|reacondicionado|portabebe|reborn|adorno|cascanueces|%/
 
 /** Productos de una página: dentro del precio, uno de cada grupo por vuelta. */
 export function productosRegalo(r: Pick<PaginaRegalo, 'min' | 'max' | 'grupos'>): ProductWithMargins[] {

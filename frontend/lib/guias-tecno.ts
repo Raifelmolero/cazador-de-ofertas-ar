@@ -426,9 +426,9 @@ export const GUIAS_TECNO: Guia[] = [
     titulo: 'Mejor celular para jugar: Free Fire, COD y Genshin',
     descripcion:
       'Qué celular comprar para jugar: procesador, RAM real, pantalla de 120 Hz, batería y temperatura. Con los modelos de hoy su precio habitual.',
-    seoTitulo: 'Celular para jugar Free Fire y COD: cuál comprar (2026)',
+    seoTitulo: 'Mejor celular para jugar en 2026: Free Fire, COD y Genshin',
     seoDescripcion:
-      'Qué celular comprar para jugar Free Fire, COD y Genshin: procesador, RAM y 120 Hz. Opciones baratas y gama alta, con ofertas de hoy en Mercado Libre.',
+      'Cuánta RAM, qué procesador y qué pantalla necesitás para Free Fire, COD o Genshin. Modelos baratos y de gama alta para comparar antes de comprar.',
     pregunta: '¿Qué celular conviene para jugar?',
     respuestaCorta:
       'Para jugar fluido conviene un gama media alta con buen procesador, 8 GB de RAM real, pantalla de 120 Hz o más y 256 GB de memoria: el Motorola Edge Fusion, el Poco X de Xiaomi o los Galaxy A37 y A57 de Samsung. Para Free Fire alcanza con un gama media común; para Genshin Impact o COD con gráficos altos, cuanto mejor el procesador, mejor. Desconfiá de los "24 GB de RAM" en el título: suele ser memoria virtual.',
@@ -935,9 +935,9 @@ export const GUIAS_TECNO: Guia[] = [
   // ── Tanda 23/10: auriculares, smart TV de 50" y Ryzen 5 o 7 ──────────────────
   {
     slug: 'smart-tv-50-pulgadas-cual-comprar',
-    seoTitulo: 'Mejor smart TV de 50 pulgadas: cuál comprar en 2026',
+    seoTitulo: 'Smart TV de 50 pulgadas: cuál comprar en 2026 y qué mirar',
     seoDescripcion:
-      'Qué TV de 50 pulgadas comprar en Argentina: 4K, sistema, HDMI, medidas y distancia al sillón. Mirá los modelos con precio de hoy y elegí.',
+      '4K, sistema, HDMI y distancia al sillón: qué revisar antes de comprar un smart TV de 50 pulgadas, con modelos y precios para comparar.',
     titulo: 'Smart TV de 50 pulgadas: cuál comprar y qué mirar en 2026',
     descripcion:
       'Qué smart TV de 50 pulgadas comprar: 4K, sistema operativo, HDMI, distancia al sillón y medidas. Con los 50" de hoy en Mercado Libre y su precio habitual.',

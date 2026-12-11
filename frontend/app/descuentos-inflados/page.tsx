@@ -2,9 +2,9 @@
 // precio de hoy está al menos 5% arriba del mínimo que registramos antes. Sale
 // de frontend/data/infladas.json (lo escribe el bot en cada corrida).
 //
-// Tono de dato, nunca acusatorio: no sabemos por qué cambió un precio. Y sin
-// links de afiliado en estos productos (no se gana con un descuento que acá se
-// dice que no es real): solo un link plano a ML con rel="nofollow".
+// Tono de dato, nunca acusatorio: no sabemos por qué cambió un precio. Desde el
+// 11/12 el link a ML lleva la etiqueta de afiliado (pedido de Raifel: un link sin
+// etiqueta no paga si alguien compra) y rel="sponsored"; antes iba plano.
 import Image from 'next/image'
 import Link from 'next/link'
 import type { Metadata } from 'next'
@@ -15,6 +15,7 @@ import OfertasMinimoHoy from '@/components/OfertasMinimoHoy'
 import { getEstudio } from '@/lib/estudio'
 import { categoriaDe, diaMes, getInfladas, pesos, type CasoInflado } from '@/lib/infladas'
 import { slugPorId } from '@/lib/seguimiento'
+import { paginaML } from '@/lib/afiliado'
 import { DEALS_URL, MARCA, ORG_ID, WEBSITE_ID } from '@/lib/marca'
 
 const URL = `${DEALS_URL}/descuentos-inflados`
@@ -262,7 +263,7 @@ function Caso({ caso: c, fecha, historial }: { caso: CasoInflado; fecha: string 
               </a>
             )}
             {c.url && (
-              <a href={c.url} target="_blank" rel="nofollow noopener noreferrer" className="text-zinc-500 hover:text-zinc-300">
+              <a href={paginaML(c.url)} target="_blank" rel="sponsored nofollow noopener noreferrer" className="text-zinc-500 hover:text-zinc-300">
                 Ver la publicación en ML ↗
               </a>
             )}

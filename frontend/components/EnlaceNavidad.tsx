@@ -24,7 +24,7 @@ export default function EnlaceNavidad({ seccion, className = '' }: { seccion: st
           🎄 Regalos de Navidad: tecno, árboles y combos por presupuesto →
         </span>
         <span className="mt-0.5 block text-xs text-zinc-300 sm:text-sm">
-          Con el descuento comparado contra el historial. Para que llegue antes del 24/12, revisá la fecha de entrega en la publicación.
+          Ideas de regalo con precio revisado. Para que llegue antes del 24/12, revisá la fecha de entrega en la publicación.
         </span>
       </Link>
       <div className="mt-2 flex flex-wrap gap-2">

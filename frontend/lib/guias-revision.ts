@@ -107,7 +107,7 @@ export const REVISION_GUIAS: Record<string, string> = {
   'regalos-tecnologicos-para-hombre': '2026-12-01',
   'regalos-tecnologicos-para-mujer': '2026-12-01',
   'samsung-galaxy-s26-ultra-vale-la-pena': '2026-12-07',
-  'smart-tv-55-pulgadas-cual-comprar': '2026-12-08',
+  'smart-tv-55-pulgadas-cual-comprar': '2026-12-11',
   'smart-tv-para-navidad-2026': '2026-12-08',
   'smart-tv-para-regalar-navidad': '2026-12-07',
   'sony-wh-ch520-o-anker-soundcore-q20i': '2026-12-08',

@@ -478,7 +478,16 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
                           </th>
                         ) : (
                           <td key={j} className="px-3 py-2">
-                            {v}
+                            {/^(equipo t[ií]pico|tipo de equipo)/i.test(g.tabla!.columnas[j] ?? '') ? (
+                              <Link
+                                href={ctaHref}
+                                className="text-amber-400 underline decoration-dotted underline-offset-2 hover:text-amber-300"
+                              >
+                                {v}
+                              </Link>
+                            ) : (
+                              v
+                            )}
                           </td>
                         ),
                       )}

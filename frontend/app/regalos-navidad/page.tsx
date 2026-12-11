@@ -23,6 +23,7 @@ import { BLACK_FRIDAY, modoBF } from '@/lib/cybermonday'
 import { FAQ_ENVIO_NAVIDAD } from '@/lib/navidad-post-bf'
 import { bloquesTicketAlto, NOTEBOOK_CARA_DESDE } from '@/lib/regalos-ticket-alto'
 import RegalosTicketAlto from '@/components/RegalosTicketAlto'
+import CuponNintendo from '@/components/CuponNintendo'
 import { getEstudio } from '@/lib/estudio'
 import { getInfladas } from '@/lib/infladas'
 import { slugPorId, slugsSeguidos } from '@/lib/seguimiento'
@@ -374,6 +375,8 @@ export default function RegalosNavidadPage() {
       <RallyNavidad light={light} />
 
       <LoMasVendido seccion="lo_mas_vendido_navidad" />
+
+      <CuponNintendo className="max-w-7xl mx-auto px-4 sm:px-6 pt-8" />
 
       {ralliesNoTerminados().map(r => {
         const fichas = fichasPublicables(r, slugsPrecio)

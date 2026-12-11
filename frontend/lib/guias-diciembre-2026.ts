@@ -1601,7 +1601,7 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
       'Guía para equipar la casa para el verano 2026: piletas, ventiladores, aires acondicionados y muebles de jardín. Cómo elegir según el espacio y cuándo comprar.',
     pregunta: '¿Qué conviene comprar para el verano 2026?',
     respuestaCorta:
-      'Lo que primero se agota con el calor es el ventilador y el aire acondicionado, y en piletas conviene elegir antes de que llegue la ola de calor. Elegí el ventilador por tipo (de pie, de techo o turbo), el aire por frigorías según los metros del ambiente y la pileta por capacidad y por el espacio del patio. Mirá la fecha de entrega: en pleno calor las entregas se demoran.',
+      'Con el calor, lo que más se busca es el ventilador y el aire acondicionado; la pileta conviene elegirla antes de la primera ola de calor. Elegí el ventilador por tipo (de pie, de techo o turbo), el aire por frigorías según los metros del ambiente y la pileta por capacidad y por el espacio del patio. Mirá la fecha de entrega: en pleno calor las entregas se demoran.',
     secciones: [
       {
         h: 'Ventilador: de pie, de techo o turbo',

@@ -20,6 +20,7 @@ import { FECHAS_GUIAS_BLOGS_0712, GUIAS_BLOGS_0712 } from './guias-blogs-0712'
 import { FECHAS_GUIAS_VERANO_0912, GUIAS_VERANO_0912 } from './guias-verano-0912'
 import { FECHAS_GUIAS_INSTRUMENTOS_0912, GUIAS_INSTRUMENTOS_0912 } from './guias-instrumentos-0912'
 import { FECHAS_GUIAS_BORDEADORA_1012, GUIAS_BORDEADORA_1012 } from './guias-bordeadora-1012'
+import { FECHAS_GUIAS_DIC_1212, GUIAS_DIC_1212 } from './guias-dic-1212'
 import { TEXTO_MODIFICADO_ISO } from './sitemap-fechas'
 import { REVISION_GUIAS } from './guias-revision'
 import { FECHA_REVISION_BF, esGuiaBF } from './bf-guias'
@@ -72,6 +73,7 @@ export const GUIAS: Guia[] = [
   ...GUIAS_REGALOS_0912,
   ...GUIAS_BLOGS_0712,
   ...GUIAS_VERANO_0912,
+  ...GUIAS_DIC_1212,
   ...GUIAS_INSTRUMENTOS_0912,
   ...GUIAS_BORDEADORA_1012,
   ...GUIAS_NAVIDAD_TICKET_ALTO,
@@ -144,7 +146,7 @@ export const GUIAS: Guia[] = [
       {
         h: 'Cuándo conviene comprar ya',
         p: [
-          'Si el precio actual bajó respecto de su precio habitual, o si el producto es de los que se agotan rápido, comprar hoy evita el riesgo de que suba o se acabe el stock. Las ofertas de hoy, con su baja respecto del precio habitual, están en cazadordeofertas.com.ar.',
+          'Si el precio actual bajó respecto de su precio habitual, y lo necesitás ya, no hace falta esperar al evento. Las ofertas de hoy, con su baja respecto del precio habitual, están en cazadordeofertas.com.ar.',
         ],
       },
     ],
@@ -922,7 +924,7 @@ export const GUIAS: Guia[] = [
         h: 'Cuándo esperar y cuándo comprar ya',
         p: [
           'Esperá al Cyber Monday (2 al 4 de noviembre de 2026) si buscás algo de ticket alto (amoladora grande, soldadora, hidrolavadora) y podés programar la compra: el evento suele sumar cuotas sin interés además del precio.',
-          'Comprá antes si el precio actual ya bajó respecto de su precio habitual o si la herramienta se agota rápido en tu zona: las mejores unidades de stock limitado a veces se agotan antes del evento.',
+          'Comprá antes si el precio actual ya bajó respecto de su precio habitual o si necesitás la herramienta antes de la fecha del evento.',
         ],
       },
     ],
@@ -3103,6 +3105,7 @@ export const FECHAS_GUIAS: Record<string, { publicada: string; modificada: strin
   ...FECHAS_GUIAS_REGALOS_0912,
   ...FECHAS_GUIAS_BLOGS_0712,
   ...FECHAS_GUIAS_VERANO_0912,
+  ...FECHAS_GUIAS_DIC_1212,
   ...FECHAS_GUIAS_INSTRUMENTOS_0912,
   ...FECHAS_GUIAS_BORDEADORA_1012,
   ...FECHAS_GUIAS_NAVIDAD_TICKET_ALTO,

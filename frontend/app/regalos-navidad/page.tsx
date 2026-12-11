@@ -198,7 +198,6 @@ export default function RegalosNavidadPage() {
   })()
   const mostrados = rangos.flatMap(r => r.productos)
   const comparativas = COMPARATIVAS_REL.map(s => getComparativa(s)).filter(c => c !== undefined)
-  const pct = estudio.pctInfladas.toLocaleString('es-AR')
   // Regalos caros arriba (pedido del 27/11): notebooks, celulares y TV de mayor precio que hay hoy en los datos.
   const ticketAlto = bloquesTicketAlto(4)
   const ancla = elegirAncla(
@@ -233,7 +232,7 @@ export default function RegalosNavidadPage() {
         },
     {
       q: '¿Cómo sé si el descuento de un regalo es real?',
-      a: `Comparando el precio de hoy contra lo que el producto costó antes, no contra el precio tachado. En nuestro registro, el ${pct}% de las ofertas que revisamos en mercadolibre.com.ar/ofertas tenía el descuento inflado: el producto ya se había vendido al menos 5% más barato. Cada regalo de esta página muestra su historial de precios.`,
+      a: `Comparando el precio de hoy contra lo que el producto costó antes, no contra el precio tachado. En nuestro registro encontramos ofertas de mercadolibre.com.ar/ofertas con el precio tachado inflado: el producto ya se había vendido más barato antes. Si un regalo tiene historial de precios, podés mirarlo en su ficha.`,
     },
     {
       q: '¿Los precios de esta página son los de diciembre?',
@@ -314,7 +313,7 @@ export default function RegalosNavidadPage() {
           </h1>
           <p className="text-sm font-bold text-green-300">Navidad · {estado} · viernes 25/12{diasReyes > 0 ? ` · Reyes en ${diasReyes} días` : ''}</p>
           <p className="mt-2 text-zinc-400 leading-relaxed [text-wrap:pretty]">
-            Por presupuesto y para quién. El precio de cada tarjeta es el de hoy: confirmalo en Mercado Libre antes de pagar,
+            Por presupuesto y para quién. Los precios cambian seguido: confirmalo en Mercado Libre antes de pagar,
             y si lo querés para el 24 mirá la fecha de entrega.
           </p>
           {ancla ? (
@@ -607,9 +606,9 @@ export default function RegalosNavidadPage() {
           <h2 className="font-display text-xl sm:text-2xl font-black mb-3">Cómo no caer en un descuento inflado</h2>
           <p className="text-zinc-400 leading-relaxed mb-4 [text-wrap:pretty]">
             En las {estudio.revisadas.toLocaleString('es-AR')} ofertas de mercadolibre.com.ar/ofertas que revisamos desde el{' '}
-            {fechaAR(estudio.desde)}, el <strong className="text-zinc-100">{pct}%</strong> tenía el precio tachado inflado:
-            el producto ya se había vendido al menos 5% más barato antes. En las fiestas, con más carteles de
-            &quot;% de descuento&quot;, vale la pena mirar dos veces.
+            {fechaAR(estudio.desde)} encontramos precios tachados inflados:
+            el producto ya se había vendido más barato antes. En las fiestas, con más carteles de
+            descuento, vale la pena mirar dos veces.
           </p>
           <ol className="list-decimal pl-5 space-y-2 text-zinc-400 leading-relaxed mb-5">
             <li>

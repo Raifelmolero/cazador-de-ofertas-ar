@@ -317,7 +317,6 @@ export default function DiaDeLaMadrePage() {
     comparativas: p.comps.map(c => getComparativa(c)).filter(c => c !== undefined),
     guiasPerfil: p.guias.map(s => GUIAS.find(g => g.slug === s)).filter(g => g !== undefined),
   }))
-  const pct = estudio.pctInfladas.toLocaleString('es-AR')
 
   const faqs = [
     {
@@ -330,7 +329,7 @@ export default function DiaDeLaMadrePage() {
     },
     {
       q: '¿Cómo sé si el descuento de un regalo es real?',
-      a: `Comparando el precio de hoy contra lo que el producto costó antes, no contra el precio tachado. En nuestro registro, el ${pct}% de las ofertas que revisamos en mercadolibre.com.ar/ofertas tenía el descuento inflado: el producto ya se había vendido al menos 5% más barato. Cada regalo de esta página muestra su historial de precios.`,
+      a: `Comparando el precio de hoy contra lo que el producto costó antes, no contra el precio tachado. En nuestro registro encontramos ofertas de mercadolibre.com.ar/ofertas con el precio tachado inflado: el producto ya se había vendido más barato antes. Si un regalo tiene historial de precios, podés mirarlo en su ficha.`,
     },
     {
       q: '¿Qué regalar según el presupuesto?',
@@ -675,9 +674,9 @@ export default function DiaDeLaMadrePage() {
           <h2 className="font-display text-xl sm:text-2xl font-black mb-3">Cómo no caer en un descuento inflado</h2>
           <p className="text-zinc-400 leading-relaxed mb-4 [text-wrap:pretty]">
             En las {estudio.revisadas.toLocaleString('es-AR')} ofertas de mercadolibre.com.ar/ofertas que revisamos desde el{' '}
-            {fechaAR(estudio.desde)}, el <strong className="text-zinc-100">{pct}%</strong> tenía el precio tachado inflado:
-            el producto ya se había vendido al menos 5% más barato antes. En fechas de regalo, con más carteles de
-            &quot;% de descuento&quot;, vale la pena mirar dos veces.
+            {fechaAR(estudio.desde)} encontramos precios tachados inflados:
+            el producto ya se había vendido más barato antes. En fechas de regalo, con más carteles de
+            descuento, vale la pena mirar dos veces.
           </p>
           <ol className="list-decimal pl-5 space-y-2 text-zinc-400 leading-relaxed mb-5">
             <li>

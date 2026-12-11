@@ -592,7 +592,7 @@ export default function HoyPage() {
           </h2>
           <p className="hidden sm:block mt-4 text-base sm:text-lg text-zinc-400 max-w-2xl leading-relaxed [text-wrap:pretty]">
             Pegá el link y te lo decimos con el historial de precios que registramos desde julio.
-            Según nuestro estudio, {estudio.pctInfladas.toLocaleString('es-AR')}% de las ofertas tiene el precio tachado inflado.
+            El precio tachado no siempre es real: compará con el historial.
           </p>
           <div id="verificador" className="hidden sm:block mt-4 sm:mt-7 scroll-mt-24">
             <Verificador />
@@ -642,7 +642,7 @@ export default function HoyPage() {
             href="/estudio/descuentos-inflados-mercado-libre"
             className="group rounded-xl border border-red-500/30 bg-red-500/5 px-4 py-3.5 transition-colors hover:border-red-400/60"
           >
-            <span className="font-display text-xl font-black text-red-400">{estudio.pctInfladas.toLocaleString('es-AR')}%</span>
+            <span className="font-display text-xl font-black text-red-400">📉</span>
             <span className="mt-1 block font-bold text-zinc-100 group-hover:text-red-300">El estudio</span>
             <span className="block text-xs text-zinc-500">Cuántos descuentos de ML están inflados</span>
           </a>

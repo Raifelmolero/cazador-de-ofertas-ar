@@ -223,7 +223,7 @@ export default function RegalosNavidadPage() {
     },
     ...FAQ_ENVIO_NAVIDAD,
     {
-      q: '¿Qué categorías tiene la página del Rally de Navidad?',
+      q: '¿Qué categorías hay en las ofertas de Navidad del 14 al 23 de diciembre?',
       a: 'Del 14 al 23 de diciembre: tecnología (teles y notebooks), verano, climatización, herramientas, colchones, hogar, belleza y juguetes, con un destacado distinto cada día.',
     },
     bfPasado
@@ -376,8 +376,6 @@ export default function RegalosNavidadPage() {
 
       <LoMasVendido seccion="lo_mas_vendido_navidad" />
 
-      <CuponNintendo className="max-w-7xl mx-auto px-4 sm:px-6 pt-8" />
-
       {ralliesNoTerminados().map(r => {
         const fichas = fichasPublicables(r, slugsPrecio)
         if (fichas.length < MIN_FICHAS_RALLY) return null
@@ -439,6 +437,8 @@ export default function RegalosNavidadPage() {
       )}
 
       <RegalosTicketAlto bloques={ticketAlto} seccion="navidad_ticket_alto" />
+
+      <CuponNintendo className="max-w-7xl mx-auto px-4 sm:px-6 pt-8" />
 
       {rangos.filter(r => r.productos.length > 0).map(r => (
         <section key={r.id} id={r.id} data-seccion={`navidad_rango_${r.id}`} className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 scroll-mt-20">

@@ -36,11 +36,11 @@ export default function RallyNavidad({ light }: { light: (p: ProductWithMargins)
 
   return (
     <section id="rally" data-seccion="navidad_rally_ml" className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 scroll-mt-20">
-      <h2 className="font-display text-xl sm:text-2xl font-black">🎁 Rally de Navidad: del 14 al 23 de diciembre</h2>
+      <h2 className="font-display text-xl sm:text-2xl font-black">🎁 Ofertas de Navidad: del 14 al 23 de diciembre</h2>
       <p className="mt-1 max-w-3xl text-sm text-zinc-400">
         Regalos por categoría con el último precio que vimos. Confirmalo en Mercado Libre antes de pagar y mirá la fecha de entrega.
       </p>
-      <nav aria-label="Categorías del rally" className="mt-3 flex flex-wrap gap-2">
+      <nav aria-label="Categorías de regalos" className="mt-3 flex flex-wrap gap-2">
         {categorias.map(c => (
           <a key={c.id} href={`#${c.id}`} className="inline-flex min-h-11 items-center rounded-full border border-zinc-700 px-3 text-sm font-bold text-zinc-200">
             {c.nombre}

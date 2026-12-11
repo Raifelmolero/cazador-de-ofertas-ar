@@ -40,11 +40,22 @@ export const GUIAS_REGALOS_0712: Guia[] = [
   {
     slug: 'regalos-tecnologicos-grandes-navidad',
     titulo: 'Regalos tecnológicos grandes: consolas, TV, celulares y aires',
-    seoTitulo: 'Regalos tecnológicos grandes para Navidad 2026',
+    seoTitulo: 'Regalo tecnológico caro para Navidad 2026',
     seoDescripcion:
       'Nintendo Switch 2, PS5, Smart TV, celulares, aire acondicionado y notebook: 8 regalos grandes y qué mirar antes de elegir cada uno.',
     descripcion: 'Ocho regalos tecnológicos para hacer entre varios y qué chequear en cada uno antes de comprar.',
     pregunta: '¿Qué regalo tecnológico grande conviene hacer en Navidad?',
+    tabla: {
+      titulo: 'Regalo tecnológico caro: cuál según la persona',
+      columnas: ['Regalo', 'Para quién', 'Mirá antes'],
+      filas: [
+        ['Notebook', 'Estudia o trabaja', 'RAM, SSD y peso'],
+        ['Smart TV', 'La casa entera', 'Distancia al sillón y medidas'],
+        ['Celular', 'Saca fotos y usa todo el día', 'Memoria y si usa iPhone o Android'],
+        ['Consola', 'Juega', 'Qué consola tienen sus amigos'],
+        ['Aire acondicionado', 'Sufre el calor', 'Frigorías e instalación'],
+      ],
+    },
     respuestaCorta:
       'Depende de quién lo recibe: consola si juega, Smart TV para el living, celular si saca muchas fotos, aire para el calor o notebook para estudiar y jugar. Antes de comprar, mirá compatibilidad, medidas e instalación.',
     secciones: [
@@ -62,6 +73,8 @@ export const GUIAS_REGALOS_0712: Guia[] = [
       { q: '¿Qué tengo que medir antes de regalar un televisor?', a: 'El ancho del mueble o la pared y la distancia desde el sillón. Compará con las medidas que informa la publicación.' },
       { q: '¿El aire acondicionado incluye la instalación?', a: 'No lo des por hecho: confirmalo en la publicación y, si no la incluye, sumá un instalador al presupuesto.' },
       { q: '¿Qué reviso antes de regalar una consola o un celular?', a: 'Que sea compatible con lo que la persona ya usa, qué trae la caja, la garantía y la reputación del vendedor.' },
+      { q: '¿Qué regalo tecnológico caro sirve para varios?', a: 'Un Smart TV o una consola: los usa toda la casa y se pueden hacer entre varios.' },
+      { q: '¿Cuándo comprarlo para que llegue antes de Navidad?', a: 'Con tiempo: la fecha de entrega que vale es la que muestra la publicación para tu código postal.' },
     ],
   },
   {

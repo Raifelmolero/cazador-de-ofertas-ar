@@ -7,6 +7,8 @@ import { CALC_URL, GUIAS_VENDER } from '@/lib/vender'
 import CalcHeader from '@/components/CalcHeader'
 import ProductsGrid from '@/components/ProductsGrid'
 import Footer from '@/components/Footer'
+import VidrieraTecno from '@/components/VidrieraTecno'
+import { ATAJOS_BUSCADO, loMasBuscado } from '@/lib/lomasbuscado'
 import LastUpdated from '@/components/LastUpdated'
 import CtaOfertaDestacada from '@/components/CtaOfertaDestacada'
 import { ctaCalculadora } from '@/lib/calc-ofertas'
@@ -129,6 +131,15 @@ export default function HomePage() {
             </p>
           </div>
 
+          <VidrieraTecno
+            items={loMasBuscado()}
+            titulo="🔎 Lo más buscado en tecnología"
+            seccion="calc_lo_mas_buscado"
+            id="lo-mas-buscado"
+            atajos={ATAJOS_BUSCADO}
+            columnas="sm:grid-cols-3 lg:grid-cols-4"
+            className="mt-4 mb-4"
+          />
           <ul className="grid gap-4 sm:grid-cols-3">
             {HERRAMIENTAS.map(h => (
               <li key={h.href}>

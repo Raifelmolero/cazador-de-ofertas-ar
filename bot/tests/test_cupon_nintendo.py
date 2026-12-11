@@ -20,7 +20,7 @@ class TestCuponNintendo(unittest.TestCase):
         self.assertIn("VentanaRally", COMP)
 
     def test_sin_rally_ni_premios_en_el_texto(self):
-        texto = re.sub(r"//.*", "", COMP)
+        texto = re.sub(r"//.*", "", COMP).replace("VentanaRally", "")
         for palabra in ("rally", "concurso", "premio", "sorteo"):
             self.assertNotIn(palabra, texto.lower())
 

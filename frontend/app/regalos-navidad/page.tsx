@@ -11,6 +11,8 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { tituloSeo, descripcionSeo, urlInternaPrecio } from '@/lib/seo'
 import Footer from '@/components/Footer'
+import VidrieraTecno from '@/components/VidrieraTecno'
+import { ATAJOS_BUSCADO, loMasBuscado } from '@/lib/lomasbuscado'
 import LoMasVendido from '@/components/LoMasVendido'
 import EnlacesVerano from '@/components/EnlacesVerano'
 import LastUpdated from '@/components/LastUpdated'
@@ -322,6 +324,15 @@ export default function RegalosNavidadPage() {
               Ver regalos en Mercado Libre
             </a>
           )}
+          <VidrieraTecno
+            items={loMasBuscado()}
+            titulo="🔎 Lo más buscado en tecnología"
+            seccion="navidad_lo_mas_buscado"
+            id="lo-mas-buscado"
+            atajos={ATAJOS_BUSCADO}
+            columnas="sm:grid-cols-3 lg:grid-cols-4"
+            className="mt-4 mb-4"
+          />
           <RegalosPorPrecio seccion="regalos_por_precio_navidad" className="mt-5" />
           <div className="mt-4 flex flex-wrap gap-2" data-seccion="navidad_botones_rally">
             {ralliesNoTerminados().map(r => (

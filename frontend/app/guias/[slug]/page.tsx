@@ -62,7 +62,7 @@ import CtaCalculadora from '@/components/CtaCalculadora'
 import CtaFijoML from '@/components/CtaFijoML'
 import { elegirDestacado } from '@/components/DestacadoML'
 import { equiposDeGuia, guiaIndexable } from '@/lib/guias-equipos'
-import { etiquetaEdad } from '@/lib/frescura'
+import { etiquetaEdad, edadVieja } from '@/lib/frescura'
 import { duelosConPrecio } from '@/lib/vs'
 import { presupuestosConEquipos } from '@/lib/presupuesto'
 import CajaQueConviene from '@/components/CajaQueConviene'
@@ -293,12 +293,14 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
         ...(g.faq ?? []).map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
       ],
     },
-    ...(recomendados.length > 0
+    ...(equipos.length > 0
+      ? [itemListLD(g.equipos!.titulo, url, equipos.map(e => ({ nombre: e.titulo, url: e.url, img: e.img, precio: edadVieja(e.dias) ? null : e.precio })))]
+      : recomendados.length > 0
       ? [
           {
             '@context': 'https://schema.org',
             '@type': 'ItemList',
-            name: equipos.length > 0 ? g.equipos!.titulo : `Recomendados: ${g.titulo}`,
+            name: `Recomendados: ${g.titulo}`,
             itemListElement: recomendados.map((r, i) => ({ '@type': 'ListItem', position: i + 1, ...r })),
           },
         ]

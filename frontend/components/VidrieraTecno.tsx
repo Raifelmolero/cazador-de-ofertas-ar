@@ -23,7 +23,7 @@ export default function VidrieraTecno({
   columnas = 'sm:grid-cols-3',
   className = 'max-w-7xl mx-auto px-4 sm:px-6 pt-4',
 }: {
-  items: ItemTecno[]
+  items: (Pick<ItemTecno, 'id_ml' | 'titulo' | 'precio_actual' | 'url_producto' | 'url_imagen' | 'precio_visto'> & { tipo: string })[]
   titulo: string
   bajada?: string
   seccion: string

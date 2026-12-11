@@ -38,6 +38,7 @@ import LoMasSeCompra from '@/components/LoMasSeCompra'
 import TendenciasML from '@/components/TendenciasML'
 import { TICKET_ALTO_DESDE } from '@/lib/ticketalto'
 import VidrieraTecno from '@/components/VidrieraTecno'
+import { ATAJOS_BUSCADO, loMasBuscado } from '@/lib/lomasbuscado'
 import CompletaTuCompra from '@/components/CompletaTuCompra'
 import { accesoriosNotebook } from '@/lib/bundles-notebook'
 import { slugPorId } from '@/lib/seguimiento'
@@ -179,20 +180,23 @@ export default function HoyPage() {
   // y se eligen primero; la mezcla de categorías (aires, heladeras...) se arma con lo que queda.
   // Notebooks: solo lo que entra en el tope de computación sobre el total de destacados
   // (5 de hoy + 6 que más sube + 6 celulares + 3 compras grandes).
+  // 11/12: primer bloque tras el hero; las vidrieras de abajo no repiten sus productos.
+  const buscado = loMasBuscado(verificadasIds)
+  const buscadoIds = buscado.map(o => o.id_ml)
   const notebooks = vidrieraTecno({
     // 30/11: franja dedicada de 8 (el tope del 20 % sigue para las mezclas). `hasta` $2 M ordena
     // primero el rango que más se vende; TUF A15 y Gigabyte Aero (>$2 M) entran igual, al final.
     cantidad: Math.max(8, cupoComputacion(5 + 6 + 6 + 3)),
-    excluir: verificadasIds,
+    excluir: [...verificadasIds, ...buscadoIds],
     solo: 'notebook',
     hasta: 2_000_000,
   })
   const accesorios = accesoriosNotebook(getOfertas(), slugPorId())
   // Plan 10M #5 (5/12): cada vidriera se muestra por ganancia esperada (precio × tasa, lib/prioridades).
   // La elección (una por categoría, topes, exclusiones) no cambia; solo el orden dentro de la vidriera.
-  const tecno = porGanancia(vidrieraTecno({ cantidad: 6, excluir: [...verificadasIds, ...notebooks.map(o => o.id_ml)], solo: 'celular' }))
+  const tecno = porGanancia(vidrieraTecno({ cantidad: 6, excluir: [...verificadasIds, ...buscadoIds, ...notebooks.map(o => o.id_ml)], solo: 'celular' }))
   const tecnoIds = new Set(tecno.map(o => o.id_ml))
-  const premiumIds = [...verificadasIds, ...notebooks.map(o => o.id_ml), ...tecnoIds]
+  const premiumIds = [...verificadasIds, ...buscadoIds, ...notebooks.map(o => o.id_ml), ...tecnoIds]
   const top5 = porGanancia(elegirMezcla(ofertasLight, 5, premiumIds))
   // 9/12: la portada ofrecía lo más caro (un celular de $3,8 M). Primero va una notebook o un
   // destacado del rango que de verdad se vende; si no hay, queda el criterio anterior.
@@ -401,6 +405,15 @@ export default function HoyPage() {
               </span>
             )}
           </p>
+          <VidrieraTecno
+            items={corregirConcurso(buscado)}
+            titulo="🔎 Lo más buscado en tecnología"
+            seccion="portada-lo-mas-buscado"
+            id="lo-mas-buscado"
+            atajos={ATAJOS_BUSCADO}
+            columnas="sm:grid-cols-3 lg:grid-cols-4"
+            className="mt-4 mb-4"
+          />
           {anclaHome && <CtaAncla producto={anclaHome} seccion="ancla_home" titulo="Oferta para ver ahora" />}
           <div className="mt-4 space-y-3">
             <ChipsHero titulo="¿Cuánto querés gastar?" chips={chipsPresupuesto} />

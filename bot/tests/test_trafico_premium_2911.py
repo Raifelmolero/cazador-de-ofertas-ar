@@ -34,8 +34,9 @@ class TestOrdenHoy(unittest.TestCase):
             self.assertLess(nb, self.jsx.index(despues), despues)
             self.assertLess(celu, self.jsx.index(despues), despues)
         self.assertLess(hero, nb)
-        # Una sola vez cada vidriera (no quedó una copia más abajo).
-        self.assertEqual(self.jsx.count("<VidrieraTecno"), 2)
+        # Una sola vez cada vidriera (no quedó una copia más abajo); 11/12: más «Lo más buscado», primera.
+        self.assertEqual(self.jsx.count("<VidrieraTecno"), 3)
+        self.assertLess(self.jsx.index('id="lo-mas-buscado"'), nb)
 
     def test_premium_se_elige_primero_y_no_se_repite(self):
         # 5/12 (plan 10M #5): las vidrieras se muestran por ganancia esperada (porGanancia).

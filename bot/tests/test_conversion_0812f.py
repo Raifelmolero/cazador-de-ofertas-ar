@@ -19,7 +19,7 @@ class TestConversion0812f(unittest.TestCase):
 
     def test_regalos_por_precio(self):
         comp = leer("components/RegalosPorPrecio.tsx")
-        self.assertEqual(len(re.findall(r"href: '", comp)), 3)
+        self.assertEqual(len(re.findall(r"href: '", comp)), 4)
         self.assertIn("regalos-de-navidad-hasta-100000-pesos", leer("lib/guias-diciembre-2026.ts"))
         self.assertIn("slug: 'hasta-300000'", leer("app/regalos-navidad/[presupuesto]/page.tsx"))
         self.assertIn("slug: 'hasta-1000000'", leer("lib/rubros-filtro.ts"))

@@ -8,6 +8,17 @@ export const RANGOS_NAVIDAD = [
   { href: '/regalos-navidad/mas-de-1500000', texto: 'Más de $1,5 M' },
 ] as const
 
+/** Por precio chico, por persona y último momento (lib/regalos-paginas.ts; el test fija que coincidan). */
+export const PERSONAS_NAVIDAD = [
+  { href: '/regalos-navidad/hasta-50000', texto: 'Hasta $50 mil' },
+  { href: '/regalos-navidad/para-novio', texto: 'Para tu novio' },
+  { href: '/regalos-navidad/para-novia', texto: 'Para tu novia' },
+  { href: '/regalos-navidad/chicos-de-1-a-3-anos', texto: 'Chicos de 1 a 3' },
+  { href: '/regalos-navidad/chicos-de-4-a-7-anos', texto: 'Chicos de 4 a 7' },
+  { href: '/regalos-navidad/chicos-de-8-a-12-anos', texto: 'Chicos de 8 a 12' },
+  { href: '/regalos-navidad/ultimo-momento', texto: 'Último momento' },
+] as const
+
 export const GUIAS_PUENTE_NAVIDAD = [
   { href: '/guias/regalos-de-navidad-por-presupuesto', texto: 'Por presupuesto' },
   { href: '/guias/mejores-regalos-tech-para-navidad-2026', texto: 'Regalos tech' },
@@ -49,6 +60,7 @@ export function puentesDeGuia(slug: string): { href: string; texto: string }[] {
   const propia = `/guias/${slug}`
   return [
     { href: '/regalos-navidad', texto: 'Regalos de Navidad' },
+    ...PERSONAS_NAVIDAD,
     ...RANGOS_NAVIDAD.slice(0, 2),
     ...GUIAS_PUENTE_NAVIDAD,
     ...RUBROS_PUENTE_NAVIDAD.slice(0, 4),

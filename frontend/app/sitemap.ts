@@ -12,6 +12,7 @@ import { duelosConPrecio } from '@/lib/vs'
 import { presupuestosConEquipos } from '@/lib/presupuesto'
 import { guiaIndexable } from '@/lib/guias-equipos'
 import { guiaRallyIndexable } from '@/lib/rallies-navidad'
+import { PERSONAS_NAVIDAD, RANGOS_NAVIDAD } from '@/lib/puentes-navidad'
 import { TEXTO_MODIFICADO } from '@/lib/sitemap-fechas'
 
 // Estático: se genera en el build (ver comentario dentro de sitemap()).
@@ -90,7 +91,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${DEALS_URL}/regalos-navidad`, lastModified, changeFrequency: 'daily' as const, priority: 0.9 },
     { url: `${DEALS_URL}/navidad-mercado-libre`, lastModified, changeFrequency: 'daily' as const, priority: 0.9 },
     { url: `${DEALS_URL}/verano`, lastModified, changeFrequency: 'daily' as const, priority: 0.9 },
-    ...['hasta-300000', '300000-a-700000', '700000-a-1500000', 'mas-de-1500000'].map(s => ({ url: `${DEALS_URL}/regalos-navidad/${s}`, lastModified, changeFrequency: 'daily' as const, priority: 0.8 })),
+    ...[...PERSONAS_NAVIDAD, ...RANGOS_NAVIDAD].map(x => ({ url: `${DEALS_URL}${x.href}`, lastModified, changeFrequency: 'daily' as const, priority: 0.8 })),
     { url: `${DEALS_URL}/precio-hoy`, lastModified, changeFrequency: 'daily' as const, priority: 0.8 },
     ...preciosHoyVisibles().map(p => ({ url: `${DEALS_URL}/precio-hoy/${p.slug}`, lastModified: ultimaVista(p) ?? lastModified, changeFrequency: 'daily' as const, priority: 0.8 })),
     { url: `${DEALS_URL}/precio`, lastModified, changeFrequency: 'daily' as const, priority: 0.8 },

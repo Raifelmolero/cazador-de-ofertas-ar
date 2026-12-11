@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { GUIAS_PUENTE_NAVIDAD, RANGOS_NAVIDAD, RUBROS_PUENTE_NAVIDAD } from '@/lib/puentes-navidad'
+import { GUIAS_PUENTE_NAVIDAD, PERSONAS_NAVIDAD, RANGOS_NAVIDAD, RUBROS_PUENTE_NAVIDAD } from '@/lib/puentes-navidad'
 
 const chip = 'inline-flex min-h-11 items-center rounded-full border px-3 text-sm font-bold'
 
@@ -16,7 +16,7 @@ export default function PuentesNavidad({
   ocultar?: string
   className?: string
 }) {
-  const rangos = RANGOS_NAVIDAD.filter(x => x.href !== ocultar)
+  const rangos = [...PERSONAS_NAVIDAD, ...RANGOS_NAVIDAD].filter(x => x.href !== ocultar)
   const guias = GUIAS_PUENTE_NAVIDAD.filter(x => x.href !== ocultar)
   const rubros = RUBROS_PUENTE_NAVIDAD.filter(x => x.href !== ocultar)
   return (
@@ -27,7 +27,7 @@ export default function PuentesNavidad({
         </Link>
       )}
       <div>
-        <p className="mb-1.5 text-xs font-bold uppercase tracking-wider text-zinc-500">Por presupuesto</p>
+        <p className="mb-1.5 text-xs font-bold uppercase tracking-wider text-zinc-500">Por presupuesto y para quién</p>
         <ul className="flex flex-wrap gap-2">
           {rangos.map(x => (
             <li key={x.href}>

@@ -1,8 +1,9 @@
 import { enlaceNavidadVigente } from '@/lib/navidad-post-bf'
 
-// Tres topes, cada uno a una página o filtro que ya existe. <a> a propósito: la grilla de /hoy lee
+// Topes, cada uno a una página o filtro que ya existe. <a> a propósito: la grilla de /hoy lee
 // ?presupuesto al cargar.
 const ACCESOS = [
+  { href: '/regalos-navidad/hasta-50000', texto: 'Hasta $50.000' },
   { href: '/guias/regalos-de-navidad-hasta-100000-pesos', texto: 'Hasta $100.000' },
   { href: '/regalos-navidad/hasta-300000', texto: 'Hasta $300.000' },
   { href: '/hoy?presupuesto=hasta-1000000#ofertas', texto: 'Hasta $1.000.000' },
@@ -13,7 +14,7 @@ export default function RegalosPorPrecio({ seccion, className = '' }: { seccion:
   return (
     <nav aria-label="Regalos por precio" data-seccion={seccion} className={className}>
       <h2 className="font-display text-lg sm:text-xl font-black">🎁 Regalos por precio</h2>
-      <ul className="mt-2 grid gap-2 sm:grid-cols-3">
+      <ul className="mt-2 grid grid-cols-2 gap-2 lg:grid-cols-4">
         {ACCESOS.map(a => (
           <li key={a.href}>
             <a

@@ -20,6 +20,7 @@ import CtaFijoML from '@/components/CtaFijoML'
 import PuentesNavidad from '@/components/PuentesNavidad'
 import { elegirAncla } from '@/lib/ancla-oferta'
 import { busquedaML } from '@/lib/afiliado'
+import { PAGINAS_REGALO, paginaRegalo, productosRegalo } from '@/lib/regalos-paginas'
 import { BOTON_ML } from '@/components/PartesTarjeta'
 
 const DEALS_URL = 'https://cazadordeofertas.com.ar'
@@ -40,13 +41,14 @@ const CATEGORIAS_REGALO = [
   'herramientas-electricas', 'cocinas-y-hornos', 'parrillas',
 ]
 
-export const generateStaticParams = () => RANGOS.map(r => ({ presupuesto: r.slug }))
+export const generateStaticParams = () => [...RANGOS, ...PAGINAS_REGALO].map(r => ({ presupuesto: r.slug }))
 export const dynamicParams = false
 
-const rango = (slug: string) => RANGOS.find(r => r.slug === slug)
+const rango = (slug: string) => RANGOS.find(r => r.slug === slug) ?? paginaRegalo(slug)
 const pesos = (n: number) => `$${Math.round(n).toLocaleString('es-AR')}`
 
-function regalos(r: (typeof RANGOS)[number]): ProductWithMargins[] {
+function regalos(r: NonNullable<ReturnType<typeof rango>>): ProductWithMargins[] {
+  if ('grupos' in r) return productosRegalo(r)
   const vistos = new Set<string>()
   return CATEGORIAS_REGALO.flatMap(s => {
     const c = getCategoria(s)
@@ -60,8 +62,8 @@ export async function generateMetadata({ params }: { params: Promise<{ presupues
   const r = rango((await params).presupuesto)
   if (!r) return {}
   const url = `${DEALS_URL}/regalos-navidad/${r.slug}`
-  const t = `Regalos de Navidad ${AÑO} ${r.corto}`
-  const d = `Regalos de Navidad ${AÑO} ${r.nombre} en Mercado Libre Argentina. Precio de hoy en cada tarjeta y ficha con historial. Comprá con margen para el 24/12.`
+  const t = 'seo' in r ? r.seo : `Regalos de Navidad ${AÑO} ${r.corto}`
+  const d = 'seo' in r ? r.descripcion : `Regalos de Navidad ${AÑO} ${r.nombre} en Mercado Libre Argentina. Precio de hoy en cada tarjeta y ficha con historial. Comprá con margen para el 24/12.`
   return {
     title: tituloSeo(t, [s => `${s} — Cazador de Ofertas AR`, s => s]),
     description: descripcionSeo(d),
@@ -83,15 +85,18 @@ export default async function Page({ params }: { params: Promise<{ presupuesto: 
     url_producto: o.url_producto, url_imagen: o.url_imagen, historial: historial[o.id_ml],
   })
   const url = `${DEALS_URL}/regalos-navidad/${r.slug}`
-  const titulo = `Regalos de Navidad ${r.nombre} (${AÑO})`
+  const pagina = 'grupos' in r ? r : undefined
+  const nombre = 'nombre' in r ? r.nombre : 'en esta selección'
+  const titulo = pagina ? pagina.titulo : `Regalos de Navidad ${nombre} (${AÑO})`
   // Notebooks, celulares y TV de este presupuesto, de mayor a menor precio (solo datos del repo).
-  const ticketAlto = bloquesTicketAlto(4, r.min, r.max)
+  const ticketAlto = pagina ? [] : bloquesTicketAlto(4, r.min, r.max)
   const ancla = elegirAncla(productos.map(light))
   const faqs = [
+    ...(pagina?.faqs ?? []),
     {
-      q: `¿Qué regalos de Navidad ${AÑO} hay ${r.nombre}?`,
+      q: pagina ? `¿Cuántas opciones hay hoy en «${r.corto}»?` : `¿Qué regalos de Navidad ${AÑO} hay ${nombre}?`,
       a: todos.length > 0
-        ? `Hoy hay ${todos.length} ofertas en ese rango, del catálogo de este sitio. El botón de cada tarjeta abre Mercado Libre, que es donde se paga.`
+        ? `Hoy hay ${todos.length} ofertas en esa selección, del catálogo de este sitio. El botón de cada tarjeta abre Mercado Libre, que es donde se paga.`
         : 'Hoy no hay ofertas en ese rango. Mirá los otros presupuestos o la búsqueda de regalos en Mercado Libre.',
     },
     ...FAQ_ENVIO_NAVIDAD,
@@ -131,15 +136,15 @@ export default async function Page({ params }: { params: Promise<{ presupuesto: 
           <h1 className="font-display text-3xl sm:text-5xl font-black leading-[1.05] tracking-tight mb-4 [text-wrap:balance]">{titulo}</h1>
           <p className="text-zinc-400 leading-relaxed [text-wrap:pretty]">
             {todos.length > 0
-              ? `Hoy hay ${todos.length} ofertas regalables ${r.nombre}${productos.length < todos.length ? `; acá van las ${productos.length} mejores` : ''}. Desde ${pesos(Math.min(...productos.map(p => p.precio_actual)))}. `
+              ? `Hoy hay ${todos.length} ofertas regalables ${nombre}${productos.length < todos.length ? `; acá van las ${productos.length} mejores` : ''}. Desde ${pesos(Math.min(...productos.map(p => p.precio_actual)))}. `
               : 'Hoy no hay ofertas regalables en este rango; volvé en unas horas. '}
-            Cada una está comparada contra su precio habitual. Ojo: son los precios de hoy, no los de diciembre; verificá el precio el día que compres.{' '}
+            {pagina ? `${pagina.intro} ` : 'Cada una está comparada contra su precio habitual. '}Ojo: son los precios de hoy, no los de diciembre; verificá el precio el día que compres.{' '}
             <span className="text-zinc-500"><LastUpdated scrapedAt={getScrapedAt().toISOString()} />.</span>
           </p>
           {ancla ? (
             <CtaAncla producto={ancla} seccion={`navidad_ancla_${r.slug}`} titulo="Para ver el precio ahora" />
           ) : (
-            <a href={busquedaML('regalos navidad')} target="_blank" rel="sponsored nofollow noopener" className={`${BOTON_ML} mt-4`}>
+            <a href={busquedaML(pagina ? `regalos ${r.corto.toLowerCase()}` : 'regalos navidad')} target="_blank" rel="sponsored nofollow noopener" className={`${BOTON_ML} mt-4`}>
               Ver regalos en Mercado Libre
             </a>
           )}

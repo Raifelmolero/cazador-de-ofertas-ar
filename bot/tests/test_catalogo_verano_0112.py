@@ -115,7 +115,8 @@ class TestMergeEnNode(unittest.TestCase):
     def test_gana_el_precio_visto_mas_nuevo(self):
         r = self._correr(FRONT)
         base = {p["id_ml"] for p in json.loads(BASE.read_text(encoding="utf-8"))["items"]}
-        nuevos = {p["id_ml"] for p in _lote()} - base
+        otro = json.loads((FRONT / "data" / "precios-1112.json").read_text(encoding="utf-8"))["items"]
+        nuevos = {p["id_ml"] for p in _lote() + otro} - base
         self.assertEqual(r["total"], len(base) + len(nuevos))
         # El árbol estaba en el catálogo del bot con precio visto el 22/11: lo pisa el del lote.
         # El bot puede volver a ver el árbol más tarde (2/12): alcanza con que el visto sea del 1/12 o posterior.

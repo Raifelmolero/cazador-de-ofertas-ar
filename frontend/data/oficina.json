@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-11T02:44:16+00:00",
+  "generado": "2026-12-11T04:09:05+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -66,7 +66,7 @@
       "automatico": false,
       "frecuencia": "A demanda",
       "badge": "A demanda",
-      "ultima_actividad": "2026-12-11T01:53:55Z",
+      "ultima_actividad": "2026-12-11T02:48:15Z",
       "agentes": [
         {
           "nombre": "marketing-seo",
@@ -76,7 +76,7 @@
       "metricas": [
         {
           "label": "Guías publicadas",
-          "valor": 194
+          "valor": 204
         },
         {
           "label": "Comparativas",
@@ -186,7 +186,7 @@
       "automatico": true,
       "frecuencia": "Diario (08:00)",
       "badge": "Diario 08:00",
-      "ultima_actividad": "2026-12-10T01:17:18+00:00",
+      "ultima_actividad": "2026-12-11T04:09:04+00:00",
       "ventana_horas": 26,
       "agentes": [
         {
@@ -198,7 +198,7 @@
       "entregas": [
         {
           "fecha": "",
-          "titulo": "✖ Última publicación hace 16 h"
+          "titulo": "✖ Última publicación hace 15 h"
         },
         {
           "fecha": "",
@@ -206,7 +206,7 @@
         },
         {
           "fecha": "",
-          "titulo": "✖ Tests del bot FALLAN"
+          "titulo": "✔ Tests del bot OK"
         },
         {
           "fecha": "",

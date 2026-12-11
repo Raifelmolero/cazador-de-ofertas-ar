@@ -432,7 +432,7 @@ export const GUIAS_BLOGS_0712: Guia[] = [
       {
         h: 'Mint Roscoe R29: la de gama más alta de la lista',
         p: ['Monoplato de 10 velocidades, freno hidráulico y suspensión con bloqueo: componentes de una bici para salir al monte en serio.'],
-        link: { href: ficha('bicicleta-mint-roscoe-r29-aluminio-monoplato-10-velocidades-ltwoo-mla80167891'), texto: 'Ver la Mint Roscoe R29' },
+        link: { href: '/categoria/bicicletas', texto: 'Ver bicicletas' },
       },
       {
         h: 'Venzo Loki y Raleigh Mojave: para empezar',

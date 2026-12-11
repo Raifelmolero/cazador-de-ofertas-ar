@@ -138,7 +138,7 @@ export default async function Page({ params }: { params: Promise<{ presupuesto: 
             {todos.length > 0
               ? `Hoy hay ${todos.length} ofertas regalables ${nombre}${productos.length < todos.length ? `; acá van las ${productos.length} mejores` : ''}. Desde ${pesos(Math.min(...productos.map(p => p.precio_actual)))}. `
               : 'Hoy no hay ofertas regalables en este rango; volvé en unas horas. '}
-            {pagina ? `${pagina.intro} ` : 'Cada una está comparada contra su precio habitual. '}Ojo: son los precios de hoy, no los de diciembre; verificá el precio el día que compres.{' '}
+            {pagina ? `${pagina.intro} ` : 'Cada una está comparada contra su precio habitual. '}Ojo: los precios cambian; verificá el precio el día que compres.{' '}
             <span className="text-zinc-500"><LastUpdated scrapedAt={getScrapedAt().toISOString()} />.</span>
           </p>
           {ancla ? (

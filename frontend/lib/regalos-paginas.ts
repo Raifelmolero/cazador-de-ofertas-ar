@@ -130,7 +130,7 @@ export const PAGINAS_REGALO: PaginaRegalo[] = [
     min: 0,
     max: 500000,
     grupos: [
-      /^(lego|bloques)(?!.*(\+9|norbert|venator|cuadro|diorama))/,
+      /^(lego|bloques)(?!.*(\+9|norbert|venator|cuadro|diorama|decorativo))/,
       /^(muneca|muneco)(?!.*taza)/,
       /^(pista|set pista|auto a control|auto control)/,
       /^(cocinita|cocina de juguete|cocina infantil|supermercado)/,

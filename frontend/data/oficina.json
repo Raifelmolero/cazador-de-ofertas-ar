@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-12T13:32:07+00:00",
+  "generado": "2026-12-12T19:23:05+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -14,7 +14,7 @@
       "agentes": [
         {
           "nombre": "Cazador (bot)",
-          "tarea": "Revisó 6049 productos en la última corrida"
+          "tarea": "Revisó 6152 productos en la última corrida"
         }
       ],
       "metricas": [
@@ -50,11 +50,11 @@
       "entregas": [
         {
           "fecha": "2026-09-25",
-          "titulo": "piloto fase1"
+          "titulo": "gastronomia hoteleria"
         },
         {
           "fecha": "2026-09-25",
-          "titulo": "gastronomia hoteleria"
+          "titulo": "piloto fase1"
         }
       ]
     },

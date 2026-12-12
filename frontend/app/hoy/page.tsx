@@ -604,15 +604,19 @@ export default function HoyPage() {
         {/* Contadores en vivo: salen del registro del bot y del catálogo del día */}
         <dl className="max-w-5xl mx-auto mt-10 sm:mt-14 hidden sm:grid grid-cols-2 sm:grid-cols-4 border-y border-zinc-800 divide-zinc-800 sm:divide-x">
           {[
-            [estudio.revisadas.toLocaleString('es-AR'), 'ofertas revisadas', `desde el ${estudio.desde.split('-').reverse().join('/')}`],
-            [estudio.infladas.toLocaleString('es-AR'), 'descuentos inflados', 'detectados y descartados'],
-            [conHistorial.toLocaleString('es-AR'), 'productos con historial', 'precio registrado en cada revisión'],
-            [ofertas.length.toLocaleString('es-AR'), 'ofertas reales hoy', minimos > 0 ? `${minimos} por debajo de su precio habitual` : 'verificadas contra el historial'],
-          ].map(([n, t, d]) => (
-            <div key={t} className="px-4 py-4 sm:py-5">
+            [estudio.revisadas.toLocaleString('es-AR'), 'ofertas revisadas', `desde el ${estudio.desde.split('-').reverse().join('/')}`, '/estudio/descuentos-inflados-mercado-libre'],
+            [estudio.infladas.toLocaleString('es-AR'), 'descuentos inflados', 'detectados y descartados', '/descuentos-inflados'],
+            [conHistorial.toLocaleString('es-AR'), 'productos con historial', 'precio registrado en cada revisión', '/precio-hoy'],
+            [ofertas.length.toLocaleString('es-AR'), 'ofertas reales hoy', minimos > 0 ? `${minimos} por debajo de su precio habitual` : 'verificadas contra el historial', '#ofertas'],
+          ].map(([n, t, d, href]) => (
+            // Clarity 10-12/12: la home tuvo 7 clics muertos (la mayor con las guías de aires); los 4 contadores de
+            // escritorio parecen tocables y no llevaban a ningún lado. Ahora la celda entera es un enlace.
+            <div key={t} className="relative px-4 py-4 sm:py-5 hover:bg-zinc-900/60 transition-colors">
               <dt className="sr-only">{t}</dt>
               <dd className="font-display text-2xl sm:text-3xl font-black tabular-nums text-zinc-50">{n}</dd>
-              <dd className="text-sm font-semibold text-zinc-300">{t}</dd>
+              <dd className="text-sm font-semibold text-zinc-300">
+                <a href={href} data-seccion="hoy_contador" className="after:absolute after:inset-0 hover:text-yellow-300">{t}</a>
+              </dd>
               <dd className="text-xs text-zinc-500">{d}</dd>
             </div>
           ))}

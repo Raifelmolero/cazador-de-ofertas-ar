@@ -38,7 +38,7 @@ function leerData(nombre: string) {
 }
 
 /** Lote de catálogo cargado aparte (verano/Navidad, 1/12): se mezcla con el del bot sin reescribirlo. */
-const LOTES_EXTRA = ['verano-navidad-0112.json']
+const LOTES_EXTRA = ['verano-navidad-0112.json', 'precios-1112.json']
 
 function readJson() {
   const base = leerData('productos_rentables.json')

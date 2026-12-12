@@ -1852,9 +1852,9 @@ export const GUIAS: Guia[] = [
     titulo: '¿Qué cocina comprar? Gas natural, envasado, multigas o eléctrica',
     descripcion:
       'Cómo elegir una cocina en Argentina: a gas, multigas o eléctrica, medidas del hueco, horno con visor y luz, válvula de seguridad, encendido y instalación por gasista matriculado.',
-    seoTitulo: '¿Qué es una cocina multigas? Y qué cocina comprar en 2026',
+    seoTitulo: '¿Qué es una cocina multigas? Cuál comprar en 2026',
     seoDescripcion:
-      'Cocina multigas: qué significa, cómo se convierte de gas natural a envasado y cuándo conviene. Guía para elegir entre gas, multigas o eléctrica.',
+      'Qué significa multigas, cómo se pasa de gas natural a envasado y cuándo conviene. Compará con las cocinas a gas y eléctricas antes de elegir.',
     pregunta: '¿Qué cocina conviene comprar?',
     respuestaCorta:
       'Primero fijate qué gas tenés: si es gas natural o garrafa (envasado), elegí una cocina para ese gas o una multigas que traiga los picos para los dos. Si no tenés gas, la opción es una cocina o anafe eléctrico o de inducción, con una instalación eléctrica que aguante su potencia. Medí el hueco (la mayoría mide entre 50 y 56 cm de ancho), buscá válvula de seguridad en hornallas y horno, y hacé la conexión de gas con un gasista matriculado.',

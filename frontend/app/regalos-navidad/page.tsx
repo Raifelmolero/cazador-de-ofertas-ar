@@ -25,6 +25,7 @@ import { BLACK_FRIDAY, modoBF } from '@/lib/cybermonday'
 import { FAQ_ENVIO_NAVIDAD } from '@/lib/navidad-post-bf'
 import { bloquesTicketAlto, NOTEBOOK_CARA_DESDE } from '@/lib/regalos-ticket-alto'
 import RegalosTicketAlto from '@/components/RegalosTicketAlto'
+import CuponNintendo from '@/components/CuponNintendo'
 import { getEstudio } from '@/lib/estudio'
 import { getInfladas } from '@/lib/infladas'
 import { slugPorId, slugsSeguidos } from '@/lib/seguimiento'
@@ -39,6 +40,7 @@ import CtaAncla from '@/components/CtaAncla'
 import CtaFijoML from '@/components/CtaFijoML'
 import PuentesNavidad from '@/components/PuentesNavidad'
 import RegalosPorPrecio from '@/components/RegalosPorPrecio'
+import RallyNavidad from '@/components/RallyNavidad'
 import { elegirAncla } from '@/lib/ancla-oferta'
 import { busquedaML } from '@/lib/afiliado'
 import { BOTON_ML } from '@/components/PartesTarjeta'
@@ -221,6 +223,10 @@ export default function RegalosNavidadPage() {
       a: 'Sí: más abajo hay un bloque de decoración con árboles, combos árbol + luces + adornos, inflables y guirnaldas, tomados de las ofertas de hoy. Si un combo tiene historial, el enlace te lleva a su ficha en este sitio para ver su precio habitual. No son los precios de diciembre: verificá el día que compres.',
     },
     ...FAQ_ENVIO_NAVIDAD,
+    {
+      q: '¿Qué categorías hay en las ofertas de Navidad del 14 al 23 de diciembre?',
+      a: 'Del 14 al 23 de diciembre: tecnología (teles y notebooks), verano, climatización, herramientas, colchones, hogar, belleza y juguetes, con un destacado distinto cada día.',
+    },
     bfPasado
       ? {
           q: '¿Ya pasó el Black Friday? ¿Conviene esperar otra oferta?',
@@ -311,6 +317,10 @@ export default function RegalosNavidadPage() {
           <h1 className="font-display text-3xl sm:text-5xl font-black leading-[1.05] tracking-tight mb-4 [text-wrap:balance]">
             {TITULO}
           </h1>
+          <p className="mb-3 text-zinc-200 leading-relaxed [text-wrap:pretty]">
+            <strong>¿Qué regalar en Navidad {AÑO}?</strong> Según cuánto quieras gastar: algo chico hasta $50.000, perfumes,
+            herramientas o electro de cocina entre $50.000 y $150.000, y tele, notebook, aire o colchón para el regalo grande.
+          </p>
           <p className="text-sm font-bold text-green-300">Navidad · {estado} · viernes 25/12{diasReyes > 0 ? ` · Reyes en ${diasReyes} días` : ''}</p>
           <p className="mt-2 text-zinc-400 leading-relaxed [text-wrap:pretty]">
             Por presupuesto y para quién. Los precios cambian seguido: confirmalo en Mercado Libre antes de pagar,
@@ -371,6 +381,8 @@ export default function RegalosNavidadPage() {
           <PuentesNavidad seccion="navidad_puentes" ocultar="/regalos-navidad" />
         </div>
       </section>
+
+      <RallyNavidad light={light} />
 
       <LoMasVendido seccion="lo_mas_vendido_navidad" />
 
@@ -435,6 +447,8 @@ export default function RegalosNavidadPage() {
       )}
 
       <RegalosTicketAlto bloques={ticketAlto} seccion="navidad_ticket_alto" />
+
+      <CuponNintendo className="max-w-7xl mx-auto px-4 sm:px-6 pt-8" />
 
       {rangos.filter(r => r.productos.length > 0).map(r => (
         <section key={r.id} id={r.id} data-seccion={`navidad_rango_${r.id}`} className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 scroll-mt-20">

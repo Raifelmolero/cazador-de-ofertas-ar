@@ -2246,6 +2246,8 @@ export const GUIAS_LONG_TAIL: Guia[] = [
   },
   {
     "slug": "que-xiaomi-redmi-comprar",
+"seoTitulo": "Qué Xiaomi comprar en 2026: Redmi, Redmi Note o Poco",
+"seoDescripcion": "Diferencias entre Redmi, Redmi Note y Poco, cuánta memoria conviene y cuál elegir según el uso. Guía corta para no equivocarte de modelo.",
     "titulo": "¿Qué Xiaomi comprar? Redmi, Redmi Note o Poco",
     "descripcion": "Cómo elegir un celular Xiaomi en Argentina: diferencias entre Redmi, Redmi Note, Poco y la línea Xiaomi, cuánta memoria conviene y qué mirar antes de comprar.",
     "pregunta": "¿Qué celular Xiaomi conviene comprar?",
@@ -2569,9 +2571,9 @@ export const GUIAS_LONG_TAIL: Guia[] = [
   },
   {
     slug: 'heladera-cuantos-litros-necesito',
-    seoTitulo: 'Medida de heladera: cuántos litros y qué medir',
+    seoTitulo: 'Medidas de heladera 2026: cuántos litros según la familia',
     seoDescripcion:
-      'Litros según cuántos son en casa y qué medir antes de comprar: alto, ancho, profundidad y lugar para ventilar. Entrá y elegí la tuya.',
+      'Cuántos litros necesitás según cuántos son en casa y qué medir antes de comprar: alto, ancho, profundidad y espacio para ventilar.',
     titulo: '¿De cuántos litros conviene la heladera? Según cuántos son en casa',
     descripcion:
       'Cuántos litros de heladera necesitás según la cantidad de personas, cómo se reparte la capacidad entre heladera y freezer, y qué medir antes de comprar para que entre.',
@@ -2912,9 +2914,9 @@ export const GUIAS_LONG_TAIL: Guia[] = [
   },
   {
     slug: 'ventilador-de-pie-de-techo-o-turbo',
-    seoTitulo: 'Diferencia entre ventilador y turbo: cuál conviene',
+    seoTitulo: 'Ventilador o turbo: diferencias y cuál conviene en 2026',
     seoDescripcion:
-      'El turbo mueve mucho aire en una dirección y suele hacer más ruido. Comparalo con el de pie y el de techo y elegí el ideal para tu ambiente.',
+      'Turbo, de pie o de techo: cuál mueve más aire, cuál hace menos ruido y cuál conviene para el dormitorio, el living o la oficina.',
     titulo: 'Ventilador de pie, de techo o turbo: cuál conviene',
     descripcion:
       'Diferencias entre ventilador de pie, de techo y turbo: cuánto aire mueven, ruido, instalación, consumo y cuál conviene para el dormitorio, el living o la oficina.',
@@ -3124,9 +3126,9 @@ export const GUIAS_LONG_TAIL: Guia[] = [
   },
   {
     slug: 'freidora-de-aire-cuantos-litros-conviene',
-    seoTitulo: 'Freidora de aire para 4 personas: cuántos litros',
+    seoTitulo: 'Freidora de aire 2026: cuántos litros para 2, 4 o 6 personas',
     seoDescripcion:
-      'Para 1 o 2 personas, de 3 a 4 litros; para 3 o 4, de 5 a 6; para más, 7 o doble canasto. Entrá y elegí la tuya antes de comprar.',
+      'Para 1 o 2 personas, de 3 a 4 litros; para 3 o 4, de 5 a 6; para más, 7 o doble canasto. Mirá cuál te conviene según lo que cocinás.',
     titulo: 'Freidora de aire: cuántos litros conviene según la familia',
     descripcion:
       'Qué capacidad de freidora de aire elegir según cuántas personas comen en casa, diferencias entre canasto simple y doble, y qué mirar en la ficha.',
@@ -3308,9 +3310,9 @@ export const GUIAS_LONG_TAIL: Guia[] = [
   },
   {
     slug: 'cuanto-consume-un-aire-acondicionado',
-    seoTitulo: 'Cuánto consume un aire de 3000 frigorías: watts y kWh',
+    seoTitulo: '¿Cuánto consume un aire de 3000 frigorías? kWh por mes 2026',
     seoDescripcion:
-      'Un split de 3000 frigorías ronda 1 kW con el compresor a pleno. Mirá cómo calcular los kWh por mes y qué cambia con un inverter, y sacá tu cuenta.',
+      'Un split de 3000 frigorías ronda 1 kW a pleno: mirá cuántos kWh son por mes según las horas de uso y qué cambia con un inverter.',
     titulo: 'Cuánto consume un aire acondicionado y cómo calcularlo',
     descripcion:
       'Cómo calcular cuánta luz gasta un aire acondicionado: potencia en watts, horas de uso, diferencia entre inverter y convencional, etiqueta de eficiencia y trucos para gastar menos.',

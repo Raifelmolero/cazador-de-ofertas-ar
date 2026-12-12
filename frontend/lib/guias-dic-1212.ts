@@ -49,6 +49,7 @@ export const GUIAS_DIC_1212: Guia[] = [
     enlaces: [
       { href: '/regalos-navidad', texto: 'Regalos de Navidad por presupuesto' },
       { href: '/guias/amigo-invisible-ideas-por-presupuesto-2026', texto: 'Ideas para el amigo invisible' },
+      { href: '/guias/regalos-para-suegros-navidad-2026', texto: 'Qué regalar a los suegros' },
     ],
     cta: { href: '/gamer', titulo: 'Consolas y accesorios con el precio de hoy', boton: 'Ver gamer 🎮' },
   },
@@ -87,6 +88,7 @@ export const GUIAS_DIC_1212: Guia[] = [
     enlaces: [
       { href: '/guias/regalos-para-abuelos-navidad-2026', texto: 'Regalos para abuelos' },
       { href: '/guias/regalos-para-la-casa-navidad-2026', texto: 'Regalos para la casa' },
+      { href: '/guias/regalos-para-adolescentes-navidad-2026', texto: 'Regalos para adolescentes' },
     ],
     cta: { href: '/regalos-navidad', titulo: 'Ideas para las fiestas con el precio de hoy', boton: 'Ver regalos 🎁' },
   },
@@ -124,6 +126,7 @@ export const GUIAS_DIC_1212: Guia[] = [
     ],
     enlaces: [
       { href: '/verano', texto: 'Ofertas de verano' },
+      { href: '/regalos-navidad', texto: 'Regalos de Navidad por presupuesto' },
       { href: '/categoria/ventiladores', texto: 'Ver ventiladores' },
     ],
     cta: { href: '/categoria/ventiladores', titulo: 'Ventiladores con el precio de hoy', boton: 'Ver ventiladores 🌀' },

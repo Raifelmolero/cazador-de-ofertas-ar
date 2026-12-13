@@ -16,12 +16,13 @@ import { slugPorId } from '@/lib/seguimiento'
 import { DEALS_URL, ORG_ID, WEBSITE_ID } from '@/lib/marca'
 import { getComparativa, indexable } from '@/lib/comparativas'
 import { getCategoria, enCategoria } from '@/lib/categorias'
-import { cuponesVigentes, textoCupon } from '@/lib/cupones'
+import { cuponesConfirmadosHoy, textoCupon } from '@/lib/cupones'
+import CuponesHoy from '@/components/CuponesHoy'
 import VidrieraTecno from '@/components/VidrieraTecno'
 import { vidrieraTecno } from '@/lib/vidrieratecno'
 
 const URL = `${DEALS_URL}/cupones-mercado-libre`
-const TITULO = 'Cupones y códigos de descuento de Mercado Libre Argentina: cómo usarlos'
+const TITULO = 'Cupones de Mercado Libre hoy: códigos de descuento y cómo usarlos'
 const DESCRIPCION =
   'Cupones y códigos de descuento de Mercado Libre Argentina: dónde verlos, cómo usarlos, qué pasa con Meli+ y los bancos, y cómo saber si el descuento es real. Sin códigos inventados.'
 /** Día en que se leyeron las fuentes oficiales citadas abajo. */
@@ -33,10 +34,10 @@ const MODIFICADO_TXT = '20/10/2026'
 const TICKET_ALTO = ['mejores-aires-acondicionados', 'mejores-smart-tv', 'mejores-heladeras', 'mejores-lavarropas', 'mejores-notebooks', 'mejores-celulares']
 const MAX_OFERTAS = 8
 
-// Con cupón del día vigente, el título y la descripción lo nombran: es lo que
-// se busca ("cupón mercado libre hoy"). Se evalúa en cada build (varios por día).
+// Con un cupón confirmado hoy al momento del build, el título y la descripción lo
+// nombran; si no, queda el título genérico (no depende de la fecha del build).
 export function generateMetadata(): Metadata {
-  const [c] = cuponesVigentes()
+  const [c] = cuponesConfirmadosHoy()
   const titulo = c
     ? `Cupón de Mercado Libre hoy: ${c.codigo} ($${c.descuento.toLocaleString('es-AR')} OFF) y cómo usarlo`
     : TITULO
@@ -86,7 +87,7 @@ const FAQS = [
 
 export default function CuponesPage() {
   const scrapedAt = getScrapedAt().toISOString()
-  const cupones = cuponesVigentes()
+  const cupones = cuponesConfirmadosHoy()
   const historial = slugPorId()
   // Quien busca cupones es comprador de casa: sin equipamiento gastronómico industrial
   const gastro = getCategoria('equipamiento-gastronomico')
@@ -158,41 +159,10 @@ export default function CuponesPage() {
           GUÍA · ACTUALIZADA EL <time dateTime={MODIFICADO}>{MODIFICADO_TXT}</time> · FUENTES LEÍDAS EL {VERIFICADO}
         </p>
         <h1 className="font-display text-3xl sm:text-5xl font-black leading-[1.05] tracking-tight mb-6 [text-wrap:balance]">
-          Cupones y códigos de descuento de Mercado Libre Argentina: cómo usarlos
+          Cupones de Mercado Libre hoy: códigos de descuento y cómo usarlos
         </h1>
 
-        {cupones.map(c => (
-          <div key={c.codigo} data-seccion="cupon_del_dia" className="rounded-2xl border-2 border-green-400/50 bg-green-500/10 px-5 py-4 mb-6">
-            <p className="text-xs font-bold text-green-300 mb-2">🎟️ CUPÓN DE HOY{c.campania ? ` · ${c.campania.toUpperCase()}` : ''}</p>
-            <p className="font-display text-3xl sm:text-4xl font-black tracking-wider text-zinc-50 select-all">{c.codigo}</p>
-            <p className="text-zinc-200 mt-2">{textoCupon(c)}</p>
-            <p className="text-xs text-zinc-500 mt-1">
-              Lo publicó Mercado Libre en un canal oficial. Se carga en el carrito antes de pagar; si el descuento no
-              aparece en el resumen, no aplica a esa compra.
-            </p>
-            {c.link && (
-              <a
-                href={paginaML(c.link)}
-                target="_blank"
-                rel="sponsored nofollow noopener"
-                className="mt-3 flex items-center justify-center rounded-xl bg-green-400 px-4 py-3 font-black text-black hover:bg-green-300 transition-colors"
-              >
-                Ver las ofertas donde usarlo ↗
-              </a>
-            )}
-          </div>
-        ))}
-
-        {cupones.length === 0 && (
-          <a
-            href={paginaML('https://www.mercadolibre.com.ar/cupones')}
-            target="_blank"
-            rel="sponsored nofollow noopener"
-            className="flex items-center justify-center rounded-xl bg-yellow-400 px-4 py-3 mb-6 font-black text-black hover:bg-yellow-300 transition-colors"
-          >
-            Ver mis cupones en Mercado Libre ↗
-          </a>
-        )}
+        <CuponesHoy inicial={cupones} />
 
         <VidrieraTecno
           items={tecno}

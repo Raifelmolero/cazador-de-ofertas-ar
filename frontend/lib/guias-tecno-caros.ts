@@ -4,6 +4,7 @@ import type { Guia } from './guias'
 import { MARCAS_EXCLUIDAS_CTA } from './cta-destacados'
 
 const FECHA = '2026-12-11'
+const FECHA_65 = '2026-12-13'
 
 export const GUIAS_TECNO_CAROS: Guia[] = [
   {
@@ -114,47 +115,77 @@ export const GUIAS_TECNO_CAROS: Guia[] = [
   },
   {
     slug: 'smart-tv-65-pulgadas-cual-comprar',
-    titulo: 'Smart TV de 65 pulgadas: cuál comprar (2026)',
-    seoTitulo: 'Smart TV de 65 pulgadas: cuál comprar en 2026',
+    titulo: 'Smart TV de 65 pulgadas: cuál comprar en diciembre 2026, con precios',
+    seoTitulo: 'Smart TV de 65 pulgadas: cuál comprar (precios 12/2026)',
     seoDescripcion:
-      'Qué televisor de 65 pulgadas comprar: distancia, panel LED, QLED, Mini LED u OLED, envío y modelos con su precio visto en Mercado Libre.',
-    descripcion: 'Qué mirar en un televisor de 65 pulgadas y modelos con su precio visto en Mercado Libre.',
+      'Qué smart TV de 65 pulgadas comprar: Samsung Crystal desde $1.176.999, TCL QLED $1.229.999, Noblex y Philips QLED y OLED, con precio y fecha de lectura.',
+    descripcion: 'Qué smart TV de 65 pulgadas comprar en diciembre de 2026: modelos, panel y precios vistos en Mercado Libre con su fecha.',
     pregunta: '¿Qué smart TV de 65 pulgadas conviene comprar?',
     respuestaCorta:
-      'Uno 4K con HDR. Para series y fútbol alcanza un LED o QLED; si jugás con consola o querés más contraste, Mini LED u OLED. Es un tamaño para mirar desde 2,5 metros o más.',
+      'Por precio, el Samsung Crystal UHD U8000F 4K: $1.176.999, visto en Mercado Libre el 11/12/2026. Si querés QLED, el TCL 65" QLED 4K con Google TV estaba $1.229.999 (12/12) y el Noblex DL65X9500 QLED, $1.294.699 (11/12). Para jugar o ver cine con poca luz, un OLED: el Samsung S90H, $4.319.999 (11/12). Los precios cambian a diario: confirmalos antes de pagar.',
     categoria: { slug: 'smart-tv', nombre: 'smart TV' },
     equipos: {
       comparador: 'smart-tv',
-      titulo: 'Televisores de 65 pulgadas',
+      titulo: 'Televisores de 65 pulgadas, con el precio de hoy',
       incluye: /\b65\b/,
       excluye: MARCAS_EXCLUIDAS_CTA,
       desde: 600_000,
       orden: 'precio-desc',
     },
     tabla: {
-      titulo: 'Qué panel elegir en 65 pulgadas',
-      columnas: ['Panel', 'Qué suma', 'Conviene si'],
+      titulo: 'Smart TV de 65 pulgadas: modelos y precios vistos (diciembre 2026)',
+      columnas: ['Modelo', 'Panel y sistema', 'Precio visto', 'Conviene si…'],
       filas: [
-        ['LED 4K', 'Imagen 4K correcta', 'mirás series y TV'],
-        ['QLED', 'Más color y brillo', 'el living tiene mucha luz'],
-        ['Mini LED', 'Más contraste', 'jugás o mirás cine'],
-        ['OLED', 'Negros perfectos', 'mirás con poca luz y buscás lo mejor'],
+        ['Samsung Crystal UHD U8000F', 'LED 4K, Tizen', '$1.176.999 (11/12)', 'mirás series, fútbol y buscás lo más barato de marca'],
+        ['TCL 65" QLED con Google TV', 'QLED 4K, Dolby Atmos', '$1.229.999 (12/12)', 'querés color QLED sin pasar el millón y medio'],
+        ['Noblex DL65X9500', 'QLED 4K, Google TV', '$1.294.699 (11/12)', 'preferís una marca con service local y Google TV'],
+        ['Samsung QLED QN65Q6FAAGCZB', 'QLED 4K, Tizen', '$1.439.999 (11/12)', 'el living tiene mucha luz y querés más brillo'],
+        ['Philips 65PUD8250 Ambilight', 'QLED 4K, Ambilight', '$1.562.105 (11/12)', 'querés la luz que se proyecta en la pared'],
+        ['Samsung S90H (2026)', 'OLED 4K, Tizen', '$4.319.999 (11/12)', 'mirás cine con poca luz y buscás el mejor contraste'],
       ],
+      nota: 'Precios de lista de Mercado Libre en la fecha indicada, sin sumar cuotas ni promos de tu banco. El precio de hoy de cada equipo está en la lista de abajo, con el botón a la publicación.',
     },
     secciones: [
       {
-        h: 'Envío y lugar',
-        p: ['Es un paquete grande: revisá que entre por la puerta o el ascensor, quién lo entrega y la fecha de llegada que muestra la publicación. Al recibirlo, encendelo antes de colgarlo.'],
+        h: 'Para qué distancia sirven 65 pulgadas',
+        p: [
+          'Con contenido 4K, 65 pulgadas se ven bien desde unos 2,5 metros del sillón o más. Más cerca, un 55" es más cómodo; a 3 metros o más, el 65" es el tamaño que se aprovecha.',
+          'La pantalla de 65" mide unos 144 cm de ancho por 81 cm de alto, más el marco. Si va apoyado, mirá en la ficha el ancho entre las patas: en muchos modelos van en los extremos y no entran en un mueble angosto.',
+        ],
+      },
+      {
+        h: 'Qué panel elegir en 65 pulgadas',
+        p: [
+          'LED 4K (como el Crystal de Samsung): imagen correcta para series, TV y fútbol, y el menor precio de marca conocida.',
+          'QLED: más color y brillo, bueno para livings con luz de día. Mini LED y OLED: más contraste; el OLED da negros perfectos y es lo mejor para películas a oscuras, pero cuesta casi el triple que un QLED.',
+          'Si jugás con PS5 o Xbox Series, buscá en la ficha HDMI 2.1 y 120 Hz: no todos los 65" lo traen.',
+        ],
+        link: { href: '/guias/led-qled-u-oled-diferencias-smart-tv', texto: 'LED, QLED u OLED: diferencias de pantalla' },
+      },
+      {
+        h: 'Envío, garantía y cómo comprarlo bien en Navidad',
+        p: [
+          'Es un paquete grande: revisá que entre por la puerta o el ascensor, quién lo entrega y la fecha de llegada que muestra la publicación. Al recibirlo, encendelo antes de colgarlo.',
+          'Priorizá una marca con garantía y service oficial en tu zona: en un TV de más de un millón de pesos pesa más que una diferencia chica de precio.',
+          'Comparalo contra su precio habitual (figura en la lista de arriba), no contra el tachado de la publicación. Y sumá cuotas y envío al costo final.',
+        ],
       },
     ],
     faq: [
-      { q: '¿Desde qué distancia se ve bien un televisor de 65 pulgadas?', a: 'Desde 2,5 metros aproximadamente, con contenido 4K.' },
-      { q: '¿Conviene un 65 para jugar?', a: 'Sí, si estás a buena distancia. Para consola conviene que la publicación indique HDMI 2.1 y 120 Hz.' },
+      { q: '¿Desde qué distancia se ve bien un televisor de 65 pulgadas?', a: 'Desde 2,5 metros aproximadamente, con contenido 4K. Más cerca, conviene uno de 55 pulgadas.' },
+      { q: '¿Cuánto sale un smart TV de 65 pulgadas en Argentina?', a: 'En Mercado Libre, un 65" 4K de marca conocida arrancaba en $1.176.999 (Samsung Crystal U8000F, visto el 11/12/2026); los QLED rondaban $1.230.000 a $1.560.000 y un OLED Samsung, $4.319.999 (11/12/2026).' },
+      { q: '¿Conviene un 65 pulgadas para jugar?', a: 'Sí, si estás a buena distancia. Para consola conviene que la ficha indique HDMI 2.1 y 120 Hz.' },
+      { q: '¿Qué conviene en 65 pulgadas, QLED u OLED?', a: 'QLED si el ambiente tiene mucha luz o querés buen precio con más color que un LED; OLED si mirás películas con poca luz y buscás el mejor contraste, aunque cuesta casi el triple.' },
+      { q: '¿Conviene comprar el TV de 65" antes de Navidad?', a: 'Si el modelo está igual o por debajo de su precio habitual, sí: comprando antes asegurás la entrega. Si hoy está caro frente a su historial y no te urge, esperá.' },
     ],
     enlaces: [
       { href: '/guias/que-televisor-comprar-50-55-o-65-pulgadas', texto: '50, 55 o 65 pulgadas' },
+      { href: '/guias/smart-tv-55-pulgadas-cual-comprar', texto: 'Smart TV de 55 pulgadas' },
+      { href: '/precio-hoy/smart-tv-65-pulgadas', texto: 'Precio de un smart TV de 65" hoy' },
+      { href: '/mejores/mejores-tv-55-65-pulgadas', texto: 'TV de 55 y 65 pulgadas, comparados' },
       { href: '/guias/de-cuantas-pulgadas-comprar-el-smart-tv', texto: 'Pulgadas según la distancia' },
       { href: '/guias/smart-tv-para-ps5', texto: 'Smart TV para PS5' },
+      { href: '/comparador/smart-tv', texto: 'Comparador de smart TV' },
     ],
   },
   {
@@ -198,4 +229,4 @@ export const GUIAS_TECNO_CAROS: Guia[] = [
   },
 ]
 
-export const FECHAS_GUIAS_TECNO_CAROS = Object.fromEntries(GUIAS_TECNO_CAROS.map(g => [g.slug, { publicada: FECHA, modificada: FECHA }]))
+export const FECHAS_GUIAS_TECNO_CAROS = Object.fromEntries(GUIAS_TECNO_CAROS.map(g => [g.slug, { publicada: FECHA, modificada: g.slug === 'smart-tv-65-pulgadas-cual-comprar' ? FECHA_65 : FECHA }]))

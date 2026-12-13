@@ -21,6 +21,7 @@ import { FECHAS_GUIAS_VERANO_0912, GUIAS_VERANO_0912 } from './guias-verano-0912
 import { FECHAS_GUIAS_INSTRUMENTOS_0912, GUIAS_INSTRUMENTOS_0912 } from './guias-instrumentos-0912'
 import { FECHAS_GUIAS_BORDEADORA_1012, GUIAS_BORDEADORA_1012 } from './guias-bordeadora-1012'
 import { FECHAS_GUIAS_DIC_1212, GUIAS_DIC_1212 } from './guias-dic-1212'
+import { FECHAS_GUIAS_NAVIDAD_1112, GUIAS_NAVIDAD_1112 } from './guias-navidad-1112'
 import { TEXTO_MODIFICADO_ISO } from './sitemap-fechas'
 import { REVISION_GUIAS } from './guias-revision'
 import { FECHA_REVISION_BF, esGuiaBF } from './bf-guias'
@@ -74,6 +75,7 @@ export const GUIAS: Guia[] = [
   ...GUIAS_BLOGS_0712,
   ...GUIAS_VERANO_0912,
   ...GUIAS_DIC_1212,
+  ...GUIAS_NAVIDAD_1112,
   ...GUIAS_INSTRUMENTOS_0912,
   ...GUIAS_BORDEADORA_1012,
   ...GUIAS_NAVIDAD_TICKET_ALTO,
@@ -3106,6 +3108,7 @@ export const FECHAS_GUIAS: Record<string, { publicada: string; modificada: strin
   ...FECHAS_GUIAS_BLOGS_0712,
   ...FECHAS_GUIAS_VERANO_0912,
   ...FECHAS_GUIAS_DIC_1212,
+  ...FECHAS_GUIAS_NAVIDAD_1112,
   ...FECHAS_GUIAS_INSTRUMENTOS_0912,
   ...FECHAS_GUIAS_BORDEADORA_1012,
   ...FECHAS_GUIAS_NAVIDAD_TICKET_ALTO,

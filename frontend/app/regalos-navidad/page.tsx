@@ -33,6 +33,7 @@ import { esMarcaExcluida, porGanancia } from '@/lib/prioridades'
 import { diasDesde, tramoEdad } from '@/lib/frescura'
 import { GUIAS_DICIEMBRE_2026 } from '@/lib/guias-diciembre-2026'
 import { GUIAS_DIC_0912 } from '@/lib/guias-dic-0912'
+import { GUIAS_NAVIDAD_1112 } from '@/lib/guias-navidad-1112'
 import { gruposDecoracion } from '@/lib/decoracion-navidad'
 import { fichasPublicables, MIN_FICHAS_RALLY, ralliesNoTerminados, ralliesVigentes, ventanaRally } from '@/lib/rallies-navidad'
 import VentanaRally from '@/components/VentanaRally'
@@ -582,6 +583,11 @@ export default function RegalosNavidadPage() {
           <h2 className="font-display text-xl sm:text-2xl font-black mb-3">Guías para elegir el regalo grande</h2>
           <ul className="space-y-2">
             {GUIAS_DICIEMBRE_2026.map(g => (
+              <li key={g.slug}>
+                <Link href={`/guias/${g.slug}`} className="font-bold text-yellow-400 hover:underline">📘 {g.titulo} →</Link>
+              </li>
+            ))}
+            {GUIAS_NAVIDAD_1112.map(g => (
               <li key={g.slug}>
                 <Link href={`/guias/${g.slug}`} className="font-bold text-yellow-400 hover:underline">📘 {g.titulo} →</Link>
               </li>

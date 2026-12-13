@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-13T02:33:48+00:00",
+  "generado": "2026-12-13T05:54:02+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -10,7 +10,7 @@
       "frecuencia": "3 veces por día (12:00, 17:00 y 21:00)",
       "badge": "Automático · 3×/día",
       "ventana_horas": 18,
-      "ultima_actividad": "2026-12-12T13:32:05+00:00",
+      "ultima_actividad": "2026-12-13T05:54:00+00:00",
       "agentes": [
         {
           "nombre": "Cazador (bot)",
@@ -20,11 +20,11 @@
       "metricas": [
         {
           "label": "Telegram",
-          "valor": 2
+          "valor": 3
         }
       ],
       "metricas_titulo": "Publicaciones en las últimas 24 h",
-      "ultimo_trabajo": "Celular Samsung Galaxy S26 512gb 12gb Ram"
+      "ultimo_trabajo": "Pc Gamer Amd Ryzen 7 8700g Ddr5 32gb Ssd 960gb Monitor 27 960 Gb 32 Gb Amd Radeo"
     },
     {
       "id": "investigacion",

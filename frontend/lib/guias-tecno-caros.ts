@@ -5,18 +5,19 @@ import { MARCAS_EXCLUIDAS_CTA } from './cta-destacados'
 
 const FECHA = '2026-12-11'
 const FECHA_65 = '2026-12-13'
+const FECHA_NB = '2026-12-14'
 
 export const GUIAS_TECNO_CAROS: Guia[] = [
   {
     slug: 'mejor-notebook-calidad-precio-para-estudiar-y-trabajar',
-    titulo: 'Mejor notebook calidad-precio para estudiar y trabajar (2026)',
-    seoTitulo: 'Mejor notebook calidad-precio para estudiar y trabajar',
+    titulo: 'Mejor notebook calidad-precio para estudiar y trabajar (diciembre 2026, con precios)',
+    seoTitulo: 'Mejor notebook calidad-precio para estudiar y trabajar (precios 12/2026)',
     seoDescripcion:
-      'Qué notebook comprar para estudiar o trabajar en Argentina: tabla por uso, procesador, RAM y SSD, y modelos con su precio visto en Mercado Libre.',
-    descripcion: 'Qué notebook comprar para estudiar o trabajar: tabla por uso y modelos con su precio visto en Mercado Libre.',
+      'Qué notebook comprar para estudiar o trabajar en Argentina: Lenovo IdeaPad Slim 3 Ryzen 5 desde $889.049, Acer Aspire Go 15 Ryzen 7 $1.413.600 y Lenovo V15 i5 $1.699.299, con fecha de lectura.',
+    descripcion: 'Qué notebook comprar para estudiar o trabajar en diciembre de 2026: modelos, RAM, SSD y precios vistos en Mercado Libre con su fecha.',
     pregunta: '¿Cuál es la mejor notebook calidad-precio para estudiar y trabajar?',
     respuestaCorta:
-      'La que trae procesador Ryzen 5 o Core i5, 16 GB de RAM (8 GB como mínimo) y disco SSD de 512 GB. Por debajo de eso se siente lenta antes; por encima se paga de más si no editás video ni jugás.',
+      'Una con Ryzen 5 o Core i5, 16 GB de RAM (8 GB como mínimo) y SSD de 512 GB. Por precio, la Lenovo IdeaPad Slim 3 con Ryzen 5, 8 GB y 512 GB: $889.049, vista en Mercado Libre el 11/12/2026. Con 16 GB, la Acer Aspire Go 15 con Ryzen 7 7730U y 512 GB estaba $1.413.600 (11/12) y la Lenovo V15 Gen 5 con Core i5 y 16 GB, $1.699.299 (11/12). Los precios cambian a diario: confirmalos antes de pagar.',
     categoria: { slug: 'notebooks', nombre: 'notebooks' },
     equipos: {
       comparador: 'notebooks',
@@ -27,16 +28,28 @@ export const GUIAS_TECNO_CAROS: Guia[] = [
       excluye: MARCAS_EXCLUIDAS_CTA,
     },
     tabla: {
-      titulo: 'Qué notebook según el uso',
-      columnas: ['Para qué', 'Procesador', 'RAM', 'Disco'],
+      titulo: 'Notebooks para estudiar y trabajar: modelos y precios vistos (diciembre 2026)',
+      columnas: ['Modelo', 'Procesador, RAM y disco', 'Precio visto', 'Conviene si…'],
       filas: [
-        ['Facultad y oficina', 'Ryzen 5 o Core i5', '8 a 16 GB', 'SSD 512 GB'],
-        ['Programar', 'Ryzen 5 / i5 o superior', '16 GB', 'SSD 512 GB'],
-        ['Diseño y video', 'Ryzen 7 o Core i7', '16 GB o más', 'SSD 512 GB a 1 TB'],
-        ['Jugar', 'Ryzen 7 o Core i7 con placa de video dedicada', '16 GB', 'SSD 1 TB'],
+        ['Lenovo IdeaPad Slim 3 15,6" FHD', 'Ryzen 5, 8 GB, SSD 512 GB', '$889.049 (11/12)', 'buscás lo más barato con procesador y disco como la gente'],
+        ['Asus Vivobook Go 15', 'Ryzen 5, 8 GB DDR5, SSD 512 GB', '$1.209.999 (11/12)', 'querés marca conocida para facultad y oficina'],
+        ['Acer Aspire Go 15', 'Ryzen 7 7730U, 16 GB, SSD 512 GB', '$1.413.600 (11/12)', 'abrís muchas pestañas o programás un poco'],
+        ['Asus Vivobook 15 M1502NAQ', 'Ryzen 5, 16 GB DDR5, SSD 512 GB', '$1.678.099 (10/12)', 'querés 16 GB desde el día uno con Ryzen 5'],
+        ['Lenovo V15 Gen 5', 'Core i5, 16 GB, SSD 512 GB', '$1.699.299 (11/12)', 'la usás para trabajar y querés un equipo más sobrio'],
+        ['Lenovo ThinkBook 16 G8', 'Core 5 210H, 16 GB DDR5, SSD 512 GB', '$1.741.596 (11/12)', 'necesitás pantalla de 16" para trabajar con planillas'],
       ],
+      nota: 'Precios de lista de Mercado Libre en la fecha indicada, sin sumar cuotas ni promos de tu banco. El precio de hoy de cada equipo está en la lista de abajo, con el botón a la publicación.',
     },
     secciones: [
+      {
+        h: 'Qué notebook según el uso',
+        p: [
+          'Facultad y oficina: Ryzen 5 o Core i5, 8 a 16 GB de RAM y SSD de 512 GB.',
+          'Programar: Ryzen 5 o Core i5 como mínimo, 16 GB de RAM y SSD de 512 GB.',
+          'Diseño y video: Ryzen 7 o Core i7, 16 GB o más y SSD de 512 GB a 1 TB.',
+          'Jugar: Ryzen 7 o Core i7 con placa de video dedicada, 16 GB y SSD de 1 TB. Ahí el precio sube bastante: mirá la guía de notebooks gamer.',
+        ],
+      },
       {
         h: 'Lo que conviene mirar antes de pagar',
         p: [
@@ -53,10 +66,15 @@ export const GUIAS_TECNO_CAROS: Guia[] = [
     faq: [
       { q: '¿Alcanzan 8 GB de RAM para estudiar?', a: 'Sí para documentos, navegador y videollamadas. Si programás o dejás muchas pestañas abiertas, conviene 16 GB.' },
       { q: '¿Qué conviene para trabajar desde casa?', a: 'Ryzen 5 o Core i5, 16 GB de RAM y SSD de 512 GB, con cámara y Wi-Fi que figuren en la publicación.' },
+      { q: '¿Cuánto sale una buena notebook para estudiar en Argentina?', a: 'En Mercado Libre, una con Ryzen 5, 8 GB y SSD de 512 GB arrancaba en $889.049 (Lenovo IdeaPad Slim 3, visto el 11/12/2026); con 16 GB de RAM, entre $1.413.600 y $1.700.000 (11/12/2026).' },
+      { q: '¿Conviene comprarla antes de Navidad?', a: 'Si el modelo está igual o por debajo de su precio habitual (figura en la lista de arriba), sí: comprando antes asegurás la entrega. Si hoy está caro frente a su historial y no te urge, esperá.' },
       { q: '¿Sirve una notebook con Celeron o 4 GB?', a: 'Solo para navegar y tareas livianas. Para estudiar toda una carrera queda corta enseguida.' },
     ],
     enlaces: [
       { href: '/guias/notebook-para-la-facultad', texto: 'Notebook para la facultad según la carrera' },
+      { href: '/guias/que-notebook-regalar-en-navidad', texto: 'Qué notebook regalar en Navidad' },
+      { href: '/guias/notebook-14-o-15-pulgadas', texto: 'Notebook de 14 o 15 pulgadas' },
+      { href: '/precio-hoy/notebook', texto: 'Precio de las notebooks hoy' },
       { href: '/comparador/notebooks', texto: 'Comparador de notebooks' },
       { href: '/regalos-navidad', texto: 'Regalos de Navidad' },
     ],
@@ -229,4 +247,4 @@ export const GUIAS_TECNO_CAROS: Guia[] = [
   },
 ]
 
-export const FECHAS_GUIAS_TECNO_CAROS = Object.fromEntries(GUIAS_TECNO_CAROS.map(g => [g.slug, { publicada: FECHA, modificada: g.slug === 'smart-tv-65-pulgadas-cual-comprar' ? FECHA_65 : FECHA }]))
+export const FECHAS_GUIAS_TECNO_CAROS = Object.fromEntries(GUIAS_TECNO_CAROS.map(g => [g.slug, { publicada: FECHA, modificada: g.slug === 'smart-tv-65-pulgadas-cual-comprar' ? FECHA_65 : g.slug === 'mejor-notebook-calidad-precio-para-estudiar-y-trabajar' ? FECHA_NB : FECHA }]))

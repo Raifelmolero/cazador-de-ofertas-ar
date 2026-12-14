@@ -5,11 +5,12 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import Footer from '@/components/Footer'
 import TarjetaTop from '@/components/TarjetaTop'
+import RespuestaDirecta from '@/components/RespuestaDirecta'
+import { elegirPara, faqHastaCuando, respuestaConviene, ultimaLectura } from '@/lib/respuesta-directa'
 import { DEALS_URL } from '@/lib/marca'
 import { jsonLdColeccion, jsonLdFaq, jsonLdLista, jsonLdMigas } from '@/lib/jsonld-top'
 import { cargarCelularesRegalo } from '@/lib/lo-mas-vendido-datos'
-import { diaCompleto, diaHora, pesos, textoVisto, type ProductoTop } from '@/lib/lo-mas-vendido-lista'
-import { nombreCorto } from '@/lib/nombrecorto'
+import { diaCompleto, diaHora, type ProductoTop } from '@/lib/lo-mas-vendido-lista'
 import { descripcionSeo, tituloSeo } from '@/lib/seo'
 
 export const revalidate = 3600 // = REVALIDAR_SEGUNDOS (Next exige literal)
@@ -47,10 +48,6 @@ const FAQS = [
     q: '¿Por qué hay pocos modelos y algún rango vacío?',
     a: 'Solo mostramos celulares cuyo precio público leímos nosotros hace pocos días. Si un rango no aparece, hoy no tenemos una lectura confirmada para ese tramo.',
   },
-  {
-    q: '¿Llegan antes de Navidad?',
-    a: 'Depende de la publicación y de tu código postal. Mirá la fecha de entrega en la ficha antes de pagar y dejá margen; en la guía de fechas explicamos qué mostraba cada publicación.',
-  },
 ]
 
 const enRango = (p: ProductoTop, r: (typeof RANGOS)[number]) => p.precio > r.desde && p.precio <= r.hasta
@@ -61,6 +58,12 @@ export default async function CelularesRegaloPage() {
   const conItems = rangos.filter(r => r.items.length > 0)
   const sinItems = rangos.filter(r => r.items.length === 0)
   const a = 'text-yellow-400 hover:underline'
+  const destacados = elegirPara(productos, ['MLA45515203', 'MLA81055912'])
+  const faqs = [
+    ...(destacados.length ? [{ q: '¿Qué celular conviene regalar en Navidad 2026?', a: respuestaConviene(destacados) }] : []),
+    faqHastaCuando(productos.map(p => p.id), 'un celular'),
+    ...FAQS,
+  ]
   const hayComparativa = productos.some(p => p.id === 'MLA45515203') && productos.some(p => p.id === 'MLA81055912')
 
   const jsonLd: object[] = [
@@ -71,7 +74,7 @@ export default async function CelularesRegaloPage() {
     ]),
     jsonLdColeccion({ url: URL, nombre: TITULO, descripcion: DESCRIPCION, actualizado }),
     ...(productos.length ? [jsonLdLista({ url: URL, nombre: TITULO, productos })] : []),
-    jsonLdFaq(FAQS),
+    jsonLdFaq(faqs),
   ]
 
   return (
@@ -101,29 +104,18 @@ export default async function CelularesRegaloPage() {
         )}
         <h1 className="font-display text-3xl sm:text-4xl font-black leading-[1.08] tracking-tight mb-5 [text-wrap:balance]">{H1}</h1>
 
-        <div className="rounded-2xl border border-yellow-400/30 bg-yellow-400/5 px-5 py-4 mb-6">
-          <p className="text-xs font-bold text-yellow-400 mb-1">RESPUESTA CORTA</p>
-          {conItems.length ? (
-            <p className="text-zinc-200 leading-relaxed">
-              Para regalar un celular, elegí primero el tope de gasto y compará dentro de ese rango.{' '}
-              {conItems.map(r => (
-                <span key={r.id}>
-                  {r.titulo === 'Más de $2.500.000' ? 'Por encima de $2.500.000' : `Entre ${r.titulo.replace('De ', '').replace(' a ', ' y ')}`}: {r.items.slice(0, 2).map((p, k) => (
-                    <span key={p.id}>{k > 0 && ' y '}<a href={`#${p.id}`} className={a}>{nombreCorto(p.titulo, 40)}</a> a {pesos(p.precio)} ({textoVisto(p.leido_en)})</span>
-                  ))}
-                  {'. '}
-                </span>
-              ))}
-              Los precios pueden cambiar: confirmalos en la publicación.
-            </p>
-          ) : (
-            <p className="text-zinc-200 leading-relaxed">
+        <RespuestaDirecta
+          intro="Para regalar un celular, definí primero el tope de gasto y compará dentro de ese rango. Opciones con precio público leído:"
+          items={destacados.map(p => ({ p }))}
+          actualizado={actualizado || ultimaLectura(destacados)}
+          vacio={
+            <>
               Hoy no tenemos precios de celulares leídos hace pocos días, así que no mostramos ninguno. Mirá el{' '}
               <Link href="/comparador/celulares" className={a}>comparador de celulares</Link> o las{' '}
               <a href={DEALS_URL} className={a}>ofertas de hoy</a>.
-            </p>
-          )}
-        </div>
+            </>
+          }
+        />
 
         {conItems.map(r => (
           <section key={r.id} aria-labelledby={r.id} className="mb-8">
@@ -171,7 +163,7 @@ export default async function CelularesRegaloPage() {
         <section aria-labelledby="faq" className="mb-10">
           <h2 id="faq" className="font-display text-xl sm:text-2xl font-black mb-4">Preguntas frecuentes</h2>
           <div className="space-y-5">
-            {FAQS.map(f => (
+            {faqs.map(f => (
               <div key={f.q}>
                 <h3 className="font-bold text-zinc-200 mb-1">{f.q}</h3>
                 <p className="text-zinc-400 leading-relaxed">{f.a}</p>
@@ -185,6 +177,8 @@ export default async function CelularesRegaloPage() {
           <ul className="space-y-1 list-disc pl-5 text-sm">
             <li><Link href="/lo-mas-vendido" className={a}>Lo más vendido y regalos top con precio de hoy</Link></li>
             <li><Link href="/notebooks-para-regalar-segun-presupuesto" className={a}>Notebooks para regalar según presupuesto</Link></li>
+            <li><Link href="/consolas-para-regalar-en-navidad" className={a}>Consolas para regalar en Navidad</Link></li>
+            <li><Link href="/regalos-papa-noel" className={a}>Regalos de Papá Noel por destinatario</Link></li>
             <li><Link href="/guias/celular-para-regalar-en-navidad-2026" className={a}>Qué celular regalar en Navidad</Link></li>
             <li><Link href="/comparador/celulares" className={a}>Comparador de celulares</Link></li>
             <li><Link href="/guias/regalos-caros-navidad-2026-casa-cocina-tecnologia" className={a}>Regalos caros de Navidad 2026</Link></li>

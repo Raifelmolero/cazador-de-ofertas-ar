@@ -151,6 +151,18 @@ ${LANDINGS.filter(indexableLanding)
 - [Verano 2026](${DEALS_URL}/verano): aires, ventiladores, piletas y equipamiento de temporada
 - [Black Friday](${DEALS_URL}/black-friday), [Día de la Madre](${DEALS_URL}/dia-de-la-madre) y [regalos de Navidad](${DEALS_URL}/regalos-navidad)
 
+## Regalos caros de Navidad 2026: páginas con precio leído en Mercado Libre
+
+Cada página abre con una respuesta directa (modelo, precio con día y hora de lectura y para quién conviene), sigue con preguntas frecuentes y muestra la fecha de la última actualización. Los precios son los públicos de cada ficha, sin cupones, y pueden cambiar; la fecha de entrega para tu código postal se ve en la publicación antes de pagar.
+
+- [Regalos de Papá Noel](${DEALS_URL}/regalos-papa-noel): regalos de ticket alto para él, para ella y para chicos y gamers.
+- [Notebooks para regalar según presupuesto](${DEALS_URL}/notebooks-para-regalar-segun-presupuesto): notebooks por rango de precio.
+- [Celulares para regalar según presupuesto](${DEALS_URL}/celulares-para-regalar-segun-presupuesto): celulares por rango de precio.
+- [Consolas para regalar en Navidad](${DEALS_URL}/consolas-para-regalar-en-navidad): Nintendo Switch 2 y PS5 Slim, qué incluye cada publicación.
+- [Regalos caros de Navidad 2026: notebooks, celulares, consolas y más](${DEALS_URL}/guias/regalos-caros-navidad-2026-casa-cocina-tecnologia): guía con tabla de precios y entrega de cada ficha.
+- [Lo más vendido y regalos top](${DEALS_URL}/lo-mas-vendido): selección de regalos top, actualizada cada noche.
+- [Hasta cuándo comprar para que llegue antes de Navidad](${DEALS_URL}/hasta-cuando-comprar-para-navidad): qué leyendas de entrega mostraban las publicaciones.
+
 ## Guías
 
 Índice: ${DEALS_URL}/guias

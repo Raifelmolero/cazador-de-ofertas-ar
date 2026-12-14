@@ -6,11 +6,12 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import Footer from '@/components/Footer'
 import TarjetaTop from '@/components/TarjetaTop'
+import RespuestaDirecta from '@/components/RespuestaDirecta'
+import { elegirPara, faqHastaCuando, respuestaConviene, ultimaLectura } from '@/lib/respuesta-directa'
 import { DEALS_URL } from '@/lib/marca'
 import { jsonLdColeccion, jsonLdFaq, jsonLdLista, jsonLdMigas } from '@/lib/jsonld-top'
 import { cargarNotebooksRegalo, REVALIDAR_SEGUNDOS } from '@/lib/lo-mas-vendido-datos'
-import { diaCompleto, diaHora, pesos, textoVisto, type ProductoTop } from '@/lib/lo-mas-vendido-lista'
-import { nombreCorto } from '@/lib/nombrecorto'
+import { diaCompleto, diaHora, type ProductoTop } from '@/lib/lo-mas-vendido-lista'
 import { descripcionSeo, tituloSeo } from '@/lib/seo'
 
 export const revalidate = 3600 // = REVALIDAR_SEGUNDOS (Next exige literal)
@@ -46,10 +47,6 @@ const FAQS = [
     a: 'Esta página ordena modelos por rango de precio para que compares dentro de tu presupuesto; no las probamos. Antes de elegir, mirá en cada publicación el procesador, la memoria RAM, el almacenamiento y el tamaño de pantalla.',
   },
   {
-    q: '¿Llegan antes de Navidad?',
-    a: 'Depende de la publicación y de tu código postal. Algunas publicaciones mostraban entrega después de Navidad cuando las leímos: miralo en la nota de cada tarjeta y en la fecha de la ficha antes de pagar.',
-  },
-  {
     q: '¿Por qué no hay modelos en algún rango?',
     a: 'Solo mostramos modelos de marcas reconocidas con un precio que leímos nosotros hace pocos días. Si un rango no aparece, es que hoy no tenemos una lectura reciente para ese tramo.',
   },
@@ -63,6 +60,12 @@ export default async function NotebooksRegaloPage() {
   const conItems = rangos.filter(r => r.items.length > 0)
   const sinItems = rangos.filter(r => r.items.length === 0)
   const a = 'text-yellow-400 hover:underline'
+  const destacados = elegirPara(productos, ['MLA52884644', 'MLA1066172675', 'MLA80705739'])
+  const faqs = [
+    ...(destacados.length ? [{ q: '¿Qué notebook conviene regalar en Navidad 2026?', a: respuestaConviene(destacados) }] : []),
+    faqHastaCuando(productos.map(p => p.id), 'una notebook'),
+    ...FAQS,
+  ]
 
   const jsonLd: object[] = [
     jsonLdMigas([
@@ -72,7 +75,7 @@ export default async function NotebooksRegaloPage() {
     ]),
     jsonLdColeccion({ url: URL, nombre: TITULO, descripcion: DESCRIPCION, actualizado }),
     ...(productos.length ? [jsonLdLista({ url: URL, nombre: TITULO, productos })] : []),
-    jsonLdFaq(FAQS),
+    jsonLdFaq(faqs),
   ]
 
   return (
@@ -102,29 +105,18 @@ export default async function NotebooksRegaloPage() {
         )}
         <h1 className="font-display text-3xl sm:text-4xl font-black leading-[1.08] tracking-tight mb-5 [text-wrap:balance]">{H1}</h1>
 
-        <div className="rounded-2xl border border-yellow-400/30 bg-yellow-400/5 px-5 py-4 mb-6">
-          <p className="text-xs font-bold text-yellow-400 mb-1">RESPUESTA CORTA</p>
-          {conItems.length ? (
-            <p className="text-zinc-200 leading-relaxed">
-              Para regalar una notebook, elegí primero el tope de gasto y comparás dentro de ese rango.{' '}
-              {conItems.map((r, i) => (
-                <span key={r.id}>
-                  {r.titulo === 'Más de $2.500.000' ? 'Por encima de $2.500.000' : `Entre ${r.titulo.replace('De ', '').replace(' a ', ' y ')}`}: {r.items.slice(0, 2).map((p, k) => (
-                    <span key={p.id}>{k > 0 && ' y '}<a href={`#${p.id}`} className={a}>{nombreCorto(p.titulo, 40)}</a> a {pesos(p.precio)} ({textoVisto(p.leido_en)})</span>
-                  ))}
-                  {i < conItems.length - 1 ? '. ' : '. '}
-                </span>
-              ))}
-              Los precios pueden cambiar: confirmalos en la publicación.
-            </p>
-          ) : (
-            <p className="text-zinc-200 leading-relaxed">
+        <RespuestaDirecta
+          intro="Para regalar una notebook, definí primero el tope de gasto y compará dentro de ese rango. Opciones con precio leído:"
+          items={destacados.map(p => ({ p }))}
+          actualizado={actualizado || ultimaLectura(destacados)}
+          vacio={
+            <>
               Hoy no tenemos precios de notebooks leídos hace pocos días, así que no mostramos ninguno. Mirá el{' '}
               <Link href="/comparador/notebooks" className={a}>comparador de notebooks</Link> o las{' '}
               <a href={DEALS_URL} className={a}>ofertas de hoy</a>.
-            </p>
-          )}
-        </div>
+            </>
+          }
+        />
 
         {conItems.map(r => (
           <section key={r.id} aria-labelledby={r.id} className="mb-8">
@@ -162,7 +154,7 @@ export default async function NotebooksRegaloPage() {
         <section aria-labelledby="faq" className="mb-10">
           <h2 id="faq" className="font-display text-xl sm:text-2xl font-black mb-4">Preguntas frecuentes</h2>
           <div className="space-y-5">
-            {FAQS.map(f => (
+            {faqs.map(f => (
               <div key={f.q}>
                 <h3 className="font-bold text-zinc-200 mb-1">{f.q}</h3>
                 <p className="text-zinc-400 leading-relaxed">{f.a}</p>
@@ -179,6 +171,7 @@ export default async function NotebooksRegaloPage() {
             <li><Link href="/comparador/notebooks" className={a}>Comparador de notebooks</Link></li>
             <li><Link href="/celulares-para-regalar-segun-presupuesto" className={a}>Celulares para regalar según presupuesto</Link></li>
             <li><Link href="/regalos-papa-noel" className={a}>Regalos de Papá Noel por destinatario</Link></li>
+            <li><Link href="/consolas-para-regalar-en-navidad" className={a}>Consolas para regalar en Navidad</Link></li>
             <li><Link href="/guias/regalos-caros-navidad-2026-casa-cocina-tecnologia" className={a}>Regalos caros de Navidad 2026</Link></li>
             <li><Link href="/hasta-cuando-comprar-para-navidad" className={a}>Hasta cuándo comprar para que llegue antes de Navidad</Link></li>
           </ul>

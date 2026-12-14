@@ -8,12 +8,13 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import Footer from '@/components/Footer'
 import TarjetaTop from '@/components/TarjetaTop'
-import { nombreCorto } from '@/lib/nombrecorto'
+import RespuestaDirecta from '@/components/RespuestaDirecta'
+import { faqHastaCuando, respuestaConviene, ultimaLectura } from '@/lib/respuesta-directa'
 import { DEALS_URL } from '@/lib/marca'
 import { jsonLdColeccion, jsonLdFaq, jsonLdLista, jsonLdMigas } from '@/lib/jsonld-top'
 import { descripcionSeo, tituloSeo } from '@/lib/seo'
 import { cargarLoMasVendido, REVALIDAR_SEGUNDOS } from '@/lib/lo-mas-vendido-datos'
-import { diaCompleto, diaHora, pesos, textoVisto } from '@/lib/lo-mas-vendido-lista'
+import { diaCompleto, diaHora } from '@/lib/lo-mas-vendido-lista'
 
 export const revalidate = 3600 // = REVALIDAR_SEGUNDOS (Next exige literal)
 
@@ -51,6 +52,11 @@ export default async function LoMasVendidoPage() {
   const hay = productos.length > 0
   const a = 'text-yellow-400 hover:underline'
   const top = productos.slice(0, 3)
+  const faqs = [
+    ...(hay ? [{ q: '¿Qué regalos caros conviene mirar hoy para Navidad 2026?', a: respuestaConviene(top) }] : []),
+    ...(hay ? [faqHastaCuando(productos.map(p => p.id), 'un regalo caro')] : []),
+    ...FAQS,
+  ]
 
   const jsonLd: object[] = [
     jsonLdMigas([
@@ -60,7 +66,7 @@ export default async function LoMasVendidoPage() {
     ]),
     jsonLdColeccion({ url: URL, nombre: TITULO, descripcion: DESCRIPCION, actualizado }),
     ...(hay ? [jsonLdLista({ url: URL, nombre: TITULO, productos })] : []),
-    jsonLdFaq(FAQS),
+    jsonLdFaq(faqs),
   ]
 
   return (
@@ -90,27 +96,18 @@ export default async function LoMasVendidoPage() {
         )}
         <h1 className="font-display text-3xl sm:text-4xl font-black leading-[1.08] tracking-tight mb-5 [text-wrap:balance]">{H1}</h1>
 
-        <div className="rounded-2xl border border-yellow-400/30 bg-yellow-400/5 px-5 py-4 mb-6">
-          <p className="text-xs font-bold text-yellow-400 mb-1">RESPUESTA CORTA</p>
-          {hay ? (
-            <p className="text-zinc-200 leading-relaxed">
-              Estos son los regalos top que seguimos hoy en Mercado Libre. Los primeros de la lista:{' '}
-              {top.map((p, i) => (
-                <span key={p.id}>
-                  {i > 0 && (i === top.length - 1 ? ' y ' : ', ')}
-                  <a href={`#${p.id}`} className={a}>{nombreCorto(p.titulo)}</a> a {pesos(p.precio)} ({textoVisto(p.leido_en)})
-                </span>
-              ))}
-              . Los precios pueden cambiar: confirmalos en la publicación.
-            </p>
-          ) : (
-            <p className="text-zinc-200 leading-relaxed">
+        <RespuestaDirecta
+          intro="Estos son los regalos top que seguimos hoy en Mercado Libre, con el precio público leído en cada ficha:"
+          items={top.map(p => ({ p }))}
+          actualizado={actualizado || ultimaLectura(top)}
+          vacio={
+            <>
               Hoy no tenemos precios releídos recientemente, así que no mostramos ninguno. Mientras tanto, mirá los{' '}
               <Link href="/regalos-navidad" className={a}>regalos de Navidad por presupuesto</Link> o las{' '}
               <a href={DEALS_URL} className={a}>ofertas de hoy</a>.
-            </p>
-          )}
-        </div>
+            </>
+          }
+        />
 
         {hay && (
           <section aria-labelledby="lista-top" className="mb-10">
@@ -140,7 +137,7 @@ export default async function LoMasVendidoPage() {
         <section aria-labelledby="faq" className="mb-10">
           <h2 id="faq" className="font-display text-xl sm:text-2xl font-black mb-4">Preguntas frecuentes</h2>
           <div className="space-y-5">
-            {FAQS.map(f => (
+            {faqs.map(f => (
               <div key={f.q}>
                 <h3 className="font-bold text-zinc-200 mb-1">{f.q}</h3>
                 <p className="text-zinc-400 leading-relaxed">{f.a}</p>
@@ -160,6 +157,7 @@ export default async function LoMasVendidoPage() {
             <li><Link href="/celulares-para-regalar-segun-presupuesto" className={a}>Celulares para regalar según presupuesto</Link></li>
             <li><Link href="/regalos-papa-noel" className={a}>Regalos de Papá Noel por destinatario</Link></li>
             <li><Link href="/consolas-para-regalar-en-navidad" className={a}>Consolas para regalar en Navidad</Link></li>
+            <li><Link href="/hasta-cuando-comprar-para-navidad" className={a}>Hasta cuándo comprar para que llegue antes de Navidad</Link></li>
             <li><Link href="/comparador/notebooks" className={a}>Comparador de notebooks</Link></li>
             <li><a href={DEALS_URL} className={a}>Ofertas de hoy en Mercado Libre</a></li>
           </ul>

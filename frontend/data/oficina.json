@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-14T05:32:10+00:00",
+  "generado": "2026-12-14T12:15:05+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -10,7 +10,7 @@
       "frecuencia": "3 veces por día (12:00, 17:00 y 21:00)",
       "badge": "Automático · 3×/día",
       "ventana_horas": 18,
-      "ultima_actividad": "2026-12-14T05:32:08+00:00",
+      "ultima_actividad": "2026-12-14T12:15:02+00:00",
       "agentes": [
         {
           "nombre": "Cazador (bot)",
@@ -20,11 +20,11 @@
       "metricas": [
         {
           "label": "Telegram",
-          "valor": 3
+          "valor": 2
         }
       ],
       "metricas_titulo": "Publicaciones en las últimas 24 h",
-      "ultimo_trabajo": "Soldadora Inverter Esab Rogue 250a Mma Tig Profesional Maqui Amarillo"
+      "ultimo_trabajo": "Sommier Y Colchón Espuma Serta Florida Pocket King 180x200 Azul"
     },
     {
       "id": "investigacion",
@@ -50,11 +50,11 @@
       "entregas": [
         {
           "fecha": "2026-09-25",
-          "titulo": "piloto fase1"
+          "titulo": "gastronomia hoteleria"
         },
         {
           "fecha": "2026-09-25",
-          "titulo": "gastronomia hoteleria"
+          "titulo": "piloto fase1"
         }
       ]
     },

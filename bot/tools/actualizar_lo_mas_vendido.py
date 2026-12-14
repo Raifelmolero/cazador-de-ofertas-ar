@@ -86,6 +86,34 @@ def comision_pct(titulo: str, categoria: str = "") -> float:
     return round(base, 2)
 
 
+# Prioridad de destacados (pedido de Raifel 14/12: "los productos correctos en el momento indicado"):
+# notebooks, celulares y consolas de ticket alto van SIEMPRE antes que el resto; adornos y baratos no ocupan los
+# primeros lugares. puntaje = precio x comision x factor de categoría.
+CATEGORIAS_TOP = {"notebooks", "celulares", "consolas"}
+FACTOR_CATEGORIA = {"notebooks": 3.0, "celulares": 3.0, "consolas": 3.0}  # el resto: 1.0
+TICKET_MINIMO_DESTACADO = 300_000  # por debajo de esto un producto es «barato» y va al final
+CATEGORIAS_BAJAS = {"adornos", "decoración", "decoracion", "arbolitos", "inflables", "luces", "cristalería", "cristaleria"}
+
+
+def es_top(p: dict) -> bool:
+    return (p.get("categoria") or "").strip().lower() in CATEGORIAS_TOP and p["precio"] >= TICKET_MINIMO_DESTACADO
+
+
+def es_bajo(p: dict) -> bool:
+    return p["precio"] < TICKET_MINIMO_DESTACADO or (p.get("categoria") or "").strip().lower() in CATEGORIAS_BAJAS
+
+
+def puntaje(p: dict) -> float:
+    factor = FACTOR_CATEGORIA.get((p.get("categoria") or "").strip().lower(), 1.0)
+    return p["precio"] * p["comision_pct"] / 100 * factor
+
+
+def clave_orden(p: dict) -> tuple:
+    """Fijados (fijar_primero) -> categorías top de ticket alto -> resto -> baratos/adornos; dentro de cada grupo, por puntaje."""
+    grupo = 0 if es_top(p) else (2 if es_bajo(p) else 1)
+    return (p.get("fijar_primero") or 99, grupo, -puntaje(p), p["id"])
+
+
 def ganancia_por_clic(precio: float, pct: float) -> int:
     return int(round(precio * pct / 100 * CONVERSION_REF))
 
@@ -286,7 +314,7 @@ def actualizar(actual: list[dict], candidatos: list[dict], leer, ahora: datetime
 
     lista = [_normalizar(p) for i, p in enumerate(lista) if i not in quitar]
     # `fijar_primero` (interno, número 1, 2...; pedido de Raifel 14/12: Switch 2 primero) va antes que el orden por ganancia.
-    lista.sort(key=lambda p: (p.get("fijar_primero") or 99, -p["ganancia_estimada_por_clic"], -p["precio"], p["id"]))
+    lista.sort(key=clave_orden)
     for p in lista[max_lista:]:
         salieron.append((p, f"fuera del tope de {max_lista}"))
     lista = lista[:max_lista]

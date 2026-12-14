@@ -448,9 +448,12 @@ export default async function HoyPage() {
           </div>
           {(navidad.length > 0 || verano.length > 0) && (
             <nav aria-label="Ofertas de temporada" data-seccion="temporada_hero" className="mt-3 flex flex-wrap gap-2">
+              <Link href="/lo-mas-vendido" data-evento="hero_regalos_top" className="chip presionable flex min-h-11 items-center rounded-full border border-yellow-400/50 bg-yellow-400/10 px-4 text-base font-bold text-yellow-100 hover:border-yellow-300">
+                🎁 Notebooks, celulares y consolas
+              </Link>
               {navidad.length > 0 && (
-                <a href="#navidad-hoy" className="chip presionable flex min-h-11 items-center rounded-full border border-green-400/40 bg-zinc-950/60 px-4 text-base font-bold text-green-100 hover:border-green-300">
-                  🎄 Navidad: árboles y combos
+                <a href="#navidad-hoy" className="chip presionable flex min-h-11 items-center rounded-full border border-zinc-600 bg-zinc-950/60 px-4 text-sm font-semibold text-zinc-300 hover:border-zinc-400">
+                  Decoración navideña
                 </a>
               )}
               {verano.length > 0 && (
@@ -544,8 +547,8 @@ export default async function HoyPage() {
       <SeccionTemporada
         grupos={navidad}
         id="navidad-hoy"
-        titulo="🎄 Navidad: árboles, combos y regalos"
-        bajada="Combos y árboles grandes primero. Si lo querés para el 24, mirá la fecha de entrega antes de pagar."
+        titulo="🎄 Más para Navidad: decoración y combos"
+        bajada="Para completar el regalo grande. Si lo querés para el 24, mirá la fecha de entrega antes de pagar."
         seccion="navidad_vidriera_home"
         verMas={{ href: '/regalos-navidad', texto: 'Ver regalos' }}
       />

@@ -74,8 +74,8 @@ class TestEsquemaJson(unittest.TestCase):
         fijos = [p for p in ps if p.get("fijar_primero")]
         self.assertEqual(ps[: len(fijos)], fijos, "los fijados van primero")
         self.assertEqual([p["fijar_primero"] for p in fijos], sorted(p["fijar_primero"] for p in fijos))
-        g = [p["ganancia_estimada_por_clic"] for p in ps[len(fijos):]]
-        self.assertEqual(g, sorted(g, reverse=True))
+        resto = ps[len(fijos):]
+        self.assertEqual(resto, sorted(resto, key=S.clave_orden), "orden = grupo y luego puntaje")
 
     def test_ids_sin_repetir(self):
         ids = [p["id"] for p in datos()["productos"]]
@@ -247,18 +247,17 @@ class TestScript(unittest.TestCase):
     def test_precios_del_fixture_reordenan_y_sacan_no_disponibles(self):
         res = S.actualizar(self._actual(), [], S.lector_fixture(FIXTURE), self.AHORA)
         ids = [p["id"] for p in res["productos"]]
-        self.assertNotIn("MLAU269365028", ids)  # no disponible
-        self.assertTrue(any(p["id"] == "MLAU269365028" for p, _ in res["salieron"]))
+        self.assertNotIn("MLAU126361700", ids)  # no disponible
+        self.assertTrue(any(p["id"] == "MLAU126361700" for p, _ in res["salieron"]))
         lec = {p["id"]: p for p in res["productos"]}
         self.assertEqual(lec["MLA78830231"]["precio"], 2650000)
         self.assertEqual(lec["MLA78830231"]["leido_en"], self.AHORA.isoformat())
         self.assertEqual(lec["MLA45515203"]["precio_tachado"], 2300000)
         # salto de precio de más de 50 %: no se acepta
-        self.assertNotEqual(lec["MLA82853602"]["precio"], 9999999)
-        self.assertTrue(any("MLA82853602" in c and "NO se aceptó" in c for c in res["cambios"]))
+        self.assertNotEqual(lec["MLA63094251"]["precio"], 9999999)
+        self.assertTrue(any("MLA63094251" in c and "NO se aceptó" in c for c in res["cambios"]))
         libres = [p for p in res["productos"] if not p.get("fijar_primero")]
-        g = [p["ganancia_estimada_por_clic"] for p in libres]
-        self.assertEqual(g, sorted(g, reverse=True))
+        self.assertEqual(libres, sorted(libres, key=S.clave_orden))
         self.assertEqual([p.get("fijar_primero") for p in res["productos"][:2]], [1, 2])  # Switch 2 primero
         self.assertEqual([p["orden"] for p in res["productos"]], list(range(1, len(res["productos"]) + 1)))
 
@@ -336,13 +335,48 @@ class TestScript(unittest.TestCase):
             self.assertRegex(archivos[0].name, r"^\d{4}-\d{2}-\d{2}\.md$")
             txt = archivos[0].read_text(encoding="utf-8")
             self.assertIn("Se sacaron", txt)
-            self.assertIn("MLAU269365028", txt)
+            self.assertIn("MLAU126361700", txt)
 
     def test_falla_ruidosa_si_el_json_esta_roto(self):
         with tempfile.TemporaryDirectory() as t:
             j = Path(t) / "x.json"
             j.write_text("{roto", encoding="utf-8")
             self.assertEqual(S.main(["--dry-run", "--fixture", str(FIXTURE), "--json", str(j)]), 2)
+
+
+
+class TestPrioridadCategorias(unittest.TestCase):
+    def _p(self, id_, cat, precio, titulo="X", pct=None):
+        pct = pct if pct is not None else S.comision_pct(titulo, cat)
+        return {"id": id_, "titulo": titulo, "categoria": cat, "precio": precio, "comision_pct": pct,
+                "ganancia_estimada_por_clic": S.ganancia_por_clic(precio, pct)}
+
+    def test_top_antes_que_herramientas_aunque_den_mas_comision(self):
+        lista = [self._p("H", "Herramientas", 900000, "Taladro"), self._p("N", "Notebooks", 1200000, "Notebook"),
+                 self._p("C", "Celulares", 1500000, "Celular"), self._p("K", "Consolas", 2000000, "PS5")]
+        ids = [p["id"] for p in sorted(lista, key=S.clave_orden)]
+        self.assertEqual(ids[-1], "H")
+        self.assertEqual(set(ids[:3]), {"N", "C", "K"})
+
+    def test_adornos_y_baratos_nunca_en_los_primeros_lugares(self):
+        lista = [self._p("A", "Adornos", 400000, "Arbol"), self._p("B", "Cocina", 80000, "Freidora"),
+                 self._p("T", "Televisores", 1300000, "TV"), self._p("N", "Notebooks", 1000000, "Notebook")]
+        ids = [p["id"] for p in sorted(lista, key=S.clave_orden)]
+        self.assertEqual(ids[0], "N")
+        self.assertEqual(set(ids[-2:]), {"A", "B"})
+
+    def test_notebook_barata_no_es_destacada(self):
+        self.assertFalse(S.es_top(self._p("N", "Notebooks", 250000, "Notebook")))
+        self.assertTrue(S.es_top(self._p("N", "Notebooks", 600000, "Notebook")))
+
+    def test_puntaje_usa_precio_comision_y_factor(self):
+        p = self._p("N", "Notebooks", 1000000, "Notebook")
+        self.assertAlmostEqual(S.puntaje(p), 1000000 * 7 / 100 * S.FACTOR_CATEGORIA["notebooks"])
+
+    def test_json_real_primeros_son_tecnologia_cara(self):
+        ps = sorted(datos()["productos"], key=lambda p: p["orden"])
+        for p in ps[:5]:
+            self.assertTrue(p.get("fijar_primero") or S.es_top(p), p["titulo"])
 
 
 if __name__ == "__main__":

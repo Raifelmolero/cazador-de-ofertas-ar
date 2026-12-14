@@ -5,42 +5,88 @@ import type { Guia } from './guias'
 
 const VISTO = 'visto el 13/12 a las 15:00 en Mercado Libre'
 const LINK = 'Ver ficha y precio'
+const V14 = 'visto el 14/12 a las 07:35 en Mercado Libre'
 
 export const GUIAS_NAVIDAD_1313: Guia[] = [
   {
     slug: 'regalos-caros-navidad-2026-casa-cocina-tecnologia',
     categoria: { slug: 'electro-de-cocina', nombre: 'electrodomésticos de cocina' },
-    titulo: 'Regalos caros de Navidad 2026: arbolitos, cocina, herramientas y tecnología con precio del 13/12',
-    seoTitulo: 'Regalos caros de Navidad 2026: opciones con precio',
+    titulo: 'Regalos caros de Navidad 2026: notebooks, celulares, consolas y más con precio de hoy',
+    seoTitulo: 'Regalos caros de Navidad 2026: notebooks, celulares',
     seoDescripcion:
-      'Arbolitos, inflables, cafeteras, taladros, notebook, S25 Ultra y PS5 con el precio leído el 13/12 en Mercado Libre y la entrega que mostraba cada ficha.',
-    descripcion: 'Quince regalos de ticket alto para Navidad, con el precio leído el 13/12 a las 15:00 y la fecha de entrega de cada ficha.',
+      'Notebooks, S25 Ultra, PS5, TV QLED y más regalos caros con el precio leído el 13 y 14/12 en Mercado Libre y la entrega que mostraba cada ficha.',
+    descripcion: 'Regalos de ticket alto para Navidad (notebooks, celulares, consolas, TV y casa), con el precio visto el 13 y 14/12 y la entrega de cada ficha.',
     pregunta: '¿Qué regalos grandes todavía se pueden comprar para Navidad?',
     respuestaCorta:
-      'El 13/12 a las 15:00 relevamos 15 regalos grandes en Mercado Libre: arbolitos desde $179.999, inflables desde $200.823, cafeteras Oster y Philips desde $1.245.999, taladros con batería desde $838.756, una notebook Lenovo LOQ con RTX 4050 a $2.701.328, el Samsung Galaxy S25 Ultra de 512 GB a $1.949.999 y la PS5 Slim a $2.099.999. Casi todos mostraban «llega antes de Navidad»; los taladros decían «llega en 1 día». Ya estamos sobre la fecha: conviene mirar hoy la entrega de cada publicación y confirmar el precio antes de pagar, porque puede cambiar.',
+      'Entre los regalos grandes que relevamos en Mercado Libre: la notebook MacBook Neo a $1.999.999, la ASUS TUF Gaming 16 a $3.499.999 y la Legion Pro 5 a $4.599.999 (vistas el 14/12 a las 07:35), el Samsung Galaxy S25 Ultra de 512 GB a $1.949.999, la PS5 Slim con Astro Bot y GT7 a $2.099.999 y la notebook Lenovo LOQ a $2.701.328 (vistos el 13/12 a las 15:00), más un TV TCL 65 QLED a $1.299.999 (14/12). Los precios pueden cambiar: confirmá el precio y la entrega de cada publicación antes de pagar.',
     tabla: {
-      titulo: 'Regalos caros de Navidad con precio visto el 13/12/2026 a las 15:00',
-      columnas: ['Producto', 'Rubro', 'Precio visto el 13/12', 'Entrega que mostraba la ficha'],
+      titulo: 'Regalos caros de Navidad con precio visto el 13/12 y el 14/12/2026',
+      columnas: ['Producto', 'Rubro', 'Precio visto (fecha y hora)', 'Entrega que mostraba la ficha'],
       filas: [
-        ['Árbol Rocig Premium de 1,80 m, pie de metal reforzado', 'Arbolitos', '$179.999', 'Llega antes de Navidad'],
-        ['Árbol Premium Nevado de 2,10 m, pie metálico', 'Arbolitos', '$269.999', 'Llega antes de Navidad'],
-        ['Papá Noel inflable gigante de 2,4 m', 'Inflables', '$227.990', 'Llega antes de Navidad'],
-        ['Árbol de Navidad inflable gigante con luces', 'Inflables', '$200.823', 'Llega antes de Navidad'],
-        ['Cortina de luces LED 3x3 audiorrítmica, USB', 'Luces', '$91.049', 'Llega antes de Navidad'],
-        ['Set de 62 esferas surtidas', 'Adornos', '$50.430', 'Llega antes de Navidad'],
-        ['Juego de copas de cristal Bohemia, 36 piezas', 'Cristalería', '$426.654', 'Llega antes de Navidad'],
-        ['Freidora de aire Cuk by Gadnic de 17 L, horno digital', 'Cocina', '$187.649', 'Llega antes de Navidad'],
-        ['Cafetera espresso Oster Perfect Brew superautomática', 'Cocina', '$1.245.999', 'Llega antes de Navidad'],
-        ['Cafetera Philips Serie 5500 automática', 'Cocina', '$1.444.999', 'Llega antes de Navidad'],
-        ['Taladro percutor Bosch brushless 18 V con 2 baterías', 'Herramientas', '$940.910', 'Llega en 1 día'],
-        ['Taladro percutor DeWalt DCD796 20 V, baterías y cargador', 'Herramientas', '$838.756', 'Llega en 1 día'],
-        ['Notebook Lenovo LOQ Ryzen 7, 16 GB, 512 GB, RTX 4050', 'Tecnología', '$2.701.328', 'Llega antes de Navidad'],
-        ['Samsung Galaxy S25 Ultra 512 GB 5G', 'Tecnología', '$1.949.999', 'Llega antes de Navidad'],
-        ['PlayStation 5 Slim Standard con Astro Bot y GT7', 'Tecnología', '$2.099.999', 'Llega antes de Navidad'],
+        ['Apple MacBook Neo de 13 pulgadas, chip A18 Pro, 256 GB', 'Notebooks', '$1.999.999 (14/12 07:35)', 'Llega gratis hoy; oferta por tiempo limitado'],
+        ['Notebook ASUS TUF Gaming 16, i5, RTX 5050, 16 GB, 512 GB', 'Notebooks', '$3.499.999 (14/12 07:35)', 'Llega gratis hoy'],
+        ['Notebook Lenovo Legion Pro 5, Ryzen 7, RTX 5060', 'Notebooks', '$4.599.999 (14/12 07:35)', 'Sin fecha visible en el bloque de compra'],
+        ['Notebook Lenovo LOQ Ryzen 7, 16 GB, 512 GB, RTX 4050', 'Tecnología', '$2.701.328 (13/12 15:00)', 'Llega antes de Navidad'],
+        ['Samsung Galaxy S25 Ultra 512 GB 5G', 'Tecnología', '$1.949.999 (13/12 15:00)', 'Llega antes de Navidad'],
+        ['PlayStation 5 Slim Standard con Astro Bot y GT7', 'Tecnología', '$2.099.999 (13/12 15:00)', 'Llega antes de Navidad'],
+        ['Smart TV TCL 65 QLED 4K Google TV (65P7L)', 'Televisores', '$1.299.999 (14/12 07:35)', 'Llega gratis mañana'],
+        ['Auriculares Apple AirPods Pro 3', 'Audio', '$599.000 (14/12 07:35)', 'Llega gratis hoy'],
+        ['Árbol Rocig Premium de 1,80 m, pie de metal reforzado', 'Arbolitos', '$179.999 (13/12 15:00)', 'Llega antes de Navidad'],
+        ['Árbol Premium Nevado de 2,10 m, pie metálico', 'Arbolitos', '$269.999 (13/12 15:00)', 'Llega antes de Navidad'],
+        ['Papá Noel inflable gigante de 2,4 m', 'Inflables', '$227.990 (13/12 15:00)', 'Llega antes de Navidad'],
+        ['Árbol de Navidad inflable gigante con luces', 'Inflables', '$200.823 (13/12 15:00)', 'Llega antes de Navidad'],
+        ['Cortina de luces LED 3x3 audiorrítmica, USB', 'Luces', '$91.049 (13/12 15:00)', 'Llega antes de Navidad'],
+        ['Set de 62 esferas surtidas', 'Adornos', '$50.430 (13/12 15:00)', 'Llega antes de Navidad'],
+        ['Juego de copas de cristal Bohemia, 36 piezas', 'Cristalería', '$426.654 (13/12 15:00)', 'Llega antes de Navidad'],
+        ['Freidora de aire Cuk by Gadnic de 17 L, horno digital', 'Cocina', '$187.649 (13/12 15:00)', 'Llega antes de Navidad'],
+        ['Cafetera espresso Oster Perfect Brew superautomática', 'Cocina', '$1.245.999 (13/12 15:00)', 'Llega antes de Navidad'],
+        ['Cafetera Philips Serie 5500 automática', 'Cocina', '$1.444.999 (13/12 15:00)', 'Llega antes de Navidad'],
+        ['Taladro percutor Bosch brushless 18 V con 2 baterías', 'Herramientas', '$940.910 (13/12 15:00)', 'Llega en 1 día'],
+        ['Taladro percutor DeWalt DCD796 20 V, baterías y cargador', 'Herramientas', '$838.756 (13/12 15:00)', 'Llega en 1 día'],
       ],
-      nota: 'Precios de cada publicación leídos el 13/12/2026 a las 15:00; pueden haber cambiado. «Llega antes de Navidad» y «llega en 1 día» son las leyendas que mostraba la ficha ese día: confirmalas antes de pagar.',
+      nota: 'Precios de cada publicación leídos el 13/12/2026 a las 15:00 o el 14/12/2026 a las 07:35, según indica cada fila; pueden haber cambiado. «Llega antes de Navidad» y «llega en 1 día» son las leyendas que mostraba la ficha ese día: confirmalas antes de pagar.',
     },
     secciones: [
+      {
+        h: 'Apple MacBook Neo de 13 pulgadas',
+        p: [`Apple MacBook Neo de 13 pulgadas con chip A18 Pro, 8 GB de memoria y 256 GB. Precio ${V14}: $1.999.999. Era una oferta por tiempo limitado, con cuenta regresiva en la publicación: puede haber cambiado.`],
+        link: { href: '/lo-mas-vendido', texto: 'Ver en Lo más vendido' },
+      },
+      {
+        h: 'Notebook ASUS TUF Gaming 16 con RTX 5050',
+        p: [`Notebook ASUS TUF Gaming 16 con Core i5, 16 GB de RAM, 512 GB de SSD, placa RTX 5050 y pantalla de 144 Hz. Precio ${V14}: $3.499.999. La ficha mostraba «Llega gratis hoy» comprando dentro de un plazo en horas.`],
+        link: { href: '/lo-mas-vendido', texto: 'Ver en Lo más vendido' },
+      },
+      {
+        h: 'Notebook Lenovo Legion Pro 5 con RTX 5060',
+        p: [`Notebook Lenovo Legion Pro 5 Gen 10 con Ryzen 7 y placa RTX 5060. Precio ${V14}: $4.599.999. La ficha no mostraba fecha de entrega en el bloque de compra (última unidad).`],
+        link: { href: '/lo-mas-vendido', texto: 'Ver en Lo más vendido' },
+      },
+      {
+        h: 'Notebook Lenovo LOQ con RTX 4050',
+        p: [`Notebook Lenovo LOQ de 15.6" Full HD con Ryzen 7, 16 GB de RAM, 512 GB de SSD y placa RTX 4050. Precio ${VISTO}: $2.701.328.`],
+        link: { href: '/precio/notebook-lenovo-loq-con-ryzen-7-16gb-ram-y-mla78830231', texto: LINK },
+      },
+      {
+        h: 'Samsung Galaxy S25 Ultra de 512 GB',
+        p: [`Samsung Galaxy S25 Ultra 5G de 512 GB, Titanium Gray. Precio ${VISTO}: $1.949.999. Vendedor: tienda oficial.`],
+        link: { href: '/precio/samsung-galaxy-s25-ultra-512gb-titanium-gray-5g-mla45515203', texto: LINK },
+      },
+      {
+        h: 'PlayStation 5 Slim con Astro Bot y GT7',
+        p: [`Consola Sony PlayStation 5 Slim Standard, con los juegos Astro Bot y GT7. Precio ${VISTO}: $2.099.999. Vendedor: tienda oficial PlayStation.`],
+        link: { href: '/precio/sony-playstation-5-consola-slim-standard-juego-astro-bot-mla63094251', texto: LINK },
+      },
+      {
+        h: 'Smart TV TCL 65 QLED 4K',
+        p: [`Smart TV TCL de 65 pulgadas 4K QLED con Google TV, modelo 65P7L. Precio ${V14}: $1.299.999. La ficha mostraba «Llega gratis mañana».`],
+        link: { href: '/lo-mas-vendido', texto: 'Ver en Lo más vendido' },
+      },
+      {
+        h: 'Auriculares Apple AirPods Pro 3',
+        p: [`Auriculares Apple AirPods Pro 3. Precio ${V14}: $599.000. La ficha mostraba «Llega gratis hoy».`],
+        link: { href: '/lo-mas-vendido', texto: 'Ver en Lo más vendido' },
+      },
       {
         h: 'Arbolitos: de 1,80 m y de 2,10 m',
         p: [
@@ -108,21 +154,6 @@ export const GUIAS_NAVIDAD_1313: Guia[] = [
           'Igual que el Bosch, la ficha decía «llega en 1 día» y no prometía llegar antes de Navidad.',
         ],
         link: { href: '/precio/taladro-percutor-20v-13mm-dewalt-dcd796-baterias-y-cargador-mlau269365028', texto: LINK },
-      },
-      {
-        h: 'Notebook Lenovo LOQ con RTX 4050',
-        p: [`Notebook Lenovo LOQ de 15.6" Full HD con Ryzen 7, 16 GB de RAM, 512 GB de SSD y placa RTX 4050. Precio ${VISTO}: $2.701.328.`],
-        link: { href: '/precio/notebook-lenovo-loq-con-ryzen-7-16gb-ram-y-mla78830231', texto: LINK },
-      },
-      {
-        h: 'Samsung Galaxy S25 Ultra de 512 GB',
-        p: [`Samsung Galaxy S25 Ultra 5G de 512 GB, Titanium Gray. Precio ${VISTO}: $1.949.999. Vendedor: tienda oficial.`],
-        link: { href: '/precio/samsung-galaxy-s25-ultra-512gb-titanium-gray-5g-mla45515203', texto: LINK },
-      },
-      {
-        h: 'PlayStation 5 Slim con Astro Bot y GT7',
-        p: [`Consola Sony PlayStation 5 Slim Standard, con los juegos Astro Bot y GT7. Precio ${VISTO}: $2.099.999. Vendedor: tienda oficial PlayStation.`],
-        link: { href: '/precio/sony-playstation-5-consola-slim-standard-juego-astro-bot-mla63094251', texto: LINK },
       },
       {
         h: 'Cómo asegurar que llegue antes del 24',

@@ -5,6 +5,7 @@ import CalcHeader from '@/components/CalcHeader'
 import CalculadoraCuotas from '@/components/CalculadoraCuotas'
 import Footer from '@/components/Footer'
 import CtaOfertaDestacada from '@/components/CtaOfertaDestacada'
+import FichasTopCalculadora from '@/components/FichasTopCalculadora'
 import { ctaCalculadora } from '@/lib/calc-ofertas'
 import { COSTOS_VERIFICADOS, CUOTAS, FUENTE_COSTOS, SIMULADOR_ML } from '@/lib/costosml'
 import { calcularCuotas } from '@/lib/cuotas'
@@ -85,6 +86,7 @@ export default function CalculadoraCuotasPage() {
             Ahora el cuadro de oferta destacada de las páginas que venden: producto concreto,
             precio vigente y botón a su publicación (lib/calc-ofertas.ts). */}
         <CtaOfertaDestacada cta={ctaCalculadora()} className="mt-6 max-w-3xl" />
+        <FichasTopCalculadora className="mt-6 max-w-3xl" />
 
         <p className="mt-6 text-sm text-zinc-400 max-w-3xl">
           ¿Querés sumar tu costo, el envío y ver tu ganancia?{' '}

@@ -1,5 +1,5 @@
 {
-  "_nota": "Switch 2 fijada primera (pedido 14/12, `fijar_primero`). Precios 14/12 07:35 a 09:16 sin cupón de cuenta; la freidora es del 13/12 15:00 y se oculta a los 7 días.",
+  "_nota": "Orden: Switch 2 fijadas (fijar_primero), luego notebooks/celulares/consolas de ticket alto, luego el resto. Precios 14/12 07:35 a 09:16 sin cupón de cuenta.  iPhone 17 Pro y S26 Ultra fuera: sin lectura pública confiable.",
   "actualizado": "2026-12-14T09:16:00-03:00",
   "productos": [
     {
@@ -30,6 +30,39 @@
       "nota": "Vendedor: tienda oficial Nintendo. La publicación ofrece pagar el mismo precio en hasta 18 cuotas. Llega gratis hoy según la publicación."
     },
     {
+      "id": "MLA63160585",
+      "titulo": "Lenovo Legion Pro 5 Gen 10 Ryzen 7 RTX 5060",
+      "categoria": "Notebooks",
+      "precio": 4599999,
+      "comision_pct": 7.0,
+      "ganancia_estimada_por_clic": 16100,
+      "url": "https://www.mercadolibre.com.ar/notebook-legion-pro-5-gen-10-amd-ryzen-7-geforce-rtx-5060-15-negro/p/MLA63160585",
+      "leido_en": "2026-12-14T07:35:00-03:00",
+      "orden": 3
+    },
+    {
+      "id": "MLA81055912",
+      "titulo": "Celular Motorola Signature 27 512 GB Gris",
+      "categoria": "Celulares",
+      "precio": 3526969,
+      "comision_pct": 7.0,
+      "ganancia_estimada_por_clic": 12344,
+      "url": "https://www.mercadolibre.com.ar/p/MLA81055912",
+      "leido_en": "2026-12-14T09:28:00-03:00",
+      "orden": 4
+    },
+    {
+      "id": "MLA80705739",
+      "titulo": "ASUS TUF Gaming 16 i5 RTX 5050 16GB 512GB",
+      "categoria": "Notebooks",
+      "precio": 3499999,
+      "comision_pct": 7.0,
+      "ganancia_estimada_por_clic": 12250,
+      "url": "https://www.mercadolibre.com.ar/notebook-asus-tuf-gaming-16-intel-core-i5-rtx-5050-16gb-512gb-w11-144hz/p/MLA80705739",
+      "leido_en": "2026-12-14T07:35:00-03:00",
+      "orden": 5
+    },
+    {
       "id": "MLA78830231",
       "titulo": "Notebook Lenovo LOQ con Ryzen 7, 16GB RAM y 512GB SSD, RTX 4050, 15.6\" Full HD",
       "categoria": "Notebooks",
@@ -39,19 +72,7 @@
       "url": "https://www.mercadolibre.com.ar/notebook-lenovo-loq-con-ryzen-7-16gb-ram-y-512gb-ssd-rtx-4050-156-full-hd/p/MLA78830231",
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_2X_850177-MLA117082512279_092026-F.webp",
       "leido_en": "2026-12-13T15:00:00-03:00",
-      "orden": 3
-    },
-    {
-      "id": "MLAU126361700",
-      "titulo": "Taladro Percutor Bosch Brushless Gsb 18v-150nm 2 Baterías",
-      "categoria": "Herramientas",
-      "precio": 940910,
-      "comision_pct": 15.0,
-      "ganancia_estimada_por_clic": 7057,
-      "url": "https://www.mercadolibre.com.ar/taladro-percutor-bosch-brushless-gsb-18v150nm-2-baterias/up/MLAU126361700",
-      "imagen": "https://http2.mlstatic.com/D_NQ_NP_915328-MLA100965590029_122025-O.webp",
-      "leido_en": "2026-12-14T07:35:00-03:00",
-      "orden": 4
+      "orden": 6
     },
     {
       "id": "MLA1066172675",
@@ -63,7 +84,7 @@
       "ganancia_estimada_por_clic": 7000,
       "url": "https://www.mercadolibre.com.ar/apple-2026-macbook-neo-de-13-pulgadas-chip-a18-pro-de-apple-con-cpu-de-6-nucleos-y-gpu-de-5-nucleos-8gb-memoria-unificada-256gb-rosa-rubor-distribuidor-autorizado/p/MLA1066172675",
       "leido_en": "2026-12-14T07:35:00-03:00",
-      "orden": 5,
+      "orden": 7,
       "nota": "Oferta por tiempo limitado: la publicación mostraba una cuenta regresiva de horas."
     },
     {
@@ -75,56 +96,8 @@
       "ganancia_estimada_por_clic": 6825,
       "url": "https://www.mercadolibre.com.ar/samsung-galaxy-s25-ultra-512gb-titanium-gray-5g/p/MLA45515203",
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_2X_878082-MLA107519518875_022026-F.webp",
-      "leido_en": "2026-12-14T07:35:00-03:00",
-      "orden": 6
-    },
-    {
-      "id": "MLAU269365028",
-      "titulo": "Taladro Percutor 20v 13mm Dewalt Dcd796 Baterias Y Cargador",
-      "categoria": "Herramientas",
-      "precio": 838756,
-      "comision_pct": 15.0,
-      "ganancia_estimada_por_clic": 6291,
-      "url": "https://www.mercadolibre.com.ar/taladro-percutor-20v-13mm-dewalt-dcd796-baterias-y-cargador/up/MLAU269365028",
-      "imagen": "https://http2.mlstatic.com/D_NQ_NP_938993-MLA92933904777_092025-O.webp",
-      "leido_en": "2026-12-14T07:35:00-03:00",
-      "orden": 7
-    },
-    {
-      "id": "MLA63908884",
-      "titulo": "Cafetera Expresso Automatica Philips Phep554150 Serie 5500 Negro",
-      "categoria": "Cocina",
-      "precio": 1444999,
-      "comision_pct": 7.0,
-      "ganancia_estimada_por_clic": 5057,
-      "url": "https://www.mercadolibre.com.ar/cafetera-expresso-automatica-philips-phep554150-serie-5500-negro/p/MLA63908884",
-      "imagen": "https://http2.mlstatic.com/D_NQ_NP_2X_875997-MLA111832258952_062026-F.webp",
-      "leido_en": "2026-12-14T07:35:00-03:00",
+      "leido_en": "2026-12-14T09:20:00-03:00",
       "orden": 8
-    },
-    {
-      "id": "MLA70269412",
-      "titulo": "Smart TV TCL 65 4K QLED 65P7L Google TV",
-      "categoria": "Televisores",
-      "precio": 1299999,
-      "comision_pct": 7.0,
-      "ganancia_estimada_por_clic": 4550,
-      "url": "https://www.mercadolibre.com.ar/smart-tv-65-4k-qled-65p7l-google-tv-hasta-120-hz-dolby-vision/p/MLA70269412",
-      "leido_en": "2026-12-14T07:35:00-03:00",
-      "orden": 9,
-      "precio_tachado": 1499999
-    },
-    {
-      "id": "MLA82853602",
-      "titulo": "Cafetera espresso Oster Superautomatica Perfect Brew 19 Bares de presión EM8101AR",
-      "categoria": "Cocina",
-      "precio": 1245999,
-      "comision_pct": 7.0,
-      "ganancia_estimada_por_clic": 4361,
-      "url": "https://www.mercadolibre.com.ar/cafetera-espresso-oster-superautomatica-perfect-brew-19-bares-de-presion-em8101ar/p/MLA82853602",
-      "imagen": "https://http2.mlstatic.com/D_NQ_NP_818046-MLA121936033789_112026-O.webp",
-      "leido_en": "2026-12-14T07:35:00-03:00",
-      "orden": 10
     },
     {
       "id": "MLA63094251",
@@ -136,18 +109,41 @@
       "url": "https://www.mercadolibre.com.ar/sony-playstation-5-consola-slim-standard-juego-astro-bot-y-gt7/p/MLA63094251",
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_736294-MLA101162877425_122025-O.webp",
       "leido_en": "2026-12-14T07:35:00-03:00",
-      "orden": 11
+      "orden": 9
     },
     {
-      "id": "MLA36816568",
-      "titulo": "Freidora De Aire Cuk By Gadnic 17 Litros Horno Digital Con Accesorios Asar Y Freir",
-      "categoria": "Cocina",
-      "precio": 187649,
+      "id": "MLAU126361700",
+      "titulo": "Taladro Percutor Bosch Brushless Gsb 18v-150nm 2 Baterías",
+      "categoria": "Herramientas",
+      "precio": 940910,
+      "comision_pct": 15.0,
+      "ganancia_estimada_por_clic": 7057,
+      "url": "https://www.mercadolibre.com.ar/taladro-percutor-bosch-brushless-gsb-18v150nm-2-baterias/up/MLAU126361700",
+      "imagen": "https://http2.mlstatic.com/D_NQ_NP_915328-MLA100965590029_122025-O.webp",
+      "leido_en": "2026-12-14T07:35:00-03:00",
+      "orden": 10
+    },
+    {
+      "id": "MLA70269412",
+      "titulo": "Smart TV TCL 65 4K QLED 65P7L Google TV",
+      "categoria": "Televisores",
+      "precio": 1299999,
       "comision_pct": 7.0,
-      "ganancia_estimada_por_clic": 657,
-      "url": "https://www.mercadolibre.com.ar/freidora-de-aire-cuk-by-gadnic-17-litros-horno-digital-con-accesorios-asar-y-freir/p/MLA36816568",
-      "imagen": "https://http2.mlstatic.com/D_NQ_NP_2X_809249-MLA99542110648_122025-F.webp",
-      "leido_en": "2026-12-13T15:00:00-03:00",
+      "ganancia_estimada_por_clic": 4550,
+      "url": "https://www.mercadolibre.com.ar/smart-tv-65-4k-qled-65p7l-google-tv-hasta-120-hz-dolby-vision/p/MLA70269412",
+      "leido_en": "2026-12-14T07:35:00-03:00",
+      "orden": 11,
+      "precio_tachado": 1499999
+    },
+    {
+      "id": "MLA54106888",
+      "titulo": "Apple AirPods Pro 3",
+      "categoria": "Audio",
+      "precio": 599000,
+      "comision_pct": 2.5,
+      "ganancia_estimada_por_clic": 749,
+      "url": "https://www.mercadolibre.com.ar/p/MLA54106888",
+      "leido_en": "2026-12-14T07:35:00-03:00",
       "orden": 12
     }
   ]

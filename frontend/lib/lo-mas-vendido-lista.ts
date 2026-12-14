@@ -61,7 +61,7 @@ function hostML(link: string): boolean {
 function hostImagen(link: string): boolean {
   try {
     const u = new URL(link)
-    return u.protocol === 'https:' && u.hostname.endsWith('mlstatic.com')
+    return u.protocol === 'https:' && (u.hostname === 'mlstatic.com' || u.hostname.endsWith('.mlstatic.com'))
   } catch {
     return false
   }

@@ -23,7 +23,7 @@ LISTA_TS = FRONT / "lib" / "lo-mas-vendido-lista.ts"
 FIXTURE = Path(__file__).parent / "fixtures" / "lo_mas_vendido_lecturas.json"
 NODE = shutil.which("node")
 AR = timezone(timedelta(hours=-3))
-INTERNOS = ("comision_pct", "ganancia_estimada_por_clic")
+INTERNOS = ("comision_pct", "ganancia_estimada_por_clic", "fijar_primero")
 EXCLUIDAS = r"\b(hp|hewlett|omen|victus|omnibook|bgh|vivobook|likon)\b"
 
 
@@ -71,7 +71,10 @@ class TestEsquemaJson(unittest.TestCase):
     def test_orden_consecutivo_y_por_ganancia(self):
         ps = sorted(datos()["productos"], key=lambda p: p["orden"])
         self.assertEqual([p["orden"] for p in ps], list(range(1, len(ps) + 1)))
-        g = [p["ganancia_estimada_por_clic"] for p in ps]
+        fijos = [p for p in ps if p.get("fijar_primero")]
+        self.assertEqual(ps[: len(fijos)], fijos, "los fijados van primero")
+        self.assertEqual([p["fijar_primero"] for p in fijos], sorted(p["fijar_primero"] for p in fijos))
+        g = [p["ganancia_estimada_por_clic"] for p in ps[len(fijos):]]
         self.assertEqual(g, sorted(g, reverse=True))
 
     def test_ids_sin_repetir(self):
@@ -253,9 +256,11 @@ class TestScript(unittest.TestCase):
         # salto de precio de más de 50 %: no se acepta
         self.assertNotEqual(lec["MLA82853602"]["precio"], 9999999)
         self.assertTrue(any("MLA82853602" in c and "NO se aceptó" in c for c in res["cambios"]))
-        g = [p["ganancia_estimada_por_clic"] for p in res["productos"]]
+        libres = [p for p in res["productos"] if not p.get("fijar_primero")]
+        g = [p["ganancia_estimada_por_clic"] for p in libres]
         self.assertEqual(g, sorted(g, reverse=True))
-        self.assertEqual([p["orden"] for p in res["productos"]], list(range(1, len(g) + 1)))
+        self.assertEqual([p.get("fijar_primero") for p in res["productos"][:2]], [1, 2])  # Switch 2 primero
+        self.assertEqual([p["orden"] for p in res["productos"]], list(range(1, len(res["productos"]) + 1)))
 
     def test_bloqueo_corta_y_deja_lo_demas_como_estaba(self):
         llamadas = []

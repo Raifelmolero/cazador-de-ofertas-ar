@@ -1,7 +1,34 @@
 {
-  "_nota": "Precios leídos el 14/12 07:35 en fichas (sin cupón de cuenta); freidora, copas y árbol son del 13/12 15:00 y se ocultan solos a los 7 días. Actualizar con el script nocturno.",
-  "actualizado": "2026-12-14T07:35:00-03:00",
+  "_nota": "Switch 2 fijada primera (pedido 14/12, `fijar_primero`). Precios 14/12 07:35 a 09:16 sin cupón de cuenta; la freidora es del 13/12 15:00 y se oculta a los 7 días.",
+  "actualizado": "2026-12-14T09:16:00-03:00",
   "productos": [
+    {
+      "id": "MLA80242025",
+      "titulo": "Consola Nintendo Switch 2 256 GB + Mario Kart World (descargable) + 3 meses Switch Online",
+      "categoria": "Consolas",
+      "precio": 1599999,
+      "precio_tachado": 1889999,
+      "comision_pct": 2.5,
+      "ganancia_estimada_por_clic": 2000,
+      "fijar_primero": 1,
+      "url": "https://www.mercadolibre.com.ar/p/MLA80242025",
+      "leido_en": "2026-12-14T09:16:00-03:00",
+      "orden": 1,
+      "nota": "Vendedor: tienda oficial Nintendo. 9 cuotas de $249.175,31 con Mercado Crédito, según la publicación. Llega gratis hoy según la publicación."
+    },
+    {
+      "id": "MLA49200061",
+      "titulo": "Consola Nintendo Switch 2 256 GB, negra",
+      "categoria": "Consolas",
+      "precio": 2352999,
+      "comision_pct": 2.5,
+      "ganancia_estimada_por_clic": 2941,
+      "fijar_primero": 2,
+      "url": "https://www.mercadolibre.com.ar/p/MLA49200061",
+      "leido_en": "2026-12-14T09:10:00-03:00",
+      "orden": 2,
+      "nota": "Vendedor: tienda oficial Nintendo. La publicación ofrece pagar el mismo precio en hasta 18 cuotas. Llega gratis hoy según la publicación."
+    },
     {
       "id": "MLA78830231",
       "titulo": "Notebook Lenovo LOQ con Ryzen 7, 16GB RAM y 512GB SSD, RTX 4050, 15.6\" Full HD",
@@ -12,7 +39,7 @@
       "url": "https://www.mercadolibre.com.ar/notebook-lenovo-loq-con-ryzen-7-16gb-ram-y-512gb-ssd-rtx-4050-156-full-hd/p/MLA78830231",
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_2X_850177-MLA117082512279_092026-F.webp",
       "leido_en": "2026-12-13T15:00:00-03:00",
-      "orden": 1
+      "orden": 3
     },
     {
       "id": "MLAU126361700",
@@ -24,7 +51,7 @@
       "url": "https://www.mercadolibre.com.ar/taladro-percutor-bosch-brushless-gsb-18v150nm-2-baterias/up/MLAU126361700",
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_915328-MLA100965590029_122025-O.webp",
       "leido_en": "2026-12-14T07:35:00-03:00",
-      "orden": 2
+      "orden": 4
     },
     {
       "id": "MLA1066172675",
@@ -36,7 +63,7 @@
       "ganancia_estimada_por_clic": 7000,
       "url": "https://www.mercadolibre.com.ar/apple-2026-macbook-neo-de-13-pulgadas-chip-a18-pro-de-apple-con-cpu-de-6-nucleos-y-gpu-de-5-nucleos-8gb-memoria-unificada-256gb-rosa-rubor-distribuidor-autorizado/p/MLA1066172675",
       "leido_en": "2026-12-14T07:35:00-03:00",
-      "orden": 3,
+      "orden": 5,
       "nota": "Oferta por tiempo limitado: la publicación mostraba una cuenta regresiva de horas."
     },
     {
@@ -49,7 +76,7 @@
       "url": "https://www.mercadolibre.com.ar/samsung-galaxy-s25-ultra-512gb-titanium-gray-5g/p/MLA45515203",
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_2X_878082-MLA107519518875_022026-F.webp",
       "leido_en": "2026-12-14T07:35:00-03:00",
-      "orden": 4
+      "orden": 6
     },
     {
       "id": "MLAU269365028",
@@ -61,7 +88,7 @@
       "url": "https://www.mercadolibre.com.ar/taladro-percutor-20v-13mm-dewalt-dcd796-baterias-y-cargador/up/MLAU269365028",
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_938993-MLA92933904777_092025-O.webp",
       "leido_en": "2026-12-14T07:35:00-03:00",
-      "orden": 5
+      "orden": 7
     },
     {
       "id": "MLA63908884",
@@ -73,7 +100,7 @@
       "url": "https://www.mercadolibre.com.ar/cafetera-expresso-automatica-philips-phep554150-serie-5500-negro/p/MLA63908884",
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_2X_875997-MLA111832258952_062026-F.webp",
       "leido_en": "2026-12-14T07:35:00-03:00",
-      "orden": 6
+      "orden": 8
     },
     {
       "id": "MLA70269412",
@@ -84,7 +111,7 @@
       "ganancia_estimada_por_clic": 4550,
       "url": "https://www.mercadolibre.com.ar/smart-tv-65-4k-qled-65p7l-google-tv-hasta-120-hz-dolby-vision/p/MLA70269412",
       "leido_en": "2026-12-14T07:35:00-03:00",
-      "orden": 7,
+      "orden": 9,
       "precio_tachado": 1499999
     },
     {
@@ -97,7 +124,7 @@
       "url": "https://www.mercadolibre.com.ar/cafetera-espresso-oster-superautomatica-perfect-brew-19-bares-de-presion-em8101ar/p/MLA82853602",
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_818046-MLA121936033789_112026-O.webp",
       "leido_en": "2026-12-14T07:35:00-03:00",
-      "orden": 8
+      "orden": 10
     },
     {
       "id": "MLA63094251",
@@ -109,7 +136,7 @@
       "url": "https://www.mercadolibre.com.ar/sony-playstation-5-consola-slim-standard-juego-astro-bot-y-gt7/p/MLA63094251",
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_736294-MLA101162877425_122025-O.webp",
       "leido_en": "2026-12-14T07:35:00-03:00",
-      "orden": 9
+      "orden": 11
     },
     {
       "id": "MLA36816568",
@@ -120,30 +147,6 @@
       "ganancia_estimada_por_clic": 657,
       "url": "https://www.mercadolibre.com.ar/freidora-de-aire-cuk-by-gadnic-17-litros-horno-digital-con-accesorios-asar-y-freir/p/MLA36816568",
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_2X_809249-MLA99542110648_122025-F.webp",
-      "leido_en": "2026-12-13T15:00:00-03:00",
-      "orden": 10
-    },
-    {
-      "id": "MLAU151426342",
-      "titulo": "Juego De Copas Cristal Bohemia 36 Piezas Sandra",
-      "categoria": "Regalos para la mesa",
-      "precio": 426654,
-      "comision_pct": 2.5,
-      "ganancia_estimada_por_clic": 533,
-      "url": "https://www.mercadolibre.com.ar/juego-de-copas-cristal-bohemia-36-piezas-sandra/up/MLAU151426342",
-      "imagen": "https://http2.mlstatic.com/D_NQ_NP_804965-MLA99221662641_112025-O.webp",
-      "leido_en": "2026-12-13T15:00:00-03:00",
-      "orden": 11
-    },
-    {
-      "id": "MLA62547858",
-      "titulo": "Árbol De Navidad Premium Nevado 2,10 Mts Pie Metálico Arbolito Navideño - Sheshu",
-      "categoria": "Decoración navideña",
-      "precio": 269999,
-      "comision_pct": 2.5,
-      "ganancia_estimada_por_clic": 337,
-      "url": "https://www.mercadolibre.com.ar/arbol-de-navidad-premium-nevado-210-mts-pie-metalico-arbolito-navideno-sheshu/p/MLA62547858",
-      "imagen": "https://http2.mlstatic.com/D_NQ_NP_866845-MLA117316268928_102026-O.webp",
       "leido_en": "2026-12-13T15:00:00-03:00",
       "orden": 12
     }

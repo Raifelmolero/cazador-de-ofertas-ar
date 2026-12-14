@@ -159,38 +159,57 @@ export const GUIAS_TECNO_CAROS: Guia[] = [
   },
   {
     slug: 'ps5-o-nintendo-switch-2-cual-regalar',
-    titulo: 'PS5 o Nintendo Switch 2: cuál regalar',
-    seoTitulo: 'PS5 o Nintendo Switch 2: cuál regalar en Navidad 2026',
+    titulo: 'PS5 o Nintendo Switch 2: cuál regalar, con el precio del 14/12',
+    seoTitulo: 'PS5 o Nintendo Switch 2: cuál regalar y precios del 14/12',
     seoDescripcion:
-      'Comparativa corta para elegir entre PlayStation 5 y Nintendo Switch 2 como regalo: dónde se juega, para quién va y qué revisar antes de comprar.',
-    descripcion: 'PlayStation 5 o Nintendo Switch 2 como regalo: dónde se juega, para quién va y qué revisar.',
+      'PS5 Slim con Astro Bot y GT7 a $2.099.999 o Switch 2 con Mario Kart World a $1.599.999: precios vistos el 14/12 en Mercado Libre, con cuotas y entrega.',
+    descripcion: 'PlayStation 5 Slim con Astro Bot y GT7 o Nintendo Switch 2 con Mario Kart World: precio visto el 14/12, cuotas y entrega según cada publicación.',
     pregunta: '¿Conviene regalar una PS5 o una Nintendo Switch 2?',
     respuestaCorta:
-      'Switch 2 si quiere jugar en la tele y también como portátil, o jugar en familia. PS5 si juega en el living y busca los juegos grandes de PlayStation. Mirá también qué consola tienen sus amigos.',
+      'El 14/12 la PS5 Slim con Astro Bot y GT7 figuraba a $2.099.999 (visto a las 07:35) y la Switch 2 con Mario Kart World y 3 meses de Switch Online a $1.599.999 (visto a las 09:16), ambas en Mercado Libre; los precios pueden cambiar. Switch 2 si quiere jugar en la tele y también como portátil, o jugar en familia. PS5 si juega en el living y busca los juegos grandes de PlayStation.',
     producto: { nombre: 'consola ps5 nintendo switch 2', patron: /^(consola nintendo switch 2|sony playstation 5)\b/ },
     tabla: {
-      titulo: 'PS5 contra Switch 2',
-      columnas: ['', 'PlayStation 5', 'Nintendo Switch 2'],
+      titulo: 'PS5 y Switch 2: precios vistos el 14/12/2026',
+      columnas: ['Consola', 'Precio visto el 14/12', 'Lo que mostraba la publicación'],
       filas: [
-        ['Dónde se juega', 'En la tele', 'En la tele y como portátil'],
-        ['Juegos en disco o físicos', 'La versión Standard tiene lectora', 'Hay juegos físicos y descargables'],
-        ['Va mejor para', 'Jugar en el living', 'Viajes y juegos en familia'],
+        ['PlayStation 5 Slim Standard con Astro Bot y Gran Turismo 7', '$2.099.999 (visto a las 07:35)', 'Precio anterior tachado $2.219.999; 6 cuotas de $349.999; llega gratis hoy'],
+        ['Nintendo Switch 2 256 GB con Mario Kart World y 3 meses de Switch Online', '$1.599.999 (visto a las 09:16)', 'Precio anterior tachado $1.889.999; 9 cuotas de $249.175,31 con Mercado Crédito, y la publicación indica hasta 12 cuotas en Medios de pago; llega gratis hoy'],
+        ['Nintendo Switch 2 256 GB sola', '$2.352.999 (visto a las 09:10)', 'Mismo precio en hasta 18 cuotas, según la publicación; llega gratis hoy'],
+        ['Nintendo Switch 2 con Switch Sports Resort y 3 meses de Switch Online', '$1.599.999 (visto a las 09:15)', 'Precio anterior tachado $1.889.999; hasta 12 cuotas'],
+        ['Nintendo Switch 2 con EA Sports FC 27', '$1.599.999 (visto a las 09:15)', 'Precio anterior tachado $1.889.999; hasta 12 cuotas'],
       ],
+      nota: 'Precios de cada publicación en Mercado Libre (la Switch 2, de la tienda oficial de Nintendo) vistos el 14/12/2026 a la hora indicada; pueden haber cambiado. Cuotas y entrega: lo que mostraba la publicación en ese momento.',
     },
     secciones: [
       {
+        h: 'PlayStation 5 Slim con Astro Bot y Gran Turismo 7',
+        p: [
+          'Consola Slim Standard con lectora de discos. La publicación incluye los juegos Astro Bot y Gran Turismo 7. Precio visto el 14/12 a las 07:35 en Mercado Libre: $2.099.999, con $2.219.999 tachado como precio anterior. Mostraba 6 cuotas de $349.999 y la leyenda «Llega gratis hoy» comprando dentro de un plazo en horas. Puede cambiar.',
+        ],
+        link: { href: '/precio/sony-playstation-5-consola-slim-standard-juego-astro-bot-mla63094251', texto: 'Ver ficha y precio' },
+      },
+      {
+        h: 'Nintendo Switch 2 con Mario Kart World',
+        p: [
+          'Consola de 256 GB con Mario Kart World descargable y 3 meses de Switch Online, vendida por la tienda oficial de Nintendo. Precio visto el 14/12 a las 09:16 en Mercado Libre: $1.599.999, con $1.889.999 tachado. La ficha mostraba 9 cuotas de $249.175,31 con Mercado Crédito, y en Medios de pago, hasta 12 cuotas. Llegaba gratis hoy comprando dentro de las horas que indicaba la publicación. Puede cambiar.',
+        ],
+        link: { href: '/lo-mas-vendido', texto: 'Ver en Lo más vendido' },
+      },
+      {
         h: 'Antes de comprar',
         p: [
-          'Leé qué trae el combo: algunos incluyen un juego descargable o un código de suscripción por unos meses.',
-          'Revisá en la publicación la garantía, quién vende y la fecha de entrega antes del 24 de diciembre.',
+          'Leé qué trae cada combo: los juegos son descargables o vienen con código, y la suscripción dura unos meses.',
+          'Revisá en la publicación la garantía, quién vende y la fecha de entrega para tu código postal antes del 24 de diciembre.',
         ],
       },
     ],
     faq: [
       { q: '¿Cuál conviene para chicos?', a: 'Switch 2 suele ser la opción más simple para jugar en familia, en la tele o en la mano.' },
       { q: '¿La PS5 Standard usa juegos en disco?', a: 'Sí, la versión Standard tiene lectora, así que se pueden regalar y prestar juegos físicos.' },
+      { q: '¿Los precios son fijos?', a: 'No. Son los que mostraban las publicaciones el 14/12/2026 a la hora indicada y pueden subir o bajar: confirmalos en Mercado Libre antes de pagar.' },
     ],
     enlaces: [
+      { href: '/lo-mas-vendido', texto: 'Lo más vendido y regalos top con precio de hoy' },
       { href: '/guias/guia-compatibilidad-nintendo-switch-2', texto: 'Qué es compatible con Switch 2' },
       { href: '/guias/ps5-digital-standard-o-pro', texto: 'PS5 Digital, Standard o Pro' },
       { href: '/guias/regalos-tecnologicos-grandes-navidad', texto: 'Más regalos tecnológicos grandes' },
@@ -198,4 +217,6 @@ export const GUIAS_TECNO_CAROS: Guia[] = [
   },
 ]
 
-export const FECHAS_GUIAS_TECNO_CAROS = Object.fromEntries(GUIAS_TECNO_CAROS.map(g => [g.slug, { publicada: FECHA, modificada: FECHA }]))
+export const FECHAS_GUIAS_TECNO_CAROS = Object.fromEntries(
+  GUIAS_TECNO_CAROS.map(g => [g.slug, { publicada: FECHA, modificada: g.slug === 'ps5-o-nintendo-switch-2-cual-regalar' ? '2026-12-14' : FECHA }]),
+)

@@ -54,7 +54,7 @@ HOSTS_ML = ("mercadolibre.com.ar",)
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 
 CAMPOS = ("id", "titulo", "categoria", "precio", "precio_tachado", "comision_pct",
-          "ganancia_estimada_por_clic", "url", "imagen", "leido_en", "orden")
+          "ganancia_estimada_por_clic", "url", "imagen", "leido_en", "orden", "nota", "fijar_primero")
 OBLIGATORIOS = ("id", "titulo", "categoria", "precio", "url", "leido_en")  # `imagen` es opcional
 
 
@@ -285,7 +285,8 @@ def actualizar(actual: list[dict], candidatos: list[dict], leer, ahora: datetime
         p["leido_en"] = iso
 
     lista = [_normalizar(p) for i, p in enumerate(lista) if i not in quitar]
-    lista.sort(key=lambda p: (-p["ganancia_estimada_por_clic"], -p["precio"], p["id"]))
+    # `fijar_primero` (interno, número 1, 2...; pedido de Raifel 14/12: Switch 2 primero) va antes que el orden por ganancia.
+    lista.sort(key=lambda p: (p.get("fijar_primero") or 99, -p["ganancia_estimada_por_clic"], -p["precio"], p["id"]))
     for p in lista[max_lista:]:
         salieron.append((p, f"fuera del tope de {max_lista}"))
     lista = lista[:max_lista]

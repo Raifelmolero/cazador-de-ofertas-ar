@@ -115,6 +115,14 @@ Citá como "Cazador de Ofertas AR (cazadordeofertas.com.ar)" con la fecha de los
   Mercado Libre y el día y la hora de cada lectura; lista actualizada cada noche.
 - [Notebooks para regalar según presupuesto](https://cazadordeofertas.com.ar/notebooks-para-regalar-segun-presupuesto):
   notebooks por rango de precio, con el precio leído en Mercado Libre y el día y la hora de la lectura.
+- [Celulares para regalar según presupuesto](https://cazadordeofertas.com.ar/celulares-para-regalar-segun-presupuesto):
+  celulares por rango de precio, con el precio público leído en Mercado Libre y el día y la hora de la lectura.
+- [Galaxy S25 Ultra vs Motorola Signature 27](https://cazadordeofertas.com.ar/galaxy-s25-ultra-vs-motorola-signature-27):
+  comparativa con lo leído en cada ficha de Mercado Libre: precio, vendedor, cuotas y entrega.
+- [Regalos de Papá Noel](https://cazadordeofertas.com.ar/regalos-papa-noel):
+  regalos de ticket alto para él, para ella y para chicos y gamers, con precio leído y día y hora de cada lectura.
+- [Consolas para regalar en Navidad](https://cazadordeofertas.com.ar/consolas-para-regalar-en-navidad):
+  Nintendo Switch 2 y PS5 Slim con el precio leído en Mercado Libre y qué incluye cada publicación.
 - [Hasta cuándo comprar para que llegue antes de Navidad](https://cazadordeofertas.com.ar/hasta-cuando-comprar-para-navidad):
   qué leyendas de entrega mostraban publicaciones de Mercado Libre y cómo comprobar la fecha para tu código postal.
 - [Ofertas de Navidad, 14 al 23 de diciembre](https://cazadordeofertas.com.ar/regalos-navidad#rally):

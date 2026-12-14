@@ -144,3 +144,27 @@ export function validoHasta(iso: string): string {
   const t = new Date(new Date(iso).getTime() + 2 * 86_400_000).toISOString()
   return diaISO(t)
 }
+
+/** Datos de la ficha que se usan en las comparativas (solo textos públicos y cortos). */
+export interface FichaCelular {
+  almacenamiento: string
+  color: string
+  vendedor: string
+  cuotas: string
+  entrega: string
+}
+
+/** Valida el bloque `fichas` del JSON: descarta ids inválidos y fichas con campos que no son texto corto. */
+export function validarFichas(raw: unknown): Record<string, FichaCelular> {
+  const out: Record<string, FichaCelular> = {}
+  if (!esObj(raw)) return out
+  const txt = (x: unknown): x is string => typeof x === 'string' && x.trim().length >= 2 && x.length <= 200
+  for (const [id, f] of Object.entries(raw)) {
+    if (!RE_ID.test(id) || !esObj(f)) continue
+    const { almacenamiento, color, vendedor, cuotas, entrega } = f
+    if (txt(almacenamiento) && txt(color) && txt(vendedor) && txt(cuotas) && txt(entrega)) {
+      out[id] = { almacenamiento: almacenamiento.trim(), color: color.trim(), vendedor: vendedor.trim(), cuotas: cuotas.trim(), entrega: entrega.trim() }
+    }
+  }
+  return out
+}

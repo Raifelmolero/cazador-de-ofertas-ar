@@ -220,7 +220,7 @@ export const GUIAS_BLOGS_0712: Guia[] = [
       { q: '¿Hace falta placa de video dedicada?', a: 'Solo para juegos exigentes, edición de video o programas 3D. Para estudiar, trabajar y ver series, los gráficos integrados alcanzan.' },
       { q: '¿Cómo sé si el precio de hoy es bueno?', a: 'Entrá a la ficha de cada modelo en el sitio: muestra cómo se movió el precio en las últimas semanas.' },
     ],
-    enlaces: [CAT.notebooks, G.iphones, G.s26, { href: '/guias/que-notebook-comprar', texto: 'Qué notebook comprar' }, { href: '/guias/cuanta-ram-necesita-una-notebook', texto: 'Cuánta RAM necesita una notebook' }, { href: '/comparador/notebooks', texto: 'Comparar notebooks' }],
+    enlaces: [CAT.notebooks, { href: '/notebooks-para-regalar-segun-presupuesto', texto: 'Notebooks para regalar según presupuesto' }, G.iphones, G.s26, { href: '/guias/que-notebook-comprar', texto: 'Qué notebook comprar' }, { href: '/guias/cuanta-ram-necesita-una-notebook', texto: 'Cuánta RAM necesita una notebook' }, { href: '/comparador/notebooks', texto: 'Comparar notebooks' }],
     cta: { href: '/categoria/notebooks', titulo: 'Las notebooks que más se regalan, con el precio de hoy', boton: 'Ver notebooks 💻' },
   },
   {

@@ -1,0 +1,43 @@
+{
+  "_nota": "Celulares de /celulares-para-regalar-segun-presupuesto y de la comparativa Galaxy S25 Ultra vs Motorola Signature 27. Precio PÚBLICO de la ficha de Mercado Libre leído el 14/12/2026 (09:20 y 09:28, domicilio CABA), sin el cupón privado de la cuenta. Quedan afuera a propósito: iPhone 17 Pro (el precio público se había inferido, no leído) y Galaxy S26 Ultra (solo vendedor tercero, sin tienda oficial). Sin tachados: no se muestran. `fichas` guarda lo leído en la ficha para la comparativa; la cuota del S25 Ultra se calculó con el cupón y por eso no se publica. Lo reescribe a mano quien relea; la página descarta precios de más de 7 días.",
+  "actualizado": "2026-12-14T09:28:00-03:00",
+  "productos": [
+    {
+      "id": "MLA45515203",
+      "titulo": "Samsung Galaxy S25 Ultra 512gb Titanium Gray 5G",
+      "categoria": "Celulares",
+      "precio": 1949999,
+      "url": "https://www.mercadolibre.com.ar/samsung-galaxy-s25-ultra-512gb-titanium-gray-5g/p/MLA45515203",
+      "imagen": "https://http2.mlstatic.com/D_NQ_NP_2X_878082-MLA107519518875_022026-F.webp",
+      "leido_en": "2026-12-14T09:20:00-03:00",
+      "orden": 1,
+      "nota": "La ficha mostraba «últimas 5 unidades»."
+    },
+    {
+      "id": "MLA81055912",
+      "titulo": "Celular Motorola Signature 27 512 GB Gris",
+      "categoria": "Celulares",
+      "precio": 3526969,
+      "url": "https://www.mercadolibre.com.ar/celular-motorola-signature-27-512gb-gris/p/MLA81055912",
+      "leido_en": "2026-12-14T09:28:00-03:00",
+      "orden": 2,
+      "nota": "Vendedor: Mercado Libre (Full)."
+    }
+  ],
+  "fichas": {
+    "MLA45515203": {
+      "almacenamiento": "512 GB",
+      "color": "Titanium Gray",
+      "vendedor": "DXN, tienda oficial en Mercado Libre (más de 50 mil ventas, factura A)",
+      "cuotas": "No las confirmamos con el precio público: mirá las cuotas en la ficha.",
+      "entrega": "Envío gratis; la ficha prometía llegada el mismo día a CABA (retiro gratis miércoles o jueves)."
+    },
+    "MLA81055912": {
+      "almacenamiento": "512 GB",
+      "color": "Gris",
+      "vendedor": "Mercado Libre (Full), 5.0 con 6 opiniones (más de 50 vendidos)",
+      "cuotas": "18 cuotas de $195.942,72 con Mercado Crédito, al mismo precio total.",
+      "entrega": "Envío gratis; la ficha prometía llegada el mismo día a CABA (retiro gratis miércoles o jueves)."
+    }
+  }
+}

@@ -19,7 +19,7 @@ const URL = `${DEALS_URL}/notebooks-para-regalar-segun-presupuesto`
 const TITULO = 'Notebooks para regalar según tu presupuesto'
 const H1 = 'Notebooks para regalar según tu presupuesto: modelos y precios de hoy en Mercado Libre'
 const DESCRIPCION =
-  'Qué notebook regalar según cuánto querés gastar: modelos Lenovo, Apple y ASUS por rango de precio, con el precio leído en Mercado Libre y la fecha y hora de la lectura.'
+  'Qué notebook regalar según tu presupuesto: modelos Lenovo, Apple y ASUS por rango de precio, con el precio leído en Mercado Libre y su fecha y hora.'
 
 export const metadata: Metadata = {
   title: tituloSeo(TITULO, [t => `${t} — Cazador de Ofertas AR`, t => t]),
@@ -44,6 +44,10 @@ const FAQS = [
   {
     q: '¿Qué notebook conviene según el presupuesto?',
     a: 'Esta página ordena modelos por rango de precio para que compares dentro de tu presupuesto; no las probamos. Antes de elegir, mirá en cada publicación el procesador, la memoria RAM, el almacenamiento y el tamaño de pantalla.',
+  },
+  {
+    q: '¿Llegan antes de Navidad?',
+    a: 'Depende de la publicación y de tu código postal. Algunas publicaciones mostraban entrega después de Navidad cuando las leímos: miralo en la nota de cada tarjeta y en la fecha de la ficha antes de pagar.',
   },
   {
     q: '¿Por qué no hay modelos en algún rango?',
@@ -173,6 +177,8 @@ export default async function NotebooksRegaloPage() {
             <li><Link href="/lo-mas-vendido" className={a}>Lo más vendido y regalos top con precio de hoy</Link></li>
             <li><Link href="/guias/mejores-notebooks-para-regalar-navidad" className={a}>Qué notebook regalar en Navidad</Link></li>
             <li><Link href="/comparador/notebooks" className={a}>Comparador de notebooks</Link></li>
+            <li><Link href="/celulares-para-regalar-segun-presupuesto" className={a}>Celulares para regalar según presupuesto</Link></li>
+            <li><Link href="/regalos-papa-noel" className={a}>Regalos de Papá Noel por destinatario</Link></li>
             <li><Link href="/guias/regalos-caros-navidad-2026-casa-cocina-tecnologia" className={a}>Regalos caros de Navidad 2026</Link></li>
             <li><Link href="/hasta-cuando-comprar-para-navidad" className={a}>Hasta cuándo comprar para que llegue antes de Navidad</Link></li>
           </ul>

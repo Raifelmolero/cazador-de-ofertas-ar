@@ -81,13 +81,13 @@ const SEO_CTR: Record<string, { titulo: (desde: string, cuando: string) => ((n: 
   // «precio hoy») con el menor precio real de hoy; sin variantes de Black Friday.
   iphone: {
     titulo: (desde, cuando) => [
-      () => `¿Cuánto sale un iPhone en 2026? Hoy${desde}`,
-      () => `iPhone nuevo: precio hoy${desde}`,
+      () => `Cuánto sale un iPhone hoy: modelos nuevos${desde}`,
+      () => `iPhone nuevo: precio hoy en Argentina${desde}`,
       () => 'Cuánto sale un iPhone nuevo hoy en Argentina',
     ],
     // 24/11 (ctr-cta): «nuevo» porque la lista ya no suma reacondicionados (lib/preciohoy, excluirTodo).
     descripcion: (desde, n) =>
-      `Cuánto sale un iPhone nuevo hoy: desde ${desde} en Mercado Libre, ${ofertas(n)} comparadas con su historial. Mirá cuál conviene antes de Navidad.`,
+      `Cuánto sale un iPhone nuevo hoy: desde ${desde} en Mercado Libre, ${ofertas(n)} comparadas con su historial de precio. Elegí el modelo y mirá cuál conviene.`,
   },
   // 24/11: «tv / televisor / smart tv 32 pulgadas», ~390 impresiones en posición 10-14.
   // Lote 2 ctr-cta (24/11): 1.083 imp / 28 días, posición 12,4 y 0,28 % de CTR. Hasta el 30/11

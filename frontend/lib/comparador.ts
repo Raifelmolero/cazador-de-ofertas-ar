@@ -290,9 +290,9 @@ export const COMPARADORES: Comparador[] = [
     nombre: 'notebook',
     plural: 'notebooks',
     fem: true,
-    titulo: 'Comparador de notebooks: precios de hoy en Mercado Libre',
+    titulo: 'Comparador de notebooks: precio, RAM y disco de hoy',
     descripcion:
-      'Compará notebooks por precio, procesador, RAM y disco con los precios reales de hoy en Mercado Libre Argentina y su precio habitual de cada una. Lenovo, HP, Asus, Acer, MacBook y más.',
+      'Compará notebooks por precio, procesador, RAM y disco con los precios de hoy en Mercado Libre y su precio habitual. Lenovo, Asus, Acer, MacBook y más.',
     intro:
       'Elegí tu presupuesto y para qué la querés: te mostramos las notebooks que hoy están en Mercado Libre Argentina con su precio real y su precio habitual. Para estudiar o trabajar, pedí al menos 8 GB de RAM y disco SSD. Tildá hasta 3 y comparalas lado a lado.',
     rangos: [

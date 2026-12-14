@@ -439,6 +439,9 @@ export default async function HoyPage() {
                 ))}
               </ol>
               <a href="/lo-mas-vendido" className="mt-2 inline-block text-sm font-bold text-yellow-400 hover:underline">Ver todos los regalos top →</a>
+              <p className="mt-1 text-sm text-zinc-400">
+                <Link href="/regalos-papa-noel" className="font-bold text-yellow-400 hover:underline">Regalos de Papá Noel</Link> · <Link href="/celulares-para-regalar-segun-presupuesto" className="font-bold text-yellow-400 hover:underline">Celulares según presupuesto</Link> · <Link href="/consolas-para-regalar-en-navidad" className="font-bold text-yellow-400 hover:underline">Consolas para regalar</Link> · <Link href="/guias/ps5-o-nintendo-switch-2-cual-regalar" className="font-bold text-yellow-400 hover:underline">PS5 o Switch 2</Link> · <Link href="/guias/regalos-caros-navidad-2026-casa-cocina-tecnologia" className="font-bold text-yellow-400 hover:underline">Regalos caros</Link>
+              </p>
             </section>
           )}
           {anclaHome && <CtaAncla producto={anclaHome} seccion="ancla_home" titulo="Oferta para ver ahora" />}

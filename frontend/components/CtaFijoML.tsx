@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 /**
  * Barra fija en celular: aparece al scrollear (el destacado de arriba ya es el
@@ -24,20 +24,23 @@ export default function CtaFijoML({
   sobreNav?: boolean
 }) {
   const [visible, setVisible] = useState(false)
+  const barra = useRef<HTMLDivElement>(null)
   useEffect(() => {
-    // Se esconde cerca del footer para no tapar sus links.
+    // Se esconde ANTES de que el footer entre en pantalla: así la barra nunca tapa el último contenido ni los links del footer.
     const onScroll = () => {
       const footer = document.querySelector('footer')
-      const cercaFooter = footer ? footer.getBoundingClientRect().top < window.innerHeight - 40 : false
+      const alto = (barra.current?.offsetHeight ?? 80) + (sobreNav ? 56 : 0)
+      const cercaFooter = footer ? footer.getBoundingClientRect().top < window.innerHeight + alto : false
       setVisible(window.scrollY > desde && !cercaFooter)
     }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [desde])
+  }, [desde, sobreNav])
 
   return (
     <div
+      ref={barra}
       data-seccion={seccion}
       aria-hidden={!visible}
       className={`sm:hidden fixed inset-x-0 ${sobreNav ? 'bottom-[calc(3.5rem+env(safe-area-inset-bottom))]' : 'bottom-0'} z-20 border-t border-zinc-800 bg-zinc-950/95 backdrop-blur-md px-4 py-3 flex items-center gap-3 transition-transform duration-200 ${visible ? 'translate-y-0' : sobreNav ? 'pointer-events-none translate-y-[calc(100%+3.5rem)]' : 'translate-y-full'}`}

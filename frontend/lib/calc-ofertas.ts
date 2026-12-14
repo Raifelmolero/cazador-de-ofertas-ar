@@ -102,6 +102,7 @@ export const ENLACES_CALCULADORA: { href: string; texto: string }[] = [
   { href: `${DEALS_URL}/hoy`, texto: 'Ofertas de hoy' },
   { href: `${DEALS_URL}/lo-mas-vendido`, texto: 'Lo más vendido: notebooks, celulares y consolas con precio de hoy' },
   { href: `${DEALS_URL}/notebooks-para-regalar-segun-presupuesto`, texto: 'Notebooks según presupuesto' },
+  { href: `${DEALS_URL}/celulares-para-regalar-segun-presupuesto`, texto: 'Celulares según presupuesto' },
   { href: `${DEALS_URL}/verano`, texto: 'Ofertas de verano' },
   { href: `${DEALS_URL}/mejores/mejores-ventiladores`, texto: 'Ventiladores' },
   { href: `${DEALS_URL}/categoria/piletas`, texto: 'Piletas' },

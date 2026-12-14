@@ -1,7 +1,7 @@
 // «Lo más vendido y regalos top»: consolas, notebooks, celulares, herramientas y cocina para regalar, con el
 // precio leído en Mercado Libre y la fecha y hora de cada lectura. URL, título, H1 y descripción son FIJOS: lo
 // que rota es la lista, que sale de data/lo-mas-vendido.json (de `main`, vía lib/lo-mas-vendido-datos) sin deploy.
-// Es una selección nuestra, no el ranking oficial de ventas de Mercado Libre: la sección «Cómo elegimos» lo dice.
+// Es una selección nuestra, no la lista oficial de ventas de Mercado Libre: la sección «Cómo elegimos» lo dice.
 // El orden lo calcula el script nocturno; la página solo respeta `orden`. Los campos internos del JSON no
 // llegan acá (lib/lo-mas-vendido-lista.ts arma objetos nuevos con los campos públicos).
 import Link from 'next/link'
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 
 const FAQS = [
   {
-    q: '¿Es el ranking oficial de ventas de Mercado Libre?',
+    q: '¿Es la lista oficial de lo más vendido de Mercado Libre?',
     a: 'No. Es una selección nuestra de productos de categorías que se piden mucho para regalar en estas fechas. Mercado Libre muestra en cada publicación cuántas unidades se vendieron: mirá ese dato en la ficha.',
   },
   {
@@ -129,7 +129,7 @@ export default async function LoMasVendidoPage() {
         <section aria-labelledby="como-elegimos" className="mb-10 text-zinc-400 leading-relaxed">
           <h2 id="como-elegimos" className="font-display text-xl sm:text-2xl font-black mb-3 text-zinc-100">Cómo elegimos</h2>
           <ul className="space-y-2 list-disc pl-5">
-            <li>Es una selección nuestra de categorías que se piden mucho para regalar en estas fechas: consolas, notebooks, celulares, herramientas y cocina. No es el ranking oficial de ventas de Mercado Libre.</li>
+            <li>Es una selección nuestra de categorías que se piden mucho para regalar en estas fechas: consolas, notebooks, celulares, herramientas y cocina. No es la lista oficial de ventas de Mercado Libre.</li>
             <li>Solo entran productos con la publicación activa, con precio visible y de marcas reconocidas.</li>
             <li>El precio lo leemos nosotros en la ficha de Mercado Libre y lo mostramos con el día y la hora de la lectura. Si no se puede releer durante una semana, el producto sale.</li>
             <li>Si una publicación pasa a estar no disponible, la sacamos en la corrida siguiente.</li>
@@ -154,7 +154,12 @@ export default async function LoMasVendidoPage() {
           <ul className="space-y-1 list-disc pl-5 text-sm">
             <li><Link href="/regalos-navidad" className={a}>Regalos de Navidad por presupuesto y destinatario</Link></li>
             <li><Link href="/guias/regalos-caros-navidad-2026-casa-cocina-tecnologia" className={a}>Regalos caros de Navidad 2026: opciones con precio</Link></li>
+            <li><Link href="/guias/ps5-o-nintendo-switch-2-cual-regalar" className={a}>PS5 o Nintendo Switch 2: cuál regalar, con el precio del 14/12</Link></li>
             <li><Link href="/cupones-mercado-libre" className={a}>Cupones de Mercado Libre hoy</Link></li>
+            <li><Link href="/notebooks-para-regalar-segun-presupuesto" className={a}>Notebooks para regalar según presupuesto</Link></li>
+            <li><Link href="/celulares-para-regalar-segun-presupuesto" className={a}>Celulares para regalar según presupuesto</Link></li>
+            <li><Link href="/regalos-papa-noel" className={a}>Regalos de Papá Noel por destinatario</Link></li>
+            <li><Link href="/consolas-para-regalar-en-navidad" className={a}>Consolas para regalar en Navidad</Link></li>
             <li><Link href="/comparador/notebooks" className={a}>Comparador de notebooks</Link></li>
             <li><a href={DEALS_URL} className={a}>Ofertas de hoy en Mercado Libre</a></li>
           </ul>

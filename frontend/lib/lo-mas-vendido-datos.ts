@@ -4,26 +4,40 @@
 // recientes, la lista sale vacía (estado vacío honesto en la página).
 import incluido from '@/data/lo-mas-vendido.json'
 import incluidoNotebooks from '@/data/notebooks-regalo.json'
-import { validarLista, type ListaTop } from '@/lib/lo-mas-vendido-lista'
+import incluidoCelulares from '@/data/celulares-regalo.json'
+import { validarFichas, validarLista, type FichaCelular, type ListaTop } from '@/lib/lo-mas-vendido-lista'
 
 const RAW = 'https://raw.githubusercontent.com/Raifelmolero/cazador-de-ofertas-ar/main/frontend/data/'
 export const FUENTE_LO_MAS_VENDIDO = `${RAW}lo-mas-vendido.json`
 export const FUENTE_NOTEBOOKS_REGALO = `${RAW}notebooks-regalo.json`
+export const FUENTE_CELULARES_REGALO = `${RAW}celulares-regalo.json`
 export const REVALIDAR_SEGUNDOS = 3600
 
 /** JSON de `main` (revalidate) con respaldo en el incluido en el build; lista vacía si ninguno tiene precios recientes. */
-async function cargarLista(fuente: string, respaldo: unknown, ahora: Date): Promise<ListaTop> {
+async function cargarConRaw(fuente: string, respaldo: unknown, ahora: Date): Promise<{ lista: ListaTop; raw: unknown }> {
   try {
     const r = await fetch(fuente, { next: { revalidate: REVALIDAR_SEGUNDOS }, signal: AbortSignal.timeout(8000) })
     if (r.ok) {
-      const lista = validarLista(await r.json(), ahora)
-      if (lista) return lista
+      const raw: unknown = await r.json()
+      const lista = validarLista(raw, ahora)
+      if (lista) return { lista, raw }
     }
   } catch {
     /* sin red o JSON roto: queda el del build */
   }
-  return validarLista(respaldo, ahora) ?? { actualizado: '', productos: [] }
+  return { lista: validarLista(respaldo, ahora) ?? { actualizado: '', productos: [] }, raw: respaldo }
+}
+
+async function cargarLista(fuente: string, respaldo: unknown, ahora: Date): Promise<ListaTop> {
+  return (await cargarConRaw(fuente, respaldo, ahora)).lista
 }
 
 export const cargarLoMasVendido = (ahora: Date = new Date()) => cargarLista(FUENTE_LO_MAS_VENDIDO, incluido, ahora)
 export const cargarNotebooksRegalo = (ahora: Date = new Date()) => cargarLista(FUENTE_NOTEBOOKS_REGALO, incluidoNotebooks, ahora)
+
+/** Celulares de /celulares-para-regalar-segun-presupuesto y de la comparativa: lista validada + fichas por id. */
+export async function cargarCelularesRegalo(ahora: Date = new Date()): Promise<ListaTop & { fichas: Record<string, FichaCelular> }> {
+  const { lista, raw } = await cargarConRaw(FUENTE_CELULARES_REGALO, incluidoCelulares, ahora)
+  const bruto = typeof raw === 'object' && raw !== null ? (raw as { fichas?: unknown }).fichas : undefined
+  return { ...lista, fichas: validarFichas(bruto) }
+}

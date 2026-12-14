@@ -209,6 +209,7 @@ export const GUIAS_TECNO_CAROS: Guia[] = [
       { q: '¿Los precios son fijos?', a: 'No. Son los que mostraban las publicaciones el 14/12/2026 a la hora indicada y pueden subir o bajar: confirmalos en Mercado Libre antes de pagar.' },
     ],
     enlaces: [
+      { href: '/consolas-para-regalar-en-navidad', texto: 'Consolas para regalar en Navidad con precio de hoy' },
       { href: '/lo-mas-vendido', texto: 'Lo más vendido y regalos top con precio de hoy' },
       { href: '/guias/guia-compatibilidad-nintendo-switch-2', texto: 'Qué es compatible con Switch 2' },
       { href: '/guias/ps5-digital-standard-o-pro', texto: 'PS5 Digital, Standard o Pro' },

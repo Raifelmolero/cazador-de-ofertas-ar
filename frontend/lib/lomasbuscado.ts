@@ -56,4 +56,5 @@ export const ATAJOS_BUSCADO = [
   { href: '/guias/que-televisor-comprar-50-55-o-65-pulgadas', texto: '📺 Tele de 50, 55 o 65' },
   { href: '/mejor/celular-hasta-1-millon', texto: '📱 Celular hasta $1 millón' },
   { href: '/guias/ps5-o-nintendo-switch-2-cual-regalar', texto: '🎮 PS5 o Switch 2' },
+  { href: '/guias/regalos-caros-navidad-2026-casa-cocina-tecnologia', texto: '🎁 Regalos caros de Navidad' },
 ]

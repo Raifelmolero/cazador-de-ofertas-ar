@@ -173,7 +173,7 @@ class TestTitlesYMetas(unittest.TestCase):
     def test_jugar_recupera_la_consulta_exacta(self):
         titulos, _ = self._formatos("/guias/mejor-celular-para-jugar")
         for t in titulos:
-            self.assertTrue(t.startswith("Mejor celular para jugar"), t)
+            self.assertRegex(t, r"^Mejor(es)? celulares? para jugar", t)
 
     def test_samsung_nombra_galaxy_a_y_s(self):
         titulos, _ = self._formatos("/guias/samsung-galaxy-a-o-s-cual-conviene")

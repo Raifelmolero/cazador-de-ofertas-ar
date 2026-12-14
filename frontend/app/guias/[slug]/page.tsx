@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import GuiasNavidad from '@/components/GuiasNavidad'
 import Link from 'next/link'
 import { descripcionSeo, tituloSeo } from '@/lib/seo'
+import { guiaCarosViva, SLUG_GUIA_CAROS } from '@/lib/guia-caros-viva'
 import { notFound } from 'next/navigation'
 import Footer from '@/components/Footer'
 import AvisoBFRubro from '@/components/AvisoBFRubro'
@@ -157,8 +158,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function GuiaPage({ params }: { params: Promise<{ slug: string }> }) {
-  const g = getGuia((await params).slug)
-  if (!g) notFound()
+  const base = getGuia((await params).slug)
+  if (!base) notFound()
+  // Regalos caros de Navidad: respuesta corta y preguntas con los precios leídos hoy (mismos JSON que /lo-mas-vendido).
+  const viva = base.slug === SLUG_GUIA_CAROS ? await guiaCarosViva() : null
+  const g = viva
+    ? { ...base, respuestaCorta: viva.respuestaCorta, faq: [...viva.faq, ...(base.faq ?? []).filter(f => !/llegue antes del 24|aseguro de que llegue/i.test(f.q))] }
+    : base
   // Guías de Black Friday 2026 (lib/guias-bf-2026.ts): recomendado y botón de afiliado arriba, sin descuentos.
   if (g.bf) return <GuiaBFPage g={g} />
   const url = `${DEALS_URL}/guias/${g.slug}`
@@ -200,7 +206,7 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
   const propios = (g.enlaces ?? []).filter(e => !/^\/(vs|mejor)\//.test(e.href) || vivos.has(e.href))
   const ya = new Set(propios.map(e => e.href))
   const enlaces = [...propios, ...puentesDeGuia(g.slug).filter(e => !ya.has(e.href))]
-  const fechas = fechasGuia(g.slug)
+  const fechas = viva ? { ...fechasGuia(g.slug), modificada: viva.modificada } : fechasGuia(g.slug)
   // 3 guías relacionadas: primero las del mismo rubro, después las vecinas en la lista (nunca borradores).
   const otras = GUIAS.filter(x => x.slug !== g.slug && !x.borrador && !x.slug.includes('rally') && !esMarcaExcluida(x.titulo))
   const i0 = Math.max(0, GUIAS.findIndex(x => x.slug === g.slug))

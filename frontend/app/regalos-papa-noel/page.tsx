@@ -7,6 +7,8 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import Footer from '@/components/Footer'
 import TarjetaTop from '@/components/TarjetaTop'
+import RespuestaDirecta from '@/components/RespuestaDirecta'
+import { faqHastaCuando, quienConviene, respuestaConviene } from '@/lib/respuesta-directa'
 import { LEYENDAS, LECTURA } from '@/lib/hasta-cuando-navidad'
 import { DEALS_URL } from '@/lib/marca'
 import { jsonLdColeccion, jsonLdFaq, jsonLdLista, jsonLdMigas } from '@/lib/jsonld-top'
@@ -59,10 +61,6 @@ const FAQS = [
     a: 'Son los que leímos en la ficha de Mercado Libre en el día y la hora que figuran debajo de cada precio, sin cupones personales. Pueden haber cambiado: confirmalos en la publicación antes de pagar.',
   },
   {
-    q: '¿Hasta cuándo puedo comprar para que llegue antes de Navidad?',
-    a: 'No hay una fecha única: depende del producto, del vendedor y de tu código postal. Mirá la fecha de entrega que muestra la publicación antes de pagar; abajo están las leyendas que leímos.',
-  },
-  {
     q: '¿Por qué solo hay regalos caros?',
     a: 'Esta página reúne regalos de ticket alto con un precio público que leímos nosotros en la ficha. Para otros presupuestos tenés la página de regalos de Navidad por precio.',
   },
@@ -83,6 +81,13 @@ export default async function RegalosPapaNoelPage() {
   const actualizado = [lmv.actualizado, nb.actualizado, cel.actualizado].filter(Boolean).sort().at(-1) ?? ''
   const a = 'text-yellow-400 hover:underline'
   const precios = productos.map(p => p.precio)
+  const DESTINATARIO: Record<string, string> = { 'para-el': 'él', 'para-ella': 'ella', 'para-chicos-y-gamers': 'chicos y gamers' }
+  const destacados = secciones.map(s => ({ s, p: s.items[0] })).slice(0, 3)
+  const faqs = [
+    ...(destacados.length ? [{ q: '¿Qué regalo caro conviene para Papá Noel 2026 según para quién es?', a: respuestaConviene(destacados.map(d => d.p)) }] : []),
+    faqHastaCuando(productos.map(p => p.id), 'un regalo caro'),
+    ...FAQS,
+  ]
 
   const jsonLd: object[] = [
     jsonLdMigas([
@@ -92,7 +97,7 @@ export default async function RegalosPapaNoelPage() {
     ]),
     jsonLdColeccion({ url: URL, nombre: TITULO, descripcion: DESCRIPCION, actualizado }),
     ...(productos.length ? [jsonLdLista({ url: URL, nombre: TITULO, productos })] : []),
-    jsonLdFaq(FAQS),
+    jsonLdFaq(faqs),
   ]
 
   return (
@@ -122,20 +127,22 @@ export default async function RegalosPapaNoelPage() {
         )}
         <h1 className="font-display text-3xl sm:text-4xl font-black leading-[1.08] tracking-tight mb-5 [text-wrap:balance]">{H1}</h1>
 
-        <div className="rounded-2xl border border-yellow-400/30 bg-yellow-400/5 px-5 py-4 mb-6">
-          <p className="text-xs font-bold text-yellow-400 mb-1">RESPUESTA CORTA</p>
-          {productos.length ? (
-            <p className="text-zinc-200 leading-relaxed">
-              Reunimos {productos.length} regalos de ticket alto con precio público leído en Mercado Libre, desde {pesos(Math.min(...precios))} hasta {pesos(Math.max(...precios))}, ordenados para él, para ella y para chicos y gamers. Cada precio lleva su día y hora de lectura y puede cambiar: confirmalo en la publicación y mirá la fecha de entrega para tu código postal antes de pagar.
-            </p>
-          ) : (
-            <p className="text-zinc-200 leading-relaxed">
+        <RespuestaDirecta
+          intro={`Reunimos ${productos.length} regalos de ticket alto con precio público leído en Mercado Libre, desde ${pesos(Math.min(...precios))} hasta ${pesos(Math.max(...precios))}. Uno para cada destinatario:`}
+          items={destacados.map(({ s, p }) => {
+            const frase = quienConviene(p.id)
+            const dest = DESTINATARIO[s.id] ?? s.titulo.toLowerCase()
+            return { p, quien: frase ? `${dest}: ${frase}` : dest }
+          })}
+          actualizado={actualizado}
+          vacio={
+            <>
               Hoy no tenemos precios leídos hace pocos días, así que no mostramos ninguno. Mirá los{' '}
               <Link href="/regalos-navidad" className={a}>regalos de Navidad por presupuesto</Link> o las{' '}
               <a href={DEALS_URL} className={a}>ofertas de hoy</a>.
-            </p>
-          )}
-        </div>
+            </>
+          }
+        />
 
         {secciones.map(s => (
           <section key={s.id} aria-labelledby={s.id} className="mb-8">
@@ -179,7 +186,7 @@ export default async function RegalosPapaNoelPage() {
         <section aria-labelledby="faq" className="mb-10">
           <h2 id="faq" className="font-display text-xl sm:text-2xl font-black mb-4">Preguntas frecuentes</h2>
           <div className="space-y-5">
-            {FAQS.map(f => (
+            {faqs.map(f => (
               <div key={f.q}>
                 <h3 className="font-bold text-zinc-200 mb-1">{f.q}</h3>
                 <p className="text-zinc-400 leading-relaxed">{f.a}</p>

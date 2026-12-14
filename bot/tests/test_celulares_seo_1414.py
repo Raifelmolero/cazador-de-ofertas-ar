@@ -131,7 +131,7 @@ class TestPaginas(unittest.TestCase):
             self.assertTrue(3 <= n <= 5, (f, n))
             for resp in re.findall(r"\ba: [`'](.*?)[`'],?\n", bloque, re.S):
                 self.assertLessEqual(len(resp), 330, f)
-            self.assertIn("jsonLdFaq(FAQS)", src, f)
+            self.assertTrue("jsonLdFaq(FAQS)" in src or "jsonLdFaq(faqs)" in src, f)  # faqs = preguntas de los datos + FAQS
             self.assertIn("jsonLdMigas", src, f)
         jl = leer("lib/jsonld-top.ts")
         for t in ("FAQPage", "ItemList", "'Product'", "'Offer'", "priceValidUntil", "BreadcrumbList"):

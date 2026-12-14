@@ -6,10 +6,12 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import Footer from '@/components/Footer'
 import TarjetaTop from '@/components/TarjetaTop'
+import RespuestaDirecta from '@/components/RespuestaDirecta'
+import { faqHastaCuando, respuestaConviene, ultimaLectura } from '@/lib/respuesta-directa'
 import { DEALS_URL } from '@/lib/marca'
 import { jsonLdColeccion, jsonLdFaq, jsonLdLista, jsonLdMigas } from '@/lib/jsonld-top'
 import { cargarLoMasVendido } from '@/lib/lo-mas-vendido-datos'
-import { diaCompleto, diaHora, pesos, textoVisto, type ProductoTop } from '@/lib/lo-mas-vendido-lista'
+import { diaCompleto, diaHora, type ProductoTop } from '@/lib/lo-mas-vendido-lista'
 import { descripcionSeo, tituloSeo } from '@/lib/seo'
 
 export const revalidate = 3600 // = REVALIDAR_SEGUNDOS (Next exige literal)
@@ -53,16 +55,8 @@ const FICHA: Record<string, { incluye: string; entrega: string; leida: string; c
 
 const FAQS = [
   {
-    q: '¿Qué consola conviene regalar, la Switch 2 o la PS5?',
-    a: 'Depende de a quién y de qué juegos. La Switch 2 de esta página viene con Mario Kart World en una de las dos publicaciones; la PS5 Slim, con Astro Bot y Gran Turismo 7. Mirá la guía para elegir por tipo de juego.',
-  },
-  {
     q: '¿Los precios son los de hoy?',
     a: 'Son los que mostraba cada ficha de Mercado Libre en el día y la hora que figuran debajo del precio, sin cupones personales. Pueden haber cambiado: confirmalos antes de pagar.',
-  },
-  {
-    q: '¿Llegan antes de Navidad?',
-    a: 'Las fichas mostraban envío gratis con llegada el mismo día a la Ciudad de Buenos Aires cuando las leímos, pero la fecha para tu código postal la ves en la publicación antes de pagar.',
   },
   {
     q: '¿Se puede pagar la Switch 2 con Mario Kart en cuotas?',
@@ -78,7 +72,18 @@ export default async function ConsolasRegaloPage() {
   const { actualizado, productos: todos } = await cargarLoMasVendido()
   const productos = IDS.map(id => todos.find(p => p.id === id)).filter((p): p is ProductoTop => Boolean(p))
   const a = 'text-yellow-400 hover:underline'
-  const fecha = productos.map(p => p.leido_en).sort().at(-1) ?? actualizado
+  const fecha = ultimaLectura(productos) || actualizado
+  const entregas = productos
+    .filter(p => FICHA[p.id])
+    .map(p => `${p.titulo.length > 40 ? `${p.titulo.slice(0, 38).trim()}…` : p.titulo} decía «${FICHA[p.id].entrega}» (leída el ${FICHA[p.id].leida})`)
+  const hasta = faqHastaCuando(productos.map(p => p.id), 'una consola')
+  const faqs = [
+    ...(productos.length
+      ? [{ q: '¿Qué consola conviene regalar en Navidad 2026: la Switch 2 o la PS5?', a: `${respuestaConviene(productos)} Para decidir por tipo de juego, mirá la guía PS5 o Nintendo Switch 2.` }]
+      : []),
+    { ...hasta, a: `${hasta.a}${entregas.length ? ` Lo que decían estas fichas: ${entregas.join('; ')}.` : ''}` },
+    ...FAQS,
+  ]
 
   const jsonLd: object[] = [
     jsonLdMigas([
@@ -88,7 +93,7 @@ export default async function ConsolasRegaloPage() {
     ]),
     jsonLdColeccion({ url: URL, nombre: TITULO, descripcion: DESCRIPCION, actualizado: fecha }),
     ...(productos.length ? [jsonLdLista({ url: URL, nombre: TITULO, productos })] : []),
-    jsonLdFaq(FAQS),
+    jsonLdFaq(faqs),
   ]
 
   return (
@@ -118,27 +123,18 @@ export default async function ConsolasRegaloPage() {
         )}
         <h1 className="font-display text-3xl sm:text-4xl font-black leading-[1.08] tracking-tight mb-5 [text-wrap:balance]">{H1}</h1>
 
-        <div className="rounded-2xl border border-yellow-400/30 bg-yellow-400/5 px-5 py-4 mb-6">
-          <p className="text-xs font-bold text-yellow-400 mb-1">RESPUESTA CORTA</p>
-          {productos.length ? (
-            <p className="text-zinc-200 leading-relaxed">
-              Estas son las consolas que leímos:{' '}
-              {productos.map((p, i) => (
-                <span key={p.id}>
-                  {i > 0 && (i === productos.length - 1 ? ' y ' : ', ')}
-                  <a href={`#${p.id}`} className={a}>{p.titulo.length > 52 ? `${p.titulo.slice(0, 50).trim()}…` : p.titulo}</a> a {pesos(p.precio)} ({textoVisto(p.leido_en)})
-                </span>
-              ))}
-              . Los precios pueden cambiar: confirmalos en la publicación.
-            </p>
-          ) : (
-            <p className="text-zinc-200 leading-relaxed">
+        <RespuestaDirecta
+          intro="Las consolas para regalar que tienen precio público leído en Mercado Libre:"
+          items={productos.map(p => ({ p }))}
+          actualizado={fecha}
+          vacio={
+            <>
               Hoy no tenemos precios de consolas leídos hace pocos días, así que no mostramos ninguno. Mirá los{' '}
               <Link href="/lo-mas-vendido" className={a}>regalos top con precio</Link> o las{' '}
               <a href={DEALS_URL} className={a}>ofertas de hoy</a>.
-            </p>
-          )}
-        </div>
+            </>
+          }
+        />
 
         {productos.length > 0 && (
           <section aria-labelledby="consolas" className="mb-8">
@@ -179,7 +175,7 @@ export default async function ConsolasRegaloPage() {
         <section aria-labelledby="faq" className="mb-10">
           <h2 id="faq" className="font-display text-xl sm:text-2xl font-black mb-4">Preguntas frecuentes</h2>
           <div className="space-y-5">
-            {FAQS.map(f => (
+            {faqs.map(f => (
               <div key={f.q}>
                 <h3 className="font-bold text-zinc-200 mb-1">{f.q}</h3>
                 <p className="text-zinc-400 leading-relaxed">{f.a}</p>
@@ -193,6 +189,8 @@ export default async function ConsolasRegaloPage() {
           <ul className="space-y-1 list-disc pl-5 text-sm">
             <li><Link href="/guias/regalos-caros-navidad-2026-casa-cocina-tecnologia" className={a}>Regalos caros de Navidad 2026</Link></li>
             <li><Link href="/regalos-papa-noel" className={a}>Regalos de Papá Noel por destinatario</Link></li>
+            <li><Link href="/notebooks-para-regalar-segun-presupuesto" className={a}>Notebooks para regalar según presupuesto</Link></li>
+            <li><Link href="/celulares-para-regalar-segun-presupuesto" className={a}>Celulares para regalar según presupuesto</Link></li>
             <li><Link href="/lo-mas-vendido" className={a}>Lo más vendido y regalos top con precio de hoy</Link></li>
             <li><Link href="/guias/guia-compatibilidad-nintendo-switch-2" className={a}>Qué es compatible con Switch 2</Link></li>
             <li><Link href="/hasta-cuando-comprar-para-navidad" className={a}>Hasta cuándo comprar para que llegue antes de Navidad</Link></li>

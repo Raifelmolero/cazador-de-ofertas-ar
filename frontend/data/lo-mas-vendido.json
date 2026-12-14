@@ -1,0 +1,150 @@
+{
+  "_nota": "Orden: Switch 2 fijadas (fijar_primero), luego notebooks/celulares/consolas de ticket alto, luego el resto. Precios 14/12 07:35 a 09:16 sin cupón de cuenta.  iPhone 17 Pro y S26 Ultra fuera: sin lectura pública confiable.",
+  "actualizado": "2026-12-14T09:16:00-03:00",
+  "productos": [
+    {
+      "id": "MLA80242025",
+      "titulo": "Consola Nintendo Switch 2 256 GB + Mario Kart World (descargable) + 3 meses Switch Online",
+      "categoria": "Consolas",
+      "precio": 1599999,
+      "precio_tachado": 1889999,
+      "comision_pct": 2.5,
+      "ganancia_estimada_por_clic": 2000,
+      "fijar_primero": 1,
+      "url": "https://www.mercadolibre.com.ar/p/MLA80242025",
+      "leido_en": "2026-12-14T09:16:00-03:00",
+      "orden": 1,
+      "nota": "Vendedor: tienda oficial Nintendo. 9 cuotas de $249.175,31 con Mercado Crédito, según la publicación. Llega gratis hoy según la publicación."
+    },
+    {
+      "id": "MLA49200061",
+      "titulo": "Consola Nintendo Switch 2 256 GB, negra",
+      "categoria": "Consolas",
+      "precio": 2352999,
+      "comision_pct": 2.5,
+      "ganancia_estimada_por_clic": 2941,
+      "fijar_primero": 2,
+      "url": "https://www.mercadolibre.com.ar/p/MLA49200061",
+      "leido_en": "2026-12-14T09:10:00-03:00",
+      "orden": 2,
+      "nota": "Vendedor: tienda oficial Nintendo. La publicación ofrece pagar el mismo precio en hasta 18 cuotas. Llega gratis hoy según la publicación."
+    },
+    {
+      "id": "MLA63160585",
+      "titulo": "Lenovo Legion Pro 5 Gen 10 Ryzen 7 RTX 5060",
+      "categoria": "Notebooks",
+      "precio": 4599999,
+      "comision_pct": 7.0,
+      "ganancia_estimada_por_clic": 16100,
+      "url": "https://www.mercadolibre.com.ar/notebook-legion-pro-5-gen-10-amd-ryzen-7-geforce-rtx-5060-15-negro/p/MLA63160585",
+      "leido_en": "2026-12-14T07:35:00-03:00",
+      "orden": 3
+    },
+    {
+      "id": "MLA81055912",
+      "titulo": "Celular Motorola Signature 27 512 GB Gris",
+      "categoria": "Celulares",
+      "precio": 3526969,
+      "comision_pct": 7.0,
+      "ganancia_estimada_por_clic": 12344,
+      "url": "https://www.mercadolibre.com.ar/p/MLA81055912",
+      "leido_en": "2026-12-14T09:28:00-03:00",
+      "orden": 4
+    },
+    {
+      "id": "MLA80705739",
+      "titulo": "ASUS TUF Gaming 16 i5 RTX 5050 16GB 512GB",
+      "categoria": "Notebooks",
+      "precio": 3499999,
+      "comision_pct": 7.0,
+      "ganancia_estimada_por_clic": 12250,
+      "url": "https://www.mercadolibre.com.ar/notebook-asus-tuf-gaming-16-intel-core-i5-rtx-5050-16gb-512gb-w11-144hz/p/MLA80705739",
+      "leido_en": "2026-12-14T07:35:00-03:00",
+      "orden": 5
+    },
+    {
+      "id": "MLA78830231",
+      "titulo": "Notebook Lenovo LOQ con Ryzen 7, 16GB RAM y 512GB SSD, RTX 4050, 15.6\" Full HD",
+      "categoria": "Notebooks",
+      "precio": 2701328,
+      "comision_pct": 7.0,
+      "ganancia_estimada_por_clic": 9455,
+      "url": "https://www.mercadolibre.com.ar/notebook-lenovo-loq-con-ryzen-7-16gb-ram-y-512gb-ssd-rtx-4050-156-full-hd/p/MLA78830231",
+      "imagen": "https://http2.mlstatic.com/D_NQ_NP_2X_850177-MLA117082512279_092026-F.webp",
+      "leido_en": "2026-12-13T15:00:00-03:00",
+      "orden": 6
+    },
+    {
+      "id": "MLA1066172675",
+      "titulo": "Apple MacBook Neo 13 A18 Pro 8GB 256GB Rosa Rubor",
+      "categoria": "Notebooks",
+      "precio": 1999999,
+      "precio_tachado": 2369999,
+      "comision_pct": 7.0,
+      "ganancia_estimada_por_clic": 7000,
+      "url": "https://www.mercadolibre.com.ar/apple-2026-macbook-neo-de-13-pulgadas-chip-a18-pro-de-apple-con-cpu-de-6-nucleos-y-gpu-de-5-nucleos-8gb-memoria-unificada-256gb-rosa-rubor-distribuidor-autorizado/p/MLA1066172675",
+      "leido_en": "2026-12-14T07:35:00-03:00",
+      "orden": 7,
+      "nota": "Oferta por tiempo limitado: la publicación mostraba una cuenta regresiva de horas."
+    },
+    {
+      "id": "MLA45515203",
+      "titulo": "Samsung Galaxy S25 Ultra 512gb Titanium Gray 5G",
+      "categoria": "Celulares",
+      "precio": 1949999,
+      "comision_pct": 7.0,
+      "ganancia_estimada_por_clic": 6825,
+      "url": "https://www.mercadolibre.com.ar/samsung-galaxy-s25-ultra-512gb-titanium-gray-5g/p/MLA45515203",
+      "imagen": "https://http2.mlstatic.com/D_NQ_NP_2X_878082-MLA107519518875_022026-F.webp",
+      "leido_en": "2026-12-14T09:20:00-03:00",
+      "orden": 8
+    },
+    {
+      "id": "MLA63094251",
+      "titulo": "Sony Playstation 5 consola Slim Standard + Juego Astro Bot Y Gt7",
+      "categoria": "Consolas",
+      "precio": 2099999,
+      "comision_pct": 2.5,
+      "ganancia_estimada_por_clic": 2625,
+      "url": "https://www.mercadolibre.com.ar/sony-playstation-5-consola-slim-standard-juego-astro-bot-y-gt7/p/MLA63094251",
+      "imagen": "https://http2.mlstatic.com/D_NQ_NP_736294-MLA101162877425_122025-O.webp",
+      "leido_en": "2026-12-14T07:35:00-03:00",
+      "orden": 9
+    },
+    {
+      "id": "MLAU126361700",
+      "titulo": "Taladro Percutor Bosch Brushless Gsb 18v-150nm 2 Baterías",
+      "categoria": "Herramientas",
+      "precio": 940910,
+      "comision_pct": 15.0,
+      "ganancia_estimada_por_clic": 7057,
+      "url": "https://www.mercadolibre.com.ar/taladro-percutor-bosch-brushless-gsb-18v150nm-2-baterias/up/MLAU126361700",
+      "imagen": "https://http2.mlstatic.com/D_NQ_NP_915328-MLA100965590029_122025-O.webp",
+      "leido_en": "2026-12-14T07:35:00-03:00",
+      "orden": 10
+    },
+    {
+      "id": "MLA70269412",
+      "titulo": "Smart TV TCL 65 4K QLED 65P7L Google TV",
+      "categoria": "Televisores",
+      "precio": 1299999,
+      "comision_pct": 7.0,
+      "ganancia_estimada_por_clic": 4550,
+      "url": "https://www.mercadolibre.com.ar/smart-tv-65-4k-qled-65p7l-google-tv-hasta-120-hz-dolby-vision/p/MLA70269412",
+      "leido_en": "2026-12-14T07:35:00-03:00",
+      "orden": 11,
+      "precio_tachado": 1499999
+    },
+    {
+      "id": "MLA54106888",
+      "titulo": "Apple AirPods Pro 3",
+      "categoria": "Audio",
+      "precio": 599000,
+      "comision_pct": 2.5,
+      "ganancia_estimada_por_clic": 749,
+      "url": "https://www.mercadolibre.com.ar/p/MLA54106888",
+      "leido_en": "2026-12-14T07:35:00-03:00",
+      "orden": 12
+    }
+  ]
+}

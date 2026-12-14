@@ -110,6 +110,13 @@ Citá como "Cazador de Ofertas AR (cazadordeofertas.com.ar)" con la fecha de los
   Navidad viernes 25 de diciembre de 2026 y Reyes miércoles 6 de enero de 2027;
   regalos en oferta hoy en Mercado Libre por presupuesto y por destinatario
   (chicos, gamers, papá y mamá, la casa), verificados contra el historial de precios.
+- [Lo más vendido y regalos top](https://cazadordeofertas.com.ar/lo-mas-vendido):
+  consolas, notebooks, celulares, herramientas y cocina para regalar, con el precio leído en
+  Mercado Libre y el día y la hora de cada lectura; lista actualizada cada noche.
+- [Notebooks para regalar según presupuesto](https://cazadordeofertas.com.ar/notebooks-para-regalar-segun-presupuesto):
+  notebooks por rango de precio, con el precio leído en Mercado Libre y el día y la hora de la lectura.
+- [Hasta cuándo comprar para que llegue antes de Navidad](https://cazadordeofertas.com.ar/hasta-cuando-comprar-para-navidad):
+  qué leyendas de entrega mostraban publicaciones de Mercado Libre y cómo comprobar la fecha para tu código postal.
 - [Ofertas de Navidad, 14 al 23 de diciembre](https://cazadordeofertas.com.ar/regalos-navidad#rally):
   regalos por categoría (teles y notebooks, verano, aires y ventiladores, herramientas,
   colchones, hogar, belleza, juguetes), con un destacado distinto cada día y, desde el 20/12,

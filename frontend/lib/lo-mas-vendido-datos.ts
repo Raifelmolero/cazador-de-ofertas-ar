@@ -1,0 +1,29 @@
+// Carga de data/lo-mas-vendido.json para /lo-mas-vendido. Igual que cupones-del-dia.json, la fuente es el
+// JSON de `main` en GitHub: un commit `datos:` rota los productos SIN deploy (la página revalida cada hora).
+// Si la red falla o el JSON no valida, queda el JSON incluido en el build; si tampoco tiene precios
+// recientes, la lista sale vacía (estado vacío honesto en la página).
+import incluido from '@/data/lo-mas-vendido.json'
+import incluidoNotebooks from '@/data/notebooks-regalo.json'
+import { validarLista, type ListaTop } from '@/lib/lo-mas-vendido-lista'
+
+const RAW = 'https://raw.githubusercontent.com/Raifelmolero/cazador-de-ofertas-ar/main/frontend/data/'
+export const FUENTE_LO_MAS_VENDIDO = `${RAW}lo-mas-vendido.json`
+export const FUENTE_NOTEBOOKS_REGALO = `${RAW}notebooks-regalo.json`
+export const REVALIDAR_SEGUNDOS = 3600
+
+/** JSON de `main` (revalidate) con respaldo en el incluido en el build; lista vacía si ninguno tiene precios recientes. */
+async function cargarLista(fuente: string, respaldo: unknown, ahora: Date): Promise<ListaTop> {
+  try {
+    const r = await fetch(fuente, { next: { revalidate: REVALIDAR_SEGUNDOS }, signal: AbortSignal.timeout(8000) })
+    if (r.ok) {
+      const lista = validarLista(await r.json(), ahora)
+      if (lista) return lista
+    }
+  } catch {
+    /* sin red o JSON roto: queda el del build */
+  }
+  return validarLista(respaldo, ahora) ?? { actualizado: '', productos: [] }
+}
+
+export const cargarLoMasVendido = (ahora: Date = new Date()) => cargarLista(FUENTE_LO_MAS_VENDIDO, incluido, ahora)
+export const cargarNotebooksRegalo = (ahora: Date = new Date()) => cargarLista(FUENTE_NOTEBOOKS_REGALO, incluidoNotebooks, ahora)

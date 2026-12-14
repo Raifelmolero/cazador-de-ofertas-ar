@@ -5,6 +5,7 @@ import CalcHeader from '@/components/CalcHeader'
 import CalculadoraEnvioGratis from '@/components/CalculadoraEnvioGratis'
 import Footer from '@/components/Footer'
 import CtaOfertaDestacada from '@/components/CtaOfertaDestacada'
+import FichasTopCalculadora from '@/components/FichasTopCalculadora'
 import { ctaCalculadora } from '@/lib/calc-ofertas'
 import { ENVIO_GRATIS_VERDE, ENVIO_GRATIS_VERIFICADO, UMBRAL_COSTO_FIJO } from '@/lib/costosml'
 import { AYUDA_COSTOS_ENVIO, REPUTACIONES } from '@/lib/enviogratis'
@@ -89,6 +90,7 @@ export default function CalculadoraEnvioGratisPage() {
             Ahora el cuadro de oferta destacada de las páginas que venden: producto concreto,
             precio vigente y botón a su publicación (lib/calc-ofertas.ts). */}
         <CtaOfertaDestacada cta={ctaCalculadora()} className="mt-6 max-w-3xl" />
+        <FichasTopCalculadora className="mt-6 max-w-3xl" />
 
         <p className="mt-6 text-sm text-zinc-400 max-w-3xl">
           ¿Querés sumar tu costo y ver tu ganancia?{' '}

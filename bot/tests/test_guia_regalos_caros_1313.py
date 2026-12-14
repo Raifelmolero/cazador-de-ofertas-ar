@@ -15,6 +15,8 @@ PRECIOS = {
     "MLA82853602": 1245999, "MLA63908884": 1444999, "MLAU126361700": 940910, "MLAU269365028": 838756,
     "MLA78830231": 2701328, "MLA45515203": 1949999, "MLA63094251": 2099999,
 }
+# Lectura en ficha, 14/12/2026 07:35 (sin cupón de cuenta). No tienen ficha /precio/: linkean a /lo-mas-vendido.
+PRECIOS_1412 = {"MLA1066172675": 1999999, "MLA80705739": 3499999, "MLA63160585": 4599999, "MLA70269412": 1299999, "AIRPODS": 599000}
 EXCLUIDAS = r"\b(hp|hewlett|omen|victus|omnibook|bgh|vivobook|likon)\b"
 PROHIBIDO = r"rally|concurso|sorteo|premio|afiliad|comisi[oó]n|m[ií]nimo hist[oó]rico|%"
 
@@ -34,11 +36,12 @@ def pesos(texto):
 class TestGuiaRegalosCaros1313(unittest.TestCase):
     def test_precios_del_texto_son_los_leidos(self):
         usados = pesos(cuerpo())
-        self.assertEqual(usados, set(PRECIOS.values()))
+        self.assertEqual(usados, set(PRECIOS.values()) | set(PRECIOS_1412.values()))
 
     def test_cada_precio_lleva_fecha_y_aviso(self):
         src = cuerpo()
         self.assertIn("visto el 13/12 a las 15:00 en Mercado Libre", src)
+        self.assertIn("visto el 14/12 a las 07:35 en Mercado Libre", src)
         self.assertRegex(src, r"pueden? (haber )?cambia")
 
     def test_sin_palabras_prohibidas(self):

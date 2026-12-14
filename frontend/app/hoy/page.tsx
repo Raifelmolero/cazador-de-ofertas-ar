@@ -7,6 +7,10 @@ import OfertasGrid from '@/components/OfertasGrid'
 import { conDestacada, conSpark, ofertasHoyLight } from '@/lib/ofertashoy'
 import BackToTop from '@/components/BackToTop'
 import CtaFijoML from '@/components/CtaFijoML'
+import TarjetaTop from '@/components/TarjetaTop'
+import type { OfertaLight } from '@/components/OfertaCard'
+import { cargarLoMasVendido } from '@/lib/lo-mas-vendido-datos'
+import { paginaML } from '@/lib/afiliado'
 import AnclaVerificador from '@/components/AnclaVerificador'
 import ExtensionCTA from '@/components/ExtensionCTA'
 import Verificador from '@/components/Verificador'
@@ -100,7 +104,7 @@ const COMPARATIVAS_PRIMERO = [
 ]
 const esBF = (slug: string) => slug === 'ofertas-black-friday' || slug.startsWith('black-friday-')
 
-export default function HoyPage() {
+export default async function HoyPage() {
   const ofertas = conDestacada(corregirConcurso(getOfertas()))
   const scrapedAt = getScrapedAt().toISOString()
   const minimos = ofertas.filter(o => o.minimo_historico).length
@@ -203,7 +207,19 @@ export default function HoyPage() {
   const rangoQueVende = [...notebooks, ...top5].filter(
     o => o.precio_actual >= 300_000 && o.precio_actual <= 1_500_000 && precioReciente(o.precio_visto),
   )
-  const anclaHome = elegirAncla(rangoQueVende, top5, ofertasLight.filter(o => precioReciente(o.precio_visto)))
+  // 14/12 (panel 7 días: 1.018 clics, 37 pedidos, $294.011; se vende barato): el botón grande y la barra
+  // pegajosa empujan primero un regalo top de «Lo más vendido» (precio leído esta semana, >= $1 M); si la
+  // lista no tiene ninguno, queda el criterio anterior. Antes: rangoQueVende ($300 mil a $1,5 M) → top5.
+  const regalosTop = (await cargarLoMasVendido()).productos.filter(p => p.precio >= 1_000_000)
+  const anclaTop: OfertaLight | undefined = regalosTop[0] && {
+    id_ml: regalosTop[0].id,
+    titulo: regalosTop[0].titulo,
+    precio_actual: regalosTop[0].precio,
+    url_producto: paginaML(regalosTop[0].url),
+    url_imagen: regalosTop[0].imagen ?? null,
+    precio_visto: regalosTop[0].leido_en.slice(0, 10),
+  }
+  const anclaHome = anclaTop ?? elegirAncla(rangoQueVende, top5, ofertasLight.filter(o => precioReciente(o.precio_visto)))
   const top3Ids = new Set(top5.map(o => o.id_ml))
   const mezclaTendencia = porGanancia(elegirMezcla(ofertasLight, 6, [...top3Ids, ...premiumIds]))
   const sacarIds = ofertasLight.filter(esExcluidaDeDestacados).map(o => o.id_ml)
@@ -414,6 +430,17 @@ export default function HoyPage() {
             columnas="sm:grid-cols-3 lg:grid-cols-4"
             className="mt-4 mb-4"
           />
+          {regalosTop.length > 1 && (
+            <section data-seccion="hoy_regalos_top" aria-labelledby="regalos-top-hoy" className="mt-4">
+              <h2 id="regalos-top-hoy" className="mb-2 font-display text-lg font-black">🛒 Regalos top, con el precio leído hoy</h2>
+              <ol className="space-y-3">
+                {regalosTop.slice(1, 4).map((p, i) => (
+                  <TarjetaTop key={p.id} p={p} n={i + 2} />
+                ))}
+              </ol>
+              <a href="/lo-mas-vendido" className="mt-2 inline-block text-sm font-bold text-yellow-400 hover:underline">Ver todos los regalos top →</a>
+            </section>
+          )}
           {anclaHome && <CtaAncla producto={anclaHome} seccion="ancla_home" titulo="Oferta para ver ahora" />}
           <div className="mt-4 space-y-3">
             <ChipsHero titulo="¿Cuánto querés gastar?" chips={chipsPresupuesto} />
@@ -421,9 +448,12 @@ export default function HoyPage() {
           </div>
           {(navidad.length > 0 || verano.length > 0) && (
             <nav aria-label="Ofertas de temporada" data-seccion="temporada_hero" className="mt-3 flex flex-wrap gap-2">
+              <Link href="/lo-mas-vendido" data-evento="hero_regalos_top" className="chip presionable flex min-h-11 items-center rounded-full border border-yellow-400/50 bg-yellow-400/10 px-4 text-base font-bold text-yellow-100 hover:border-yellow-300">
+                🎁 Notebooks, celulares y consolas
+              </Link>
               {navidad.length > 0 && (
-                <a href="#navidad-hoy" className="chip presionable flex min-h-11 items-center rounded-full border border-green-400/40 bg-zinc-950/60 px-4 text-base font-bold text-green-100 hover:border-green-300">
-                  🎄 Navidad: árboles y combos
+                <a href="#navidad-hoy" className="chip presionable flex min-h-11 items-center rounded-full border border-zinc-600 bg-zinc-950/60 px-4 text-sm font-semibold text-zinc-300 hover:border-zinc-400">
+                  Decoración navideña
                 </a>
               )}
               {verano.length > 0 && (
@@ -517,8 +547,8 @@ export default function HoyPage() {
       <SeccionTemporada
         grupos={navidad}
         id="navidad-hoy"
-        titulo="🎄 Navidad: árboles, combos y regalos"
-        bajada="Combos y árboles grandes primero. Si lo querés para el 24, mirá la fecha de entrega antes de pagar."
+        titulo="🎄 Más para Navidad: decoración y combos"
+        bajada="Para completar el regalo grande. Si lo querés para el 24, mirá la fecha de entrega antes de pagar."
         seccion="navidad_vidriera_home"
         verMas={{ href: '/regalos-navidad', texto: 'Ver regalos' }}
       />
@@ -850,6 +880,8 @@ export default function HoyPage() {
             {/* 1/12: arriba Navidad y Verano; el Black Friday (27/11) queda al final, como algo que ya pasó. */}
             {[
               ['/regalos-navidad', '🎄 Regalos de Navidad'],
+              ['/lo-mas-vendido', '🛒 Lo más vendido'],
+              ['/hasta-cuando-comprar-para-navidad', '📦 Hasta cuándo comprar'],
               ['/verano', '☀️ Ofertas de verano'],
             ].map(([href, texto]) => (
               <li key={href}>

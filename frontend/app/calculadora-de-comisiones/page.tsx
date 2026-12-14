@@ -5,6 +5,7 @@ import CalcHeader from '@/components/CalcHeader'
 import CalculadoraComisiones from '@/components/CalculadoraComisiones'
 import Footer from '@/components/Footer'
 import CtaOfertaDestacada from '@/components/CtaOfertaDestacada'
+import FichasTopCalculadora from '@/components/FichasTopCalculadora'
 import { ctaCalculadora } from '@/lib/calc-ofertas'
 import {
   CARGO_MAX,
@@ -84,6 +85,7 @@ export default function CalculadoraComisionesPage() {
             Ahora el cuadro de oferta destacada de las páginas que venden: producto concreto,
             precio vigente y botón a su publicación (lib/calc-ofertas.ts). */}
         <CtaOfertaDestacada cta={ctaCalculadora()} className="mt-6 max-w-3xl" />
+        <FichasTopCalculadora className="mt-6 max-w-3xl" />
 
         <section className="mt-12 max-w-3xl">
           <h2 className="font-display text-xl sm:text-2xl font-black mb-4">Preguntas frecuentes</h2>

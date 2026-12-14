@@ -37,7 +37,7 @@ const FICHA: Record<string, { incluye: string; entrega: string; leida: string; c
     entrega: 'Llega gratis hoy',
     leida: '14/12 a las 09:16',
     cuotas:
-      'La ficha mostraba «9x $249.175,31 con Mercado Crédito» (el detalle de medios de pago, leído el 14/12 a las 11:34, indicaba 18 cuotas al mismo precio con Mastercard y Cabal; con otras tarjetas, 12 o 6).',
+      'La ficha mostraba «9x $249.175,31 con Mercado Crédito» (el detalle de medios de pago, leído el 14/12 a las 11:34, indicaba 18 cuotas al mismo precio con Mastercard y Cabal).',
   },
   MLA49200061: {
     incluye: 'Consola Switch 2 de 256 GB, negra, sin juego incluido. Vendedor: Nintendo, tienda oficial.',

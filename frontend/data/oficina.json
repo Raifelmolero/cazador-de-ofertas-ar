@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-13T11:30:09+00:00",
+  "generado": "2026-12-14T01:06:05+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -14,13 +14,13 @@
       "agentes": [
         {
           "nombre": "Cazador (bot)",
-          "tarea": "Revisó 6152 productos en la última corrida"
+          "tarea": "Revisó 5887 productos en la última corrida"
         }
       ],
       "metricas": [
         {
           "label": "Telegram",
-          "valor": 3
+          "valor": 2
         }
       ],
       "metricas_titulo": "Publicaciones en las últimas 24 h",
@@ -66,7 +66,7 @@
       "automatico": false,
       "frecuencia": "A demanda",
       "badge": "A demanda",
-      "ultima_actividad": "2026-12-12T01:16:11Z",
+      "ultima_actividad": "2026-12-14T00:46:32Z",
       "agentes": [
         {
           "nombre": "marketing-seo",
@@ -76,7 +76,7 @@
       "metricas": [
         {
           "label": "Guías publicadas",
-          "valor": 211
+          "valor": 212
         },
         {
           "label": "Comparativas",

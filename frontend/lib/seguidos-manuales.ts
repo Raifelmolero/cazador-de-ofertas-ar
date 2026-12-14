@@ -17,6 +17,7 @@
 // productos_rentables.json (corte 18-21/11, NO reconfirmados en ML vivo).
 // Se dejan de mostrar a los 60 días de `ultimo_visto`, igual que las del bot.
 import type { Seguido } from '@/lib/seguimiento'
+import { SEGUIDOS_REGALOS_1313 } from '@/lib/seguidos-regalos-1313'
 
 export interface SeguidoManual extends Seguido {
   /** <title> y comienzo de la meta description (la página le suma el último precio visto de la serie). Sin «mínimo». */
@@ -949,6 +950,8 @@ export const SEGUIDOS_MANUALES: SeguidoManual[] = [
     seoDescripcion:
       'microSD Express SanDisk de 256 GB para Nintendo Switch 2: ver precio en Mercado Libre y entrar a la publicación.',
   },
+  // 13/12: 11 fichas de la guía «Regalos caros de Navidad» (lib/seguidos-regalos-1313.ts).
+  ...SEGUIDOS_REGALOS_1313,
 ]
 
 /** Días que una ficha sigue viva sin volver a verse (SEGUIMIENTO_MAX_DIAS del bot). */

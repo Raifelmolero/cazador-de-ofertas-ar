@@ -142,6 +142,9 @@ export const GUIAS_NAVIDAD_1313: Guia[] = [
     ],
     enlaces: [
       { href: '/regalos-navidad', texto: 'Regalos de Navidad por presupuesto' },
+      { href: '/lo-mas-vendido', texto: 'Lo más vendido y regalos top con precio de hoy' },
+      { href: '/notebooks-para-regalar-segun-presupuesto', texto: 'Notebooks para regalar según presupuesto' },
+      { href: '/hasta-cuando-comprar-para-navidad', texto: 'Hasta cuándo comprar para que llegue antes de Navidad' },
       { href: '/guias/notebook-para-regalar-en-navidad-2026', texto: 'Notebooks para regalar en Navidad' },
       { href: '/guias/celular-para-regalar-en-navidad-2026', texto: 'Celulares para regalar en Navidad' },
       { href: '/categoria/herramientas-electricas', texto: 'Herramientas eléctricas' },

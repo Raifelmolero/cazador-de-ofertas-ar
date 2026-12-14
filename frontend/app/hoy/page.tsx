@@ -850,6 +850,8 @@ export default function HoyPage() {
             {/* 1/12: arriba Navidad y Verano; el Black Friday (27/11) queda al final, como algo que ya pasó. */}
             {[
               ['/regalos-navidad', '🎄 Regalos de Navidad'],
+              ['/lo-mas-vendido', '🛒 Lo más vendido'],
+              ['/hasta-cuando-comprar-para-navidad', '📦 Hasta cuándo comprar'],
               ['/verano', '☀️ Ofertas de verano'],
             ].map(([href, texto]) => (
               <li key={href}>

@@ -1,0 +1,151 @@
+{
+  "_nota": "Precios leídos el 14/12 07:35 en fichas (sin cupón de cuenta); freidora, copas y árbol son del 13/12 15:00 y se ocultan solos a los 7 días. Actualizar con el script nocturno.",
+  "actualizado": "2026-12-14T07:35:00-03:00",
+  "productos": [
+    {
+      "id": "MLA78830231",
+      "titulo": "Notebook Lenovo LOQ con Ryzen 7, 16GB RAM y 512GB SSD, RTX 4050, 15.6\" Full HD",
+      "categoria": "Notebooks",
+      "precio": 2701328,
+      "comision_pct": 7.0,
+      "ganancia_estimada_por_clic": 9455,
+      "url": "https://www.mercadolibre.com.ar/notebook-lenovo-loq-con-ryzen-7-16gb-ram-y-512gb-ssd-rtx-4050-156-full-hd/p/MLA78830231",
+      "imagen": "https://http2.mlstatic.com/D_NQ_NP_2X_850177-MLA117082512279_092026-F.webp",
+      "leido_en": "2026-12-13T15:00:00-03:00",
+      "orden": 1
+    },
+    {
+      "id": "MLAU126361700",
+      "titulo": "Taladro Percutor Bosch Brushless Gsb 18v-150nm 2 Baterías",
+      "categoria": "Herramientas",
+      "precio": 940910,
+      "comision_pct": 15.0,
+      "ganancia_estimada_por_clic": 7057,
+      "url": "https://www.mercadolibre.com.ar/taladro-percutor-bosch-brushless-gsb-18v150nm-2-baterias/up/MLAU126361700",
+      "imagen": "https://http2.mlstatic.com/D_NQ_NP_915328-MLA100965590029_122025-O.webp",
+      "leido_en": "2026-12-14T07:35:00-03:00",
+      "orden": 2
+    },
+    {
+      "id": "MLA1066172675",
+      "titulo": "Apple MacBook Neo 13 A18 Pro 8GB 256GB Rosa Rubor",
+      "categoria": "Notebooks",
+      "precio": 1999999,
+      "precio_tachado": 2369999,
+      "comision_pct": 7.0,
+      "ganancia_estimada_por_clic": 7000,
+      "url": "https://www.mercadolibre.com.ar/apple-2026-macbook-neo-de-13-pulgadas-chip-a18-pro-de-apple-con-cpu-de-6-nucleos-y-gpu-de-5-nucleos-8gb-memoria-unificada-256gb-rosa-rubor-distribuidor-autorizado/p/MLA1066172675",
+      "leido_en": "2026-12-14T07:35:00-03:00",
+      "orden": 3,
+      "nota": "Oferta por tiempo limitado: la publicación mostraba una cuenta regresiva de horas."
+    },
+    {
+      "id": "MLA45515203",
+      "titulo": "Samsung Galaxy S25 Ultra 512gb Titanium Gray 5G",
+      "categoria": "Celulares",
+      "precio": 1949999,
+      "comision_pct": 7.0,
+      "ganancia_estimada_por_clic": 6825,
+      "url": "https://www.mercadolibre.com.ar/samsung-galaxy-s25-ultra-512gb-titanium-gray-5g/p/MLA45515203",
+      "imagen": "https://http2.mlstatic.com/D_NQ_NP_2X_878082-MLA107519518875_022026-F.webp",
+      "leido_en": "2026-12-14T07:35:00-03:00",
+      "orden": 4
+    },
+    {
+      "id": "MLAU269365028",
+      "titulo": "Taladro Percutor 20v 13mm Dewalt Dcd796 Baterias Y Cargador",
+      "categoria": "Herramientas",
+      "precio": 838756,
+      "comision_pct": 15.0,
+      "ganancia_estimada_por_clic": 6291,
+      "url": "https://www.mercadolibre.com.ar/taladro-percutor-20v-13mm-dewalt-dcd796-baterias-y-cargador/up/MLAU269365028",
+      "imagen": "https://http2.mlstatic.com/D_NQ_NP_938993-MLA92933904777_092025-O.webp",
+      "leido_en": "2026-12-14T07:35:00-03:00",
+      "orden": 5
+    },
+    {
+      "id": "MLA63908884",
+      "titulo": "Cafetera Expresso Automatica Philips Phep554150 Serie 5500 Negro",
+      "categoria": "Cocina",
+      "precio": 1444999,
+      "comision_pct": 7.0,
+      "ganancia_estimada_por_clic": 5057,
+      "url": "https://www.mercadolibre.com.ar/cafetera-expresso-automatica-philips-phep554150-serie-5500-negro/p/MLA63908884",
+      "imagen": "https://http2.mlstatic.com/D_NQ_NP_2X_875997-MLA111832258952_062026-F.webp",
+      "leido_en": "2026-12-14T07:35:00-03:00",
+      "orden": 6
+    },
+    {
+      "id": "MLA70269412",
+      "titulo": "Smart TV TCL 65 4K QLED 65P7L Google TV",
+      "categoria": "Televisores",
+      "precio": 1299999,
+      "comision_pct": 7.0,
+      "ganancia_estimada_por_clic": 4550,
+      "url": "https://www.mercadolibre.com.ar/smart-tv-65-4k-qled-65p7l-google-tv-hasta-120-hz-dolby-vision/p/MLA70269412",
+      "leido_en": "2026-12-14T07:35:00-03:00",
+      "orden": 7,
+      "precio_tachado": 1499999
+    },
+    {
+      "id": "MLA82853602",
+      "titulo": "Cafetera espresso Oster Superautomatica Perfect Brew 19 Bares de presión EM8101AR",
+      "categoria": "Cocina",
+      "precio": 1245999,
+      "comision_pct": 7.0,
+      "ganancia_estimada_por_clic": 4361,
+      "url": "https://www.mercadolibre.com.ar/cafetera-espresso-oster-superautomatica-perfect-brew-19-bares-de-presion-em8101ar/p/MLA82853602",
+      "imagen": "https://http2.mlstatic.com/D_NQ_NP_818046-MLA121936033789_112026-O.webp",
+      "leido_en": "2026-12-14T07:35:00-03:00",
+      "orden": 8
+    },
+    {
+      "id": "MLA63094251",
+      "titulo": "Sony Playstation 5 consola Slim Standard + Juego Astro Bot Y Gt7",
+      "categoria": "Consolas",
+      "precio": 2099999,
+      "comision_pct": 2.5,
+      "ganancia_estimada_por_clic": 2625,
+      "url": "https://www.mercadolibre.com.ar/sony-playstation-5-consola-slim-standard-juego-astro-bot-y-gt7/p/MLA63094251",
+      "imagen": "https://http2.mlstatic.com/D_NQ_NP_736294-MLA101162877425_122025-O.webp",
+      "leido_en": "2026-12-14T07:35:00-03:00",
+      "orden": 9
+    },
+    {
+      "id": "MLA36816568",
+      "titulo": "Freidora De Aire Cuk By Gadnic 17 Litros Horno Digital Con Accesorios Asar Y Freir",
+      "categoria": "Cocina",
+      "precio": 187649,
+      "comision_pct": 7.0,
+      "ganancia_estimada_por_clic": 657,
+      "url": "https://www.mercadolibre.com.ar/freidora-de-aire-cuk-by-gadnic-17-litros-horno-digital-con-accesorios-asar-y-freir/p/MLA36816568",
+      "imagen": "https://http2.mlstatic.com/D_NQ_NP_2X_809249-MLA99542110648_122025-F.webp",
+      "leido_en": "2026-12-13T15:00:00-03:00",
+      "orden": 10
+    },
+    {
+      "id": "MLAU151426342",
+      "titulo": "Juego De Copas Cristal Bohemia 36 Piezas Sandra",
+      "categoria": "Regalos para la mesa",
+      "precio": 426654,
+      "comision_pct": 2.5,
+      "ganancia_estimada_por_clic": 533,
+      "url": "https://www.mercadolibre.com.ar/juego-de-copas-cristal-bohemia-36-piezas-sandra/up/MLAU151426342",
+      "imagen": "https://http2.mlstatic.com/D_NQ_NP_804965-MLA99221662641_112025-O.webp",
+      "leido_en": "2026-12-13T15:00:00-03:00",
+      "orden": 11
+    },
+    {
+      "id": "MLA62547858",
+      "titulo": "Árbol De Navidad Premium Nevado 2,10 Mts Pie Metálico Arbolito Navideño - Sheshu",
+      "categoria": "Decoración navideña",
+      "precio": 269999,
+      "comision_pct": 2.5,
+      "ganancia_estimada_por_clic": 337,
+      "url": "https://www.mercadolibre.com.ar/arbol-de-navidad-premium-nevado-210-mts-pie-metalico-arbolito-navideno-sheshu/p/MLA62547858",
+      "imagen": "https://http2.mlstatic.com/D_NQ_NP_866845-MLA117316268928_102026-O.webp",
+      "leido_en": "2026-12-13T15:00:00-03:00",
+      "orden": 12
+    }
+  ]
+}

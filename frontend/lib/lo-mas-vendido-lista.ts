@@ -1,0 +1,146 @@
+// Núcleo puro de la página /lo-mas-vendido: tipos, validación del JSON (data/lo-mas-vendido.json) y
+// fechas en hora argentina. El JSON lo reescribe cada noche bot/tools/actualizar_lo_mas_vendido.py
+// (commit `datos:` a main, sin build) y la página lo baja de GitHub con revalidate.
+//
+// Los campos internos del script (`comision_pct`, `ganancia_estimada_por_clic`) NO se copian a
+// `ProductoTop`: acá se arma un objeto nuevo con los campos públicos, así nunca llegan al HTML ni al JSON-LD.
+
+// Mismas marcas que lib/prioridades.esMarcaExcluida y bot/marcas.py (HP, Hewlett, Omen, Victus, Omnibook, BGH, Vivobook, Likon).
+// Copiada acá para que este módulo no importe nada con alias y los tests lo corran con node. «hp» después de un número
+// es potencia (1 hp), no la marca.
+const MARCAS_EXCLUIDAS = /(?<!\d\s?)\bhp\b|\b(hewlett|omen|victus|omnibook|bgh|vivobook|likon)\b/
+const esMarcaExcluida = (titulo: string) => MARCAS_EXCLUIDAS.test(titulo.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase())
+
+export interface ProductoTop {
+  id: string
+  titulo: string
+  categoria: string
+  precio: number
+  /** Precio «antes» que mostraba la publicación (opcional; no se calcula ningún %). */
+  precio_tachado?: number
+  /** Link de la publicación en mercadolibre.com.ar (sin etiqueta; la página la agrega). */
+  url: string
+  /** Foto de mlstatic.com; opcional (la página muestra un ícono si falta). */
+  imagen?: string
+  /** Aclaración pública y corta (p. ej. «oferta por tiempo limitado»). */
+  nota?: string
+  /** ISO con zona horaria: cuándo se leyó el precio en Mercado Libre. */
+  leido_en: string
+  orden: number
+}
+
+export interface ListaTop {
+  /** ISO con zona: última corrida del script. */
+  actualizado: string
+  productos: ProductoTop[]
+}
+
+/** Campos que el script calcula y que NO se muestran nunca. */
+export const CAMPOS_INTERNOS = ['comision_pct', 'ganancia_estimada_por_clic'] as const
+
+/** Un precio más viejo que esto no se muestra (se cae solo si el script nocturno deja de correr). */
+export const MAX_DIAS_PRECIO = 7
+export const MAX_PRODUCTOS = 24
+
+const TZ = 'America/Argentina/Buenos_Aires'
+const RE_ID = /^MLA[U]?\d{5,14}$/
+const RE_ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?([+-]\d{2}:\d{2}|Z)$/
+
+const esObj = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x)
+const num = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x) && x > 0
+
+function hostML(link: string): boolean {
+  try {
+    const u = new URL(link)
+    return u.protocol === 'https:' && (u.hostname === 'mercadolibre.com.ar' || u.hostname.endsWith('.mercadolibre.com.ar'))
+  } catch {
+    return false
+  }
+}
+
+function hostImagen(link: string): boolean {
+  try {
+    const u = new URL(link)
+    return u.protocol === 'https:' && u.hostname.endsWith('mlstatic.com')
+  } catch {
+    return false
+  }
+}
+
+const fechaOk = (s: unknown): s is string => typeof s === 'string' && RE_ISO.test(s) && !Number.isNaN(new Date(s).getTime())
+
+/** Valida UN producto campo por campo y devuelve solo los campos públicos. null = se descarta. */
+export function validarProducto(raw: unknown, ahora: Date = new Date()): ProductoTop | null {
+  if (!esObj(raw)) return null
+  const { id, titulo, categoria, precio, precio_tachado, url, imagen, leido_en, orden, nota } = raw
+  if (typeof id !== 'string' || !RE_ID.test(id)) return null
+  if (typeof titulo !== 'string' || titulo.length < 5 || titulo.length > 200) return null
+  if (esMarcaExcluida(titulo)) return null
+  if (typeof categoria !== 'string' || categoria.length < 2 || categoria.length > 40) return null
+  if (!num(precio)) return null
+  if (typeof url !== 'string' || !hostML(url)) return null
+  if (imagen !== undefined && imagen !== null && (typeof imagen !== 'string' || !hostImagen(imagen))) return null
+  if (!fechaOk(leido_en)) return null
+  if (typeof orden !== 'number' || !Number.isInteger(orden)) return null
+  const t = new Date(leido_en).getTime()
+  if (t > ahora.getTime() + 86_400_000) return null // fecha del futuro: dato roto
+  if (ahora.getTime() - t > MAX_DIAS_PRECIO * 86_400_000) return null // precio viejo
+  const p: ProductoTop = { id, titulo: titulo.trim(), categoria: categoria.trim(), precio: Math.round(precio), url, leido_en, orden }
+  if (typeof imagen === 'string') p.imagen = imagen
+  if (typeof nota === 'string' && nota.trim().length >= 5 && nota.length <= 200) p.nota = nota.trim()
+  if (precio_tachado !== undefined && precio_tachado !== null) {
+    if (!num(precio_tachado)) return null
+    if (precio_tachado > precio) p.precio_tachado = Math.round(precio_tachado)
+  }
+  return p
+}
+
+/** Valida el JSON completo: descarta lo inválido, sin repetidos, ordenado por `orden`. null = estructura rota. */
+export function validarLista(raw: unknown, ahora: Date = new Date()): ListaTop | null {
+  if (!esObj(raw) || !Array.isArray(raw.productos)) return null
+  const vistos = new Set<string>()
+  const productos = raw.productos
+    .map(p => validarProducto(p, ahora))
+    .filter((p): p is ProductoTop => p !== null)
+    .sort((a, b) => a.orden - b.orden)
+    .filter(p => (vistos.has(p.id) ? false : (vistos.add(p.id), true)))
+    .slice(0, MAX_PRODUCTOS)
+  const actualizado = fechaOk(raw.actualizado)
+    ? raw.actualizado
+    : productos.reduce((m, p) => (p.leido_en > m ? p.leido_en : m), '')
+  return { actualizado, productos }
+}
+
+function partes(iso: string): Record<string, string> {
+  const f = new Intl.DateTimeFormat('es-AR', { timeZone: TZ, day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+  return Object.fromEntries(f.formatToParts(new Date(iso)).map(x => [x.type, x.value]))
+}
+
+/** «14/12 a las 09:05» en hora argentina. */
+export function diaHora(iso: string): string {
+  const p = partes(iso)
+  return `${p.day}/${p.month} a las ${p.hour}:${p.minute}`
+}
+
+/** «14/12/2026» en hora argentina. */
+export function diaCompleto(iso: string): string {
+  const p = partes(iso)
+  return `${p.day}/${p.month}/${p.year}`
+}
+
+/** YYYY-MM-DD en hora argentina. */
+export function diaISO(iso: string): string {
+  const p = partes(iso)
+  return `${p.year}-${p.month}-${p.day}`
+}
+
+/** Texto que acompaña a cada precio. */
+export const textoVisto = (iso: string) => `visto el ${diaHora(iso)} en Mercado Libre`
+
+export const pesos = (n: number) => `$${Math.round(n).toLocaleString('es-AR')}`
+
+/** priceValidUntil: la fecha de lectura + 2 días (la lista se relee cada noche). */
+export function validoHasta(iso: string): string {
+  const t = new Date(new Date(iso).getTime() + 2 * 86_400_000).toISOString()
+  return diaISO(t)
+}

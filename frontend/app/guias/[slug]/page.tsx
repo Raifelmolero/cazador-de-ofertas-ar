@@ -402,7 +402,7 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
             <ul className="flex gap-3 overflow-x-auto px-4 sm:px-0 pb-1 snap-x">
               {ofertas.map(p => (
                 <li key={p.id_ml} className="snap-start shrink-0 w-40 rounded-2xl border border-zinc-800 bg-zinc-900 p-2">
-                  <a href={p.url_producto} rel="sponsored nofollow noopener" target="_blank" className="block">
+                  <a href={p.url_producto} rel="sponsored nofollow noopener" target="_blank" data-seccion={`guia_${g.slug}_oferta_hoy`} className="block">
                     <div className="h-28 rounded-xl bg-white overflow-hidden">
                       {p.url_imagen && (
                         // eslint-disable-next-line @next/next/no-img-element
@@ -427,7 +427,7 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
               {equipos.map(e => (
                 <li key={e.id}>
                   {/* Toda la fila es el link: Clarity 17/11, se tocaba «Precio de referencia» sin respuesta */}
-                  <a href={e.url} target="_blank" rel="sponsored nofollow noopener" className="group flex gap-3 rounded-xl border border-zinc-800 bg-zinc-900/60 p-3 hover:border-yellow-400/50 transition-colors">
+                  <a href={e.url} target="_blank" rel="sponsored nofollow noopener" data-seccion={`guia_${g.slug}_equipo_fila`} className="group flex gap-3 rounded-xl border border-zinc-800 bg-zinc-900/60 p-3 hover:border-yellow-400/50 transition-colors">
                   {e.img && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={e.img} alt="" loading="lazy" className="h-16 w-16 shrink-0 rounded-lg bg-white object-contain p-1" />

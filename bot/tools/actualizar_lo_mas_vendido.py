@@ -43,8 +43,8 @@ JSON_PATH = REPO / "frontend" / "data" / "lo-mas-vendido.json"
 REGISTRO_DIR = REPO / "docs" / "registro-lo-mas-vendido"
 AR = timezone(timedelta(hours=-3))
 
-MAX_LISTA = 12                 # productos que quedan en la página
-MAX_LECTURAS = 12              # fichas que se releen por corrida
+MAX_LISTA = 15                 # productos que quedan en la página
+MAX_LECTURAS = 15              # fichas que se releen por corrida
 PAUSA_MIN_S, PAUSA_MAX_S = 20, 60
 # Conversión de referencia de clic a venta (el sitio convierte ~4-7 %). Solo escala: el orden
 # depende de precio × comisión, no de este número.

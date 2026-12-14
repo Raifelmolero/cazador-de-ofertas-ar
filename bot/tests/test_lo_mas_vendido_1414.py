@@ -45,7 +45,7 @@ class TestEsquemaJson(unittest.TestCase):
         d = datos()
         self.assertIn("actualizado", d)
         ps = d["productos"]
-        self.assertTrue(8 <= len(ps) <= 12, len(ps))
+        self.assertTrue(8 <= len(ps) <= 15, len(ps))
         for p in ps:
             for k in ("id", "titulo", "categoria", "precio", "comision_pct", "ganancia_estimada_por_clic", "url", "leido_en", "orden"):
                 self.assertIn(k, p, f"{p.get('id')}: falta {k}")

@@ -1,6 +1,6 @@
 {
-  "_nota": "Orden: Switch 2 fijadas (fijar_primero), luego notebooks/celulares/consolas de ticket alto, luego el resto. Precios 14/12 07:35 a 16:16 sin cupón de cuenta. S26 Ultra fuera: vendedor tercero, sin tienda oficial.",
-  "actualizado": "2026-12-14T16:16:00-03:00",
+  "_nota": "Orden: Switch 2 fijadas (fijar_primero), luego notebooks/celulares/consolas de ticket alto, luego el resto. Precios 14/12 07:35 a 16:44 sin cupón de cuenta. S26 Ultra suma (14/12, 16:44) con aprobación expresa del dueño: vendedor tercero MercadoLíder, sin tienda oficial.",
+  "actualizado": "2026-12-14T16:44:00-03:00",
   "productos": [
     {
       "id": "MLA80242025",
@@ -76,6 +76,19 @@
       "orden": 6
     },
     {
+      "id": "MLA3968836670",
+      "titulo": "Samsung Galaxy S26 Ultra 256gb 12gb Dual Sim",
+      "categoria": "Celulares",
+      "precio": 2850000,
+      "comision_pct": 7.0,
+      "ganancia_estimada_por_clic": 9975,
+      "url": "https://www.mercadolibre.com.ar/samsung-galaxy-s26-ultra-256gb-12gb-dual-sim/up/MLAU5152441937?pdp_filters=item_id:MLA3968836670",
+      "imagen": "https://http2.mlstatic.com/D_NQ_NP_920485-MLA119438000490_112026-O.webp",
+      "leido_en": "2026-12-14T16:44:00-03:00",
+      "orden": 7,
+      "nota": "Vendedor tercero (PRIMUSELECTRONICS, MercadoLíder), sin tienda oficial de Samsung. Llegada gratis al día siguiente según la ficha; 12 cuotas de $237.500, mismo precio que de contado."
+    },
+    {
       "id": "MLA78830231",
       "titulo": "Notebook Lenovo LOQ con Ryzen 7, 16GB RAM y 512GB SSD, RTX 4050, 15.6\" Full HD",
       "categoria": "Notebooks",
@@ -85,7 +98,7 @@
       "url": "https://www.mercadolibre.com.ar/notebook-lenovo-loq-con-ryzen-7-16gb-ram-y-512gb-ssd-rtx-4050-156-full-hd/p/MLA78830231",
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_2X_850177-MLA117082512279_092026-F.webp",
       "leido_en": "2026-12-13T15:00:00-03:00",
-      "orden": 7
+      "orden": 8
     },
     {
       "id": "MLA1055308917",
@@ -99,7 +112,7 @@
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_908347-MLA104127137314_012026-O.webp",
       "leido_en": "2026-12-14T16:15:00-03:00",
       "nota": "Vendedor: tienda oficial Apple. Mismo precio en 6 cuotas de $379.999,83, según la publicación. Llega gratis mañana según la publicación.",
-      "orden": 8
+      "orden": 9
     },
     {
       "id": "MLA1066172675",
@@ -111,7 +124,7 @@
       "ganancia_estimada_por_clic": 7000,
       "url": "https://www.mercadolibre.com.ar/apple-2026-macbook-neo-de-13-pulgadas-chip-a18-pro-de-apple-con-cpu-de-6-nucleos-y-gpu-de-5-nucleos-8gb-memoria-unificada-256gb-rosa-rubor-distribuidor-autorizado/p/MLA1066172675",
       "leido_en": "2026-12-14T07:35:00-03:00",
-      "orden": 9,
+      "orden": 10,
       "nota": "Oferta por tiempo limitado: la publicación mostraba una cuenta regresiva de horas."
     },
     {
@@ -124,7 +137,7 @@
       "url": "https://www.mercadolibre.com.ar/samsung-galaxy-s25-ultra-512gb-titanium-gray-5g/p/MLA45515203",
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_2X_878082-MLA107519518875_022026-F.webp",
       "leido_en": "2026-12-14T09:20:00-03:00",
-      "orden": 10
+      "orden": 11
     },
     {
       "id": "MLA69124900",
@@ -137,7 +150,7 @@
       "url": "https://www.mercadolibre.com.ar/notebook-acer-aspire-go-15-156-full-hd-ryzen-7-7730u-16gb-ram-512gb-ssd-wifi-6-windows-11-home-plateada/p/MLA69124900",
       "leido_en": "2026-12-14T16:16:00-03:00",
       "nota": "Vendedor: tienda oficial Espacio Electronica. 9 cuotas de $223.803,56 con Mercado Crédito, según la publicación. Llega gratis mañana según la publicación.",
-      "orden": 11
+      "orden": 12
     },
     {
       "id": "MLA63094251",
@@ -149,7 +162,7 @@
       "url": "https://www.mercadolibre.com.ar/sony-playstation-5-consola-slim-standard-juego-astro-bot-y-gt7/p/MLA63094251",
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_736294-MLA101162877425_122025-O.webp",
       "leido_en": "2026-12-14T07:35:00-03:00",
-      "orden": 12
+      "orden": 13
     },
     {
       "id": "MLAU126361700",
@@ -161,7 +174,7 @@
       "url": "https://www.mercadolibre.com.ar/taladro-percutor-bosch-brushless-gsb-18v150nm-2-baterias/up/MLAU126361700",
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_915328-MLA100965590029_122025-O.webp",
       "leido_en": "2026-12-14T07:35:00-03:00",
-      "orden": 13
+      "orden": 14
     },
     {
       "id": "MLA70269412",
@@ -172,7 +185,7 @@
       "ganancia_estimada_por_clic": 4550,
       "url": "https://www.mercadolibre.com.ar/smart-tv-65-4k-qled-65p7l-google-tv-hasta-120-hz-dolby-vision/p/MLA70269412",
       "leido_en": "2026-12-14T07:35:00-03:00",
-      "orden": 14,
+      "orden": 15,
       "precio_tachado": 1499999
     },
     {
@@ -184,7 +197,7 @@
       "ganancia_estimada_por_clic": 749,
       "url": "https://www.mercadolibre.com.ar/p/MLA54106888",
       "leido_en": "2026-12-14T07:35:00-03:00",
-      "orden": 15
+      "orden": 16
     }
   ]
 }

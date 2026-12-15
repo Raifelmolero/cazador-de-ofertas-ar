@@ -1,6 +1,7 @@
 // JSON-LD compartido por las páginas de productos con precio leído (/lo-mas-vendido, notebooks por presupuesto):
 // BreadcrumbList, CollectionPage e ItemList de Product/Offer. Solo usa campos públicos de ProductoTop.
 import { conEtiqueta, ETIQUETA_JSONLD, paginaML } from '@/lib/afiliado'
+import { precioLD, validoDesdeLD } from '@/lib/bf-jsonld'
 import { DEALS_URL, ORG_ID, WEBSITE_ID } from '@/lib/marca'
 import { diaISO, validoHasta, type ProductoTop } from '@/lib/lo-mas-vendido-lista'
 
@@ -34,7 +35,10 @@ export function jsonLdLista(o: { url: string; nombre: string; productos: Product
     name: o.nombre,
     numberOfItems: o.productos.length,
     itemListOrder: 'https://schema.org/ItemListOrderAscending',
-    itemListElement: o.productos.map((p, i) => ({
+    // Sin precio válido no hay Product/Offer: ListItem simple (nunca un offers sin price).
+    itemListElement: o.productos.map((p, i) => precioLD(p.precio) === null
+      ? { '@type': 'ListItem', position: i + 1, name: p.titulo, url: `${o.url}#${p.id}` }
+      : {
       '@type': 'ListItem',
       position: i + 1,
       item: {
@@ -47,13 +51,14 @@ export function jsonLdLista(o: { url: string; nombre: string; productos: Product
           '@type': 'Offer',
           url: conEtiqueta(paginaML(p.url), ETIQUETA_JSONLD),
           priceCurrency: 'ARS',
-          price: p.precio,
+          price: precioLD(p.precio),
+          ...validoDesdeLD(p.leido_en),
           priceValidUntil: validoHasta(p.leido_en),
           availability: 'https://schema.org/InStock',
           seller: { '@type': 'Organization', name: 'Mercado Libre' },
         },
       },
-    })),
+    }),
   }
 }
 

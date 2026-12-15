@@ -16,8 +16,10 @@ export interface ProductoTop {
   titulo: string
   categoria: string
   precio: number
-  /** Precio «antes» que mostraba la publicación (opcional; no se calcula ningún %). */
+  /** Precio «antes» (tachado) que mostraba la publicación en la misma lectura. El % de descuento sale solo de acá. */
   precio_tachado?: number
+  /** Cuotas al mismo precio que mostraba la publicación en la misma lectura («Mismo precio en N cuotas»). */
+  cuotas_sin_interes?: number
   /** Link de la publicación en mercadolibre.com.ar (sin etiqueta; la página la agrega). */
   url: string
   /** Foto de mlstatic.com; opcional (la página muestra un ícono si falta). */
@@ -72,7 +74,7 @@ const fechaOk = (s: unknown): s is string => typeof s === 'string' && RE_ISO.tes
 /** Valida UN producto campo por campo y devuelve solo los campos públicos. null = se descarta. */
 export function validarProducto(raw: unknown, ahora: Date = new Date()): ProductoTop | null {
   if (!esObj(raw)) return null
-  const { id, titulo, categoria, precio, precio_tachado, url, imagen, leido_en, orden, nota } = raw
+  const { id, titulo, categoria, precio, precio_tachado, cuotas_sin_interes, url, imagen, leido_en, orden, nota } = raw
   if (typeof id !== 'string' || !RE_ID.test(id)) return null
   if (typeof titulo !== 'string' || titulo.length < 5 || titulo.length > 200) return null
   if (esMarcaExcluida(titulo)) return null
@@ -92,7 +94,18 @@ export function validarProducto(raw: unknown, ahora: Date = new Date()): Product
     if (!num(precio_tachado)) return null
     if (precio_tachado > precio) p.precio_tachado = Math.round(precio_tachado)
   }
+  // Cuotas: solo un entero razonable (2 a 24). Cualquier otra cosa se ignora sin tirar el producto.
+  if (typeof cuotas_sin_interes === 'number' && Number.isInteger(cuotas_sin_interes) && cuotas_sin_interes >= 2 && cuotas_sin_interes <= 24) {
+    p.cuotas_sin_interes = cuotas_sin_interes
+  }
   return p
+}
+
+/** Descuento entero contra el precio tachado de la misma lectura; null si no hay tachado o si da menos de 1. */
+export function descuentoPct(p: Pick<ProductoTop, 'precio' | 'precio_tachado'>): number | null {
+  if (!p.precio_tachado || p.precio_tachado <= p.precio) return null
+  const pct = Math.round((1 - p.precio / p.precio_tachado) * 100)
+  return pct >= 1 && pct < 100 ? pct : null
 }
 
 /** Valida el JSON completo: descarta lo inválido, sin repetidos, ordenado por `orden`. null = estructura rota. */

@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { getOfertas, getScrapedAt } from '@/lib/productos'
-import { disponibilidadLD } from '@/lib/bf-jsonld'
+import { disponibilidadLD, precioLD } from '@/lib/bf-jsonld'
 import OfertasGrid from '@/components/OfertasGrid'
 import { conDestacada, conSpark, ofertasHoyLight } from '@/lib/ofertashoy'
 import BackToTop from '@/components/BackToTop'
@@ -260,7 +260,7 @@ export default async function HoyPage() {
     name: 'Ofertas de hoy — Cazador de Ofertas AR',
     url: DEALS_URL,
     numberOfItems: ofertas.length,
-    itemListElement: sinOmen(ofertas).slice(0, 20).map((o, i) => edadVieja(diasDesde(o.precio_visto))
+    itemListElement: sinOmen(ofertas).slice(0, 20).map((o, i) => (edadVieja(diasDesde(o.precio_visto)) || precioLD(o.precio_actual) === null)
     ? { '@type': 'ListItem', position: i + 1, name: o.titulo, url: conEtiqueta(o.url_producto, ETIQUETA_JSONLD) }
     : {
       '@type': 'ListItem',
@@ -272,7 +272,7 @@ export default async function HoyPage() {
         ...(o.url_imagen ? { image: o.url_imagen } : {}),
         offers: {
           '@type': 'Offer',
-          price: Math.round(o.precio_actual),
+          price: precioLD(o.precio_actual),
           priceCurrency: 'ARS',
           availability: disponibilidadLD(o.precio_actual),
           itemCondition: 'https://schema.org/NewCondition',

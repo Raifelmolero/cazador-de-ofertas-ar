@@ -10,7 +10,7 @@ import { tituloSeo, descripcionSeo, MAX_DESCRIPCION } from '@/lib/seo'
 import Footer from '@/components/Footer'
 import LastUpdated from '@/components/LastUpdated'
 import { getScrapedAt } from '@/lib/productos'
-import { disponibilidadLD } from '@/lib/bf-jsonld'
+import { disponibilidadLD, precioLD } from '@/lib/bf-jsonld'
 import { armarDuelo, diferencia, duelosConPrecio, getDuelo, type DueloArmado, type Lado } from '@/lib/vs'
 
 const DEALS_URL = 'https://cazadordeofertas.com.ar'
@@ -187,7 +187,10 @@ export default async function DueloPage({ params }: { params: Promise<{ slug: st
       '@context': 'https://schema.org',
       '@type': 'ItemList',
       name: `${x.a.modelo.nombre} vs ${x.b.modelo.nombre}`,
-      itemListElement: [x.a, x.b].map((l, i) => ({
+      // Sin precio válido no hay Product: ListItem simple (nunca un offers sin precio).
+      itemListElement: [x.a, x.b].map((l, i) => precioLD(l.desde) === null
+        ? { '@type': 'ListItem', position: i + 1, name: l.modelo.nombre }
+        : {
         '@type': 'ListItem',
         position: i + 1,
         item: {
@@ -203,7 +206,7 @@ export default async function DueloPage({ params }: { params: Promise<{ slug: st
             availability: disponibilidadLD(l.desde),
           },
         },
-      })),
+      }),
     },
   ]
 

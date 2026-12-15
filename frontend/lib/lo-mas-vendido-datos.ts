@@ -33,11 +33,23 @@ async function cargarLista(fuente: string, respaldo: unknown, ahora: Date): Prom
 }
 
 export const cargarLoMasVendido = (ahora: Date = new Date()) => cargarLista(FUENTE_LO_MAS_VENDIDO, incluido, ahora)
-export const cargarNotebooksRegalo = (ahora: Date = new Date()) => cargarLista(FUENTE_NOTEBOOKS_REGALO, incluidoNotebooks, ahora)
+
+/** Las listas de notebooks y celulares se escriben a mano y a veces llegan sin foto. La foto es del producto (no
+ *  cambia con el precio), así que se toma la de /lo-mas-vendido para el mismo id, que la relectura nocturna trae de
+ *  la ficha. Solo la foto: precio tachado y cuotas valen únicamente para la lectura en la que se vieron. */
+async function conFotos(lista: ListaTop, ahora: Date): Promise<ListaTop> {
+  if (lista.productos.every(p => p.imagen)) return lista
+  const { productos: top } = await cargarLoMasVendido(ahora)
+  const fotos = new Map(top.filter(p => p.imagen).map(p => [p.id, p.imagen as string]))
+  return { ...lista, productos: lista.productos.map(p => (p.imagen || !fotos.has(p.id) ? p : { ...p, imagen: fotos.get(p.id) })) }
+}
+
+export const cargarNotebooksRegalo = async (ahora: Date = new Date()) =>
+  conFotos(await cargarLista(FUENTE_NOTEBOOKS_REGALO, incluidoNotebooks, ahora), ahora)
 
 /** Celulares de /celulares-para-regalar-segun-presupuesto y de la comparativa: lista validada + fichas por id. */
 export async function cargarCelularesRegalo(ahora: Date = new Date()): Promise<ListaTop & { fichas: Record<string, FichaCelular> }> {
   const { lista, raw } = await cargarConRaw(FUENTE_CELULARES_REGALO, incluidoCelulares, ahora)
   const bruto = typeof raw === 'object' && raw !== null ? (raw as { fichas?: unknown }).fichas : undefined
-  return { ...lista, fichas: validarFichas(bruto) }
+  return { ...(await conFotos(lista, ahora)), fichas: validarFichas(bruto) }
 }

@@ -228,7 +228,8 @@ class TestAvailabilityJsonLd(unittest.TestCase):
             # nada de InStock escrito a mano fuera del helper
             if rel != "lib/bf-jsonld.ts":
                 self.assertNotIn("schema.org/InStock", src, rel)
-                self.assertIn("import { disponibilidadLD } from '@/lib/bf-jsonld'", src, rel)
+                # 15/12: el import puede sumar precioLD/validoDesdeLD (test_search_console_1512.py)
+                self.assertRegex(src, r"import \{ disponibilidadLD[^}]*\} from '@/lib/bf-jsonld'", rel)
         precio = (FRONT / "app" / "precio" / "[slug]" / "page.tsx").read_text(encoding="utf-8")
         self.assertIn("priceValidUntil:", precio)
 

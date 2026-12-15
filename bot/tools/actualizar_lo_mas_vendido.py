@@ -53,7 +53,7 @@ SALTO_SOSPECHOSO = 0.5         # un precio que cambia más que esto no se acepta
 HOSTS_ML = ("mercadolibre.com.ar",)
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 
-CAMPOS = ("id", "titulo", "categoria", "precio", "precio_tachado", "comision_pct",
+CAMPOS = ("id", "titulo", "categoria", "precio", "precio_tachado", "cuotas_sin_interes", "comision_pct",
           "ganancia_estimada_por_clic", "url", "imagen", "leido_en", "orden", "nota", "fijar_primero")
 OBLIGATORIOS = ("id", "titulo", "categoria", "precio", "url", "leido_en")  # `imagen` es opcional
 
@@ -157,8 +157,52 @@ def _productos_ld(html: str) -> list[dict]:
     return out
 
 
+_RE_TAGS = re.compile(r"<[^>]+>")
+# Precio anterior (tachado) del cuadro de precio de la ficha: ML lo marca con aria-label «Antes: 1889999 pesos».
+_RE_ANTES = re.compile(r'aria-label="(?:Antes|Precio anterior):\s*\$?\s*([\d.]+)(?:,\d+)?\s*pesos', re.I)
+# Cuotas al mismo precio del cuadro de precio («Mismo precio en 12 cuotas de $...»). Solo esa frase: los avisos
+# generales de medios de pago («hasta 12 cuotas sin interés con tal tarjeta») NO cuentan.
+_RE_CUOTAS = re.compile(r"mismo precio en\s+(\d{1,2})\s+cuotas", re.I)
+
+
+def _imagen_ld(producto: dict) -> str | None:
+    """Primera foto https de mlstatic.com del JSON-LD Product (string o lista)."""
+    img = producto.get("image")
+    candidatos = img if isinstance(img, list) else [img]
+    for c in candidatos:
+        if isinstance(c, dict):
+            c = c.get("url") or c.get("contentUrl")
+        if isinstance(c, str) and re.match(r"^https://([a-z0-9-]+\.)*mlstatic\.com/", c):
+            return c
+    return None
+
+
+def _tachado_html(html: str, precio: int) -> int | None:
+    """Precio anterior del cuadro de precio, solo si es mayor que el actual y menor que el triple (si no, es otra cosa)."""
+    for m in _RE_ANTES.finditer(html):
+        try:
+            antes = int(m.group(1).replace(".", ""))
+        except ValueError:
+            continue
+        if precio < antes < precio * 3:
+            return antes
+    return None
+
+
+def _cuotas_html(html: str) -> int | None:
+    """N de «Mismo precio en N cuotas» (2 a 24), leído en el texto de la ficha sin etiquetas."""
+    texto = re.sub(r"\s+", " ", _RE_TAGS.sub(" ", html))
+    m = _RE_CUOTAS.search(texto)
+    if m and 2 <= int(m.group(1)) <= 24:
+        return int(m.group(1))
+    return None
+
+
 def parsear_ficha(html: str) -> dict:
-    """{'precio': int, 'disponible': bool, 'precio_tachado': int|None} desde el JSON-LD Product de la ficha."""
+    """{'precio', 'disponible', 'precio_tachado', 'imagen', 'cuotas_sin_interes'} de la ficha.
+
+    Precio, disponibilidad y foto salen del JSON-LD Product. El precio tachado y las cuotas al mismo precio no están
+    en el JSON-LD: se leen del cuadro de precio del HTML y, si no aparecen, quedan en None (la página no los muestra)."""
     if _BLOQUEO.search(html[:20000]) and not _productos_ld(html):
         raise Bloqueo("la página pide verificación (captcha)")
     productos = _productos_ld(html)
@@ -176,7 +220,14 @@ def parsear_ficha(html: str) -> dict:
         raise SinLectura("precio no válido")
     disp = str(ofertas.get("availability", "")).lower()
     disponible = not any(k in disp for k in ("outofstock", "soldout", "discontinued"))
-    return {"precio": int(round(precio)), "disponible": disponible, "precio_tachado": None}
+    precio_int = int(round(precio))
+    return {
+        "precio": precio_int,
+        "disponible": disponible,
+        "precio_tachado": _tachado_html(html, precio_int),
+        "imagen": _imagen_ld(p),
+        "cuotas_sin_interes": _cuotas_html(html),
+    }
 
 
 def leer_ficha_ml(url: str, timeout: int = 25) -> dict:
@@ -211,7 +262,8 @@ def lector_fixture(ruta: Path):
             raise Bloqueo("bloqueo simulado")
         if d.get("error") == "no_disponible" or d.get("disponible") is False:
             raise NoDisponible("no disponible (fixture)")
-        return {"precio": int(d["precio"]), "disponible": True, "precio_tachado": d.get("precio_tachado")}
+        return {"precio": int(d["precio"]), "disponible": True, "precio_tachado": d.get("precio_tachado"),
+                "imagen": d.get("imagen"), "cuotas_sin_interes": d.get("cuotas_sin_interes")}
 
     return leer
 
@@ -310,6 +362,16 @@ def actualizar(actual: list[dict], candidatos: list[dict], leer, ahora: datetime
             p["precio_tachado"] = lec["precio_tachado"]
         else:
             p.pop("precio_tachado", None)
+        # Cuotas al mismo precio: van atadas a esta lectura, como el tachado (si no se leyeron, no se muestran).
+        if lec.get("cuotas_sin_interes"):
+            p["cuotas_sin_interes"] = lec["cuotas_sin_interes"]
+        else:
+            p.pop("cuotas_sin_interes", None)
+        # La foto no cambia con el precio: si la ficha trae una, se actualiza; si no, queda la que había.
+        if lec.get("imagen"):
+            if lec["imagen"] != p.get("imagen"):
+                cambios.append(f"{p['id']}: foto {'nueva' if not p.get('imagen') else 'actualizada'}")
+            p["imagen"] = lec["imagen"]
         p["leido_en"] = iso
 
     lista = [_normalizar(p) for i, p in enumerate(lista) if i not in quitar]

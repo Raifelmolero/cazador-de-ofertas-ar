@@ -8,7 +8,7 @@ import AvisoBFRubro from '@/components/AvisoBFRubro'
 import { avisoBFVigente } from '@/lib/bf-enlaces'
 import LastUpdated from '@/components/LastUpdated'
 import { getScrapedAt } from '@/lib/productos'
-import { disponibilidadLD } from '@/lib/bf-jsonld'
+import { disponibilidadLD, precioLD } from '@/lib/bf-jsonld'
 import { getCategoria } from '@/lib/categorias'
 import { busquedaML } from '@/lib/afiliado'
 import { diasDesde, edadVieja } from '@/lib/frescura'
@@ -269,7 +269,8 @@ export default async function PrecioHoyPage({ params }: { params: Promise<{ slug
           },
         ]
       : []),
-    ...(ofertas.length
+    // AggregateOffer solo con lowPrice/highPrice válidos (nunca un offers sin precio).
+    ...(ofertas.length && precioLD(min) !== null && precioLD(max) !== null
       ? [
           {
             '@context': 'https://schema.org',

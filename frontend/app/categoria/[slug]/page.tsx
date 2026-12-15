@@ -8,7 +8,7 @@ import { ofertasHoyLight, ticketAltoPrimero } from '@/lib/ofertashoy'
 import OfertaCard, { type OfertaLight } from '@/components/OfertaCard'
 import LastUpdated from '@/components/LastUpdated'
 import { getScrapedAt } from '@/lib/productos'
-import { disponibilidadLD } from '@/lib/bf-jsonld'
+import { disponibilidadLD, precioLD } from '@/lib/bf-jsonld'
 import { CATEGORIAS, enFrase, getCategoria, ofertasDeCategoria } from '@/lib/categorias'
 import { GUIAS } from '@/lib/guias'
 import { getContenidoCategoria } from '@/lib/categorias-contenido'
@@ -151,7 +151,7 @@ export default async function CategoriaPage({ params }: { params: Promise<{ slug
             url,
             numberOfItems: ofertas.length,
             dateModified: scrapedAt,
-            itemListElement: ofertas.slice(0, 20).map((o, i) => edadVieja(diasDesde(o.precio_visto))
+            itemListElement: ofertas.slice(0, 20).map((o, i) => (edadVieja(diasDesde(o.precio_visto)) || precioLD(o.precio_actual) === null)
               ? { '@type': 'ListItem', position: i + 1, name: o.titulo, url: conEtiqueta(o.url_producto, ETIQUETA_JSONLD) }
               : {
               '@type': 'ListItem',
@@ -163,7 +163,7 @@ export default async function CategoriaPage({ params }: { params: Promise<{ slug
                 ...(o.url_imagen ? { image: o.url_imagen } : {}),
                 offers: {
                   '@type': 'Offer',
-                  price: Math.round(o.precio_actual),
+                  price: precioLD(o.precio_actual),
                   priceCurrency: 'ARS',
                   availability: disponibilidadLD(o.precio_actual),
                   itemCondition: 'https://schema.org/NewCondition',

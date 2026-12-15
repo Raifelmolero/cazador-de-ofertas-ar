@@ -537,7 +537,8 @@ class TestJsonLdBF(unittest.TestCase):
         for prohibida in ("aggregateRating", "ratingValue", "review", "inventoryLevel"):
             self.assertNotIn(prohibida, sin_comentarios)
         # availability sí (aviso de Search Console del 24/11), pero siempre por disponibilidadLD.
-        self.assertIn("availability: disponibilidadLD(p.precio)", sin_comentarios)
+        # 15/12: el precio pasa antes por precioLD (test_search_console_1512.py)
+        self.assertIn("availability: disponibilidadLD(precio)", sin_comentarios)
 
     def test_paginas_usan_el_modulo(self):
         landing = COMPONENTE.read_text(encoding="utf-8")

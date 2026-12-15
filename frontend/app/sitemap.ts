@@ -59,7 +59,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'daily' as const,
       priority: 0.8,
     })),
-    ...COMPARATIVAS.filter(indexable).map(c => ({
+    // 15/12 (Search Console «Página con redirección»): /mejores/*cyber-monday* tienen 301 a Black Friday
+    // en next.config.ts; el sitemap solo lista URLs finales, sin redirección.
+    ...COMPARATIVAS.filter(c => indexable(c) && !c.slug.includes('cyber-monday')).map(c => ({
       url: `${DEALS_URL}/mejores/${c.slug}`,
       lastModified: comparativasModificado,
       changeFrequency: 'weekly' as const,

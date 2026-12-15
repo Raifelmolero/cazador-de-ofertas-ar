@@ -20,6 +20,24 @@ export function disponibilidadLD(precio: number | null | undefined): string {
   return typeof precio === 'number' && precio > 0 ? EN_STOCK : SIN_STOCK
 }
 
+/**
+ * price de un Offer (15/12/2026, Search Console «falta price en offers», crítico): entero > 0 o null.
+ * Con null no se emite Offer ni Product: el producto va como ListItem simple, nunca con price vacío.
+ */
+export function precioLD(precio: unknown): number | null {
+  return typeof precio === 'number' && Number.isFinite(precio) && precio > 0 ? Math.round(precio) : null
+}
+
+/**
+ * validFrom de un Offer (15/12/2026, Search Console «falta validFrom», no crítico): la fecha en que se
+ * leyó ese precio, en ISO. Sin fecha de lectura válida no se emite (nunca se inventa una).
+ */
+export function validoDesdeLD(visto: unknown): { validFrom: string } | Record<string, never> {
+  if (typeof visto !== 'string' || !visto) return {}
+  const t = Date.parse(visto)
+  return Number.isFinite(t) ? { validFrom: new Date(t).toISOString() } : {}
+}
+
 export interface ProductoLD {
   nombre: string
   detalle?: string
@@ -27,6 +45,8 @@ export interface ProductoLD {
   img: string | null
   /** null = no hay precio visto hace 7 días o menos */
   precio: number | null
+  /** cuándo se leyó ese precio (ISO); va como validFrom del Offer */
+  visto?: string | null
 }
 
 export interface FaqLD {
@@ -64,7 +84,8 @@ export function itemListLD(nombre: string, url: string, productos: ProductoLD[])
     url,
     numberOfItems: productos.length,
     itemListElement: productos.map((p, i) => {
-      if (p.precio === null || !(p.precio > 0)) {
+      const precio = precioLD(p.precio)
+      if (precio === null) {
         return { '@type': 'ListItem', position: i + 1, name: p.nombre, url: p.url }
       }
       return {
@@ -78,9 +99,10 @@ export function itemListLD(nombre: string, url: string, productos: ProductoLD[])
           url: p.url,
           offers: {
             '@type': 'Offer',
-            price: Math.round(p.precio),
+            price: precio,
             priceCurrency: 'ARS',
-            availability: disponibilidadLD(p.precio),
+            availability: disponibilidadLD(precio),
+            ...validoDesdeLD(p.visto),
             url: p.url,
           },
         },

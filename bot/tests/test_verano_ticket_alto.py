@@ -95,7 +95,8 @@ class TestLandings(unittest.TestCase):
         self.assertIn("verano?.seoDescripcion ??", pagina)
 
     def test_en_el_sitemap(self):
-        self.assertIn("COMPARATIVAS.filter(indexable)", _leer(SITEMAP))
+        # 15/12: el filtro además saca /mejores/*cyber-monday* (301 a Black Friday)
+        self.assertIn("COMPARATIVAS.filter(c => indexable(c)", _leer(SITEMAP))
         comparativas = _leer(COMPARATIVAS)
         perennes = comparativas.split("const PERENNES = new Set([", 1)[1].split("])", 1)[0]
         contenido = _leer(CONTENIDO)

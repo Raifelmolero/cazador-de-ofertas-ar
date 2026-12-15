@@ -120,6 +120,10 @@ class TestPaginaSinInternosNiPalabrasProhibidas(unittest.TestCase):
             sin_leyenda = src.replace("Podemos cobrar comisión por estos links: no cambia tu precio.", "")
             self.assertIsNone(re.search(r"rally|concurso|sorteo|premio|afiliad|comisi[oó]n|m[ií]nimo hist[oó]rico", sin_leyenda, re.I), f)
             self.assertIsNone(re.search(EXCLUIDAS, src, re.I), f)
+            if f == "components/TarjetaTop.tsx":
+                # 15/12 (pedido de Raifel): la tarjeta muestra el % OFF, pero SOLO el calculado contra el precio
+                # tachado de la misma lectura (descuentoPct). Ver test_tarjetas_foto_1512.py.
+                src = src.replace("-{off}%", "").replace("{off}% OFF", "")
             self.assertNotIn("%", src, f)
 
     def test_precio_con_fecha_aviso_y_etiqueta(self):

@@ -38,7 +38,7 @@ export default function EnlaceNavidad({ seccion, className = '' }: { seccion: st
             📘 {g.texto}
           </Link>
         ))}
-        {ralliesNoTerminados().map(r => (
+        {ralliesNoTerminados().filter(r => r.id !== 'nintendo-switch-navidad').map(r => (
           <VentanaRally key={r.id} {...ventanaRally(r)} visibleAlBuild={ralliesVigentes().some(v => v.id === r.id)}>
             <Link
               href={`/regalos-navidad#${r.id}`}

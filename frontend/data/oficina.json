@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-15T11:56:26+00:00",
+  "generado": "2026-12-15T18:08:54+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -10,7 +10,7 @@
       "frecuencia": "3 veces por día (12:00, 17:00 y 21:00)",
       "badge": "Automático · 3×/día",
       "ventana_horas": 18,
-      "ultima_actividad": "2026-12-15T11:56:24+00:00",
+      "ultima_actividad": "2026-12-15T18:08:54+00:00",
       "agentes": [
         {
           "nombre": "Cazador (bot)",
@@ -19,12 +19,28 @@
       ],
       "metricas": [
         {
+          "label": "Facebook",
+          "valor": 3
+        },
+        {
+          "label": "whatsapp_kit",
+          "valor": 3
+        },
+        {
           "label": "Telegram",
           "valor": 2
+        },
+        {
+          "label": "Instagram",
+          "valor": 1
+        },
+        {
+          "label": "Threads",
+          "valor": 1
         }
       ],
       "metricas_titulo": "Publicaciones en las últimas 24 h",
-      "ultimo_trabajo": "Celular Samsung Galaxy S26 256gb Desbloqueado Negro Negro"
+      "ultimo_trabajo": "Sommier Y Colchón Espuma Serta Florida Pocket King 180x200 Azul"
     },
     {
       "id": "investigacion",

@@ -20,7 +20,22 @@ function iconoCategoria(categoria: string): string {
  *  (solo si la misma lectura las trajo) y botón «Ver oferta». Siempre con la fecha y hora de la lectura y el aviso de
  *  que puede cambiar. Solo recibe campos públicos (ProductoTop). Los links llevan la etiqueta de afiliado y rel
  *  sponsored. Server component. */
-export default function TarjetaTop({ p, n, kicker }: { p: ProductoTop; n?: number; kicker?: string }) {
+export default function TarjetaTop({
+  p,
+  n,
+  kicker,
+  sinPrecio = false,
+  cuotasVisto,
+}: {
+  p: ProductoTop
+  n?: number
+  kicker?: string
+  /** true: el precio no se leyó hoy; la tarjeta va sin precio (bloque destacado de la portada, que además llega sin
+   *  precio tachado, así que tampoco hay %). */
+  sinPrecio?: boolean
+  /** YYYY-MM-DD en que se vieron las cuotas, cuando no salen de la misma lectura del precio. */
+  cuotasVisto?: string
+}) {
   const off = descuentoPct(p)
   const href = paginaML(p.url)
   return (
@@ -56,17 +71,26 @@ export default function TarjetaTop({ p, n, kicker }: { p: ProductoTop; n?: numbe
               <s>{pesos(p.precio_tachado)}</s>
             </p>
           )}
-          <p className="mt-1 flex flex-wrap items-baseline gap-x-2 leading-tight">
-            <span className="font-display text-3xl font-black tabular-nums text-yellow-400">{pesos(p.precio)}</span>
-            {off !== null && <span className="text-lg font-extrabold text-emerald-400">{off}% OFF</span>}
-          </p>
+          {!sinPrecio && (
+            <p className="mt-1 flex flex-wrap items-baseline gap-x-2 leading-tight">
+              <span className="font-display text-3xl font-black tabular-nums text-yellow-400">{pesos(p.precio)}</span>
+              {off !== null && <span className="text-lg font-extrabold text-emerald-400">{off}% OFF</span>}
+            </p>
+          )}
           {p.cuotas_sin_interes && (
             <p className="mt-1 text-base font-extrabold leading-snug text-emerald-400">
               {p.cuotas_sin_interes} cuotas sin interés
+              {cuotasVisto && (
+                <span className="block text-xs font-normal text-zinc-400">
+                  Según la publicación, visto el {cuotasVisto.slice(8, 10)}/{cuotasVisto.slice(5, 7)}.
+                </span>
+              )}
             </p>
           )}
           {p.nota && <p className="mt-1 text-sm leading-snug text-zinc-300">{p.nota}</p>}
-          <p className="mt-1 text-xs leading-snug text-zinc-400">Precio {textoVisto(p.leido_en)}; puede cambiar.</p>
+          <p className="mt-1 text-xs leading-snug text-zinc-400">
+            {sinPrecio ? 'Mirá el precio de hoy en la publicación; puede cambiar.' : `Precio ${textoVisto(p.leido_en)}; puede cambiar.`}
+          </p>
           <a href={href} target="_blank" rel="sponsored nofollow noopener" className={`${BOTON_ML} mt-3`}>
             Ver oferta en Mercado Libre →
           </a>

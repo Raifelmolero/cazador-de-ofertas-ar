@@ -1,0 +1,8 @@
+{
+  "_nota": "Bloque de arriba de la portada (15/12, pedido de Raifel). Las cuotas las confirmó Raifel en la ficha de Mercado Libre el 15/12 (18 cuotas sin interés). Antes de cada deploy se vuelve a mirar la ficha; si la oferta cambió, se corrige acá. El precio NO se escribe acá: sale de lo-mas-vendido.json y se muestra solo si se leyó hoy. Sin rallies, concursos ni premios.",
+  "id": "MLA80242025",
+  "kicker": "Regalo destacado",
+  "cuotas_sin_interes": 18,
+  "cuotas_visto_en": "2026-12-15",
+  "hasta": "2026-12-24"
+}

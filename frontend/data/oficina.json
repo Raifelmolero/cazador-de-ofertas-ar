@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-15T06:48:31+00:00",
+  "generado": "2026-12-15T08:17:01+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -186,7 +186,7 @@
       "automatico": true,
       "frecuencia": "Diario (08:00)",
       "badge": "Diario 08:00",
-      "ultima_actividad": "2026-12-14T02:20:26+00:00",
+      "ultima_actividad": "2026-12-15T08:17:00+00:00",
       "ventana_horas": 26,
       "agentes": [
         {
@@ -198,7 +198,7 @@
       "entregas": [
         {
           "fecha": "",
-          "titulo": "✖ Última publicación hace 15 h"
+          "titulo": "✖ Última publicación hace 20 h"
         },
         {
           "fecha": "",

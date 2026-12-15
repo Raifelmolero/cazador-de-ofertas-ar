@@ -25,7 +25,7 @@ export const REVISION_GUIAS: Record<string, string> = {
   'hot-sale-cyber-monday-o-dia-comun-cuando-comprar-en-mercado-libre': '2026-12-09',
   'iphone-17-pro-max-vs-17-pro-vs-17-cual-regalar': '2026-12-07',
   'iphone-17-vs-galaxy-s26-ultra': '2026-12-07',
-  'mejor-aire-acondicionado-2026': '2026-11-30',
+  'mejor-aire-acondicionado-2026': '2026-12-15',
   'mejor-celular-calidad-precio-2026': '2026-11-30',
   'mejor-celular-para-jugar': '2026-11-23',
   'mejor-notebook-calidad-precio-para-estudiar-y-trabajar': '2026-12-14',

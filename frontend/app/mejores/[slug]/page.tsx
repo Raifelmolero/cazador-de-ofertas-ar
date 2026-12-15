@@ -353,7 +353,7 @@ export default async function ComparativaPage({ params }: { params: Promise<{ sl
                       )}
                     </a>
                     <div className="min-w-0 flex-1">
-                      <a href={p.url_producto} rel="sponsored nofollow noopener" target="_blank" className="text-base leading-snug text-zinc-200 hover:text-yellow-400 line-clamp-2">
+                      <a href={p.url_producto} rel="sponsored nofollow noopener" target="_blank" data-seccion="mejores_titulo_movil" className="text-base leading-snug text-zinc-200 hover:text-yellow-400 line-clamp-2">
                         {nombreCorto(p.titulo)}
                       </a>
                       <p className="mt-1 font-display text-xl font-black leading-tight tabular-nums text-yellow-400">{precio(p.precio_actual)}</p>
@@ -362,7 +362,7 @@ export default async function ComparativaPage({ params }: { params: Promise<{ sl
                     </div>
                   </div>
                   <div className="mt-3 flex gap-2">
-                    <a href={p.url_producto} rel="sponsored nofollow noopener" target="_blank" className={`${BOTON_ML} flex-1`}>
+                    <a href={p.url_producto} rel="sponsored nofollow noopener" target="_blank" data-seccion="mejores_boton_movil" className={`${BOTON_ML} flex-1`}>
                       Ver en Mercado Libre
                     </a>
                     {historial[p.id_ml] && (
@@ -390,7 +390,7 @@ export default async function ComparativaPage({ params }: { params: Promise<{ sl
                     <tr key={p.id_ml} className="border-t border-zinc-800 align-top">
                       <td className="px-3 py-2 text-zinc-500">{i + 1}</td>
                       <td className="px-3 py-2 text-zinc-300">
-                        <a href={p.url_producto} rel="sponsored nofollow" target="_blank" className="hover:text-yellow-400">
+                        <a href={p.url_producto} rel="sponsored nofollow" target="_blank" data-seccion="mejores_titulo" className="hover:text-yellow-400">
                           {p.titulo}
                         </a>
                         <span className="block mt-1 space-x-2">
@@ -408,10 +408,12 @@ export default async function ComparativaPage({ params }: { params: Promise<{ sl
                         {edadVieja(diasDesde(p.precio_visto)) && <span className="block font-normal text-amber-300">Confirmalo en ML</span>}
                       </td>
                       <td className="px-3 py-2 whitespace-nowrap text-zinc-400">
-                        {p.precio_minimo_registrado ? precio(p.precio_minimo_registrado) : '—'}
+                        {p.precio_minimo_registrado ? (
+                          <a href={p.url_producto} rel="sponsored nofollow noopener" target="_blank" data-seccion="mejores_referencia" className="hover:text-yellow-400">{precio(p.precio_minimo_registrado)}</a>
+                        ) : '—'}
                       </td>
                       <td className="px-3 py-2">
-                        <a href={p.url_producto} rel="sponsored nofollow noopener" target="_blank" className={BOTON_ML}>
+                        <a href={p.url_producto} rel="sponsored nofollow noopener" target="_blank" data-seccion="mejores_boton" className={BOTON_ML}>
                           Ver en Mercado Libre
                         </a>
                       </td>

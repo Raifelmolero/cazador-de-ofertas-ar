@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-16T07:20:30+00:00",
+  "generado": "2026-12-16T10:55:07+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -10,7 +10,7 @@
       "frecuencia": "3 veces por día (12:00, 17:00 y 21:00)",
       "badge": "Automático · 3×/día",
       "ventana_horas": 18,
-      "ultima_actividad": "2026-12-16T07:20:28+00:00",
+      "ultima_actividad": "2026-12-16T10:55:05+00:00",
       "agentes": [
         {
           "nombre": "Cazador (bot)",
@@ -20,7 +20,7 @@
       "metricas": [
         {
           "label": "Telegram",
-          "valor": 3
+          "valor": 4
         },
         {
           "label": "Facebook",
@@ -40,7 +40,7 @@
         }
       ],
       "metricas_titulo": "Publicaciones en las últimas 24 h",
-      "ultimo_trabajo": "Heladera Beko Inverter No Frost 387L freezer inferior - inox"
+      "ultimo_trabajo": "Combo Colchón 2 Plazas Resortes Pocket + Cama Box Cajonera"
     },
     {
       "id": "investigacion",

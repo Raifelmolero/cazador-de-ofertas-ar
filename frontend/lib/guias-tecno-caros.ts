@@ -6,6 +6,7 @@ import { MARCAS_EXCLUIDAS_CTA } from './cta-destacados'
 const FECHA = '2026-12-11'
 const FECHA_65 = '2026-12-13'
 const FECHA_NB = '2026-12-14'
+const FECHA_CEL = '2026-12-16'
 
 export const GUIAS_TECNO_CAROS: Guia[] = [
   {
@@ -207,6 +208,73 @@ export const GUIAS_TECNO_CAROS: Guia[] = [
     ],
   },
   {
+    slug: 'que-celular-comprar-segun-presupuesto-diciembre-2026',
+    titulo: '¿Qué celular comprar en diciembre 2026 según tu presupuesto? Con precios',
+    seoTitulo: 'Qué celular comprar según tu presupuesto (precios 12/2026)',
+    seoDescripcion:
+      'Qué celular comprar en Argentina según cuánto gastes: Galaxy A16 $349.999, Moto G17 $359.999, Galaxy A37 5G $799.999, iPhone 16 $1.999.999, con fecha de lectura.',
+    descripcion: 'Qué celular comprar en diciembre de 2026 según tu presupuesto: modelos y precios vistos en Mercado Libre con su fecha.',
+    pregunta: '¿Qué celular conviene comprar según el presupuesto?',
+    respuestaCorta:
+      'Hasta $350.000: Samsung Galaxy A16 de 128 GB, $349.999 (visto el 11/12/2026). Hasta $500.000: Motorola Moto G17 de 128 GB, $359.999 (11/12), o el Galaxy A17, $402.999 (10/12). Hasta $850.000, con 5G y 256 GB: Galaxy A37 5G, $799.999 (10/12), o Motorola Edge 70 Fusion, $829.999 (10/12). Más de $2.000.000: iPhone 16 de 128 GB, $1.999.999 (10/12). Los precios cambian a diario: confirmalos antes de pagar.',
+    categoria: { slug: 'celulares', nombre: 'celulares' },
+    equipos: {
+      comparador: 'celulares',
+      titulo: 'Celulares de $300.000 a $1.300.000, con el precio de hoy',
+      excluye: MARCAS_EXCLUIDAS_CTA,
+      desde: 300_000,
+      hasta: 1_300_000,
+    },
+    tabla: {
+      titulo: 'Qué celular conviene según tu presupuesto: modelos y precios vistos (diciembre 2026)',
+      columnas: ['Presupuesto', 'Modelo', 'Precio visto', 'Conviene si…'],
+      filas: [
+        ['Hasta $350.000', 'Samsung Galaxy A16, 128 GB, 4 GB de RAM', '$349.999 (11/12)', 'querés una marca conocida para WhatsApp, redes y fotos'],
+        ['Hasta $350.000', 'Motorola Moto G06, 128 GB, 4 GB de RAM', '$280.896 (10/12)', 'lo más barato con 128 GB y uso básico'],
+        ['Hasta $500.000', 'Motorola Moto G17, 128 GB', '$359.999 (11/12)', 'buscás equilibrio entre precio y marca con service'],
+        ['Hasta $500.000', 'Samsung Galaxy A17, 128 GB', '$402.999 (10/12)', 'preferís Samsung y actualizaciones de la marca'],
+        ['Hasta $850.000', 'Samsung Galaxy A37 5G, 256 GB, 8 GB de RAM', '$799.999 (10/12)', 'querés 5G y espacio para fotos y videos'],
+        ['Hasta $850.000', 'Motorola Edge 70 Fusion 5G, 256 GB', '$829.999 (10/12)', 'priorizás pantalla y cámara en la gama media alta'],
+        ['Más de $2.000.000', 'Apple iPhone 16, 128 GB', '$1.999.999 (10/12)', 'querés iPhone con distribuidor autorizado'],
+        ['Más de $2.000.000', 'Apple iPhone 17, 256 GB', '$2.279.999 (12/12)', 'querés el iPhone más nuevo de la lista y 256 GB'],
+      ],
+      nota: 'Precios de lista de Mercado Libre en la fecha indicada, sin sumar cuotas ni promos de tu banco. Algunos tienen más de cinco días: el precio de hoy de cada equipo está en la lista de abajo, con el botón a la publicación.',
+    },
+    secciones: [
+      {
+        h: 'Cuánto gastar: qué te da cada escalón',
+        p: [
+          'Hasta unos $350.000 hay celulares de entrada con 128 GB que alcanzan para WhatsApp, redes, fotos y videos. Entre $350.000 y $500.000 suben las marcas con más soporte y mejor pantalla.',
+          'Cerca de $800.000 aparecen los de gama media con 5G, 256 GB y 8 GB de RAM, que aguantan varios años. Desde $2.000.000 estás en iPhone y Galaxy de gama alta.',
+        ],
+        link: { href: '/guias/que-celular-comprar-segun-presupuesto', texto: 'RAM, memoria, 5G y batería: qué mirar' },
+      },
+      {
+        h: 'Qué mirar antes de pagar',
+        p: [
+          'Almacenamiento: 128 GB como mínimo; si grabás video, 256 GB. Confirmá en la ficha que sea la versión que vende la publicación, porque el mismo modelo viene con distintas memorias.',
+          'Garantía: comprá a tiendas oficiales o vendedores con buena reputación, y revisá que diga garantía en Argentina. Los combos con regalo no siempre valen más: comparalos con el precio del equipo solo.',
+          'Comparalo contra su precio habitual (figura en la lista de abajo), no contra el tachado de la publicación. Y sumá cuotas y envío al costo final.',
+        ],
+      },
+    ],
+    faq: [
+      { q: '¿Qué celular conviene comprar hasta $350.000?', a: 'Uno con 128 GB de una marca conocida: el Samsung Galaxy A16 estaba $349.999 (visto el 11/12/2026) y el Motorola Moto G06 de 128 GB, $280.896 (10/12/2026).' },
+      { q: '¿Cuánto sale un celular de gama media en Argentina?', a: 'En Mercado Libre, con 5G y 256 GB rondaba los $800.000: Samsung Galaxy A37 5G $799.999 y Motorola Edge 70 Fusion $829.999 (ambos vistos el 10/12/2026).' },
+      { q: '¿Cuánto cuesta un iPhone hoy en Argentina?', a: 'El iPhone 16 de 128 GB con distribuidor autorizado estaba $1.999.999 (10/12/2026) y el iPhone 17 de 256 GB, $2.279.999 (12/12/2026).' },
+      { q: '¿Conviene comprar el celular antes de Navidad?', a: 'Si está igual o por debajo de su precio habitual, sí: así asegurás la entrega. Si hoy está caro frente a su historial y no te urge, esperá.' },
+      { q: '¿Alcanza con 128 GB?', a: 'Para la mayoría, sí. Si sacás muchas fotos o grabás video, conviene 256 GB.' },
+    ],
+    enlaces: [
+      { href: '/guias/que-celular-comprar-segun-presupuesto', texto: 'Qué celular comprar: RAM, memoria y 5G' },
+      { href: '/guias/que-celular-gama-alta-comprar', texto: 'Qué celular de gama alta comprar' },
+      { href: '/guias/celular-para-regalar-en-navidad-2026', texto: 'Celular para regalar en Navidad' },
+      { href: '/mejores/mejores-celulares', texto: 'Celulares en oferta, comparados' },
+      { href: '/comparador/celulares', texto: 'Comparador de celulares' },
+      { href: '/guias/cuantos-gb-necesito-celular', texto: 'Cuántos GB necesito' },
+    ],
+  },
+  {
     slug: 'ps5-o-nintendo-switch-2-cual-regalar',
     titulo: 'PS5 o Nintendo Switch 2: cuál regalar',
     seoTitulo: 'PS5 o Nintendo Switch 2: cuál regalar en Navidad 2026',
@@ -247,4 +315,4 @@ export const GUIAS_TECNO_CAROS: Guia[] = [
   },
 ]
 
-export const FECHAS_GUIAS_TECNO_CAROS = Object.fromEntries(GUIAS_TECNO_CAROS.map(g => [g.slug, { publicada: FECHA, modificada: g.slug === 'smart-tv-65-pulgadas-cual-comprar' ? FECHA_65 : g.slug === 'mejor-notebook-calidad-precio-para-estudiar-y-trabajar' ? FECHA_NB : FECHA }]))
+export const FECHAS_GUIAS_TECNO_CAROS = Object.fromEntries(GUIAS_TECNO_CAROS.map(g => [g.slug, { publicada: FECHA, modificada: g.slug === 'smart-tv-65-pulgadas-cual-comprar' ? FECHA_65 : g.slug === 'mejor-notebook-calidad-precio-para-estudiar-y-trabajar' ? FECHA_NB : g.slug === 'que-celular-comprar-segun-presupuesto-diciembre-2026' ? FECHA_CEL : FECHA }]))

@@ -1,3 +1,4 @@
+import RegalosPorPrecio from '@/components/RegalosPorPrecio'
 import type { Metadata } from 'next'
 import GuiasNavidad from '@/components/GuiasNavidad'
 import Link from 'next/link'
@@ -372,6 +373,11 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
         </a>
         {/* Guías de rubros que se regalan (notebooks, celulares, TV, juguetes…): link a /regalos-navidad */}
         {(guiaLlevaNavidad(g.slug) || conModoBF) && <EnlaceNavidad seccion={`navidad_guia_${g.slug}`} className="mb-6" />}
+
+        {/* 16/12 Estratega: Clarity 14-16/12, la guía de regalos por presupuesto = 3 sesiones, 3 quick backs. Atajos por precio en la primera pantalla. */}
+        {respuestaArriba && /regal/.test(g.slug) && g.slug !== 'regalos-de-navidad-hasta-100000-pesos' && (
+          <RegalosPorPrecio seccion="regalos_por_precio_guia" className="mb-6" />
+        )}
 
         {!respuestaArriba && cajaRespuesta}
 

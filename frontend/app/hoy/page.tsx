@@ -10,6 +10,9 @@ import CtaFijoML from '@/components/CtaFijoML'
 import TarjetaTop from '@/components/TarjetaTop'
 import type { OfertaLight } from '@/components/OfertaCard'
 import { cargarLoMasVendido } from '@/lib/lo-mas-vendido-datos'
+import { armarDestacado, precioBarraFija } from '@/lib/destacado-portada'
+import configDestacado from '@/data/destacado-portada.json'
+import { SLUG_GUIA_CAROS } from '@/lib/guia-caros-viva'
 import { paginaML } from '@/lib/afiliado'
 import AnclaVerificador from '@/components/AnclaVerificador'
 import ExtensionCTA from '@/components/ExtensionCTA'
@@ -210,7 +213,11 @@ export default async function HoyPage() {
   // 14/12 (panel 7 días: 1.018 clics, 37 pedidos, $294.011; se vende barato): el botón grande y la barra
   // pegajosa empujan primero un regalo top de «Lo más vendido» (precio leído esta semana, >= $1 M); si la
   // lista no tiene ninguno, queda el criterio anterior. Antes: rangoQueVende ($300 mil a $1,5 M) → top5.
-  const regalosTop = (await cargarLoMasVendido()).productos.filter(p => p.precio >= 1_000_000)
+  const listaTop = (await cargarLoMasVendido()).productos
+  const regalosTop = listaTop.filter(p => p.precio >= 1_000_000)
+  // 15/12 (Vercel Analytics: mucha gente en la portada, casi nadie en las páginas caras): arriba de todo va el regalo
+  // destacado (data/destacado-portada.json; precio solo si se leyó hoy) y el acceso a la guía de regalos de Navidad.
+  const destacado = armarDestacado(configDestacado, listaTop, new Date())
   const anclaTop: OfertaLight | undefined = regalosTop[0] && {
     id_ml: regalosTop[0].id,
     titulo: regalosTop[0].titulo,
@@ -421,6 +428,31 @@ export default async function HoyPage() {
               </span>
             )}
           </p>
+          {destacado && (
+            <section data-seccion="hoy_destacado" aria-label={destacado.kicker} className="mt-4">
+              <ul>
+                <TarjetaTop p={destacado.p} kicker={destacado.kicker} sinPrecio={!destacado.mostrarPrecio} cuotasVisto={destacado.cuotasVistoEn} />
+              </ul>
+            </section>
+          )}
+          {enlaceNavidadVigente() && (
+            <nav aria-label="Guía de regalos de Navidad" data-seccion="hoy_guia_regalos" className="mt-3">
+              <Link
+                href={`/guias/${SLUG_GUIA_CAROS}`}
+                data-evento="navidad_guia_portada"
+                className="presionable flex min-h-14 items-center justify-between gap-3 rounded-2xl bg-[#FACC15] px-4 py-3 text-black shadow-md hover:bg-yellow-300"
+              >
+                <span className="min-w-0">
+                  <span className="block font-display text-lg font-black leading-tight">🎄 Guía de regalos de Navidad</span>
+                  <span className="block text-sm font-semibold leading-snug">Notebooks, celulares y consolas, con el precio revisado</span>
+                </span>
+                <span aria-hidden="true" className="font-display text-2xl font-black">→</span>
+              </Link>
+              <Link href="/regalos-navidad" data-evento="navidad_enlace" className="mt-1.5 inline-flex min-h-11 items-center text-sm font-bold text-yellow-400 hover:underline">
+                O buscá regalos por presupuesto →
+              </Link>
+            </nav>
+          )}
           <VidrieraTecno
             items={corregirConcurso(buscado)}
             titulo="🔎 Lo más buscado en tecnología"
@@ -444,7 +476,7 @@ export default async function HoyPage() {
               </p>
             </section>
           )}
-          {anclaHome && <CtaAncla producto={anclaHome} seccion="ancla_home" titulo="Oferta para ver ahora" />}
+          {anclaHome && anclaHome.id_ml !== destacado?.p.id && <CtaAncla producto={anclaHome} seccion="ancla_home" titulo="Oferta para ver ahora" />}
           <div className="mt-4 space-y-3">
             <ChipsHero titulo="¿Cuánto querés gastar?" chips={chipsPresupuesto} />
             <ChipsHero titulo="¿Qué buscás?" chips={chipsRubro} />
@@ -965,7 +997,7 @@ export default async function HoyPage() {
       {anclaHome && (
         <CtaFijoML
           titulo={anclaHome.titulo}
-          precio={'$' + Math.round(anclaHome.precio_actual).toLocaleString('es-AR')}
+          precio={precioBarraFija(destacado, anclaHome.id_ml) ?? '$' + Math.round(anclaHome.precio_actual).toLocaleString('es-AR')}
           url={anclaHome.url_producto}
           desde={420}
           sobreNav

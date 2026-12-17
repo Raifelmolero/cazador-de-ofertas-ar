@@ -7,6 +7,7 @@ const FECHA = '2026-12-11'
 const FECHA_65 = '2026-12-13'
 const FECHA_NB = '2026-12-14'
 const FECHA_CEL = '2026-12-16'
+const FECHA_TVP = '2026-12-17'
 
 export const GUIAS_TECNO_CAROS: Guia[] = [
   {
@@ -275,6 +276,74 @@ export const GUIAS_TECNO_CAROS: Guia[] = [
     ],
   },
   {
+    slug: 'que-smart-tv-comprar-segun-presupuesto-diciembre-2026',
+    titulo: '¿Qué smart TV comprar en diciembre 2026 según tu presupuesto? Con precios',
+    seoTitulo: 'Qué smart TV comprar según tu presupuesto (precios 12/2026)',
+    seoDescripcion:
+      'Qué smart TV comprar en Argentina según cuánto gastes: LG 32 $349.999, BGH 43 Full HD $399.999, Noblex 50 4K $563.999, TCL 55 QLED $854.499, Samsung 65 $1.176.999, con fecha.',
+    descripcion: 'Qué smart TV comprar en diciembre de 2026 según tu presupuesto: modelos y precios vistos en Mercado Libre con su fecha.',
+    pregunta: '¿Qué smart TV conviene comprar según el presupuesto?',
+    respuestaCorta:
+      'Hasta $400.000: BGH Full HD de 43 pulgadas, $399.999 (visto el 12/12/2026), o LG HD de 32, $349.999 (10/12). Hasta $700.000, en 4K de 50 pulgadas: Noblex Google TV, $563.999 (10/12), o BGH, $659.599 (12/12). Hasta $900.000 en 55 pulgadas: TCL QLED 4K, $854.499 (10/12). Cerca de $1.200.000, en 65 pulgadas: Samsung Crystal UHD U8000F, $1.176.999 (10/12), o TCL QLED, $1.229.999 (12/12). Los precios cambian a diario: confirmalos antes de pagar.',
+    categoria: { slug: 'smart-tv', nombre: 'smart TV' },
+    equipos: {
+      comparador: 'smart-tv',
+      titulo: 'Smart TV de $300.000 a $1.300.000, con el precio de hoy',
+      excluye: MARCAS_EXCLUIDAS_CTA,
+      desde: 300_000,
+      hasta: 1_300_000,
+    },
+    tabla: {
+      titulo: 'Qué smart TV conviene según tu presupuesto: modelos y precios vistos (diciembre 2026)',
+      columnas: ['Presupuesto', 'Modelo', 'Precio visto', 'Conviene si…'],
+      filas: [
+        ['Hasta $400.000', 'LG HD de 32 pulgadas (32LR650)', '$349.999 (10/12)', 'es para una cocina o un dormitorio chico'],
+        ['Hasta $400.000', 'BGH Full HD de 43 pulgadas, Vidaa', '$399.999 (12/12)', 'querés un segundo televisor barato y más grande'],
+        ['Hasta $700.000', 'Noblex 50 pulgadas 4K, Google TV (DV50X8580)', '$563.999 (10/12)', 'querés 4K en 50 pulgadas con el menor gasto'],
+        ['Hasta $700.000', 'BGH 50 pulgadas 4K, Google TV (B5026UH6G)', '$659.599 (12/12)', 'preferís una marca con service en el país'],
+        ['Hasta $900.000', 'TCL 55 pulgadas QLED 4K (55T6C)', '$854.499 (10/12)', 'buscás más color y brillo en un living mediano'],
+        ['Hasta $1.000.000', 'Samsung QLED 4K de 55 pulgadas (Q65C)', '$999.099 (12/12)', 'querés QLED de Samsung en 55 pulgadas'],
+        ['Cerca de $1.200.000', 'Samsung Crystal UHD de 65 pulgadas (U8000F)', '$1.176.999 (10/12)', 'querés la pantalla más grande sin pasar del millón doscientos'],
+        ['Cerca de $1.200.000', 'TCL QLED 4K de 65 pulgadas, Google TV', '$1.229.999 (12/12)', 'priorizás QLED y sonido Dolby Atmos en 65 pulgadas'],
+      ],
+      nota: 'Precios de lista de Mercado Libre en la fecha indicada, sin sumar cuotas ni promos de tu banco. Algunos tienen más de cinco días: el precio de hoy de cada equipo está en la lista de abajo, con el botón a la publicación.',
+    },
+    secciones: [
+      {
+        h: 'Cuánto gastar: qué te da cada escalón',
+        p: [
+          'Hasta unos $400.000 hay televisores de 32 a 43 pulgadas con resolución HD o Full HD, suficientes para una cocina, un cuarto o un segundo living.',
+          'Desde unos $560.000 entra el 4K en 50 pulgadas. Cerca de $850.000 aparecen los QLED de 55 pulgadas con más color y brillo, y alrededor de $1.200.000 se consiguen modelos de 65 pulgadas.',
+        ],
+        link: { href: '/guias/que-televisor-comprar-50-55-o-65-pulgadas', texto: '50, 55 o 65 pulgadas: qué tamaño elegir' },
+      },
+      {
+        h: 'Qué mirar antes de pagar',
+        p: [
+          'Tamaño y distancia: medí del sillón a la pared. Con 4K, 55 pulgadas va bien a unos 2 metros y 65 a unos 2,5 metros o más.',
+          'Sistema y garantía: confirmá en la ficha el sistema (Google TV, Vidaa, Roku, Tizen) y que tenga garantía en Argentina. Preferí tiendas oficiales o vendedores con buena reputación.',
+          'Comparalo contra su precio habitual (figura en la lista de abajo), no contra el tachado de la publicación. Y sumá cuotas y envío al costo final.',
+        ],
+        link: { href: '/guias/led-qled-u-oled-diferencias-smart-tv', texto: 'LED, QLED u OLED: qué cambia' },
+      },
+    ],
+    faq: [
+      { q: '¿Qué smart TV conviene comprar hasta $400.000?', a: 'Un Full HD de 43 pulgadas o un HD de 32: el BGH de 43 estaba $399.999 (visto el 12/12/2026) y el LG de 32 pulgadas, $349.999 (10/12/2026).' },
+      { q: '¿Cuánto sale un smart TV 4K de 50 pulgadas en Argentina?', a: 'En Mercado Libre rondaba entre $560.000 y $660.000: Noblex con Google TV $563.999 (10/12/2026) y BGH $659.599 (12/12/2026).' },
+      { q: '¿Cuánto cuesta un televisor de 65 pulgadas?', a: 'Cerca de $1.200.000: Samsung Crystal UHD U8000F $1.176.999 (10/12/2026) y TCL QLED $1.229.999 (12/12/2026).' },
+      { q: '¿Conviene comprar el televisor antes de Navidad?', a: 'Si está igual o por debajo de su precio habitual, sí: así asegurás la entrega. Si hoy está caro frente a su historial y no te urge, esperá.' },
+      { q: '¿Vale la pena pagar más por QLED?', a: 'Si el living tiene mucha luz o te importa el color, sí. Para series y fútbol en una pieza oscura, un LED 4K cumple y ahorrás.' },
+    ],
+    enlaces: [
+      { href: '/guias/que-televisor-comprar-50-55-o-65-pulgadas', texto: '50, 55 o 65 pulgadas' },
+      { href: '/guias/smart-tv-55-pulgadas-cual-comprar', texto: 'Smart TV de 55 pulgadas: cuál comprar' },
+      { href: '/guias/smart-tv-65-pulgadas-cual-comprar', texto: 'Smart TV de 65 pulgadas: cuál comprar' },
+      { href: '/guias/smart-tv-50-pulgadas-cual-comprar', texto: 'Smart TV de 50 pulgadas' },
+      { href: '/guias/smart-tv-para-navidad-2026', texto: 'Smart TV para Navidad' },
+      { href: '/comparador/smart-tv', texto: 'Comparador de smart TV' },
+    ],
+  },
+  {
     slug: 'ps5-o-nintendo-switch-2-cual-regalar',
     titulo: 'PS5 o Nintendo Switch 2: cuál regalar',
     seoTitulo: 'PS5 o Nintendo Switch 2: cuál regalar en Navidad 2026',
@@ -315,4 +384,4 @@ export const GUIAS_TECNO_CAROS: Guia[] = [
   },
 ]
 
-export const FECHAS_GUIAS_TECNO_CAROS = Object.fromEntries(GUIAS_TECNO_CAROS.map(g => [g.slug, { publicada: FECHA, modificada: g.slug === 'smart-tv-65-pulgadas-cual-comprar' ? FECHA_65 : g.slug === 'mejor-notebook-calidad-precio-para-estudiar-y-trabajar' ? FECHA_NB : g.slug === 'que-celular-comprar-segun-presupuesto-diciembre-2026' ? FECHA_CEL : FECHA }]))
+export const FECHAS_GUIAS_TECNO_CAROS = Object.fromEntries(GUIAS_TECNO_CAROS.map(g => [g.slug, { publicada: FECHA, modificada: g.slug === 'smart-tv-65-pulgadas-cual-comprar' ? FECHA_65 : g.slug === 'mejor-notebook-calidad-precio-para-estudiar-y-trabajar' ? FECHA_NB : g.slug === 'que-celular-comprar-segun-presupuesto-diciembre-2026' ? FECHA_CEL : g.slug === 'que-smart-tv-comprar-segun-presupuesto-diciembre-2026' ? FECHA_TVP : FECHA }]))

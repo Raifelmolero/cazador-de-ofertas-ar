@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-15T19:38:03+00:00",
+  "generado": "2026-12-16T22:35:23+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -10,25 +10,21 @@
       "frecuencia": "3 veces por día (12:00, 17:00 y 21:00)",
       "badge": "Automático · 3×/día",
       "ventana_horas": 18,
-      "ultima_actividad": "2026-12-15T18:08:54+00:00",
+      "ultima_actividad": "2026-12-16T22:35:22+00:00",
       "agentes": [
         {
           "nombre": "Cazador (bot)",
-          "tarea": "Revisó 5762 productos en la última corrida"
+          "tarea": "Revisó 5474 productos en la última corrida"
         }
       ],
       "metricas": [
         {
+          "label": "Telegram",
+          "valor": 3
+        },
+        {
           "label": "Facebook",
           "valor": 3
-        },
-        {
-          "label": "whatsapp_kit",
-          "valor": 3
-        },
-        {
-          "label": "Telegram",
-          "valor": 2
         },
         {
           "label": "Instagram",
@@ -40,7 +36,7 @@
         }
       ],
       "metricas_titulo": "Publicaciones en las últimas 24 h",
-      "ultimo_trabajo": "Sommier Y Colchón Espuma Serta Florida Pocket King 180x200 Azul"
+      "ultimo_trabajo": "Notebook Lenovo Yoga 7a 14 Ryzen Ai 5 430 512gb 16gb Táctil Beige"
     },
     {
       "id": "investigacion",
@@ -202,7 +198,7 @@
       "automatico": true,
       "frecuencia": "Diario (08:00)",
       "badge": "Diario 08:00",
-      "ultima_actividad": "2026-12-15T08:17:00+00:00",
+      "ultima_actividad": "2026-12-16T20:09:22+00:00",
       "ventana_horas": 26,
       "agentes": [
         {
@@ -214,7 +210,7 @@
       "entregas": [
         {
           "fecha": "",
-          "titulo": "✖ Última publicación hace 20 h"
+          "titulo": "✔ Última publicación hace 9 h"
         },
         {
           "fecha": "",

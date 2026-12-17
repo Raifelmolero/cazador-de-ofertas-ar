@@ -202,6 +202,8 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
   const ya = new Set(propios.map(e => e.href))
   const enlaces = [...propios, ...puentesDeGuia(g.slug).filter(e => !ya.has(e.href))]
   const fechas = fechasGuia(g.slug)
+  // Guías que mencionan «los duelos» en el texto: los /vs vivos van arriba, no solo al final.
+  const duelosArriba = /duelo/i.test(JSON.stringify([g.respuestaCorta, g.secciones, g.faq])) ? enlaces.filter(e => e.href.startsWith('/vs/')).slice(0, 4) : []
   // 3 guías relacionadas: primero las del mismo rubro, después las vecinas en la lista (nunca borradores).
   const otras = GUIAS.filter(x => x.slug !== g.slug && !x.borrador && !x.slug.includes('rally') && !esMarcaExcluida(x.titulo))
   const i0 = Math.max(0, GUIAS.findIndex(x => x.slug === g.slug))
@@ -423,6 +425,22 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
               ))}
             </ul>
           </section>
+        )}
+
+        {/* 17/12 Estratega: Clarity 15-17/12, /guias/iphone-o-samsung-cual-conviene-argentina = 8 clics muertos (el texto habla de «los duelos» y no había link arriba). */}
+        {duelosArriba.length >= 2 && (
+          <nav aria-label="Duelos modelo a modelo" className="mb-6">
+            <p className="mb-2 text-sm font-bold text-zinc-300">Duelos modelo a modelo, con el precio de hoy</p>
+            <ul className="flex flex-wrap gap-2">
+              {duelosArriba.map(e => (
+                <li key={e.href}>
+                  <a href={e.href} data-seccion="guia_duelos_arriba" className="inline-flex min-h-11 items-center rounded-xl border border-zinc-700 px-4 py-2 text-sm font-bold text-zinc-200 hover:border-yellow-400">
+                    {e.texto}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         )}
 
         {equipos.length > 0 && (

@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-17T19:40:24+00:00",
+  "generado": "2026-12-17T23:30:43+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -10,7 +10,7 @@
       "frecuencia": "3 veces por día (12:00, 17:00 y 21:00)",
       "badge": "Automático · 3×/día",
       "ventana_horas": 18,
-      "ultima_actividad": "2026-12-17T19:40:24+00:00",
+      "ultima_actividad": "2026-12-17T23:30:43+00:00",
       "agentes": [
         {
           "nombre": "Cazador (bot)",
@@ -40,7 +40,7 @@
         }
       ],
       "metricas_titulo": "Publicaciones en las últimas 24 h",
-      "ultimo_trabajo": "Sommier Y Colchón Espuma Serta Florida Pocket King 180x200 Azul"
+      "ultimo_trabajo": "Notebook Gamer ROG Strix G15 G513RM-HQ084W 15.6 Ryzen 7 6800h 8GB 512GB SSD Nvid"
     },
     {
       "id": "investigacion",

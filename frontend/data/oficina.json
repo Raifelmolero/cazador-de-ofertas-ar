@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-16T22:35:23+00:00",
+  "generado": "2026-12-17T04:32:04+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -10,33 +10,37 @@
       "frecuencia": "3 veces por día (12:00, 17:00 y 21:00)",
       "badge": "Automático · 3×/día",
       "ventana_horas": 18,
-      "ultima_actividad": "2026-12-16T22:35:22+00:00",
+      "ultima_actividad": "2026-12-17T04:32:04+00:00",
       "agentes": [
         {
           "nombre": "Cazador (bot)",
-          "tarea": "Revisó 5474 productos en la última corrida"
+          "tarea": "Revisó 5119 productos en la última corrida"
         }
       ],
       "metricas": [
         {
+          "label": "Facebook",
+          "valor": 5
+        },
+        {
           "label": "Telegram",
+          "valor": 4
+        },
+        {
+          "label": "whatsapp_kit",
           "valor": 3
         },
         {
-          "label": "Facebook",
-          "valor": 3
+          "label": "Threads",
+          "valor": 2
         },
         {
           "label": "Instagram",
           "valor": 1
-        },
-        {
-          "label": "Threads",
-          "valor": 1
         }
       ],
       "metricas_titulo": "Publicaciones en las últimas 24 h",
-      "ultimo_trabajo": "Notebook Lenovo Yoga 7a 14 Ryzen Ai 5 430 512gb 16gb Táctil Beige"
+      "ultimo_trabajo": "Samsung Qn85q7faagczb Smart Tv 85in Qled Q7f 4k Vision Ai"
     },
     {
       "id": "investigacion",

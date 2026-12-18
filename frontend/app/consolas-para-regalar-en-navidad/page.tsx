@@ -1,7 +1,7 @@
 // «Consolas para regalar en Navidad»: Switch 2 (con Mario Kart World y sola) y PS5 Slim con Astro Bot y GT7, con el precio
 // PÚBLICO leído en la ficha de Mercado Libre y el día y la hora de la lectura. Datos: data/lo-mas-vendido.json (de `main`).
-// Sin accesorios (no hay lectura confirmada en ficha). Cuotas solo con la redacción de la ficha (17/12: la ficha no mostraba cuotas de 0 interés).
-// La leyenda de entrega es textual de la ficha, con su propia hora de lectura; ninguna fecha límite inventada.
+// Sin accesorios (no hay lectura confirmada en ficha). Cuotas, vendedor y entrega salen de la `nota` del JSON (redacción de la ficha, con la hora de `leido_en`);
+// no se hardcodea ninguna lectura acá. Ninguna fecha límite inventada.
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import Footer from '@/components/Footer'
@@ -32,28 +32,17 @@ export const metadata: Metadata = {
 
 const IDS = ['MLA80242025', 'MLA49200061', 'MLA63094251']
 
-/** Qué incluye cada publicación (de su título) y la leyenda de entrega que mostraba la ficha, con la hora de esa lectura. */
-const FICHA: Record<string, { incluye: string; entrega: string; leida: string; cuotas?: string }> = {
-  MLA80242025: {
-    incluye: 'Consola Switch 2 de 256 GB con Mario Kart World (descargable) y 3 meses de Switch Online. Vendedor: Nintendo, tienda oficial.',
-    entrega: 'Llega gratis mañana',
-    leida: '17/12 a las 22:39',
-    cuotas:
-      'La ficha mostraba «Mismo precio en 6 cuotas de $266.666,50 con Mercado Crédito» y, en el detalle de medios de pago, mismo precio en hasta 12 cuotas con algunos bancos y hasta 24 cuotas con interés con Visa, Mastercard, Argencard, Cabal y Diners.',
-  },
-  MLA49200061: {
-    incluye: 'Consola Switch 2 de 256 GB, negra, sin juego incluido. Vendedor: Nintendo, tienda oficial.',
-    entrega: 'Llega gratis hoy',
-    leida: '14/12 a las 09:10',
-  },
-  MLA63094251: {
-    incluye: 'PlayStation 5 Slim Standard con los juegos Astro Bot y Gran Turismo 7. Vendedor: Casa del Audio, tienda oficial.',
-    entrega: 'LLEGA 6 DÍAS ANTES DE NAVIDAD · Llega gratis mañana',
-    leida: '17/12 a las 22:41',
-    cuotas:
-      'La ficha mostraba «12x $246.024,05 con Mercado Crédito» y, en el detalle de medios de pago, mismo precio en hasta 12 cuotas con algunos bancos.',
-  },
+/** Qué incluye cada publicación (de su título). Precio, cuotas, vendedor, entrega y hora de lectura salen del JSON de datos (`nota` y `leido_en`), no se repiten acá. */
+const INCLUYE: Record<string, string> = {
+  MLA80242025: 'Consola Switch 2 de 256 GB con Mario Kart World (descargable) y 3 meses de Switch Online.',
+  MLA49200061: 'Consola Switch 2 de 256 GB, negra, sin juego incluido.',
+  MLA63094251: 'PlayStation 5 Slim Standard con los juegos Astro Bot y Gran Turismo 7.',
 }
+
+/** Frase literal de la ficha entre «», tomada de la nota del JSON (p. ej. las cuotas). */
+const citaDeNota = (p: ProductoTop, palabra: string): string => p.nota?.match(new RegExp(`«([^»]*${palabra}[^»]*)»`))?.[1] ?? ''
+/** «Llegaba gratis hoy según la publicación», tal cual está en la nota del JSON. */
+const entregaDeNota = (p: ProductoTop): string => p.nota?.match(/Llegaba[^.]*/)?.[0] ?? ''
 
 const FAQS = [
   {
@@ -61,8 +50,8 @@ const FAQS = [
     a: 'Son los que mostraba cada ficha de Mercado Libre en el día y la hora que figuran debajo del precio, sin cupones personales. Pueden haber cambiado: confirmalos antes de pagar.',
   },
   {
-    q: '¿Se puede pagar la Switch 2 con Mario Kart en cuotas?',
-    a: 'La ficha mostraba «Mismo precio en 6 cuotas de $266.666,50 con Mercado Crédito» (leída el 17/12 a las 22:39) y, en medios de pago, mismo precio en hasta 12 cuotas con algunos bancos y hasta 24 cuotas con interés con Visa, Mastercard, Argencard, Cabal y Diners. Confirmá las cuotas de tu tarjeta en la publicación.',
+    q: '¿Las cuotas son las mismas con todas las tarjetas?',
+    a: 'No necesariamente. Cada ficha muestra las cuotas con Mercado Crédito y, en medios de pago, las de cada banco y tarjeta: confirmá las de tu tarjeta en la publicación antes de pagar.',
   },
   {
     q: '¿Hay accesorios o juegos sueltos en esta página?',
@@ -75,13 +64,17 @@ export default async function ConsolasRegaloPage() {
   const productos = IDS.map(id => todos.find(p => p.id === id)).filter((p): p is ProductoTop => Boolean(p))
   const a = 'text-yellow-400 hover:underline'
   const fecha = ultimaLectura(productos) || actualizado
+  const mk = productos.find(p => p.id === 'MLA80242025')
   const entregas = productos
-    .filter(p => FICHA[p.id])
-    .map(p => `${p.titulo.length > 40 ? `${p.titulo.slice(0, 38).trim()}…` : p.titulo} decía «${FICHA[p.id].entrega}» (leída el ${FICHA[p.id].leida})`)
+    .filter(p => entregaDeNota(p))
+    .map(p => `${p.titulo.length > 40 ? `${p.titulo.slice(0, 38).trim()}…` : p.titulo}: ${entregaDeNota(p).toLowerCase()} (leída el ${diaHora(p.leido_en)})`)
   const hasta = faqHastaCuando(productos.map(p => p.id), 'una consola')
   const faqs = [
     ...(productos.length
       ? [{ q: '¿Qué consola conviene regalar en Navidad 2026: la Switch 2 o la PS5?', a: `${respuestaConviene(productos)} Para decidir por tipo de juego, mirá la guía PS5 o Nintendo Switch 2.` }]
+      : []),
+    ...(mk && citaDeNota(mk, 'cuotas')
+      ? [{ q: '¿Se puede pagar la Switch 2 con Mario Kart en cuotas?', a: `La ficha mostraba «${citaDeNota(mk, 'cuotas')}» (leída el ${diaHora(mk.leido_en)}). Confirmá las cuotas de tu tarjeta en la publicación.` }]
       : []),
     { ...hasta, a: `${hasta.a}${entregas.length ? ` Lo que decían estas fichas: ${entregas.join('; ')}.` : ''}` },
     ...FAQS,
@@ -147,11 +140,7 @@ export default async function ConsolasRegaloPage() {
                   <ol>
                     <TarjetaTop p={p} />
                   </ol>
-                  {FICHA[p.id] && (
-                    <p className="mt-1 px-1 text-sm leading-relaxed text-zinc-400">
-                      {FICHA[p.id].incluye} La ficha decía «{FICHA[p.id].entrega}» (leída el {FICHA[p.id].leida}, domicilio en CABA).{FICHA[p.id].cuotas ? ` ${FICHA[p.id].cuotas}` : ''}
-                    </p>
-                  )}
+                  {INCLUYE[p.id] && <p className="mt-1 px-1 text-sm leading-relaxed text-zinc-400">{INCLUYE[p.id]}</p>}
                 </div>
               ))}
             </div>

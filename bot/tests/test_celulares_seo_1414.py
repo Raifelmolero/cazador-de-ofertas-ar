@@ -107,11 +107,14 @@ class TestPaginas(unittest.TestCase):
             src = visible(f)
             self.assertNotRegex(src, r"99\s*%|tope \$?100", f)
             self.assertNotIn("18 cuotas sin", src.lower(), f)
-        # Switch 2 + Mario Kart (releída el 17/12 22:39): «6 cuotas de $266.666,50 con Mercado Crédito»; hasta 12 cuotas mismo precio con algunos
-        # bancos y hasta 24 con interés. Nunca «sin interés» ni «18 cuotas» a secas.
+        # Switch 2 + Mario Kart: la página toma las cuotas de la nota del JSON (ficha del 18/12: «Mismo precio en 6 cuotas de $266.666,50 con
+        # Mercado Crédito»); ya no cita medios de pago que no se releyeron hoy. Nunca «sin interés» ni «18 cuotas» a secas.
         cons = visible("app/consolas-para-regalar-en-navidad/page.tsx")
-        self.assertIn("Mismo precio en 6 cuotas de $266.666,50 con Mercado Crédito", cons)
-        self.assertIn("hasta 24 cuotas con interés", cons)
+        self.assertIn("citaDeNota(mk, 'cuotas')", cons)
+        self.assertNotIn("hasta 24 cuotas", cons)
+        datos = json.loads((FRONT / "data" / "lo-mas-vendido.json").read_text(encoding="utf-8"))
+        mk = next(p for p in datos["productos"] if p["id"] == "MLA80242025")
+        self.assertIn("«Mismo precio en 6 cuotas de $266.666,50 con Mercado Crédito»", mk["nota"])
         self.assertNotRegex(cons, r"sin inter[eé]s|1\.499\.999")
         self.assertNotRegex(cons, r"NAVIDADNINTENDO|25\.000", "cupón de Nintendo sin confirmar")
 

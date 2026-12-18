@@ -1,29 +1,10 @@
-// Fichas /precio/[slug] de los 11 regalos de la guía «Regalos caros de Navidad» (lib/guias-navidad-1313.ts) que
-// el bot no sigue. Cada precio se leyó en la ficha de Mercado Libre el 13/12/2026 a las 15:00; la serie tiene un solo
+// Fichas /precio/[slug] de los 9 regalos de la guía «Regalos caros de Navidad» (lib/guias-navidad-1313.ts) que
+// el bot no sigue (hoy 9: se sacaron el árbol Rocig y la cortina de luces, no disponibles el 18/12). Cada precio es el PÚBLICO («En cuotas») leído en la ficha de Mercado Libre el 18/12/2026 entre las 08:03 y las 09:34; la serie tiene un solo
 // punto y no hay mínimo ni descuento. Se suman a SEGUIDOS_MANUALES (mismas reglas: 60 días de vigencia, el bot manda
 // si empieza a seguir alguno).
 import type { SeguidoManual } from '@/lib/seguidos-manuales'
 
 export const SEGUIDOS_REGALOS_1313: SeguidoManual[] = [
-  {
-    id: 'MLA25678472',
-    slug: 'arbol-de-navidad-rocig-premium-1-80m-pie-metal-mla25678472',
-    titulo: 'Árbol De Navidad Rocig Premium 1,80m Pie Metal Reforzado - Color Verde',
-    url: 'https://www.mercadolibre.com.ar/arbol-de-navidad-rocig-premium-180m-pie-metal-reforzado-color-verde/p/MLA25678472?matt_word=web&matt_tool=37267219',
-    img: 'https://http2.mlstatic.com/D_NQ_NP_920108-MLA121089163448_122026-O.webp',
-    precio_lista: 179999,
-    ultimo_visto: '2026-12-13',
-    relampago: false,
-    min: 179999,
-    min_ts: '2026-12-13',
-    desde: '2026-12-13',
-    serie: [
-      ['2026-12-13', 179999],
-    ],
-    seoTitulo: 'Árbol De Navidad Rocig Premium 1,80m Pie: precio hoy',
-    seoDescripcion:
-      'Árbol De Navidad Rocig Premium 1,80m Pie: ver precio en Mercado Libre y entrar a la publicación.',
-  },
   {
     id: 'MLA62547858',
     slug: 'arbol-de-navidad-premium-nevado-2-10-mts-pie-mla62547858',
@@ -31,13 +12,13 @@ export const SEGUIDOS_REGALOS_1313: SeguidoManual[] = [
     url: 'https://www.mercadolibre.com.ar/arbol-de-navidad-premium-nevado-210-mts-pie-metalico-arbolito-navideno-sheshu/p/MLA62547858?matt_word=web&matt_tool=37267219',
     img: 'https://http2.mlstatic.com/D_NQ_NP_866845-MLA117316268928_102026-O.webp',
     precio_lista: 269999,
-    ultimo_visto: '2026-12-13',
+    ultimo_visto: '2026-12-18',
     relampago: false,
     min: 269999,
-    min_ts: '2026-12-13',
-    desde: '2026-12-13',
+    min_ts: '2026-12-18',
+    desde: '2026-12-18',
     serie: [
-      ['2026-12-13', 269999],
+      ['2026-12-18', 269999],
     ],
     seoTitulo: 'Árbol De Navidad Premium Nevado 2,10 Mts: precio hoy',
     seoDescripcion:
@@ -49,14 +30,14 @@ export const SEGUIDOS_REGALOS_1313: SeguidoManual[] = [
     titulo: 'Inflable Gigante Saludo Santa Papa Noel 2,4 Mts Deco Navidad Color Rojo',
     url: 'https://www.mercadolibre.com.ar/inflable-gigante-saludo-santa-papa-noel-24-mts-deco-navidad-color-rojo/p/MLA59170863?matt_word=web&matt_tool=37267219',
     img: 'https://http2.mlstatic.com/D_NQ_NP_769108-MLA93965926474_102025-O.webp',
-    precio_lista: 227990,
-    ultimo_visto: '2026-12-13',
+    precio_lista: 239990,
+    ultimo_visto: '2026-12-18',
     relampago: false,
-    min: 227990,
-    min_ts: '2026-12-13',
-    desde: '2026-12-13',
+    min: 239990,
+    min_ts: '2026-12-18',
+    desde: '2026-12-18',
     serie: [
-      ['2026-12-13', 227990],
+      ['2026-12-18', 239990],
     ],
     seoTitulo: 'Inflable Gigante Saludo Santa Papa Noel 2,4: precio hoy',
     seoDescripcion:
@@ -69,36 +50,17 @@ export const SEGUIDOS_REGALOS_1313: SeguidoManual[] = [
     url: 'https://www.mercadolibre.com.ar/arbol-de-navidad-inflable-gigante-premium-con-luces-verde/p/MLA63174092?matt_word=web&matt_tool=37267219',
     img: 'https://http2.mlstatic.com/D_NQ_NP_684161-MLA101352979577_122025-O.webp',
     precio_lista: 200823,
-    ultimo_visto: '2026-12-13',
+    ultimo_visto: '2026-12-18',
     relampago: false,
     min: 200823,
-    min_ts: '2026-12-13',
-    desde: '2026-12-13',
+    min_ts: '2026-12-18',
+    desde: '2026-12-18',
     serie: [
-      ['2026-12-13', 200823],
+      ['2026-12-18', 200823],
     ],
     seoTitulo: 'Árbol De Navidad Inflable Gigante Premium: precio hoy',
     seoDescripcion:
       'Árbol De Navidad Inflable Gigante Premium: ver precio en Mercado Libre y entrar a la publicación.',
-  },
-  {
-    id: 'MLA87785420',
-    slug: 'cortina-de-luces-led-inteligente-3x3-audioritmica-usb-multicolor-mla87785420',
-    titulo: 'Cortina De Luces Led Inteligente 3x3 Audioritmica Usb Multicolor',
-    url: 'https://www.mercadolibre.com.ar/cortina-de-luces-led-inteligente-3x3-audioritmica-usb-multicolor/p/MLA87785420?matt_word=web&matt_tool=37267219',
-    img: 'https://http2.mlstatic.com/D_NQ_NP_934065-MLA121693869130_122026-O.webp',
-    precio_lista: 91049,
-    ultimo_visto: '2026-12-13',
-    relampago: false,
-    min: 91049,
-    min_ts: '2026-12-13',
-    desde: '2026-12-13',
-    serie: [
-      ['2026-12-13', 91049],
-    ],
-    seoTitulo: 'Cortina De Luces Led Inteligente 3x3: precio hoy',
-    seoDescripcion:
-      'Cortina De Luces Led Inteligente 3x3: ver precio en Mercado Libre y entrar a la publicación.',
   },
   {
     id: 'MLAU5863815148',
@@ -107,13 +69,13 @@ export const SEGUIDOS_REGALOS_1313: SeguidoManual[] = [
     url: 'https://www.mercadolibre.com.ar/set-x-62-esferas-adornos-arbol-de-navidad-decoracion-surtido/up/MLAU5863815148?matt_word=web&matt_tool=37267219',
     img: 'https://http2.mlstatic.com/D_NQ_NP_616661-MLA119444322446_112026-O.webp',
     precio_lista: 50430,
-    ultimo_visto: '2026-12-13',
+    ultimo_visto: '2026-12-18',
     relampago: false,
     min: 50430,
-    min_ts: '2026-12-13',
-    desde: '2026-12-13',
+    min_ts: '2026-12-18',
+    desde: '2026-12-18',
     serie: [
-      ['2026-12-13', 50430],
+      ['2026-12-18', 50430],
     ],
     seoTitulo: 'Set X 62 Esferas Adornos Arbol De Navidad: precio hoy',
     seoDescripcion:
@@ -125,14 +87,14 @@ export const SEGUIDOS_REGALOS_1313: SeguidoManual[] = [
     titulo: 'Juego De Copas Cristal Bohemia 36 Piezas Sandra',
     url: 'https://www.mercadolibre.com.ar/juego-de-copas-cristal-bohemia-36-piezas-sandra/up/MLAU151426342?matt_word=web&matt_tool=37267219',
     img: 'https://http2.mlstatic.com/D_NQ_NP_804965-MLA99221662641_112025-O.webp',
-    precio_lista: 426654,
-    ultimo_visto: '2026-12-13',
+    precio_lista: 489449,
+    ultimo_visto: '2026-12-18',
     relampago: false,
-    min: 426654,
-    min_ts: '2026-12-13',
-    desde: '2026-12-13',
+    min: 489449,
+    min_ts: '2026-12-18',
+    desde: '2026-12-18',
     serie: [
-      ['2026-12-13', 426654],
+      ['2026-12-18', 489449],
     ],
     seoTitulo: 'Juego De Copas Cristal Bohemia 36 Piezas: precio hoy',
     seoDescripcion:
@@ -144,14 +106,14 @@ export const SEGUIDOS_REGALOS_1313: SeguidoManual[] = [
     titulo: 'Cafetera espresso Oster Superautomatica Perfect Brew 19 Bares de presión EM8101AR',
     url: 'https://www.mercadolibre.com.ar/cafetera-espresso-oster-superautomatica-perfect-brew-19-bares-de-presion-em8101ar/p/MLA82853602?matt_word=web&matt_tool=37267219',
     img: 'https://http2.mlstatic.com/D_NQ_NP_818046-MLA121936033789_112026-O.webp',
-    precio_lista: 1245999,
-    ultimo_visto: '2026-12-13',
+    precio_lista: 1365798,
+    ultimo_visto: '2026-12-18',
     relampago: false,
-    min: 1245999,
-    min_ts: '2026-12-13',
-    desde: '2026-12-13',
+    min: 1365798,
+    min_ts: '2026-12-18',
+    desde: '2026-12-18',
     serie: [
-      ['2026-12-13', 1245999],
+      ['2026-12-18', 1365798],
     ],
     seoTitulo: 'Cafetera espresso Oster Superautomatica: precio hoy',
     seoDescripcion:
@@ -164,13 +126,13 @@ export const SEGUIDOS_REGALOS_1313: SeguidoManual[] = [
     url: 'https://www.mercadolibre.com.ar/taladro-percutor-bosch-brushless-gsb-18v150nm-2-baterias/up/MLAU126361700?matt_word=web&matt_tool=37267219',
     img: 'https://http2.mlstatic.com/D_NQ_NP_915328-MLA100965590029_122025-O.webp',
     precio_lista: 940910,
-    ultimo_visto: '2026-12-13',
+    ultimo_visto: '2026-12-18',
     relampago: false,
     min: 940910,
-    min_ts: '2026-12-13',
-    desde: '2026-12-13',
+    min_ts: '2026-12-18',
+    desde: '2026-12-18',
     serie: [
-      ['2026-12-13', 940910],
+      ['2026-12-18', 940910],
     ],
     seoTitulo: 'Taladro Percutor Bosch Brushless Gsb: precio hoy',
     seoDescripcion:
@@ -183,13 +145,13 @@ export const SEGUIDOS_REGALOS_1313: SeguidoManual[] = [
     url: 'https://www.mercadolibre.com.ar/taladro-percutor-20v-13mm-dewalt-dcd796-baterias-y-cargador/up/MLAU269365028?matt_word=web&matt_tool=37267219',
     img: 'https://http2.mlstatic.com/D_NQ_NP_938993-MLA92933904777_092025-O.webp',
     precio_lista: 838756,
-    ultimo_visto: '2026-12-13',
+    ultimo_visto: '2026-12-18',
     relampago: false,
     min: 838756,
-    min_ts: '2026-12-13',
-    desde: '2026-12-13',
+    min_ts: '2026-12-18',
+    desde: '2026-12-18',
     serie: [
-      ['2026-12-13', 838756],
+      ['2026-12-18', 838756],
     ],
     seoTitulo: 'Taladro Percutor 20v 13mm Dewalt Dcd796: precio hoy',
     seoDescripcion:
@@ -201,14 +163,14 @@ export const SEGUIDOS_REGALOS_1313: SeguidoManual[] = [
     titulo: 'Sony Playstation 5 consola Slim Standard + Juego Astro Bot Y Gt7',
     url: 'https://www.mercadolibre.com.ar/sony-playstation-5-consola-slim-standard-juego-astro-bot-y-gt7/p/MLA63094251?matt_word=web&matt_tool=37267219',
     img: 'https://http2.mlstatic.com/D_NQ_NP_736294-MLA101162877425_122025-O.webp',
-    precio_lista: 2099999,
-    ultimo_visto: '2026-12-13',
+    precio_lista: 2199999,
+    ultimo_visto: '2026-12-18',
     relampago: false,
-    min: 2099999,
-    min_ts: '2026-12-13',
-    desde: '2026-12-13',
+    min: 2199999,
+    min_ts: '2026-12-18',
+    desde: '2026-12-18',
     serie: [
-      ['2026-12-13', 2099999],
+      ['2026-12-18', 2199999],
     ],
     seoTitulo: 'Sony Playstation 5 consola Slim Standard +: precio hoy',
     seoDescripcion:

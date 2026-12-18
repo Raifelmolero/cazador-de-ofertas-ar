@@ -41,6 +41,19 @@ def test_sin_cuotas_sin_interes_ni_vigencia_inventada():
     assert not re.search(r"sin inter[eé]s|19/12|1\.349\.999", PAGINA)
 
 
-def test_pagina_lleva_hora_de_lectura_de_hoy():
-    assert "17/12 a las 22:39" in PAGINA and "17/12 a las 22:41" in PAGINA
+def test_pagina_no_hardcodea_lecturas_viejas():
+    # 18/12: precio, cuotas, vendedor, entrega y hora salen del JSON (nota + leido_en); la página ya no fija la lectura del 17/12.
+    assert "17/12" not in PAGINA and "22:39" not in PAGINA and "22:41" not in PAGINA
     assert "14/12 a las 09:16" not in PAGINA and "14/12 a las 07:35" not in PAGINA
+    assert "const FICHA" not in PAGINA and "266.666,50" not in PAGINA and "246.024" not in PAGINA
+    assert "citaDeNota(mk, 'cuotas')" in PAGINA and "diaHora(p.leido_en)" in PAGINA
+
+
+def test_datos_del_json_de_las_tres_consolas_son_de_hoy():
+    for i in ("MLA80242025", "MLA49200061", "MLA63094251"):
+        assert POR_ID[i]["leido_en"].startswith("2026-12-18T"), i
+        assert "Llegaba" in POR_ID[i]["nota"], i
+    # Releídas en Chrome el 18/12 entre las 09:27 y las 09:28: mismos precios públicos («En cuotas»)
+    assert POR_ID["MLA49200061"]["precio"] == 1489000
+    assert "GAME SENSE" in POR_ID["MLA49200061"]["nota"]
+    assert "Casa del Audio" not in POR_ID["MLA63094251"]["nota"]  # el vendedor de la columna pública no es el del «Mejor precio» de la cuenta

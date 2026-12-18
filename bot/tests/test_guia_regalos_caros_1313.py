@@ -1,4 +1,4 @@
-"""Guía «Regalos caros de Navidad» del 13/12: precios == lectura de ML, sin palabras prohibidas, links que existen."""
+"""Guía «Regalos caros de Navidad» (13/12, precios releídos el 18/12): precios == lectura de ML, sin palabras prohibidas, links que existen."""
 import json
 import re
 import unittest
@@ -8,15 +8,17 @@ FRONT = Path(__file__).resolve().parents[2] / "frontend"
 GUIA = FRONT / "lib" / "guias-navidad-1313.ts"
 SLUG = "regalos-caros-navidad-2026-casa-cocina-tecnologia"
 
-# Lectura en la ficha viva de ML, 13/12/2026 ~15:00 (id -> precio entero, sin centavos).
+# Lectura en la ficha viva de ML, 18/12/2026 entre las 08:03 y las 09:34 (id -> precio entero, sin centavos): columna pública «En cuotas»,
+# nunca el «Mejor precio» de la cuenta lectora (ahí estaban los precios viejos del 13/12 de copas, Oster y PS5).
 PRECIOS = {
-    "MLA25678472": 179999, "MLA62547858": 269999, "MLA59170863": 227990, "MLA63174092": 200823,
-    "MLA87785420": 91049, "MLAU5863815148": 50430, "MLAU151426342": 426654, "MLA36816568": 187649,
-    "MLA82853602": 1245999, "MLA63908884": 1444999, "MLAU126361700": 940910, "MLAU269365028": 838756,
-    "MLA78830231": 2701328, "MLA45515203": 1949999, "MLA63094251": 2099999,
+    "MLA62547858": 269999, "MLA59170863": 239990, "MLA63174092": 200823, "MLAU5863815148": 50430,
+    "MLAU151426342": 489449, "MLA82853602": 1365798, "MLA63908884": 1444999, "MLAU126361700": 940910,
+    "MLAU269365028": 838756, "MLA78830231": 3134986, "MLA45515203": 2500000, "MLA63094251": 2199999,
 }
-# Lectura en ficha, 14/12/2026 07:35 (sin cupón de cuenta). No tienen ficha /precio/: linkean a /lo-mas-vendido.
-PRECIOS_1412 = {"MLA1066172675": 1999999, "MLA80705739": 3499999, "MLA63160585": 4599999, "MLA70269412": 1299999, "AIRPODS": 599000}
+# Lectura 18/12 08:00-08:03 (sin cupón de cuenta). No tienen ficha /precio/: linkean a /lo-mas-vendido y salen de ese JSON.
+PRECIOS_LV = {"MLA1066172675": 1999999, "MLA80705739": 3925589, "MLA70269412": 1299999, "MLA54106888": 448499}
+# Sacados el 18/12: sin compra directa pública o publicación no disponible.
+SACADOS = r"legion|rocig|cortina de luces|freidora"
 EXCLUIDAS = r"\b(hp|hewlett|omen|victus|omnibook|bgh|vivobook|likon)\b"
 PROHIBIDO = r"rally|concurso|sorteo|premio|afiliad|comisi[oó]n|m[ií]nimo hist[oó]rico|%"
 
@@ -36,12 +38,14 @@ def pesos(texto):
 class TestGuiaRegalosCaros1313(unittest.TestCase):
     def test_precios_del_texto_son_los_leidos(self):
         usados = pesos(cuerpo())
-        self.assertEqual(usados, set(PRECIOS.values()) | set(PRECIOS_1412.values()))
+        self.assertEqual(usados, set(PRECIOS.values()) | set(PRECIOS_LV.values()))
 
     def test_cada_precio_lleva_fecha_y_aviso(self):
         src = cuerpo()
-        self.assertIn("visto el 13/12 a las 15:00 en Mercado Libre", src)
-        self.assertIn("visto el 14/12 a las 07:35 en Mercado Libre", src)
+        self.assertIn("a las ${hora} en Mercado Libre", src)
+        self.assertIn("visto el 18/12 a las", src)
+        self.assertNotRegex(src, r"13/12 (a las )?15:00|14/12 (a las )?07:35")
+        self.assertNotRegex(src, SACADOS, "productos sacados el 18/12")
         self.assertRegex(src, r"pueden? (haber )?cambia")
 
     def test_sin_palabras_prohibidas(self):
@@ -51,13 +55,19 @@ class TestGuiaRegalosCaros1313(unittest.TestCase):
         self.assertNotRegex(src, r"60 ?%")
         self.assertNotRegex(src, r"se agot[oó]|agotad[oa]s?\b")
 
-    def test_taladros_dicen_llega_en_1_dia(self):
+    def test_lo_vendido_json_coincide_con_la_guia(self):
+        datos = {p["id"]: p for p in json.loads(leer("data/lo-mas-vendido.json"))["productos"]}
+        for i, precio in PRECIOS_LV.items():
+            self.assertEqual(datos[i]["precio"], precio, i)
+        for i in ("MLA78830231", "MLA45515203", "MLA63094251"):
+            self.assertEqual(datos[i]["precio"], PRECIOS[i], i)
+
+    def test_entrega_de_los_que_llegan_tarde(self):
         src = cuerpo()
-        for ini in ("Herramientas: taladro Bosch", "Taladro percutor DeWalt"):
-            sec = src.split(f"h: '{ini}", 1)[1].split("\n      },", 1)[0]
-            self.assertIn("llega en 1 día", sec)
+        self.assertIn("Llega el sábado 26 de diciembre", src)
+        self.assertIn("Llega entre el 28/12 y el 4/1", src)
         tabla = re.findall(r"\['(?:Taladro[^']*)', 'Herramientas', '[^']*', '([^']*)'\]", src)
-        self.assertEqual(tabla, ["Llega en 1 día", "Llega en 1 día"])
+        self.assertEqual(tabla, ["Llega gratis hoy", "Llega gratis hoy"])
 
     def test_seo_dentro_de_los_limites(self):
         src = cuerpo()
@@ -97,10 +107,13 @@ class TestGuiaRegalosCaros1313(unittest.TestCase):
             ficha = m.group(1)
             self.assertIn("matt_tool=37267219", ficha, i)
             self.assertNotRegex(ficha, r"tracking|matt_campaign|reco_", i)
-            self.assertIn(f"['2026-12-13', {precio}]", ficha, i)
+            self.assertIn(f"['2026-12-18', {precio}]", ficha, i)
+            self.assertIn("ultimo_visto: '2026-12-18'", ficha, i)
             self.assertNotRegex(ficha, EXCLUIDAS)
         nuevas = [i for i in PRECIOS if f"id: '{i}'," in man]
-        self.assertEqual(len(nuevas), 11)
+        self.assertEqual(len(nuevas), 9)
+        for i in ("MLA25678472", "MLA87785420"):
+            self.assertNotIn(f"id: '{i}',", man, i)
 
     def test_registrada_y_enlazada(self):
         self.assertIn("...GUIAS_NAVIDAD_1313", leer("lib/guias.ts"))

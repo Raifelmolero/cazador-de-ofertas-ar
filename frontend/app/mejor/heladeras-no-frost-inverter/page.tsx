@@ -19,11 +19,18 @@ const visibles = HELADERAS.slice(0, 12)
 const fechas = HELADERAS.map(h => h.visto).filter((f): f is string => !!f).sort()
 const actualizado = fechas.length ? fechaAR(fechas[fechas.length - 1]) : null
 const masBarata = HELADERAS[0]
-const TITULO = 'Mejor heladera no frost inverter: cuál comprar y precios de hoy'
+const TOPE = 1200000
+const HASTA_TOPE = HELADERAS.filter(h => h.precio <= TOPE)
+const conLitros = HASTA_TOPE.filter(h => h.litros)
+const masLitrosPorPeso = [...conLitros].sort((a, b) => a.precio / (a.litros as number) - b.precio / (b.litros as number))[0]
+const masGrande = [...conLitros].sort((a, b) => (b.litros as number) - (a.litros as number))[0]
+const porLitro = (h: { precio: number; litros: number | null }) => (h.litros ? pesos(Math.round(h.precio / h.litros)) : '—')
+const corto = (t: string) => t.replace(/^Heladera\s+/i, '').replace(/\s+/g, ' ').trim()
+const TITULO = 'Mejor heladera no frost inverter: cuál comprar hasta $1,2 millones (precios de hoy)'
 
 const DESC = descripcionSeo(
   masBarata
-    ? `Cómo elegir una heladera no frost inverter: litros según tu hogar, tipo (freezer arriba, side by side, french door), consumo y precio real. ${HELADERAS.length} modelos desde ${pesos(masBarata.precio)}.`
+    ? `Qué heladera no frost inverter comprar hasta $1,2 millones: ${HASTA_TOPE.length} modelos desde ${pesos(masBarata.precio)}${actualizado ? ` (precios vistos hasta el ${actualizado})` : ''}, litros según tu hogar y consumo.`
     : 'Cómo elegir una heladera no frost inverter: litros según tu hogar, tipo, consumo y cómo detectar un descuento inflado.'
 )
 
@@ -35,9 +42,11 @@ export const metadata: Metadata = {
   openGraph: { title: TITULO, description: DESC, url: URL_PAGINA, type: 'article', locale: 'es_AR', siteName: 'Cazador de Ofertas AR' },
 }
 
-const RESUMEN = `Para una pareja o una familia de 3 alcanzan 250 a 350 litros; para 4 o más, de 350 a 450 litros o una side by side. Conviene que sea no frost (no hay que descongelar) e inverter (gasta menos luz y hace menos ruido).${
-  masBarata ? ` Hoy el modelo de menor precio del listado es ${masBarata.titulo}, a ${pesos(masBarata.precio)}${actualizado ? ` (visto el ${actualizado})` : ''}.` : ''
-} En Black Friday desconfiá del porcentaje anunciado: mirá el precio final y comparalo entre vendedores.`
+const RESUMEN_TOPE = masLitrosPorPeso
+  ? `Con hasta ${pesos(TOPE)} hoy hay ${HASTA_TOPE.length} heladeras no frost inverter en el listado. La más barata es ${corto(masBarata.titulo)}, a ${pesos(masBarata.precio)}${masBarata.visto ? ` (visto el ${fechaAR(masBarata.visto)})` : ''}. La que más litros da por peso es ${corto(masLitrosPorPeso.titulo)}: ${masLitrosPorPeso.litros} L a ${pesos(masLitrosPorPeso.precio)} (${porLitro(masLitrosPorPeso)} por litro)${masGrande && masGrande.id !== masLitrosPorPeso.id ? `, y la más grande dentro del tope es ${corto(masGrande.titulo)} (${masGrande.litros} L, ${pesos(masGrande.precio)})` : ''}. `
+  : ''
+
+const RESUMEN = `${RESUMEN_TOPE}Para una pareja o una familia de 3 alcanzan 250 a 350 litros; para 4 o más, de 350 a 450 litros o una side by side. Conviene que sea no frost (no hay que descongelar) e inverter (gasta menos luz y hace menos ruido). En Navidad y verano desconfiá del porcentaje anunciado: mirá el precio final y comparalo entre vendedores. Los precios se mueven de un día para otro: confirmalo en Mercado Libre antes de comprar.`
 
 const LITROS = [
   { hogar: '1 a 2 personas', litros: '150 a 250 L', tipo: 'Freezer arriba, no frost' },
@@ -47,6 +56,12 @@ const LITROS = [
 ]
 
 const FAQS = [
+  ...(masLitrosPorPeso
+    ? [{
+        q: '¿Qué heladera no frost inverter conviene comprar hasta $1.200.000?',
+        a: `Según el listado${actualizado ? ` (precios vistos hasta el ${actualizado})` : ''}: para 2 o 3 personas, las de 244 a 334 L son las más baratas; para 4 o más, buscá 350 L o más. Dentro del tope, la de mejor relación litros/precio es ${corto(masLitrosPorPeso.titulo)} (${masLitrosPorPeso.litros} L, ${pesos(masLitrosPorPeso.precio)}). Antes de pagar, medí el hueco y la puerta de entrada, y comprobá el precio final y las cuotas en Mercado Libre.`,
+      }]
+    : []),
   { q: '¿Cuántos litros necesito en una heladera?', a: 'Como regla práctica, unos 100 a 120 litros por persona más un margen si comprás por mes o usás mucho freezer. Una pareja anda bien con 250 L; una familia de 4, con 350 a 450 L. Una heladera muy grande para pocas personas gasta luz de más.' },
   { q: '¿Qué significa no frost?', a: 'Que el freezer y la heladera se enfrían con aire circulando, así que no se forma hielo y no hay que descongelarla. Es la tecnología estándar hoy en las heladeras medianas y grandes.' },
   { q: '¿Vale la pena el inverter en una heladera?', a: 'El inverter regula la velocidad del compresor en lugar de prenderlo y apagarlo: consume menos, mantiene la temperatura más estable y suena menos. Suele costar algo más, pero se recupera en la factura de luz porque la heladera funciona las 24 horas. Podés hacer la cuenta con la calculadora de consumo eléctrico del sitio.' },
@@ -141,7 +156,7 @@ export default function MejorHeladerasPage() {
         {visibles.length > 0 && (
           <section className="mb-10">
             <h2 className="font-display text-xl sm:text-2xl font-black mb-1">Heladeras no frost inverter hoy ({visibles.length})</h2>
-            <p className="mb-3 text-xs text-zinc-500">Ordenadas de menor a mayor precio. Cada ficha dice cuándo vimos el precio; confirmalo en Mercado Libre antes de comprar.</p>
+            <p className="mb-3 text-xs text-zinc-500">Ordenadas de menor a mayor precio; «Por litro» es el precio dividido los litros. Cada ficha dice cuándo vimos el precio; confirmalo en Mercado Libre antes de comprar.</p>
             <div className="overflow-x-auto mb-4">
               <table className="w-full text-sm">
                 <thead>
@@ -149,7 +164,8 @@ export default function MejorHeladerasPage() {
                     <th className="py-2 pr-4 font-semibold">Modelo</th>
                     <th className="py-2 pr-4 font-semibold">Tipo</th>
                     <th className="py-2 pr-4 font-semibold">Litros</th>
-                    <th className="py-2 font-semibold">Precio</th>
+                    <th className="py-2 pr-4 font-semibold">Precio</th>
+                    <th className="py-2 font-semibold">Por litro</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-zinc-900 text-zinc-200">
@@ -160,7 +176,8 @@ export default function MejorHeladerasPage() {
                       </td>
                       <td className="pr-4 whitespace-nowrap">{h.tipo}</td>
                       <td className="pr-4 whitespace-nowrap">{h.litros ? `${h.litros} L` : '—'}</td>
-                      <td className="whitespace-nowrap font-bold text-yellow-400">{pesos(h.precio)}</td>
+                      <td className="pr-4 whitespace-nowrap font-bold text-yellow-400">{pesos(h.precio)}</td>
+                      <td className="whitespace-nowrap text-zinc-400">{porLitro(h)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -186,6 +203,8 @@ export default function MejorHeladerasPage() {
         <section className="mb-10 max-w-3xl">
           <h2 className="font-display text-xl sm:text-2xl font-black mb-3">Seguí mirando</h2>
           <ul className="space-y-1.5">
+            <li><Link href="/mejor/lavarropas" className="font-bold text-yellow-400 hover:underline">🧺 Mejor lavarropas →</Link></li>
+            <li><Link href="/guias/mejor-aire-acondicionado-2026" className="font-bold text-yellow-400 hover:underline">❄️ Qué aire acondicionado comprar →</Link></li>
             <li><Link href="/mejores/black-friday-heladeras" className="font-bold text-yellow-400 hover:underline">🧊 Heladeras en oferta para Navidad →</Link></li>
             <li><Link href="/descuentos-inflados" className="font-bold text-yellow-400 hover:underline">🚩 Descuentos inflados: cómo detectarlos →</Link></li>
             <li><Link href="/calculadora-consumo-electrico" className="font-bold text-yellow-400 hover:underline">⚡ Calculadora de consumo eléctrico →</Link></li>

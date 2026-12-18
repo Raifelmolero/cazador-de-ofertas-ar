@@ -191,7 +191,7 @@ def _node(js: str):
 
 @pytest.mark.skipif(NODE is None, reason="node no disponible")
 class TestValidacionTs(unittest.TestCase):
-    AHORA = "2026-12-14T12:00:00-03:00"
+    AHORA = "2026-12-17T23:00:00-03:00"
 
     def _lista(self, productos, extra=""):
         doc = {"actualizado": "2026-12-14T00:00:00-03:00", "productos": productos}

@@ -107,10 +107,11 @@ class TestPaginas(unittest.TestCase):
             src = visible(f)
             self.assertNotRegex(src, r"99\s*%|tope \$?100", f)
             self.assertNotIn("18 cuotas sin", src.lower(), f)
-        # Switch 2 + Mario Kart: 9x $249.175,31 como la muestra la ficha; las 18 cuotas solo con Mastercard y Cabal, nunca «sin interés» a secas
+        # Switch 2 + Mario Kart (releída el 17/12 22:39): «6 cuotas de $266.666,50 con Mercado Crédito»; hasta 12 cuotas mismo precio con algunos
+        # bancos y hasta 24 con interés. Nunca «sin interés» ni «18 cuotas» a secas.
         cons = visible("app/consolas-para-regalar-en-navidad/page.tsx")
-        self.assertIn("9x $249.175,31", cons)
-        self.assertIn("18 cuotas al mismo precio con Mastercard y Cabal", cons)
+        self.assertIn("Mismo precio en 6 cuotas de $266.666,50 con Mercado Crédito", cons)
+        self.assertIn("hasta 24 cuotas con interés", cons)
         self.assertNotRegex(cons, r"sin inter[eé]s|1\.499\.999")
         self.assertNotRegex(cons, r"NAVIDADNINTENDO|25\.000", "cupón de Nintendo sin confirmar")
 

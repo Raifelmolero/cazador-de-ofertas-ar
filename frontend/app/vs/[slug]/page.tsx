@@ -4,19 +4,22 @@
 import GuiasNavidad from '@/components/GuiasNavidad'
 import Link from 'next/link'
 import Image from 'next/image'
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 import type { Metadata } from 'next'
 import { tituloSeo, descripcionSeo, MAX_DESCRIPCION } from '@/lib/seo'
 import Footer from '@/components/Footer'
 import LastUpdated from '@/components/LastUpdated'
 import { getScrapedAt } from '@/lib/productos'
 import { disponibilidadLD, precioLD } from '@/lib/bf-jsonld'
-import { armarDuelo, diferencia, duelosConPrecio, getDuelo, type DueloArmado, type Lado } from '@/lib/vs'
+import { DUELOS, armarDuelo, diferencia, duelosConPrecio, getDuelo, type DueloArmado, type Lado } from '@/lib/vs'
 
 const DEALS_URL = 'https://cazadordeofertas.com.ar'
 const TELEGRAM_URL = 'https://t.me/cazadordeofertasar'
 
-export const generateStaticParams = () => duelosConPrecio().map(x => ({ slug: x.duelo.slug }))
+// Se arman todos los duelos, no solo los que hoy tienen precio: un duelo sin
+// ofertas en el día redirige (temporal) a su comparador en vez de dar 404.
+// Google ya los tiene indexados y los 404 salían en Search Console (dic 2026).
+export const generateStaticParams = () => DUELOS.map(d => ({ slug: d.slug }))
 export const dynamicParams = false
 
 const pesos = (n: number) => `$${n.toLocaleString('es-AR')}`
@@ -104,8 +107,9 @@ function Columna({ l }: { l: Lado }) {
 
 export default async function DueloPage({ params }: { params: Promise<{ slug: string }> }) {
   const d = getDuelo((await params).slug)
-  const x = d && armarDuelo(d)
-  if (!x) notFound()
+  if (!d) notFound()
+  const x = armarDuelo(d)
+  if (!x) redirect(`/comparador/${d.comparador}`)
   const url = `${DEALS_URL}/vs/${x.duelo.slug}`
   const hoy = fechaAR(getScrapedAt().toISOString().slice(0, 10))
   const dif = diferencia(x)

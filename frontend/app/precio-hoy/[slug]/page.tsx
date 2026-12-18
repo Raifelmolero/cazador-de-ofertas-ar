@@ -66,7 +66,15 @@ function lineaUrgencia(slug: string, visto: string | null | undefined, hoy = hoy
 const MAX_TITULO_CTR = 60
 const mesCorto = (cuando: string) => cuando.replace(/^(\S{3})\S*/, '$1')
 const ofertas = (n: number) => `${n} ${n === 1 ? 'oferta' : 'ofertas'}`
-const SEO_CTR: Record<string, { titulo: (desde: string, cuando: string) => ((n: string) => string)[]; descripcion: (desde: string, n: number) => string }> = {
+// Modelo concreto de la oferta más barata de hoy («iPhone 16 128 GB»); '' si el título no lo deja leer.
+// Sale de la misma lista que el «desde $X»: si cambia el precio o el modelo, el título lo sigue solo.
+const modeloIphone = (titulo?: string) => {
+  const m = titulo?.match(/iphone\s+(\d{1,2}e?)(?:\s+(pro max|pro|plus|air))?\s*\(?\s*(\d{2,4})\s*gb/i)
+  if (!m) return ''
+  const sufijo = m[2] ? ' ' + m[2].replace(/\b[a-z]/g, c => c.toUpperCase()) : ''
+  return `iPhone ${m[1]}${sufijo} ${m[3]} GB`
+}
+const SEO_CTR: Record<string, { titulo: (desde: string, cuando: string, modelo: string) => ((n: string) => string)[]; descripcion: (desde: string, n: number, modelo: string) => string }> = {
   'aire-acondicionado-inverter': {
     titulo: (desde, cuando) => [
       () => `Aire acondicionado inverter: precio hoy${desde} (${mesCorto(cuando)})`,
@@ -80,14 +88,15 @@ const SEO_CTR: Record<string, { titulo: (desde: string, cuando: string) => ((n: 
   // con «iPhone: precio hoy…». Terminado el BF, el título responde la pregunta de compra («cuánto sale»,
   // «precio hoy») con el menor precio real de hoy; sin variantes de Black Friday.
   iphone: {
-    titulo: (desde, cuando) => [
-      () => `Cuánto sale un iPhone hoy: modelos nuevos${desde}`,
+    // 17/12: 4.648 impresiones y 0 clics con «modelos nuevos». Ahora nombra el modelo más barato de hoy.
+    titulo: (desde, _cuando, modelo) => [
+      () => `Cuánto sale un ${modelo} hoy:${desde}`,
       () => `iPhone nuevo: precio hoy en Argentina${desde}`,
       () => 'Cuánto sale un iPhone nuevo hoy en Argentina',
     ],
     // 24/11 (ctr-cta): «nuevo» porque la lista ya no suma reacondicionados (lib/preciohoy, excluirTodo).
-    descripcion: (desde, n) =>
-      `Cuánto sale un iPhone nuevo hoy: desde ${desde} en Mercado Libre, ${ofertas(n)} comparadas con su historial de precio. Elegí el modelo y mirá cuál conviene.`,
+    descripcion: (desde, n, modelo) =>
+      `${modelo} nuevo desde ${desde} en Mercado Libre hoy. Compará ${ofertas(n)} con su historial de precio y elegí el modelo.`,
   },
   // 24/11: «tv / televisor / smart tv 32 pulgadas», ~390 impresiones en posición 10-14.
   // Lote 2 ctr-cta (24/11): 1.083 imp / 28 días, posición 12,4 y 0,28 % de CTR. Hasta el 30/11
@@ -151,15 +160,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const precios = (hoyOfertas.length ? hoyOfertas : vigentes).map(o => o.precio_actual)
   const desde = precios.length ? ` desde ${precio(precios[0])}` : ''
   const especial = precios.length ? SEO_CTR[p.slug] : undefined
+  const modelo = p.slug === 'iphone' ? modeloIphone((hoyOfertas.length ? hoyOfertas : vigentes)[0]?.titulo) || 'iPhone' : ''
   const t = especial
-    ? tituloSeo('', especial.titulo(desde, cuando), MAX_TITULO_CTR)
+    ? tituloSeo('', especial.titulo(desde, cuando, modelo), MAX_TITULO_CTR)
     : tituloSeo(p.seoNombre ?? p.nombre, [
         n => `Precio de ${n} hoy${desde} en Argentina (${cuando})`,
         n => `${n}${desde}: precio hoy (${cuando})`,
         n => `Precio de ${n} hoy (${cuando})`,
       ])
   const description = descripcionSeo(especial
-    ? especial.descripcion(precio(precios[0]), precios.length)
+    ? especial.descripcion(precio(precios[0]), precios.length, modelo)
     : precios.length
     ? `${p.seoNombre ?? p.nombre} desde ${precio(precios[0])} en Mercado Libre (${precios.length} ${precios.length === 1 ? 'oferta' : 'ofertas'}, ${cuando}). Rango, mediana e historial para comprar sin pagar de más.`
     : `Cuánto sale ${art(p, false)} ${p.nombre} hoy en Mercado Libre Argentina: precios, rango y mediana de ofertas con descuento real e historial de precios.`)

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import GuiasNavidad from '@/components/GuiasNavidad'
+import GuiaCarosBloque from '@/components/GuiaCarosBloque'
 import Link from 'next/link'
 import { descripcionSeo, tituloSeo } from '@/lib/seo'
 import { guiaCarosViva, SLUG_GUIA_CAROS } from '@/lib/guia-caros-viva'
@@ -257,6 +258,7 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
         ...queConviene.map(c => ({ name: c.titulo, url: c.url })),
         ...(destacadoGuia?.productos ?? []).map(c => ({ name: c.nombre, url: c.url })),
         ...ofertas.map(p => ({ name: p.titulo, url: p.url_producto })),
+        ...(viva?.bloque?.tabla ?? []).map(p => ({ name: p.titulo })),
         ...(g.tabla?.filas ?? []).map(f => ({ name: String(f[0]) })),
       ].filter((r, i, a) => !esMarcaExcluida(r.name) && a.findIndex(x => x.name === r.name) === i)
   // Regalos sin lista de productos (mamá): las recomendaciones son sus secciones visibles.
@@ -461,6 +463,8 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
             </p>
           </section>
         )}
+
+        {viva?.bloque && <GuiaCarosBloque b={viva.bloque} />}
 
         {g.tabla && (
           <section className="mb-8" aria-label={g.tabla.titulo}>

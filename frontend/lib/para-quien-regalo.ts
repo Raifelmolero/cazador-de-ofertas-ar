@@ -8,6 +8,8 @@ export const PARA_QUIEN: Record<string, string> = {
   MLA52884644: 'el uso de todos los días',
   MLA75306829: 'el uso diario, con 16 GB de RAM y 512 GB de SSD',
   MLA1066172675: 'quien prefiere Apple (8 GB y 256 GB)',
+  MLA1066172678: 'quien prefiere Apple, en color Índigo (8 GB y 256 GB)',
+  MLA1066159867: 'quien quiere una MacBook Air con chip M5 y 512 GB',
   MLA58745767: 'quien quiere un 2 en 1 con lápiz incluido',
   MLA78830231: 'jugar, con placa RTX 4050 y 16 GB de RAM',
   MLA80705739: 'jugar, con placa RTX 5050 y 16 GB de RAM',
@@ -19,6 +21,7 @@ export const PARA_QUIEN: Record<string, string> = {
   MLA45515203: 'quien quiere un Samsung de gama alta con 512 GB',
   MLA81055912: 'quien prefiere un Motorola con 512 GB',
   MLA1055308917: 'quien prefiere iPhone (256 GB)',
+  MLA3968836670: 'quien quiere un Samsung Galaxy S26 Ultra de 256 GB',
   // Consolas
   MLA80242025: 'quien quiere una Nintendo con Mario Kart World incluido',
   MLA49200061: 'quien prefiere elegir sus juegos (viene sin juego)',

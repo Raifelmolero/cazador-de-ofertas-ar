@@ -250,11 +250,13 @@ class TestCaptionsSinDescuento(unittest.TestCase):
 
 class TestMarcasExcluidas(unittest.TestCase):
     def test_marcas(self):
+        # Excepción 17/12/2026: HP, Hewlett, Omen, Victus, Omnibook y Vivobook se permiten; BGH y Likon siguen excluidas.
+        for t in ("Smart TV BGH 50", "Lavarropas Likon 6 kg", "Aire BGH Silent"):
+            self.assertTrue(marca_excluida(t), t)
         for t in ("Notebook HP 15 Core i5", "Notebook Hp Victus 15", "HP OMEN Transcend 14",
                   "Omnibook X Flip", "Impresora hp DeskJet", "Victus Gaming 16",
-                  "Asus Vivobook Go 15", "Smart TV BGH 50", "Lavarropas Likon 6 kg",
-                  "Notebook HP Core Ultra 9", "Hewlett Packard Laserjet", "Monitor (HP) 24"):
-            self.assertTrue(marca_excluida(t), t)
+                  "Asus Vivobook Go 15", "Notebook HP Core Ultra 9", "Hewlett Packard Laserjet", "Monitor (HP) 24"):
+            self.assertFalse(marca_excluida(t), t)
 
     def test_hp_de_caballos_de_fuerza_no_cuenta(self):
         for t in ("Compresor 7.5 Hp 100 Litros", "Motor 1/2 HP Monofásico", "Bomba 1hp Periférica",
@@ -263,12 +265,12 @@ class TestMarcasExcluidas(unittest.TestCase):
             self.assertFalse(marca_excluida(t), t)
 
     def test_filtra_lista(self):
-        lote = [{"title": "Notebook HP 15"}, {"title": "Compresor 7.5 Hp"}, {"title": "Asus Vivobook"}]
-        self.assertEqual(sin_marcas_excluidas(lote), [{"title": "Compresor 7.5 Hp"}])
+        lote = [{"title": "Notebook HP 15"}, {"title": "Compresor 7.5 Hp"}, {"title": "Smart TV BGH 50"}]
+        self.assertEqual(sin_marcas_excluidas(lote), [{"title": "Notebook HP 15"}, {"title": "Compresor 7.5 Hp"}])
 
     def test_main_no_publica_marcas_excluidas_en_ningun_canal(self):
-        titulos = ["Notebook HP Core Ultra 9", "Smart TV BGH 55", "Compresor 7.5 Hp 50 Litros",
-                   "Asus Vivobook 15", "Heladera Samsung No Frost"]
+        titulos = ["Aire Likon 3000f", "Smart TV BGH 55", "Compresor 7.5 Hp 50 Litros",
+                   "Heladera Samsung No Frost"]
         llamadas = _correr_main("night", titulos, extra_env={"FORCE_REEL": "1",
                                                              "GITHUB_EVENT_NAME": "workflow_dispatch"})
         publicados = [c.args[2]["title"] for c in llamadas["post_deal"].call_args_list]

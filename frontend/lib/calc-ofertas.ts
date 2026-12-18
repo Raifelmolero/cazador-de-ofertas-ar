@@ -22,7 +22,8 @@ import { DEALS_URL } from '@/lib/marca'
 import { proEnCalculadoras } from '@/lib/pro'
 
 /** Marcas que no van en el cuadro de las calculadoras (además de MARCAS_PROHIBIDAS y las de CTA). */
-export const MARCAS_EXCLUIDAS_CALC = /\b(bgh|hp|omen|victus|omnibook|vivobook|likon)\b/i
+// 17/12/2026 (pedido del dueño): HP, Omen, Victus, Omnibook y Vivobook permitidas; solo BGH y Likon excluidas.
+export const MARCAS_EXCLUIDAS_CALC = /\b(bgh|likon)\b/i
 /** El Noblex de $634.500 tampoco va (pedido del 25/11), aunque vuelva al catálogo. */
 const NOBLEX_EXCLUIDO = (p: ProductoBF) => /\bnoblex\b/i.test(p.nombre) && p.precio === 634_500
 

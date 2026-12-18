@@ -19,7 +19,8 @@
 import { productosDeItems, type ItemBF, type ProductoBF } from '@/lib/black-friday-landings'
 
 /** Marcas que no van en ningún bloque destacado (Omnibook y Vivobook sumadas el 26/11: regla de copy). */
-export const MARCAS_EXCLUIDAS_CTA = /\b(bgh|likon|hp|omen|victus|omnibook|vivobook)\b/i
+// 17/12/2026 (pedido del dueño): HP, Omen, Victus, Omnibook y Vivobook permitidas; solo BGH y Likon excluidas.
+export const MARCAS_EXCLUIDAS_CTA = /\b(bgh|likon)\b/i
 /** Ids que no van aunque el título no nombre la marca. */
 export const IDS_EXCLUIDOS_CTA = new Set(['MLA80862058'])
 

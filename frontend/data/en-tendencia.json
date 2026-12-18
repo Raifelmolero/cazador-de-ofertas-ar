@@ -1,0 +1,77 @@
+{
+  "_nota": "Sección «En tendencia hoy» de la portada (/hoy). Productos de tienda oficial/MercadoLíder con stock y buy box propio, cruzados con lo marcado «Más vendido» en Mercado Libre y de ticket alto. Precio = el PÚBLICO de la ficha viva (nunca cupón de cuenta: 'Mejor precio', 'Lo viste a…'). Leídos el 17/12/2026 entre las 22:55 y las 22:58 (hora argentina). Sin etiqueta de afiliado: la agrega la página. Un precio de más de 7 días se oculta solo; con menos de 3 vigentes la sección no aparece. Cuotas solo como las mostraba la ficha («Mismo precio en N cuotas»).",
+  "actualizado": "2026-12-17T22:58:00-03:00",
+  "productos": [
+    {
+      "id": "MLA1077855501",
+      "titulo": "Apple iPhone 18 Pro Max (512 GB) - Borgoña",
+      "categoria": "Celulares",
+      "precio": 4499999,
+      "cuotas_sin_interes": 12,
+      "url": "https://www.mercadolibre.com.ar/p/MLA1077855501",
+      "imagen": "https://http2.mlstatic.com/D_NQ_NP_902208-MLA117486291099_092026-O.webp",
+      "nota": "Vendedor: tienda oficial Apple. Mismo precio en 12 cuotas de $374.999,92, según la publicación. Más de 50 disponibles.",
+      "leido_en": "2026-12-17T22:56:38-03:00",
+      "orden": 1
+    },
+    {
+      "id": "MLA1077855480",
+      "titulo": "Apple iPhone 18 Pro Max (256 GB) - Borgoña",
+      "categoria": "Celulares",
+      "precio": 3899999,
+      "cuotas_sin_interes": 12,
+      "url": "https://www.mercadolibre.com.ar/p/MLA1077855480",
+      "imagen": "https://http2.mlstatic.com/D_NQ_NP_902208-MLA117486291099_092026-O.webp",
+      "nota": "Vendedor: tienda oficial Apple. Marcado «Más vendido» en Mercado Libre. Mismo precio en 12 cuotas de $324.999,92, según la publicación.",
+      "leido_en": "2026-12-17T22:58:59-03:00",
+      "orden": 2
+    },
+    {
+      "id": "MLA1055308605",
+      "titulo": "Apple iPhone 17 Pro Max (256 GB) - Color plata",
+      "categoria": "Celulares",
+      "precio": 3669499,
+      "cuotas_sin_interes": 12,
+      "url": "https://www.mercadolibre.com.ar/p/MLA1055308605",
+      "imagen": "https://http2.mlstatic.com/D_NQ_NP_709227-MLA104126662482_012026-O.webp",
+      "nota": "Vendedor: tienda oficial Apple. Marcado «Más vendido» en Mercado Libre. Mismo precio en 12 cuotas de $305.791,58, según la publicación.",
+      "leido_en": "2026-12-17T22:56:07-03:00",
+      "orden": 3
+    },
+    {
+      "id": "MLA1077855486",
+      "titulo": "Apple iPhone 18 Pro (256 GB) - Borgoña",
+      "categoria": "Celulares",
+      "precio": 3599999,
+      "cuotas_sin_interes": 12,
+      "url": "https://www.mercadolibre.com.ar/p/MLA1077855486",
+      "imagen": "https://http2.mlstatic.com/D_NQ_NP_730154-MLA117485891803_092026-O.webp",
+      "nota": "Vendedor: tienda oficial Apple. Marcado «Más vendido» en Mercado Libre. Mismo precio en 12 cuotas de $299.999,92, según la publicación.",
+      "leido_en": "2026-12-17T22:56:24-03:00",
+      "orden": 4
+    },
+    {
+      "id": "MLA1066159867",
+      "titulo": "MacBook Air 13 pulgadas chip M5 512 GB - Azul cielo",
+      "categoria": "Notebooks",
+      "precio": 3399999,
+      "cuotas_sin_interes": 12,
+      "url": "https://www.mercadolibre.com.ar/p/MLA1066159867",
+      "imagen": "https://http2.mlstatic.com/D_NQ_NP_856257-MLA108047646197_032026-O.webp",
+      "nota": "Vendedor: tienda oficial Apple. Marcada «Más vendido» en Mercado Libre. Mismo precio en 12 cuotas de $283.333,25, según la publicación.",
+      "leido_en": "2026-12-17T22:55:39-03:00",
+      "orden": 5
+    },
+    {
+      "id": "MLA1066172678",
+      "titulo": "Apple MacBook Neo 13 A18 Pro 8 GB 256 GB - Índigo",
+      "categoria": "Notebooks",
+      "precio": 1799999,
+      "url": "https://www.mercadolibre.com.ar/p/MLA1066172678",
+      "imagen": "https://http2.mlstatic.com/D_NQ_NP_634656-MLA107398730850_032026-O.webp",
+      "nota": "Vendedor: tienda oficial Apple. Marcada «Más vendido» en Mercado Libre. La publicación ofrece 9 cuotas de $250.571,46 con Mercado Crédito.",
+      "leido_en": "2026-12-17T22:57:13-03:00",
+      "orden": 6
+    }
+  ]
+}

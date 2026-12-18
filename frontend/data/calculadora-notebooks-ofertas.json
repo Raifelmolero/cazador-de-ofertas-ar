@@ -1,0 +1,69 @@
+{
+  "_nota": "Notebooks de la sección «Notebooks que te recomendamos para este resultado» de las calculadoras. Precio PÚBLICO de lista leído en la ficha de Mercado Libre el 17/12/2026 (nunca «con cupón»). Sin stock o precio dudoso: no entra. `perfiles[].ids` apunta a `productos[].id` (2 o 3 por perfil). Se refresca con commits `datos:` sin deploy; un precio de más de 7 días se cae solo.",
+  "actualizado": "2026-12-17T16:30:00-03:00",
+  "productos": [
+    {
+      "id": "MLA69124900",
+      "titulo": "Notebook Acer Aspire Go 15 Ryzen 7 7730U 16GB RAM 512GB SSD 15,6\" Full HD",
+      "categoria": "Notebooks",
+      "precio": 1474900,
+      "url": "https://www.mercadolibre.com.ar/notebook-acer-aspire-go-15-156-full-hd-ryzen-7-7730u-16gb-ram-512gb-ssd-wifi-6-windows-11-home-plateada/p/MLA69124900",
+      "imagen": "https://http2.mlstatic.com/D_NQ_NP_2X_876025-MLA111198115363_052026-F.webp",
+      "leido_en": "2026-12-17T16:29:00-03:00",
+      "orden": 1,
+      "nota": "Publicación de tienda oficial."
+    },
+    {
+      "id": "MLA1066172675",
+      "titulo": "Apple MacBook Neo 13\" chip A18 Pro 8GB 256GB Rosa Rubor",
+      "categoria": "Notebooks",
+      "precio": 1999999,
+      "url": "https://www.mercadolibre.com.ar/apple-2026-macbook-neo-de-13-pulgadas-chip-a18-pro-de-apple-con-cpu-de-6-nucleos-y-gpu-de-5-nucleos-8gb-memoria-unificada-256gb-rosa-rubor-distribuidor-autorizado/p/MLA1066172675",
+      "leido_en": "2026-12-17T16:29:00-03:00",
+      "orden": 2,
+      "nota": "Publicación de la tienda oficial de Apple."
+    },
+    {
+      "id": "MLA78830231",
+      "titulo": "Notebook Lenovo LOQ Ryzen 7 16GB RAM 512GB SSD RTX 4050 15,6\" Full HD",
+      "categoria": "Notebooks",
+      "precio": 2701328,
+      "url": "https://www.mercadolibre.com.ar/notebook-lenovo-loq-con-ryzen-7-16gb-ram-y-512gb-ssd-rtx-4050-156-full-hd/p/MLA78830231",
+      "imagen": "https://http2.mlstatic.com/D_NQ_NP_2X_850177-MLA117082512279_092026-F.webp",
+      "leido_en": "2026-12-17T16:29:00-03:00",
+      "orden": 3,
+      "nota": "Publicación de tienda oficial."
+    },
+    {
+      "id": "MLA80705739",
+      "titulo": "Notebook ASUS TUF Gaming 16 Intel Core i5 RTX 5050 16GB 512GB 144Hz",
+      "categoria": "Notebooks",
+      "precio": 3499999,
+      "url": "https://www.mercadolibre.com.ar/notebook-asus-tuf-gaming-16-intel-core-i5-rtx-5050-16gb-512gb-w11-144hz/p/MLA80705739",
+      "leido_en": "2026-12-17T16:28:00-03:00",
+      "orden": 4,
+      "nota": "Publicación de la tienda oficial de ASUS."
+    }
+  ],
+  "perfiles": [
+    {
+      "id": "estudiar-y-trabajar",
+      "titulo": "Si tu cuenta es para estudiar o trabajar",
+      "detalle": "Notebooks livianas para el día a día, hasta unos $2.000.000.",
+      "ids": [
+        "MLA69124900",
+        "MLA1066172675",
+        "MLA78830231"
+      ]
+    },
+    {
+      "id": "jugar-y-crear",
+      "titulo": "Si tu cuenta es para jugar o editar",
+      "detalle": "Notebooks con placa de video dedicada, desde unos $2.700.000.",
+      "ids": [
+        "MLA78830231",
+        "MLA80705739"
+      ]
+    }
+  ]
+}

@@ -5,12 +5,14 @@
 import incluido from '@/data/lo-mas-vendido.json'
 import incluidoNotebooks from '@/data/notebooks-regalo.json'
 import incluidoCelulares from '@/data/celulares-regalo.json'
+import incluidoCalcNotebooks from '@/data/calculadora-notebooks-ofertas.json'
 import { validarFichas, validarLista, type FichaCelular, type ListaTop } from '@/lib/lo-mas-vendido-lista'
 
 const RAW = 'https://raw.githubusercontent.com/Raifelmolero/cazador-de-ofertas-ar/main/frontend/data/'
 export const FUENTE_LO_MAS_VENDIDO = `${RAW}lo-mas-vendido.json`
 export const FUENTE_NOTEBOOKS_REGALO = `${RAW}notebooks-regalo.json`
 export const FUENTE_CELULARES_REGALO = `${RAW}celulares-regalo.json`
+export const FUENTE_CALC_NOTEBOOKS = `${RAW}calculadora-notebooks-ofertas.json`
 export const REVALIDAR_SEGUNDOS = 3600
 
 /** JSON de `main` (revalidate) con respaldo en el incluido en el build; lista vacía si ninguno tiene precios recientes. */
@@ -52,4 +54,33 @@ export async function cargarCelularesRegalo(ahora: Date = new Date()): Promise<L
   const { lista, raw } = await cargarConRaw(FUENTE_CELULARES_REGALO, incluidoCelulares, ahora)
   const bruto = typeof raw === 'object' && raw !== null ? (raw as { fichas?: unknown }).fichas : undefined
   return { ...(await conFotos(lista, ahora)), fichas: validarFichas(bruto) }
+}
+
+export interface PerfilCalcNotebooks {
+  id: string
+  titulo: string
+  detalle: string
+  productos: ListaTop['productos']
+}
+
+/** Núcleo puro: arma los perfiles (2 a 3 notebooks con precio vigente cada uno) desde el JSON ya validado. */
+export function armarPerfilesCalc(lista: ListaTop, rawPerfiles: unknown): PerfilCalcNotebooks[] {
+  if (!Array.isArray(rawPerfiles)) return []
+  const porId = new Map(lista.productos.map(p => [p.id, p]))
+  const out: PerfilCalcNotebooks[] = []
+  for (const r of rawPerfiles as Record<string, unknown>[]) {
+    if (typeof r?.id !== 'string' || typeof r.titulo !== 'string' || !Array.isArray(r.ids)) continue
+    const productos = r.ids.map(i => porId.get(String(i))).filter((p): p is ListaTop['productos'][number] => Boolean(p)).slice(0, 3)
+    if (productos.length < 2) continue // un perfil con menos de 2 precios vigentes no se muestra
+    out.push({ id: r.id, titulo: r.titulo, detalle: typeof r.detalle === 'string' ? r.detalle : '', productos })
+  }
+  return out
+}
+
+/** Notebooks caras de las calculadoras (data/calculadora-notebooks-ofertas.json de `main`, sin deploy). */
+export async function cargarCalculadoraNotebooks(ahora: Date = new Date()): Promise<{ actualizado: string; perfiles: PerfilCalcNotebooks[] }> {
+  const { lista, raw } = await cargarConRaw(FUENTE_CALC_NOTEBOOKS, incluidoCalcNotebooks, ahora)
+  const conFoto = await conFotos(lista, ahora)
+  const bruto = typeof raw === 'object' && raw !== null ? (raw as { perfiles?: unknown }).perfiles : undefined
+  return { actualizado: conFoto.actualizado, perfiles: armarPerfilesCalc(conFoto, bruto) }
 }

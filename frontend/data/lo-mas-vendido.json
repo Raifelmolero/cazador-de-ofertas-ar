@@ -1,20 +1,19 @@
 {
-  "_nota": "Orden: Switch 2 fijadas (fijar_primero), luego notebooks/celulares/consolas de ticket alto, luego el resto. Precios 14/12 07:35 a 16:44 sin cupón de cuenta. S26 Ultra suma (14/12, 16:44) con aprobación expresa del dueño: vendedor tercero MercadoLíder, sin tienda oficial.",
-  "actualizado": "2026-12-14T16:44:00-03:00",
+  "_nota": "Orden: Switch 2 fijadas (fijar_primero), luego notebooks/celulares/consolas de ticket alto, luego el resto. Precios 14/12 07:35 a 16:44 (Switch 2 con Mario Kart y PS5 Slim releídos el 17/12 a las 22:39 y 22:41) sin cupón de cuenta. S26 Ultra suma (14/12, 16:44) con aprobación expresa del dueño: vendedor tercero MercadoLíder, sin tienda oficial.",
+  "actualizado": "2026-12-17T22:41:00-03:00",
   "productos": [
     {
       "id": "MLA80242025",
       "titulo": "Consola Nintendo Switch 2 256 GB + Mario Kart World (descargable) + 3 meses Switch Online",
       "categoria": "Consolas",
       "precio": 1599999,
-      "precio_tachado": 1889999,
       "comision_pct": 2.5,
       "ganancia_estimada_por_clic": 2000,
       "fijar_primero": 1,
       "url": "https://www.mercadolibre.com.ar/p/MLA80242025",
-      "leido_en": "2026-12-14T09:16:00-03:00",
+      "leido_en": "2026-12-17T22:39:00-03:00",
       "orden": 1,
-      "nota": "Vendedor: tienda oficial Nintendo. 9 cuotas de $249.175,31 con Mercado Crédito, según la publicación. Llega gratis hoy según la publicación.",
+      "nota": "Vendedor: tienda oficial Nintendo. La publicación mostraba «Mismo precio en 6 cuotas de $266.666,50 con Mercado Crédito». Llegaba gratis el 18/12 según la publicación (leída el 17/12).",
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_2X_860675-MLA118776527077_102026-F.webp"
     },
     {
@@ -113,7 +112,7 @@
       "url": "https://www.mercadolibre.com.ar/apple-iphone-17-256-gb-negro-distribuidor-autorizado/p/MLA1055308917",
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_908347-MLA104127137314_012026-O.webp",
       "leido_en": "2026-12-14T16:15:00-03:00",
-      "nota": "Vendedor: tienda oficial Apple. Mismo precio en 6 cuotas de $379.999,83, según la publicación. Llega gratis mañana según la publicación.",
+      "nota": "Vendedor: tienda oficial Apple. Mismo precio en 6 cuotas de $379.999,83, según la publicación. Llegaba gratis el 18/12 según la publicación (leída el 17/12).",
       "orden": 9,
       "cuotas_sin_interes": 6
     },
@@ -152,7 +151,7 @@
       "ganancia_estimada_por_clic": 5030,
       "url": "https://www.mercadolibre.com.ar/notebook-acer-aspire-go-15-156-full-hd-ryzen-7-7730u-16gb-ram-512gb-ssd-wifi-6-windows-11-home-plateada/p/MLA69124900",
       "leido_en": "2026-12-14T16:16:00-03:00",
-      "nota": "Vendedor: tienda oficial Espacio Electronica. 9 cuotas de $223.803,56 con Mercado Crédito, según la publicación. Llega gratis mañana según la publicación.",
+      "nota": "Vendedor: tienda oficial Espacio Electronica. 9 cuotas de $223.803,56 con Mercado Crédito, según la publicación. Llegaba gratis el 18/12 según la publicación (leída el 17/12).",
       "orden": 12,
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_2X_876025-MLA111198115363_052026-F.webp"
     },
@@ -160,13 +159,14 @@
       "id": "MLA63094251",
       "titulo": "Sony Playstation 5 consola Slim Standard + Juego Astro Bot Y Gt7",
       "categoria": "Consolas",
-      "precio": 2099999,
+      "precio": 2199999,
       "comision_pct": 2.5,
-      "ganancia_estimada_por_clic": 2625,
+      "ganancia_estimada_por_clic": 2750,
       "url": "https://www.mercadolibre.com.ar/sony-playstation-5-consola-slim-standard-juego-astro-bot-y-gt7/p/MLA63094251",
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_736294-MLA101162877425_122025-O.webp",
-      "leido_en": "2026-12-14T07:35:00-03:00",
-      "orden": 13
+      "leido_en": "2026-12-17T22:41:00-03:00",
+      "orden": 13,
+      "nota": "Vendedor: tienda oficial Casa del Audio. La publicación mostraba «12x $246.024,05 con Mercado Crédito». Llegaba gratis el 18/12 según la publicación (leída el 17/12)."
     },
     {
       "id": "MLAU126361700",

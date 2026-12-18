@@ -317,13 +317,13 @@ class TestModoBFEnLasPaginas(unittest.TestCase):
 
     def test_cuadro_de_black_friday_sin_marcas_excluidas(self):
         bloque = self.lib_cta.split("'/black-friday': {")[1].split("\n  },")[0]
-        self.assertNotRegex(re.sub(r"//.*", "", bloque), r"(?i)\b(bgh|likon|hp|omen|victus)\b")
+        self.assertNotRegex(re.sub(r"//.*", "", bloque), r"(?i)\b(bgh|likon)\b")
         catalogo = {p["id_ml"]: p for p in json.loads(CATALOGO.read_text(encoding="utf-8"))["items"]}
         for i in re.findall(r"id: '(MLA\d+)'", bloque):
             p = catalogo.get(i)
             if p:  # el bot poda a los 14 días: el cuadro saltea los que ya no están
-                self.assertNotRegex(p["titulo"], r"(?i)\b(bgh|likon|hp|omen|victus)\b", i)
-        self.assertIn("bgh|likon|hp|omen|victus", self.lib_cta)
+                self.assertNotRegex(p["titulo"], r"(?i)\b(bgh|likon)\b", i)
+        self.assertIn("(bgh|likon)", self.lib_cta)  # excepción 17/12: HP/Omen/Victus permitidas
 
     def test_guias_cyber_con_links_a_black_friday_y_su_landing(self):
         self.assertIn("GUIA_CYBER_A_LANDING_BF[g.slug]", self.guias)

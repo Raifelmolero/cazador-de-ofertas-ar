@@ -8,7 +8,8 @@
 // Mismas marcas que lib/prioridades.esMarcaExcluida y bot/marcas.py (HP, Hewlett, Omen, Victus, Omnibook, BGH, Vivobook, Likon).
 // Copiada acá para que este módulo no importe nada con alias y los tests lo corran con node. «hp» después de un número
 // es potencia (1 hp), no la marca.
-const MARCAS_EXCLUIDAS = /(?<!\d\s?)\bhp\b|\b(hewlett|omen|victus|omnibook|bgh|vivobook|likon)\b/
+// EXCEPCIÓN 17/12/2026 (pedido del dueño): HP, Hewlett, Omen, Victus, Omnibook y Vivobook YA PUEDEN aparecer. Siguen excluidas BGH y Likon.
+const MARCAS_EXCLUIDAS = /\b(bgh|likon)\b/
 const esMarcaExcluida = (titulo: string) => MARCAS_EXCLUIDAS.test(titulo.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase())
 
 export interface ProductoTop {
@@ -122,6 +123,18 @@ export function validarLista(raw: unknown, ahora: Date = new Date()): ListaTop |
     ? raw.actualizado
     : productos.reduce((m, p) => (p.leido_en > m ? p.leido_en : m), '')
   return { actualizado, productos }
+}
+
+/** «En tendencia hoy» (portada): mínimo de productos con precio vigente (≤ MAX_DIAS_PRECIO) para mostrar la sección. */
+export const MIN_TENDENCIA = 3
+export const MAX_TENDENCIA = 8
+
+/** Lista de la sección «En tendencia hoy»: valida igual que /lo-mas-vendido (precio de más de 7 días se oculta solo) y
+ *  devuelve null si quedan menos de MIN_TENDENCIA vigentes (la sección no aparece). */
+export function tendenciaVigente(raw: unknown, ahora: Date = new Date()): ListaTop | null {
+  const l = validarLista(raw, ahora)
+  if (!l || l.productos.length < MIN_TENDENCIA) return null
+  return { ...l, productos: l.productos.slice(0, MAX_TENDENCIA) }
 }
 
 function partes(iso: string): Record<string, string> {

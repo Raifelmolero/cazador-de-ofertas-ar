@@ -114,8 +114,10 @@ class TestReglasDelCuadro(unittest.TestCase):
         self.assertIn("pesos(p.precio)", self.comp)
 
     def test_marcas_excluidas(self):
-        for marca in ("bgh", "hp", "omen", "victus", "omnibook", "vivobook", "likon"):
+        # Excepción 17/12/2026: solo BGH y Likon siguen excluidas (HP, Omen, Victus, Omnibook y Vivobook se permiten).
+        for marca in ("bgh", "likon"):
             self.assertRegex(self.lib, r"MARCAS_EXCLUIDAS_CALC = /\\b\([^)]*\b" + marca + r"\b")
+        self.assertNotRegex(self.lib, r"MARCAS_EXCLUIDAS_CALC = /[^\n]*(hp|omen|victus|omnibook|vivobook)")
         self.assertIn("634_500", self.lib)
         self.assertIn("noblex", self.lib)
         self.assertIn("excluidoDeCta(p)", self.lib)

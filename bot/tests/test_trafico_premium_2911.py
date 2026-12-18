@@ -51,9 +51,10 @@ class TestOrdenHoy(unittest.TestCase):
         self.assertIn("elegirMezcla(base, MAX_RESPALDO, premium.map(o => o.id_ml))", bf)
 
 
-EXCLUIDAS = ["HP Victus 15", "Notebook HP 250 G10", "HP OMEN 16", "Notebook Hp Omnibook 5", "Aire BGH Silent Air",
-             "Asus Vivobook 15", "Smart TV Likon 50", "Notebook Lenovo Omen"]
-PERMITIDAS = ["Notebook Lenovo IdeaPad Slim 3", "Asus Zenbook 14", "Bomba para pileta 1 hp", "Compresor 2hp 50 litros",
+# Excepción 17/12/2026 (pedido del dueño): HP, Omen, Victus, Omnibook y Vivobook se permiten; solo BGH y Likon se excluyen.
+EXCLUIDAS = ["Aire BGH Silent Air", "Smart TV Likon 50", "Heladera BGH No Frost"]
+PERMITIDAS = ["HP Victus 15", "Notebook HP 250 G10", "HP OMEN 16", "Notebook Hp Omnibook 5", "Asus Vivobook 15", "Notebook Lenovo Omen",
+              "Notebook Lenovo IdeaPad Slim 3", "Asus Zenbook 14", "Bomba para pileta 1 hp", "Compresor 2hp 50 litros",
               "iPhone 15 128 GB", "Samsung Galaxy S24"]
 
 

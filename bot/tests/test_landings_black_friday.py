@@ -327,7 +327,8 @@ class TestLoteBFConv2411(unittest.TestCase):
         "que-tablet-comprar-black-friday-2026": "black-friday-tablets",
         "que-smartwatch-comprar-black-friday-2026": "black-friday-smartwatch",
     }
-    EXCLUIDAS = re.compile(r"\b(bgh|hp|omen|victus|vivobook|likon)\b", re.I)
+        # Excepción 17/12/2026 (pedido del dueño): HP, Hewlett, Omen, Victus, Omnibook y Vivobook YA PUEDEN aparecer; solo BGH y Likon siguen excluidas.
+    EXCLUIDAS = re.compile(r"\b(bgh|likon)\b", re.I)
 
     @classmethod
     def setUpClass(cls):
@@ -346,7 +347,7 @@ class TestLoteBFConv2411(unittest.TestCase):
                     self.assertRegex(p["titulo"], palabra, i)
                     self.assertNotRegex(p["titulo"], self.EXCLUIDAS, i)
             self.assertNotRegex(self.bloques[slug], self.EXCLUIDAS, slug)
-        self.assertIn("vivobook|likon", self.src)  # MARCAS_PROHIBIDAS
+        self.assertIn("(bgh|likon)", self.src)  # MARCAS_PROHIBIDAS
 
     def test_registradas_en_comparativas_llms_y_redirects(self):
         comp = (FRONT / "lib" / "comparativas.ts").read_text(encoding="utf-8")

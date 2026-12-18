@@ -20,7 +20,8 @@ import { busquedaML } from '@/lib/afiliado'
 import { FECHA_REVISION_BF } from '@/lib/bf-guias'
 
 /** Marcas que no se muestran en estas landings. */
-export const MARCAS_PROHIBIDAS = /\b(bgh|hp|omen|victus|omnibook|vivobook|likon)\b/i
+// 17/12/2026 (pedido del dueño): HP, Omen, Victus, Omnibook y Vivobook permitidas; solo BGH y Likon excluidas.
+export const MARCAS_PROHIBIDAS = /\b(bgh|likon)\b/i
 
 export interface ItemBF {
   /** id de ML tal cual figura en los datos del repo */

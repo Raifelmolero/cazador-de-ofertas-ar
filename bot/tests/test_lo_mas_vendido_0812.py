@@ -11,7 +11,8 @@ PROHIBIDO = re.compile(
     r"(?i)%|\boff\b|descuento|m[ií]nimo hist[oó]rico|la m[aá]s barata|[uú]ltimas unidades|solo hoy|"
     r"afiliad|ganancia|comisi[oó]n|rall(y|ies)|concurso|premio"
 )
-EXCLUIDAS = re.compile(r"(?i)\b(hp|vivobook|bgh|likon|omen|victus|omnibook)\b")
+# Excepción 17/12/2026: solo BGH y Likon siguen excluidas.
+EXCLUIDAS = re.compile(r"(?i)\b(bgh|likon)\b")
 
 
 class TestLoMasVendido(unittest.TestCase):

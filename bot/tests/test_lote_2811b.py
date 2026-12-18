@@ -89,9 +89,10 @@ class DestacadosSinMarcasExcluidas(unittest.TestCase):
     def test_regex_cubre_las_marcas(self):
         src = leer("lib/cta-destacados.ts")
         rx = re.search(r"MARCAS_EXCLUIDAS_CTA = /(.+)/i", src).group(1)
-        for n in ["Notebook Hp Omen 17", "Hp Victus 15", "Asus Vivobook S16", "HP OmniBook 3", "Aire BGH Silent"]:
+        # Excepción 17/12/2026: HP, Omen, Victus, Omnibook y Vivobook se permiten; solo BGH y Likon se excluyen.
+        for n in ["Aire BGH Silent", "Smart TV Likon 50"]:
             self.assertRegex(n.lower(), rx)
-        for n in ["Lenovo IdeaPad Slim 3", "Asus TUF A15", "Acer Nitro V16"]:
+        for n in ["Lenovo IdeaPad Slim 3", "Asus TUF A15", "Acer Nitro V16", "Notebook Hp Omen 17", "Hp Victus 15", "Asus Vivobook S16", "HP OmniBook 3"]:
             self.assertNotRegex(n.lower(), rx)
 
 

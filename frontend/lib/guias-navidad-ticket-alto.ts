@@ -5,7 +5,8 @@
 // `excluye` las saca de la lista de equipos (sobre el título normalizado).
 import type { Guia } from './guias'
 
-const SIN_EXCLUIDAS = /\b(hp|omen|victus|omnibook|bgh|vivobook|likon)\b/
+// 17/12/2026 (pedido del dueño): HP, Omen, Victus, Omnibook y Vivobook permitidas; solo BGH y Likon excluidas.
+const SIN_EXCLUIDAS = /\b(bgh|likon)\b/
 
 export const GUIAS_NAVIDAD_TICKET_ALTO: Guia[] = [
   {

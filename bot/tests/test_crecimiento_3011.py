@@ -154,9 +154,10 @@ class TestMarcasExcluidas(unittest.TestCase):
         self.assertNotIn("sinOmen(", hoy)
         self.assertIn("...sacar]", hoy)
 
-    def test_regex_respeta_potencia(self):
+    def test_regex_solo_bgh_y_likon(self):
+        # Excepción 17/12/2026: HP & co. permitidas (ya no hace falta distinguir «1 hp» de potencia).
         prio = _leer("lib/prioridades.ts")
-        self.assertIn(r"(?<!\d\s?)\bhp\b", prio)
+        self.assertIn(r"const MARCAS_EXCLUIDAS = /\b(bgh|likon)\b/", prio)
 
 
 class TestRegalosVariedad(unittest.TestCase):

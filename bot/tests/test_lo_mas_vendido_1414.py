@@ -24,7 +24,8 @@ FIXTURE = Path(__file__).parent / "fixtures" / "lo_mas_vendido_lecturas.json"
 NODE = shutil.which("node")
 AR = timezone(timedelta(hours=-3))
 INTERNOS = ("comision_pct", "ganancia_estimada_por_clic", "fijar_primero")
-EXCLUIDAS = r"\b(hp|hewlett|omen|victus|omnibook|bgh|vivobook|likon)\b"
+# Excepción 17/12/2026: HP, Hewlett, Omen, Victus, Omnibook y Vivobook se permiten; solo BGH y Likon se excluyen.
+EXCLUIDAS = r"\b(bgh|likon)\b"
 
 
 def sin_comentarios(src: str) -> str:
@@ -211,17 +212,19 @@ class TestValidacionTs(unittest.TestCase):
     def test_descarta_marcas_excluidas_precio_viejo_y_links_ajenos(self):
         base = dict(datos()["productos"][0])
         malos = [
-            {**base, "id": "MLA111111", "titulo": "Notebook HP 15 Ryzen 7"},
-            {**base, "id": "MLA222222", "titulo": "Notebook Victus Gamer RTX"},
+            {**base, "id": "MLA111111", "titulo": "Smart TV BGH 50 4K"},
+            {**base, "id": "MLA222222", "titulo": "Aire acondicionado Likon 3000f"},
             {**base, "id": "MLA333333", "leido_en": "2026-12-01T10:00:00-03:00"},
             {**base, "id": "MLA444444", "url": "https://ejemplo.com/x"},
             {**base, "id": "MLA555555", "precio": -5},
             {**base, "id": "MLA666666", "leido_en": "2026-12-20T10:00:00-03:00"},
             {**base, "id": "MLA777777", "titulo": "Compresor 1/2 HP silencioso"},  # potencia: sí pasa
+            {**base, "id": "MLA888888", "titulo": "Notebook HP Victus Gamer RTX"},  # excepción 17/12: sí pasa
         ]
         r = _node(self._lista([base] + malos, "console.log(JSON.stringify(r.productos.map(p => p.id)));"))
         self.assertIn(base["id"], r)
         self.assertIn("MLA777777", r)
+        self.assertIn("MLA888888", r)
         for i in ("MLA111111", "MLA222222", "MLA333333", "MLA444444", "MLA555555", "MLA666666"):
             self.assertNotIn(i, r)
 
@@ -288,7 +291,7 @@ class TestScript(unittest.TestCase):
 
     def test_marcas_excluidas_y_candidatos(self):
         cand = [
-            {"id": "MLA900001", "titulo": "Notebook HP 15 táctil Ryzen 7", "categoria": "Notebooks", "precio": 1599999, "url": "https://www.mercadolibre.com.ar/x/p/MLA900001", "imagen": "https://http2.mlstatic.com/a.webp", "leido_en": self.AHORA.isoformat()},
+            {"id": "MLA900001", "titulo": "Smart TV BGH 50 4K", "categoria": "Notebooks", "precio": 1599999, "url": "https://www.mercadolibre.com.ar/x/p/MLA900001", "imagen": "https://http2.mlstatic.com/a.webp", "leido_en": self.AHORA.isoformat()},
             {"id": "MLA900002", "titulo": "Notebook Lenovo IdeaPad Slim 3 8/128", "categoria": "Notebooks", "precio": 699999, "url": "https://www.mercadolibre.com.ar/x/p/MLA900002?matt_word=web", "imagen": "https://http2.mlstatic.com/b.webp", "leido_en": self.AHORA.isoformat()},
             {"id": "MLA900003", "titulo": "Sin precio", "categoria": "Notebooks", "url": "https://www.mercadolibre.com.ar/x/p/MLA900003", "imagen": "https://http2.mlstatic.com/c.webp", "leido_en": self.AHORA.isoformat()},
         ]

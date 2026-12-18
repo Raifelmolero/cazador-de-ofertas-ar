@@ -68,6 +68,8 @@ import { diasDesde, edadVieja } from '@/lib/frescura'
 import { DEALS_URL, ORG_ID, TELEGRAM_URL, WEBSITE_ID } from '@/lib/marca'
 import CarruselRegalos from '@/components/CarruselRegalos'
 import LoMasVendido from '@/components/LoMasVendido'
+import EnTendencia from '@/components/EnTendencia'
+import { cargarEnTendencia } from '@/lib/en-tendencia'
 import RegalosPorPrecio from '@/components/RegalosPorPrecio'
 // DEALS_URL: dominio propio de la marca de ofertas; su raíz sirve esta página
 // (rewrite en next.config.mjs), así que el canonical consolida todo ahí.
@@ -214,6 +216,7 @@ export default async function HoyPage() {
   // pegajosa empujan primero un regalo top de «Lo más vendido» (precio leído esta semana, >= $1 M); si la
   // lista no tiene ninguno, queda el criterio anterior. Antes: rangoQueVende ($300 mil a $1,5 M) → top5.
   const listaTop = (await cargarLoMasVendido()).productos
+  const enTendencia = await cargarEnTendencia() // null si hay menos de 3 con precio de ≤ 7 días
   const regalosTop = listaTop.filter(p => p.precio >= 1_000_000)
   // 15/12 (Vercel Analytics: mucha gente en la portada, casi nadie en las páginas caras): arriba de todo va el regalo
   // destacado (data/destacado-portada.json; precio solo si se leyó hoy) y el acceso a la guía de regalos de Navidad.
@@ -548,6 +551,8 @@ export default async function HoyPage() {
       />
       {/* 30/11: bundle de prueba para subir el ticket de la notebook (lib/bundles-notebook). */}
       <CompletaTuCompra items={accesorios} />
+      {/* 17/12: ticket alto de tienda oficial marcado «Más vendido» (data/en-tendencia.json; sin ≥ 3 vigentes no aparece). */}
+      {enTendencia && <EnTendencia lista={enTendencia} />}
       {/* 7/12: lo que más ventas generó, con foto; reemplaza a la lista «Más elegidos» de más abajo. */}
       <RegalosPorPrecio seccion="regalos_por_precio_home" className="max-w-7xl mx-auto px-4 sm:px-6 pt-6" />
       <CarruselRegalos />

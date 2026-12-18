@@ -479,13 +479,24 @@ export default function RegalosNavidadPage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-10">
         <h2 className="font-display text-xl sm:text-2xl font-black mb-1">Regalos según para quién es</h2>
         <p className="text-sm text-zinc-400">Agrupados por la categoría del producto: las mejores ofertas de hoy de cada grupo.</p>
-        {destinatarios.filter(d => d.productos.length > 0 && !(d.id === 'para-chicos' && chicos && chicos.productos.length > 0)).map(d => (
+        {destinatarios.filter(d => !(d.id === 'para-chicos' && chicos && chicos.productos.length > 0)).map(d => (
           <div key={d.id} id={d.id} data-seccion={`navidad_${d.id.replace(/-/g, '_')}`} className="pt-6 scroll-mt-20">
             <h3 className="font-display text-lg font-black mb-3">
               {d.emoji} {d.titulo} <span className="text-sm font-semibold text-zinc-500">({d.total} hoy)</span>
             </h3>
             {d.productos.length === 0 ? (
-              <p className="text-sm text-zinc-500">Hoy no hay ofertas en este grupo. Volvé en unas horas.</p>
+              <div>
+                <p className="text-sm text-zinc-500">Hoy no tenemos ofertas verificadas en este grupo. Mirá las de Mercado Libre y compará el precio antes de pagar.</p>
+                <a
+                  href={busquedaML(`regalos ${d.titulo.toLowerCase()}`)}
+                  target="_blank"
+                  rel="sponsored nofollow noopener"
+                  data-evento="navidad_grupo_vacio_ml"
+                  className={`${BOTON_ML} mt-3`}
+                >
+                  Ver {d.titulo.toLowerCase()} en Mercado Libre
+                </a>
+              </div>
             ) : (
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
                 {d.productos.map(o => (

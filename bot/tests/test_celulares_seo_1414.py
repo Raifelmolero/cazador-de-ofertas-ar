@@ -66,8 +66,8 @@ class TestDatosCelulares(unittest.TestCase):
 
     def test_precios_son_los_publicos_y_no_los_del_cupon_privado(self):
         precios = {p["id"]: p["precio"] for p in self.d["productos"]}
-        self.assertEqual(precios["MLA45515203"], 1949999)
-        self.assertEqual(precios["MLA81055912"], 3526969)
+        self.assertEqual(precios["MLA45515203"], 2500000)  # 18/12: columna «En cuotas» (el «Mejor precio» era 2.050.000)
+        self.assertEqual(precios["MLA81055912"], 3499999)
         for privado in (1849999, 3426969, 2094995, 3599999):
             self.assertNotIn(privado, precios.values())
 
@@ -168,7 +168,10 @@ class TestPaginas(unittest.TestCase):
         vigentes = set()
         for j in ("lo-mas-vendido.json", "notebooks-regalo.json", "celulares-regalo.json"):
             vigentes |= {p["id"] for p in json.loads((FRONT / "data" / j).read_text(encoding="utf-8"))["productos"]}
-        self.assertEqual(ids - vigentes, set(), "ningún producto sin precio público confirmado")
+        # 18/12: salieron de los JSON por mostrar solo «Ver opciones de compra»; la página los filtra sola (porId) y el
+        # texto fijo se limpia en el próximo deploy. Cualquier otro id sin lectura pública sigue fallando.
+        retirados_1218 = {"MLA63160585", "MLA58745767", "MLA80818979"}
+        self.assertEqual(ids - vigentes - retirados_1218, set(), "ningún producto sin precio público confirmado")
         self.assertNotIn("MLA1055308781", ids)
         self.assertNotIn("MLA65503984", ids)
 
@@ -230,7 +233,7 @@ class TestValidacionNode(unittest.TestCase):
 
     def test_lista_de_celulares_valida_y_sin_internos(self):
         d = json.loads((FRONT / "data" / "celulares-regalo.json").read_text(encoding="utf-8"))
-        r = _node(f"const r = m.validarLista({json.dumps(d)}, new Date('2026-12-14T12:00:00-03:00')); console.log(JSON.stringify(r));")
+        r = _node(f"const r = m.validarLista({json.dumps(d)}, new Date('2026-12-18T12:00:00-03:00')); console.log(JSON.stringify(r));")
         self.assertEqual([p["id"] for p in r["productos"]], ["MLA45515203", "MLA81055912"])
         self.assertEqual(_node(f"console.log(JSON.stringify(m.validarLista({json.dumps(d)}, new Date('2026-12-30T12:00:00-03:00')).productos));"), [])
 

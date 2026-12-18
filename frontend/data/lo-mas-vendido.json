@@ -1,6 +1,6 @@
 {
-  "_nota": "Orden: Switch 2 fijadas (fijar_primero), luego notebooks/celulares/consolas de ticket alto, luego el resto. Precios 14/12 07:35 a 16:44 (Switch 2 con Mario Kart y PS5 Slim releídos el 17/12 a las 22:39 y 22:41) sin cupón de cuenta. S26 Ultra suma (14/12, 16:44) con aprobación expresa del dueño: vendedor tercero MercadoLíder, sin tienda oficial.",
-  "actualizado": "2026-12-17T22:41:00-03:00",
+  "_nota": "Orden: Switch 2 fijadas (fijar_primero), luego notebooks/celulares/consolas de ticket alto, luego el resto. Precios releídos el 18/12 entre las 07:59 y las 08:03 en la ficha pública (columna «En cuotas»/precio de lista), sin el «Mejor precio» ni el cupón de la cuenta lectora. S26 Ultra y S25 Ultra: vendedor tercero MercadoLíder, sin tienda oficial (S26 con aprobación expresa del dueño el 14/12). Legion Pro 5 salió el 18/12: la ficha solo mostraba «Ver opciones de compra».",
+  "actualizado": "2026-12-18T08:03:00-03:00",
   "productos": [
     {
       "id": "MLA80242025",
@@ -11,110 +11,115 @@
       "ganancia_estimada_por_clic": 2000,
       "fijar_primero": 1,
       "url": "https://www.mercadolibre.com.ar/p/MLA80242025",
-      "leido_en": "2026-12-17T22:39:00-03:00",
+      "leido_en": "2026-12-18T07:59:00-03:00",
       "orden": 1,
-      "nota": "Vendedor: tienda oficial Nintendo. La publicación mostraba «Mismo precio en 6 cuotas de $266.666,50 con Mercado Crédito». Llegaba gratis el 18/12 según la publicación (leída el 17/12).",
+      "nota": "Vendedor: tienda oficial Nintendo. La publicación mostraba «Mismo precio en 6 cuotas de $266.666,50 con Mercado Crédito». Llegaba gratis hoy según la publicación.",
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_2X_860675-MLA118776527077_102026-F.webp"
     },
     {
       "id": "MLA49200061",
       "titulo": "Consola Nintendo Switch 2 256 GB, negra",
       "categoria": "Consolas",
-      "precio": 2352999,
+      "precio": 1489000,
       "comision_pct": 2.5,
-      "ganancia_estimada_por_clic": 2941,
+      "ganancia_estimada_por_clic": 1861,
       "fijar_primero": 2,
       "url": "https://www.mercadolibre.com.ar/p/MLA49200061",
-      "leido_en": "2026-12-14T09:10:00-03:00",
+      "leido_en": "2026-12-18T07:59:00-03:00",
       "orden": 2,
-      "nota": "Vendedor: tienda oficial Nintendo. La publicación ofrece pagar el mismo precio en hasta 18 cuotas. Llega gratis hoy según la publicación."
-    },
-    {
-      "id": "MLA63160585",
-      "titulo": "Lenovo Legion Pro 5 Gen 10 Ryzen 7 RTX 5060",
-      "categoria": "Notebooks",
-      "precio": 4599999,
-      "comision_pct": 7.0,
-      "ganancia_estimada_por_clic": 16100,
-      "url": "https://www.mercadolibre.com.ar/notebook-legion-pro-5-gen-10-amd-ryzen-7-geforce-rtx-5060-15-negro/p/MLA63160585",
-      "leido_en": "2026-12-14T07:35:00-03:00",
-      "orden": 3
+      "nota": "Vendedor: tienda oficial GAME SENSE (MercadoLíder Platinum). La publicación mostraba «Mismo precio en 6 cuotas de $248.166,67 con Mercado Crédito». Llegaba gratis hoy según la publicación."
     },
     {
       "id": "MLA52362391",
       "titulo": "Notebook Gigabyte Aero X16 Ryzen AI 7 350 32GB 1TB SSD RTX 5060",
       "categoria": "Notebooks",
-      "precio": 3782718,
-      "precio_tachado": 5329999,
+      "precio": 4529999,
       "comision_pct": 7.0,
-      "ganancia_estimada_por_clic": 13240,
+      "ganancia_estimada_por_clic": 15855,
       "url": "https://www.mercadolibre.com.ar/notebook-gigabyte-aero-x16-amd-ryzen-ai-7-350-32gb-ram-1tb-ssd-nvidia-geforce-rtx-5060-windows-11-16-wqxga-165hz/p/MLA52362391",
-      "leido_en": "2026-12-14T16:16:00-03:00",
-      "nota": "Vendedor: tienda oficial TuNotebook Techstore. La publicación marcaba la última unidad en stock. Llega gratis entre el jueves y el viernes según la publicación.",
-      "orden": 4
-    },
-    {
-      "id": "MLA81055912",
-      "titulo": "Celular Motorola Signature 27 512 GB Gris",
-      "categoria": "Celulares",
-      "precio": 3526969,
-      "comision_pct": 7.0,
-      "ganancia_estimada_por_clic": 12344,
-      "url": "https://www.mercadolibre.com.ar/p/MLA81055912",
-      "leido_en": "2026-12-14T09:28:00-03:00",
-      "orden": 5
+      "leido_en": "2026-12-18T08:00:00-03:00",
+      "nota": "Vendedor: tienda oficial TuNotebook Techstore. La publicación mostraba «Mismo precio en 6 cuotas de $754.999,83 con Mercado Crédito» y «¡Última en Stock!». Llegaba gratis el lunes según la publicación.",
+      "orden": 3
     },
     {
       "id": "MLA80705739",
       "titulo": "ASUS TUF Gaming 16 i5 RTX 5050 16GB 512GB",
       "categoria": "Notebooks",
+      "precio": 3925589,
+      "comision_pct": 7.0,
+      "ganancia_estimada_por_clic": 13740,
+      "url": "https://www.mercadolibre.com.ar/notebook-asus-tuf-gaming-16-intel-core-i5-rtx-5050-16gb-512gb-w11-144hz/p/MLA80705739",
+      "leido_en": "2026-12-18T08:00:00-03:00",
+      "orden": 4,
+      "nota": "Vendedor: tienda oficial ASUS. La publicación mostraba «Mismo precio en 6 cuotas de $654.264,84 con Mercado Crédito». Llegaba gratis hoy según la publicación."
+    },
+    {
+      "id": "MLA81055912",
+      "titulo": "Celular Motorola Signature 27 512 GB Gris",
+      "categoria": "Celulares",
       "precio": 3499999,
       "comision_pct": 7.0,
       "ganancia_estimada_por_clic": 12250,
-      "url": "https://www.mercadolibre.com.ar/notebook-asus-tuf-gaming-16-intel-core-i5-rtx-5050-16gb-512gb-w11-144hz/p/MLA80705739",
-      "leido_en": "2026-12-14T07:35:00-03:00",
-      "orden": 6
-    },
-    {
-      "id": "MLA3968836670",
-      "titulo": "Samsung Galaxy S26 Ultra 256gb 12gb Dual Sim",
-      "categoria": "Celulares",
-      "precio": 2850000,
-      "comision_pct": 7.0,
-      "ganancia_estimada_por_clic": 9975,
-      "url": "https://www.mercadolibre.com.ar/samsung-galaxy-s26-ultra-256gb-12gb-dual-sim/up/MLAU5152441937?pdp_filters=item_id:MLA3968836670",
-      "imagen": "https://http2.mlstatic.com/D_NQ_NP_920485-MLA119438000490_112026-O.webp",
-      "leido_en": "2026-12-14T16:44:00-03:00",
-      "orden": 7,
-      "nota": "Vendedor tercero (PRIMUSELECTRONICS, MercadoLíder), sin tienda oficial de Samsung. Llegada gratis al día siguiente según la ficha; 12 cuotas de $237.500, mismo precio que de contado.",
-      "cuotas_sin_interes": 12
+      "url": "https://www.mercadolibre.com.ar/p/MLA81055912",
+      "leido_en": "2026-12-18T08:00:00-03:00",
+      "orden": 5,
+      "nota": "Vendedor: tienda oficial Mercado Libre (Full). La publicación mostraba «Mismo precio en 18 cuotas de $194.444,39 con Mercado Crédito». Llegaba gratis hoy según la publicación.",
+      "cuotas_sin_interes": 18
     },
     {
       "id": "MLA78830231",
       "titulo": "Notebook Lenovo LOQ con Ryzen 7, 16GB RAM y 512GB SSD, RTX 4050, 15.6\" Full HD",
       "categoria": "Notebooks",
-      "precio": 2701328,
+      "precio": 3134986,
       "comision_pct": 7.0,
-      "ganancia_estimada_por_clic": 9455,
+      "ganancia_estimada_por_clic": 10972,
       "url": "https://www.mercadolibre.com.ar/notebook-lenovo-loq-con-ryzen-7-16gb-ram-y-512gb-ssd-rtx-4050-156-full-hd/p/MLA78830231",
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_2X_850177-MLA117082512279_092026-F.webp",
-      "leido_en": "2026-12-13T15:00:00-03:00",
-      "orden": 8
+      "leido_en": "2026-12-18T08:01:00-03:00",
+      "orden": 6,
+      "nota": "Vendedor: tienda oficial ACUARIO INSUMOS Y TECNOLOGIA. La publicación mostraba «Mismo precio en 6 cuotas de $522.497,67 con Mercado Crédito». Llegaba gratis mañana sábado según la publicación."
+    },
+    {
+      "id": "MLA3968836670",
+      "titulo": "Samsung Galaxy S26 Ultra 256gb 12gb Dual Sim",
+      "categoria": "Celulares",
+      "precio": 2900000,
+      "comision_pct": 7.0,
+      "ganancia_estimada_por_clic": 10150,
+      "url": "https://www.mercadolibre.com.ar/samsung-galaxy-s26-ultra-256gb-12gb-dual-sim/up/MLAU5152441937?pdp_filters=item_id:MLA3968836670",
+      "imagen": "https://http2.mlstatic.com/D_NQ_NP_920485-MLA119438000490_112026-O.webp",
+      "leido_en": "2026-12-18T08:01:00-03:00",
+      "orden": 7,
+      "nota": "Vendedor tercero (PRIMUSELECTRONICS, MercadoLíder), sin tienda oficial de Samsung. Llegada gratis hoy según la ficha; «Mismo precio en 12 cuotas de $241.666,67».",
+      "cuotas_sin_interes": 12
+    },
+    {
+      "id": "MLA45515203",
+      "titulo": "Samsung Galaxy S25 Ultra 512gb Titanium Gray 5G",
+      "categoria": "Celulares",
+      "precio": 2500000,
+      "comision_pct": 7.0,
+      "ganancia_estimada_por_clic": 8750,
+      "url": "https://www.mercadolibre.com.ar/samsung-galaxy-s25-ultra-512gb-titanium-gray-5g/p/MLA45515203",
+      "imagen": "https://http2.mlstatic.com/D_NQ_NP_2X_878082-MLA107519518875_022026-F.webp",
+      "leido_en": "2026-12-18T08:02:00-03:00",
+      "orden": 8,
+      "nota": "Vendedor tercero (SMTECH1, MercadoLíder), sin tienda oficial de Samsung. «Mismo precio en 9 cuotas de $277.777,78»; la ficha mostraba 2 unidades disponibles. Llegaba gratis hoy según la publicación."
     },
     {
       "id": "MLA1055308917",
       "titulo": "Apple iPhone 17 256 GB negro",
       "categoria": "Celulares",
-      "precio": 2279999,
+      "precio": 2499999,
       "precio_tachado": 2999999,
       "comision_pct": 7.0,
-      "ganancia_estimada_por_clic": 7980,
+      "ganancia_estimada_por_clic": 8750,
       "url": "https://www.mercadolibre.com.ar/apple-iphone-17-256-gb-negro-distribuidor-autorizado/p/MLA1055308917",
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_908347-MLA104127137314_012026-O.webp",
-      "leido_en": "2026-12-14T16:15:00-03:00",
-      "nota": "Vendedor: tienda oficial Apple. Mismo precio en 6 cuotas de $379.999,83, según la publicación. Llegaba gratis el 18/12 según la publicación (leída el 17/12).",
+      "leido_en": "2026-12-18T08:01:00-03:00",
+      "nota": "Vendedor: tienda oficial Apple. «Mismo precio en 18 cuotas de $138.888,83», según la publicación. Llegaba gratis hoy según la publicación.",
       "orden": 9,
-      "cuotas_sin_interes": 6
+      "cuotas_sin_interes": 18
     },
     {
       "id": "MLA1066172675",
@@ -125,34 +130,21 @@
       "comision_pct": 7.0,
       "ganancia_estimada_por_clic": 7000,
       "url": "https://www.mercadolibre.com.ar/apple-2026-macbook-neo-de-13-pulgadas-chip-a18-pro-de-apple-con-cpu-de-6-nucleos-y-gpu-de-5-nucleos-8gb-memoria-unificada-256gb-rosa-rubor-distribuidor-autorizado/p/MLA1066172675",
-      "leido_en": "2026-12-14T07:35:00-03:00",
+      "leido_en": "2026-12-18T08:02:00-03:00",
       "orden": 10,
-      "nota": "Oferta por tiempo limitado: la publicación mostraba una cuenta regresiva de horas."
-    },
-    {
-      "id": "MLA45515203",
-      "titulo": "Samsung Galaxy S25 Ultra 512gb Titanium Gray 5G",
-      "categoria": "Celulares",
-      "precio": 1949999,
-      "comision_pct": 7.0,
-      "ganancia_estimada_por_clic": 6825,
-      "url": "https://www.mercadolibre.com.ar/samsung-galaxy-s25-ultra-512gb-titanium-gray-5g/p/MLA45515203",
-      "imagen": "https://http2.mlstatic.com/D_NQ_NP_2X_878082-MLA107519518875_022026-F.webp",
-      "leido_en": "2026-12-14T09:20:00-03:00",
-      "orden": 11
+      "nota": "Vendedor: tienda oficial Apple (vendido por MERCADOLIBRE_IMPORTACIONES, Full). La publicación mostraba «12x $223.292,39 con Mercado Crédito». Llegaba gratis hoy según la publicación."
     },
     {
       "id": "MLA69124900",
       "titulo": "Notebook Acer Aspire Go 15 Ryzen 7 7730U 16GB 512GB SSD",
       "categoria": "Notebooks",
-      "precio": 1437082,
-      "precio_tachado": 1890898,
+      "precio": 1701999,
       "comision_pct": 7.0,
-      "ganancia_estimada_por_clic": 5030,
+      "ganancia_estimada_por_clic": 5957,
       "url": "https://www.mercadolibre.com.ar/notebook-acer-aspire-go-15-156-full-hd-ryzen-7-7730u-16gb-ram-512gb-ssd-wifi-6-windows-11-home-plateada/p/MLA69124900",
-      "leido_en": "2026-12-14T16:16:00-03:00",
-      "nota": "Vendedor: tienda oficial Espacio Electronica. 9 cuotas de $223.803,56 con Mercado Crédito, según la publicación. Llegaba gratis el 18/12 según la publicación (leída el 17/12).",
-      "orden": 12,
+      "leido_en": "2026-12-18T08:02:00-03:00",
+      "nota": "Vendedor: tienda oficial Espacio Electronica. La publicación mostraba «9 cuotas de $236.541,93 con Mercado Crédito». Llegaba hoy entre las 10 y las 12 según la publicación.",
+      "orden": 11,
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_2X_876025-MLA111198115363_052026-F.webp"
     },
     {
@@ -164,9 +156,9 @@
       "ganancia_estimada_por_clic": 2750,
       "url": "https://www.mercadolibre.com.ar/sony-playstation-5-consola-slim-standard-juego-astro-bot-y-gt7/p/MLA63094251",
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_736294-MLA101162877425_122025-O.webp",
-      "leido_en": "2026-12-17T22:41:00-03:00",
-      "orden": 13,
-      "nota": "Vendedor: tienda oficial Casa del Audio. La publicación mostraba «12x $246.024,05 con Mercado Crédito». Llegaba gratis el 18/12 según la publicación (leída el 17/12)."
+      "leido_en": "2026-12-18T08:03:00-03:00",
+      "orden": 12,
+      "nota": "Vendedor: tienda oficial Casa del Audio. La publicación mostraba «12x $245.621,64 con Mercado Crédito». Llegaba gratis hoy según la publicación."
     },
     {
       "id": "MLAU126361700",
@@ -177,8 +169,9 @@
       "ganancia_estimada_por_clic": 7057,
       "url": "https://www.mercadolibre.com.ar/taladro-percutor-bosch-brushless-gsb-18v150nm-2-baterias/up/MLAU126361700",
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_915328-MLA100965590029_122025-O.webp",
-      "leido_en": "2026-12-14T07:35:00-03:00",
-      "orden": 14
+      "leido_en": "2026-12-18T08:03:00-03:00",
+      "orden": 13,
+      "nota": "Vendedor: tienda oficial MERCADODEHERRAMIENTAS. La publicación mostraba «6x $182.905,49 con Mercado Crédito» y 2 unidades disponibles. Llegaba gratis hoy según la publicación."
     },
     {
       "id": "MLA70269412",
@@ -188,21 +181,24 @@
       "comision_pct": 7.0,
       "ganancia_estimada_por_clic": 4550,
       "url": "https://www.mercadolibre.com.ar/smart-tv-65-4k-qled-65p7l-google-tv-hasta-120-hz-dolby-vision/p/MLA70269412",
-      "leido_en": "2026-12-14T07:35:00-03:00",
-      "orden": 15,
-      "precio_tachado": 1499999
+      "leido_en": "2026-12-18T08:03:00-03:00",
+      "orden": 14,
+      "precio_tachado": 1499999,
+      "nota": "Vendedor: tienda oficial Baires IT. La publicación mostraba «6x $252.709,41 con Mercado Crédito». Llegaba gratis el sábado 26 de diciembre según la publicación (después de Navidad)."
     },
     {
       "id": "MLA54106888",
       "titulo": "Apple AirPods Pro 3",
       "categoria": "Audio",
-      "precio": 599000,
+      "precio": 448499,
       "comision_pct": 2.5,
-      "ganancia_estimada_por_clic": 749,
+      "ganancia_estimada_por_clic": 561,
       "url": "https://www.mercadolibre.com.ar/p/MLA54106888",
-      "leido_en": "2026-12-14T07:35:00-03:00",
-      "orden": 16,
-      "imagen": "https://http2.mlstatic.com/D_NQ_NP_2X_889162-MLA92242288687_092025-F.webp"
+      "leido_en": "2026-12-18T08:03:00-03:00",
+      "orden": 15,
+      "imagen": "https://http2.mlstatic.com/D_NQ_NP_2X_889162-MLA92242288687_092025-F.webp",
+      "nota": "Vendedor tercero (DISA1659985, MercadoLíder Platinum). La publicación mostraba «6x $74.749,88 con Mercado Crédito». Llegaba gratis entre el 28/12 y el 4/1 según la publicación (después de Navidad).",
+      "precio_tachado": 649999
     }
   ]
 }

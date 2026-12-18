@@ -17,7 +17,7 @@ PAGINA = (FRONT / "app" / "consolas-para-regalar-en-navidad" / "page.tsx").read_
 def test_switch2_mario_kart_precio_publico_y_hora():
     p = POR_ID["MLA80242025"]
     assert p["precio"] == 1599999
-    assert p["leido_en"] == "2026-12-17T22:39:00-03:00"
+    assert p["leido_en"] == "2026-12-18T07:59:00-03:00"  # relectura 18/12; el texto fijo de la página sigue con la del 17/12 hasta el próximo deploy
     assert "precio_tachado" not in p  # el tachado de la lectura del 14/12 no se vio hoy
     assert "266.666,50" in p["nota"]
 
@@ -25,8 +25,8 @@ def test_switch2_mario_kart_precio_publico_y_hora():
 def test_ps5_precio_publico_y_hora():
     p = POR_ID["MLA63094251"]
     assert p["precio"] == 2199999  # «En cuotas» de la ficha; el 5 por ciento en 1 cuota es otro medio de pago
-    assert p["leido_en"] == "2026-12-17T22:41:00-03:00"
-    assert "246.024,05" in p["nota"]
+    assert p["leido_en"] == "2026-12-18T08:03:00-03:00"
+    assert "245.621,64" in p["nota"]
 
 
 def test_ningun_precio_es_el_del_cupon_de_cuenta():

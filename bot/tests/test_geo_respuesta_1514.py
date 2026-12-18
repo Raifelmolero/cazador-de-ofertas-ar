@@ -138,19 +138,19 @@ class TestFunciones(unittest.TestCase):
 
     def test_respuesta_conviene_usa_precio_fecha_y_para_quien_del_dato(self):
         ps = self._prods()
-        r = _node(f"const ps = {json.dumps(ps)}; console.log(JSON.stringify(m.respuestaConviene(m.elegirPara(ps, ['MLA52884644','MLA1066172675','MLA80705739']))));")
-        for i in ("MLA52884644", "MLA1066172675", "MLA80705739"):
+        r = _node(f"const ps = {json.dumps(ps)}; console.log(JSON.stringify(m.respuestaConviene(m.elegirPara(ps, ['MLA69124900','MLA1066172675','MLA80705739']))));")
+        for i in ("MLA69124900", "MLA1066172675", "MLA80705739"):
             p = next(x for x in ps if x["id"] == i)
             self.assertIn("$" + f"{p['precio']:,}".replace(",", "."), r)
-        ult = max(next(x for x in ps if x["id"] == i)["leido_en"] for i in ("MLA52884644", "MLA1066172675", "MLA80705739"))
+        ult = max(next(x for x in ps if x["id"] == i)["leido_en"] for i in ("MLA69124900", "MLA1066172675", "MLA80705739"))
         self.assertIn(f"visto el {ult[8:10]}/{ult[5:7]} a las {ult[11:16]} en Mercado Libre", r)
         self.assertIn("conviene para", r)
         self.assertIn("pueden cambiar", r)
 
     def test_elegir_completa_si_falta_un_preferido(self):
         ps = self._prods()
-        ids = _node(f"const ps = {json.dumps(ps)}; console.log(JSON.stringify(m.elegirPara(ps, ['MLA00000001','MLA63160585'], 3).map(p => p.id)));")
-        self.assertEqual(ids[0], "MLA63160585")
+        ids = _node(f"const ps = {json.dumps(ps)}; console.log(JSON.stringify(m.elegirPara(ps, ['MLA00000001','MLA78830231'], 3).map(p => p.id)));")
+        self.assertEqual(ids[0], "MLA78830231")
         self.assertEqual(len(ids), 3)
         self.assertEqual(len(set(ids)), 3)
 

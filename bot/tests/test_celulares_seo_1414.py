@@ -248,7 +248,7 @@ class TestSeoGoogle(unittest.TestCase):
         self.assertIn("Comparador de notebooks: precio, RAM y disco de hoy", comp)
         bloque = comp[comp.index("slug: 'notebooks'"):comp.index("slug: 'smart-tv'")] if "slug: 'smart-tv'" in comp else comp
         self.assertIsNone(re.search(EXCLUIDAS, bloque[:1500], re.I))
-        self.assertIn("Cuánto sale un iPhone hoy: modelos nuevos", visible("app/precio-hoy/[slug]/page.tsx"))
+        self.assertIn("Cuánto sale un ${modelo} hoy:", visible("app/precio-hoy/[slug]/page.tsx"))
 
     def test_guias_de_regalos_estan_en_guias_y_son_indexables(self):
         guias = visible("lib/guias.ts")

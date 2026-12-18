@@ -103,12 +103,12 @@ class TestIphoneCtr(unittest.TestCase):
         codigo = _sin_comentarios(bloque)
         self.assertNotIn("iPhone: precio hoy", codigo)
         self.assertNotIn("avisoBFVigente", codigo)
-        titulos = [t.replace("${desde}", DESDE).replace("${mesCorto(cuando)}", "dic 2026") for t in re.findall(r"\(\) => [`']([^`']+)[`']", codigo)]
+        titulos = [t.replace("${modelo}", "iPhone").replace("${desde}", DESDE).replace("${mesCorto(cuando)}", "dic 2026") for t in re.findall(r"\(\) => [`']([^`']+)[`']", codigo)]
         self.assertEqual(len(titulos), 3)
         self.assertTrue(all(len(t) <= 60 for t in titulos), titulos)
         self.assertIn("Cuánto sale un iPhone", titulos[0])
-        d = re.search(r"descripcion: \(desde, n\) =>\s*`([^`]+)`", codigo).group(1)
-        self.assertIn("iPhone nuevo", d)
+        d = re.search(r"descripcion: \(desde, n, modelo\) =>\s*`([^`]+)`", codigo).group(1)
+        self.assertIn(" nuevo desde ", d)
         d = d.replace("${desde}", "$2.999.999").replace("${ofertas(n)}", "15 ofertas")
         self.assertLessEqual(len(d), 158, d)
 
@@ -174,3 +174,37 @@ class TestRegalosVariedad(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestIphoneCtr1217(unittest.TestCase):
+    """17/12: /precio-hoy/iphone (4.648 impresiones, 0 clics): título/meta con el modelo más barato de hoy."""
+
+    PAGINA = Path(__file__).resolve().parents[2] / "frontend" / "app" / "precio-hoy" / "[slug]" / "page.tsx"
+    PROHIBIDAS = re.compile(r"comisi[oó]n|afiliad|rally|ranking|concurso|sorteo|premio|imperdible|origen caf|cup[oó]n|cuotas", re.I)
+
+    def _bloque(self):
+        src = self.PAGINA.read_text(encoding="utf-8")
+        return _sin_comentarios(src[src.index("  iphone: {"): src.index("'smart-tv-32-pulgadas': {")])
+
+    def test_longitudes_y_palabras_prohibidas(self):
+        b = self._bloque()
+        for modelo in ("iPhone 16 128 GB", "iPhone 17 Pro Max 256 GB", "iPhone"):
+            for desde in (" desde $1.999.999", " desde $12.999.999"):
+                titulos = [t.replace("${modelo}", modelo).replace("${desde}", desde)
+                           for t in re.findall(r"\(\) => [`']([^`']+)[`']", b)]
+                self.assertEqual(len(titulos), 3)
+                # con un modelo largo el primer formato no entra y tituloSeo cae al siguiente
+                if modelo != "iPhone 17 Pro Max 256 GB":
+                    self.assertLessEqual(len(titulos[0]), 60, titulos[0])
+                self.assertTrue(all(len(x) <= 60 for x in titulos[1:]), titulos)
+                self.assertIn(modelo, titulos[0])
+                self.assertNotRegex(" ".join(titulos), self.PROHIBIDAS)
+            d = re.search(r"descripcion: \(desde, n, modelo\) =>\s*`([^`]+)`", b).group(1)
+            d = d.replace("${modelo}", modelo).replace("${desde}", "$1.999.999").replace("${ofertas(n)}", "15 ofertas")
+            self.assertLessEqual(len(d), 155, d)
+            self.assertNotRegex(d, self.PROHIBIDAS)
+
+    def test_modelo_sale_de_la_oferta_mas_barata_de_hoy(self):
+        src = self.PAGINA.read_text(encoding="utf-8")
+        self.assertIn("modeloIphone((hoyOfertas.length ? hoyOfertas : vigentes)[0]?.titulo)", src)
+        self.assertIn("especial.titulo(desde, cuando, modelo)", src)

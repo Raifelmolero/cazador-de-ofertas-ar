@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-17T23:30:43+00:00",
+  "generado": "2026-12-18T03:49:35+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -10,29 +10,29 @@
       "frecuencia": "3 veces por día (12:00, 17:00 y 21:00)",
       "badge": "Automático · 3×/día",
       "ventana_horas": 18,
-      "ultima_actividad": "2026-12-17T23:30:43+00:00",
+      "ultima_actividad": "2026-12-18T03:49:35+00:00",
       "agentes": [
         {
           "nombre": "Cazador (bot)",
-          "tarea": "Revisó 5451 productos en la última corrida"
+          "tarea": "Revisó 5033 productos en la última corrida"
         }
       ],
       "metricas": [
         {
           "label": "Facebook",
-          "valor": 8
+          "valor": 10
         },
         {
           "label": "whatsapp_kit",
-          "valor": 6
+          "valor": 9
         },
         {
           "label": "Telegram",
-          "valor": 3
+          "valor": 4
         },
         {
           "label": "Threads",
-          "valor": 3
+          "valor": 4
         },
         {
           "label": "Instagram",
@@ -40,7 +40,7 @@
         }
       ],
       "metricas_titulo": "Publicaciones en las últimas 24 h",
-      "ultimo_trabajo": "Notebook Gamer ROG Strix G15 G513RM-HQ084W 15.6 Ryzen 7 6800h 8GB 512GB SSD Nvid"
+      "ultimo_trabajo": "Smart Tv Samsung 75 Neo Qled 4k Qn70f Vision AI"
     },
     {
       "id": "investigacion",

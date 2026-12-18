@@ -1,6 +1,6 @@
 // «Consolas para regalar en Navidad»: Switch 2 (con Mario Kart World y sola) y PS5 Slim con Astro Bot y GT7, con el precio
 // PÚBLICO leído en la ficha de Mercado Libre y el día y la hora de la lectura. Datos: data/lo-mas-vendido.json (de `main`).
-// Sin accesorios (no hay lectura confirmada en ficha) y sin cuotas (la ficha de Nintendo no confirma «sin interés»).
+// Sin accesorios (no hay lectura confirmada en ficha). Cuotas solo con la redacción de la ficha (17/12: la ficha no mostraba cuotas de 0 interés).
 // La leyenda de entrega es textual de la ficha, con su propia hora de lectura; ninguna fecha límite inventada.
 import Link from 'next/link'
 import type { Metadata } from 'next'
@@ -36,10 +36,10 @@ const IDS = ['MLA80242025', 'MLA49200061', 'MLA63094251']
 const FICHA: Record<string, { incluye: string; entrega: string; leida: string; cuotas?: string }> = {
   MLA80242025: {
     incluye: 'Consola Switch 2 de 256 GB con Mario Kart World (descargable) y 3 meses de Switch Online. Vendedor: Nintendo, tienda oficial.',
-    entrega: 'Llega gratis hoy',
-    leida: '14/12 a las 09:16',
+    entrega: 'Llega gratis mañana',
+    leida: '17/12 a las 22:39',
     cuotas:
-      'La ficha mostraba «9x $249.175,31 con Mercado Crédito» (el detalle de medios de pago, leído el 14/12 a las 11:34, indicaba 18 cuotas al mismo precio con Mastercard y Cabal).',
+      'La ficha mostraba «Mismo precio en 6 cuotas de $266.666,50 con Mercado Crédito» y, en el detalle de medios de pago, mismo precio en hasta 12 cuotas con algunos bancos y hasta 24 cuotas con interés con Visa, Mastercard, Argencard, Cabal y Diners.',
   },
   MLA49200061: {
     incluye: 'Consola Switch 2 de 256 GB, negra, sin juego incluido. Vendedor: Nintendo, tienda oficial.',
@@ -47,9 +47,11 @@ const FICHA: Record<string, { incluye: string; entrega: string; leida: string; c
     leida: '14/12 a las 09:10',
   },
   MLA63094251: {
-    incluye: 'PlayStation 5 Slim Standard con los juegos Astro Bot y Gran Turismo 7.',
-    entrega: 'LLEGA ANTES DE NAVIDAD · Llega gratis hoy',
-    leida: '14/12 a las 07:35',
+    incluye: 'PlayStation 5 Slim Standard con los juegos Astro Bot y Gran Turismo 7. Vendedor: Casa del Audio, tienda oficial.',
+    entrega: 'LLEGA 6 DÍAS ANTES DE NAVIDAD · Llega gratis mañana',
+    leida: '17/12 a las 22:41',
+    cuotas:
+      'La ficha mostraba «12x $246.024,05 con Mercado Crédito» y, en el detalle de medios de pago, mismo precio en hasta 12 cuotas con algunos bancos.',
   },
 }
 
@@ -60,7 +62,7 @@ const FAQS = [
   },
   {
     q: '¿Se puede pagar la Switch 2 con Mario Kart en cuotas?',
-    a: 'La ficha mostraba 9 cuotas de $249.175,31 con Mercado Crédito y, en el detalle de medios de pago (leído el 14/12 a las 11:34), 18 cuotas al mismo precio con Mastercard y Cabal. Confirmá las cuotas de tu tarjeta en la publicación.',
+    a: 'La ficha mostraba «Mismo precio en 6 cuotas de $266.666,50 con Mercado Crédito» (leída el 17/12 a las 22:39) y, en medios de pago, mismo precio en hasta 12 cuotas con algunos bancos y hasta 24 cuotas con interés con Visa, Mastercard, Argencard, Cabal y Diners. Confirmá las cuotas de tu tarjeta en la publicación.',
   },
   {
     q: '¿Hay accesorios o juegos sueltos en esta página?',

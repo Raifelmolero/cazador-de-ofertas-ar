@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-18T19:21:35+00:00",
+  "generado": "2026-12-18T19:39:48+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -10,7 +10,7 @@
       "frecuencia": "3 veces por día (12:00, 17:00 y 21:00)",
       "badge": "Automático · 3×/día",
       "ventana_horas": 18,
-      "ultima_actividad": "2026-12-18T03:49:35+00:00",
+      "ultima_actividad": "2026-12-18T19:39:48+00:00",
       "agentes": [
         {
           "nombre": "Cazador (bot)",
@@ -20,11 +20,11 @@
       "metricas": [
         {
           "label": "Facebook",
-          "valor": 8
+          "valor": 11
         },
         {
           "label": "whatsapp_kit",
-          "valor": 6
+          "valor": 9
         },
         {
           "label": "Telegram",
@@ -40,7 +40,7 @@
         }
       ],
       "metricas_titulo": "Publicaciones en las últimas 24 h",
-      "ultimo_trabajo": "Smart Tv Samsung 75 Neo Qled 4k Qn70f Vision AI"
+      "ultimo_trabajo": "Pc Gamer Amd Ryzen 7 8700g Ddr5 32gb 960gb Monitor Curvo 27 1 Tb 32 Gb Amd Radeo"
     },
     {
       "id": "investigacion",

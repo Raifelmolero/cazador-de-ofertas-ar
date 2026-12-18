@@ -10,13 +10,14 @@ SLUG = "regalos-caros-navidad-2026-casa-cocina-tecnologia"
 
 # Lectura en la ficha viva de ML, 18/12/2026 entre las 08:03 y las 09:34 (id -> precio entero, sin centavos): columna pública «En cuotas»,
 # nunca el «Mejor precio» de la cuenta lectora (ahí estaban los precios viejos del 13/12 de copas, Oster y PS5).
+# Notebooks, celulares, consolas y TV ya NO están escritos en la guía: los arma el bloque vivo con los JSON (tests/test_guia_caros_perfiles_1218.py).
+# Acá quedan los regalos de la casa, con su lectura fija.
 PRECIOS = {
     "MLA62547858": 269999, "MLA59170863": 239990, "MLA63174092": 200823, "MLAU5863815148": 50430,
     "MLAU151426342": 489449, "MLA82853602": 1365798, "MLA63908884": 1444999, "MLAU126361700": 940910,
-    "MLAU269365028": 838756, "MLA78830231": 3134986, "MLA45515203": 2500000, "MLA63094251": 2199999,
+    "MLAU269365028": 838756,
 }
-# Lectura 18/12 08:00-08:03 (sin cupón de cuenta). No tienen ficha /precio/: linkean a /lo-mas-vendido y salen de ese JSON.
-PRECIOS_LV = {"MLA1066172675": 1999999, "MLA80705739": 3925589, "MLA70269412": 1299999, "MLA54106888": 448499}
+PRECIOS_LV = {}
 # Sacados el 18/12: sin compra directa pública o publicación no disponible.
 SACADOS = r"legion|rocig|cortina de luces|freidora"
 EXCLUIDAS = r"\b(hp|hewlett|omen|victus|omnibook|bgh|vivobook|likon)\b"
@@ -38,7 +39,7 @@ def pesos(texto):
 class TestGuiaRegalosCaros1313(unittest.TestCase):
     def test_precios_del_texto_son_los_leidos(self):
         usados = pesos(cuerpo())
-        self.assertEqual(usados, set(PRECIOS.values()) | set(PRECIOS_LV.values()))
+        self.assertEqual(usados, set(PRECIOS.values()))
 
     def test_cada_precio_lleva_fecha_y_aviso(self):
         src = cuerpo()
@@ -59,13 +60,11 @@ class TestGuiaRegalosCaros1313(unittest.TestCase):
         datos = {p["id"]: p for p in json.loads(leer("data/lo-mas-vendido.json"))["productos"]}
         for i, precio in PRECIOS_LV.items():
             self.assertEqual(datos[i]["precio"], precio, i)
-        for i in ("MLA78830231", "MLA45515203", "MLA63094251"):
-            self.assertEqual(datos[i]["precio"], PRECIOS[i], i)
+        self.assertEqual(datos["MLAU126361700"]["precio"], PRECIOS["MLAU126361700"])
 
     def test_entrega_de_los_que_llegan_tarde(self):
         src = cuerpo()
-        self.assertIn("Llega el sábado 26 de diciembre", src)
-        self.assertIn("Llega entre el 28/12 y el 4/1", src)
+        self.assertNotIn("26 de diciembre", src)  # el TV y los AirPods los arma el bloque vivo con la nota de cada ficha
         tabla = re.findall(r"\['(?:Taladro[^']*)', 'Herramientas', '[^']*', '([^']*)'\]", src)
         self.assertEqual(tabla, ["Llega gratis hoy", "Llega gratis hoy"])
 
@@ -81,7 +80,7 @@ class TestGuiaRegalosCaros1313(unittest.TestCase):
         manuales = leer("lib/seguidos-manuales.ts") + leer("lib/seguidos-regalos-1313.ts")
         seg = json.loads(leer("data/seguimiento.json"))["items"]
         slugs_ok = {s["slug"] for s in seg.values()} | set(re.findall(r"slug:\s*'([^']+)'", manuales))
-        guias = "".join(leer(f"lib/{f}") for f in ("guias.ts", "guias-diciembre-2026.ts", "guias-navidad-ticket-alto.ts"))
+        guias = "".join(leer(f"lib/{f}") for f in ("guias.ts", "guias-diciembre-2026.ts", "guias-navidad-ticket-alto.ts", "guias-tecno-caros.ts"))
         slugs_guia = set(re.findall(r"slug:\s*'([^']+)'", guias)) | {SLUG}
         cats = set(re.findall(r"slug: '([a-z0-9-]+)'", leer("lib/categorias.ts")))
         hrefs = re.findall(r"href: '([^']+)'", src)
@@ -111,7 +110,7 @@ class TestGuiaRegalosCaros1313(unittest.TestCase):
             self.assertIn("ultimo_visto: '2026-12-18'", ficha, i)
             self.assertNotRegex(ficha, EXCLUIDAS)
         nuevas = [i for i in PRECIOS if f"id: '{i}'," in man]
-        self.assertEqual(len(nuevas), 9)
+        self.assertEqual(len(nuevas), 8)
         for i in ("MLA25678472", "MLA87785420"):
             self.assertNotIn(f"id: '{i}',", man, i)
 

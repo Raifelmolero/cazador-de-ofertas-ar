@@ -194,3 +194,50 @@ export function validarFichas(raw: unknown): Record<string, FichaCelular> {
   }
   return out
 }
+
+// ── «Llegan antes del 24» (portada, 19/12/2026) ─────────────────────────────────────────────────────────────
+// Solo productos caros con oferta verificada (precio tachado en la misma lectura), con la insignia FULL y con el
+// texto de entrega que mostraba la ficha EL MISMO DÍA. La entrega cambia con el día y con el código postal, así que
+// una lectura de otro día no sirve: la sección se oculta sola (mismo patrón que «En tendencia»).
+/** Desde este día (hora argentina) la sección ya no aparece: el título dice «antes del 24». */
+export const FIN_LLEGAN_ANTES = '2026-12-24'
+/** Solo ticket alto. */
+export const PISO_LLEGAN_ANTES = 1_500_000
+export const MIN_LLEGAN_ANTES = 2
+export const MAX_LLEGAN_ANTES = 6
+
+export interface ProductoLlega extends ProductoTop {
+  /** Texto de entrega tal cual lo mostraba la ficha («Llega gratis mañana»). */
+  entrega: string
+}
+
+export interface ListaLlega {
+  actualizado: string
+  productos: ProductoLlega[]
+}
+
+/** Lista de «Llegan antes del 24»: null si ya pasó el 23/12, si la lectura no es de hoy o si quedan menos de MIN. */
+export function lleganAntesVigente(raw: unknown, ahora: Date = new Date()): ListaLlega | null {
+  if (!esObj(raw) || !Array.isArray(raw.productos)) return null
+  const hoy = diaISO(ahora.toISOString())
+  if (hoy >= FIN_LLEGAN_ANTES) return null
+  const vistos = new Set<string>()
+  const productos: ProductoLlega[] = []
+  for (const crudo of raw.productos) {
+    const base = validarProducto(crudo, ahora)
+    if (!base || !esObj(crudo)) continue
+    const { full, entrega } = crudo
+    if (full !== true) continue
+    if (typeof entrega !== 'string' || entrega.trim().length < 5 || entrega.length > 80) continue
+    if (base.precio < PISO_LLEGAN_ANTES) continue
+    if (!base.precio_tachado) continue // sin precio anterior en la ficha no hay oferta verificada
+    if (diaISO(base.leido_en) !== hoy) continue // la entrega solo vale el día en que se leyó
+    if (vistos.has(base.id)) continue
+    vistos.add(base.id)
+    productos.push({ ...base, entrega: entrega.trim() })
+  }
+  productos.sort((a, b) => a.orden - b.orden)
+  if (productos.length < MIN_LLEGAN_ANTES) return null
+  const actualizado = fechaOk(raw.actualizado) ? raw.actualizado : productos.reduce((m, p) => (p.leido_en > m ? p.leido_en : m), '')
+  return { actualizado, productos: productos.slice(0, MAX_LLEGAN_ANTES) }
+}

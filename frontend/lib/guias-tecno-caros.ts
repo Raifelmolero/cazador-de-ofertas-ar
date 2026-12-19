@@ -8,6 +8,7 @@ const FECHA_65 = '2026-12-13'
 const FECHA_NB = '2026-12-14'
 const FECHA_CEL = '2026-12-16'
 const FECHA_TVP = '2026-12-17'
+const FECHA_NBP = '2026-12-19'
 
 export const GUIAS_TECNO_CAROS: Guia[] = [
   {
@@ -344,6 +345,74 @@ export const GUIAS_TECNO_CAROS: Guia[] = [
     ],
   },
   {
+    slug: 'que-notebook-comprar-segun-presupuesto-diciembre-2026',
+    titulo: '¿Qué notebook comprar en diciembre 2026 según tu presupuesto? Con precios',
+    seoTitulo: 'Qué notebook comprar según tu presupuesto (precios 12/2026)',
+    seoDescripcion:
+      'Qué notebook comprar en Argentina según cuánto gastes: HP Core i3 $508.187, Lenovo IdeaPad Slim 3 Ryzen 5 $889.049, Asus Vivobook 14 16 GB $1.169.999, Acer Aspire Go 15 Ryzen 7 $1.410.999, con fecha.',
+    descripcion: 'Qué notebook comprar en diciembre de 2026 según tu presupuesto: modelos, RAM, SSD y precios vistos en Mercado Libre con su fecha.',
+    pregunta: '¿Qué notebook conviene comprar según el presupuesto?',
+    respuestaCorta:
+      'Hasta $600.000: HP 15 con Core i3 N305, 8 GB y SSD de 256 GB, $508.187 (visto el 13/12/2026). Hasta $900.000: Lenovo IdeaPad Slim 3 con Ryzen 5, 8 GB y SSD de 512 GB, $889.049 (13/12). Hasta $1.200.000: Asus Vivobook 14 con Core i3 de 13.ª, 16 GB y 512 GB, $1.169.999 (13/12). Hasta $1.500.000: Acer Aspire Go 15 con Ryzen 7 7730U, 16 GB y 512 GB, $1.410.999 (13/12), o Asus Vivobook 15 con Ryzen 5 y 16 GB, $1.372.999 (13/12). Los precios cambian a diario: confirmalos antes de pagar.',
+    categoria: { slug: 'notebooks', nombre: 'notebooks' },
+    equipos: {
+      comparador: 'notebooks',
+      titulo: 'Notebooks con 8 GB o más y SSD de 256 GB o más, con el precio de hoy',
+      minimos: { ram: 8, disco: 256 },
+      desde: 450_000,
+      hasta: 1_800_000,
+      excluye: MARCAS_EXCLUIDAS_CTA,
+    },
+    tabla: {
+      titulo: 'Qué notebook conviene según tu presupuesto: modelos y precios vistos (diciembre 2026)',
+      columnas: ['Presupuesto', 'Modelo', 'Procesador, RAM y disco', 'Precio visto', 'Conviene si…'],
+      filas: [
+        ['Hasta $600.000', 'HP 15-fd0130wm (táctil)', 'Core i3 N305, 8 GB, SSD 256 GB', '$508.187 (13/12)', 'es para navegar, mirar series y tareas de la escuela'],
+        ['Hasta $900.000', 'Lenovo IdeaPad Slim 3 15,6" FHD', 'Ryzen 5, 8 GB, SSD 512 GB', '$889.049 (13/12)', 'querés lo más barato con Ryzen 5 y 512 GB de disco'],
+        ['Hasta $1.200.000', 'Asus Vivobook 14 X1404VA', 'Core i3-1315U, 16 GB, SSD 512 GB', '$1.169.999 (13/12)', 'priorizás los 16 GB de RAM para abrir muchas pestañas'],
+        ['Hasta $1.200.000', 'Asus Vivobook Go 15 (E1504FA)', 'Ryzen 5, 8 GB DDR5, SSD 512 GB', '$1.187.259 (13/12)', 'querés marca conocida para facultad y oficina'],
+        ['Hasta $1.500.000', 'Asus Vivobook 15 (M1502NAQ)', 'Ryzen 5, 16 GB, SSD 512 GB', '$1.372.999 (13/12)', 'querés 16 GB con Ryzen 5 sin pasar el millón y medio'],
+        ['Hasta $1.500.000', 'Acer Aspire Go 15', 'Ryzen 7 7730U, 16 GB, SSD 512 GB', '$1.410.999 (13/12)', 'programás, abrís muchas pestañas o vas a usarla varios años'],
+        ['Cerca de $1.600.000', 'Lenovo V15 Gen 5', 'Core i5, 16 GB, SSD 512 GB', '$1.598.640 (13/12)', 'la usás para trabajar y querés un equipo sobrio'],
+      ],
+      nota: 'Precios de lista de Mercado Libre en la fecha indicada, sin sumar cuotas ni promos de tu banco. Tienen unos días: el precio de hoy de cada equipo está en la lista de abajo, con el botón a la publicación.',
+    },
+    secciones: [
+      {
+        h: 'Cuánto gastar: qué te da cada escalón',
+        p: [
+          'Hasta unos $600.000 hay notebooks con procesador básico (Core i3 N305 o Ryzen 5 de gama baja), 8 GB de RAM y SSD de 256 GB: alcanzan para la escuela, mirar series y trabajar con documentos. Por menos de eso, la mayoría trae 4 GB de RAM y 128 GB de disco, y se queda corta rápido.',
+          'Con unos $900.000 aparece el Ryzen 5 con SSD de 512 GB. Cerca de $1.200.000 podés tener 16 GB de RAM o una marca conocida, y hasta $1.500.000 entran los Ryzen 7 de 16 GB, que rinden bien para programar y editar algo de video.',
+        ],
+        link: { href: '/guias/mejor-notebook-calidad-precio-para-estudiar-y-trabajar', texto: 'Mejor notebook calidad-precio para estudiar y trabajar' },
+      },
+      {
+        h: 'Qué mirar antes de pagar',
+        p: [
+          'RAM y disco: 8 GB es el mínimo; 16 GB si vas a abrir muchas pestañas o programar. El disco tiene que ser SSD (no eMMC ni UFS) y de 256 GB como mínimo.',
+          'Sistema y garantía: confirmá que venga con Windows instalado y que tenga garantía en Argentina. Preferí tiendas oficiales o vendedores con buena reputación.',
+          'Comparala contra su precio habitual (figura en la lista de abajo), no contra el tachado de la publicación, y sumá cuotas y envío al costo final.',
+        ],
+        link: { href: '/guias/notebook-14-o-15-pulgadas', texto: 'Notebook de 14 o 15 pulgadas: cuál conviene' },
+      },
+    ],
+    faq: [
+      { q: '¿Qué notebook conviene comprar hasta $600.000?', a: 'Una con 8 GB de RAM y SSD de 256 GB: la HP 15 con Core i3 N305 estaba $508.187 (visto el 13/12/2026). Evitá las de 4 GB de RAM y 128 GB: se quedan cortas enseguida.' },
+      { q: '¿Cuánto cuesta una notebook con Ryzen 5 y SSD de 512 GB?', a: 'Desde unos $889.049: la Lenovo IdeaPad Slim 3 con 8 GB de RAM estaba a ese precio el 13/12/2026. Con 16 GB, la Asus Vivobook 15 M1502NAQ estaba $1.372.999 (13/12/2026).' },
+      { q: '¿Cuánta RAM necesito en una notebook?', a: '8 GB alcanzan para la escuela, el navegador y Office. Si abrís muchas pestañas, programás o editás video, elegí 16 GB.' },
+      { q: '¿Qué notebook conviene para programar hasta $1.500.000?', a: 'La Acer Aspire Go 15 con Ryzen 7 7730U, 16 GB y SSD de 512 GB: $1.410.999 el 13/12/2026.' },
+      { q: '¿Conviene comprar la notebook antes de Navidad?', a: 'Si está igual o por debajo de su precio habitual, sí: así asegurás la entrega. Si hoy está cara frente a su historial y no te urge, esperá.' },
+    ],
+    enlaces: [
+      { href: '/guias/mejor-notebook-calidad-precio-para-estudiar-y-trabajar', texto: 'Mejor notebook calidad-precio para estudiar y trabajar' },
+      { href: '/guias/notebook-para-la-facultad', texto: 'Notebook para la facultad' },
+      { href: '/guias/que-notebook-comprar-para-programar', texto: 'Notebook para programar' },
+      { href: '/guias/notebook-14-o-15-pulgadas', texto: 'Notebook de 14 o 15 pulgadas' },
+      { href: '/guias/mejores-notebooks-para-regalar-navidad', texto: 'Notebooks para regalar en Navidad' },
+      { href: '/comparador/notebooks', texto: 'Comparador de notebooks' },
+    ],
+  },
+  {
     slug: 'ps5-o-nintendo-switch-2-cual-regalar',
     titulo: 'PS5 o Nintendo Switch 2: cuál regalar',
     seoTitulo: 'PS5 o Nintendo Switch 2: cuál regalar en Navidad 2026',
@@ -384,4 +453,4 @@ export const GUIAS_TECNO_CAROS: Guia[] = [
   },
 ]
 
-export const FECHAS_GUIAS_TECNO_CAROS = Object.fromEntries(GUIAS_TECNO_CAROS.map(g => [g.slug, { publicada: FECHA, modificada: g.slug === 'smart-tv-65-pulgadas-cual-comprar' ? FECHA_65 : g.slug === 'mejor-notebook-calidad-precio-para-estudiar-y-trabajar' ? FECHA_NB : g.slug === 'que-celular-comprar-segun-presupuesto-diciembre-2026' ? FECHA_CEL : g.slug === 'que-smart-tv-comprar-segun-presupuesto-diciembre-2026' ? FECHA_TVP : FECHA }]))
+export const FECHAS_GUIAS_TECNO_CAROS = Object.fromEntries(GUIAS_TECNO_CAROS.map(g => [g.slug, { publicada: FECHA, modificada: g.slug === 'smart-tv-65-pulgadas-cual-comprar' ? FECHA_65 : g.slug === 'mejor-notebook-calidad-precio-para-estudiar-y-trabajar' ? FECHA_NB : g.slug === 'que-celular-comprar-segun-presupuesto-diciembre-2026' ? FECHA_CEL : g.slug === 'que-smart-tv-comprar-segun-presupuesto-diciembre-2026' ? FECHA_TVP : g.slug === 'que-notebook-comprar-segun-presupuesto-diciembre-2026' ? FECHA_NBP : FECHA }]))

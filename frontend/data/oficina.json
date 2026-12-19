@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-18T23:32:19+00:00",
+  "generado": "2026-12-19T03:44:42+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -10,29 +10,29 @@
       "frecuencia": "3 veces por día (12:00, 17:00 y 21:00)",
       "badge": "Automático · 3×/día",
       "ventana_horas": 18,
-      "ultima_actividad": "2026-12-18T23:32:18+00:00",
+      "ultima_actividad": "2026-12-19T03:44:42+00:00",
       "agentes": [
         {
           "nombre": "Cazador (bot)",
-          "tarea": "Revisó 5234 productos en la última corrida"
+          "tarea": "Revisó 4662 productos en la última corrida"
         }
       ],
       "metricas": [
         {
           "label": "Facebook",
-          "valor": 8
+          "valor": 10
         },
         {
           "label": "whatsapp_kit",
-          "valor": 6
+          "valor": 9
         },
         {
           "label": "Telegram",
-          "valor": 3
+          "valor": 4
         },
         {
           "label": "Threads",
-          "valor": 3
+          "valor": 4
         },
         {
           "label": "Instagram",
@@ -40,7 +40,7 @@
         }
       ],
       "metricas_titulo": "Publicaciones en las últimas 24 h",
-      "ultimo_trabajo": "Notebook Hp 15.3 Ryzen 7 8745hx Rtx 5060 1tb Ssd 16gb Negro Gris"
+      "ultimo_trabajo": "Pc Gamer Ryzen 9 9950x3d 32gb Ram 1tb M2 Rtx 5070 Ti 16gb 1 Tb 32 Gb Rtx 5070 Ti"
     },
     {
       "id": "investigacion",
@@ -66,11 +66,11 @@
       "entregas": [
         {
           "fecha": "2026-09-25",
-          "titulo": "piloto fase1"
+          "titulo": "gastronomia hoteleria"
         },
         {
           "fecha": "2026-09-25",
-          "titulo": "gastronomia hoteleria"
+          "titulo": "piloto fase1"
         }
       ]
     },

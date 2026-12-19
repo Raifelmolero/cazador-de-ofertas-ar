@@ -5,12 +5,14 @@
 import incluido from '@/data/lo-mas-vendido.json'
 import incluidoNotebooks from '@/data/notebooks-regalo.json'
 import incluidoCelulares from '@/data/celulares-regalo.json'
+import incluidoColchones from '@/data/colchones-en-caja.json'
 import incluidoCalcNotebooks from '@/data/calculadora-notebooks-ofertas.json'
 import { validarFichas, validarLista, type FichaCelular, type ListaTop } from '@/lib/lo-mas-vendido-lista'
 
 const RAW = 'https://raw.githubusercontent.com/Raifelmolero/cazador-de-ofertas-ar/main/frontend/data/'
 export const FUENTE_LO_MAS_VENDIDO = `${RAW}lo-mas-vendido.json`
 export const FUENTE_NOTEBOOKS_REGALO = `${RAW}notebooks-regalo.json`
+export const FUENTE_COLCHONES = `${RAW}colchones-en-caja.json`
 export const FUENTE_CELULARES_REGALO = `${RAW}celulares-regalo.json`
 export const FUENTE_CALC_NOTEBOOKS = `${RAW}calculadora-notebooks-ofertas.json`
 export const REVALIDAR_SEGUNDOS = 3600
@@ -45,6 +47,9 @@ async function conFotos(lista: ListaTop, ahora: Date): Promise<ListaTop> {
   const fotos = new Map(top.filter(p => p.imagen).map(p => [p.id, p.imagen as string]))
   return { ...lista, productos: lista.productos.map(p => (p.imagen || !fotos.has(p.id) ? p : { ...p, imagen: fotos.get(p.id) })) }
 }
+
+/** Colchones en caja de /colchones-en-caja-para-navidad (lista escrita a mano; la foto, si falta, no se inventa). */
+export const cargarColchonesEnCaja = (ahora: Date = new Date()) => cargarLista(FUENTE_COLCHONES, incluidoColchones, ahora)
 
 export const cargarNotebooksRegalo = async (ahora: Date = new Date()) =>
   conFotos(await cargarLista(FUENTE_NOTEBOOKS_REGALO, incluidoNotebooks, ahora), ahora)

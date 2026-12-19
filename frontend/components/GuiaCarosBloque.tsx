@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { paginaML } from '@/lib/afiliado'
+import { paginaProducto } from '@/lib/links-oficiales'
 import { entregaDe, vendedorDeNota, type BloqueCaros } from '@/lib/guia-caros-perfiles'
 import { pesos, textoVisto, type ProductoTop } from '@/lib/lo-mas-vendido-lista'
 import { nombreCorto } from '@/lib/nombrecorto'
@@ -73,7 +73,7 @@ export default function GuiaCarosBloque({ b }: { b: BloqueCaros }) {
                     <th scope="row" className="px-2 py-2 font-semibold text-zinc-200 break-words sm:px-3">
                       {nombreCorto(p.titulo, 64)}
                       {vend && <span className="mt-0.5 block text-xs font-normal text-zinc-400">{vend}</span>}
-                      <a href={paginaML(p.url)} target="_blank" rel="sponsored nofollow noopener" className="mt-1 inline-flex min-h-11 items-center font-bold text-yellow-400 hover:underline">
+                      <a href={paginaProducto(p.url)} target="_blank" rel="sponsored nofollow noopener" className="mt-1 inline-flex min-h-11 items-center font-bold text-yellow-400 hover:underline">
                         Ver en Mercado Libre ↗
                       </a>
                     </th>

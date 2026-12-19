@@ -159,6 +159,7 @@ Cada página abre con una respuesta directa (modelo, precio con día y hora de l
 - [Notebooks para regalar según presupuesto](${DEALS_URL}/notebooks-para-regalar-segun-presupuesto): notebooks por rango de precio.
 - [Celulares para regalar según presupuesto](${DEALS_URL}/celulares-para-regalar-segun-presupuesto): celulares por rango de precio.
 - [Consolas para regalar en Navidad](${DEALS_URL}/consolas-para-regalar-en-navidad): Nintendo Switch 2 y PS5 Slim, qué incluye cada publicación.
+- [Colchones en caja para Navidad](${DEALS_URL}/colchones-en-caja-para-navidad): Suavestar Zen, Calm, Fika Pocket y Norden Essence, con precio y cuotas leídos en la ficha.
 - [Regalos caros de Navidad 2026: notebooks, celulares, consolas y más](${DEALS_URL}/guias/regalos-caros-navidad-2026-casa-cocina-tecnologia): guía con tabla de precios y entrega de cada ficha.
 - [Lo más vendido y regalos top](${DEALS_URL}/lo-mas-vendido): selección de regalos top, actualizada cada noche.
 - [Hasta cuándo comprar para que llegue antes de Navidad](${DEALS_URL}/hasta-cuando-comprar-para-navidad): qué leyendas de entrega mostraban las publicaciones.

@@ -66,8 +66,8 @@ class TestDatosCelulares(unittest.TestCase):
 
     def test_precios_son_los_publicos_y_no_los_del_cupon_privado(self):
         precios = {p["id"]: p["precio"] for p in self.d["productos"]}
-        self.assertEqual(precios["MLA45515203"], 2500000)  # 18/12: columna «En cuotas» (el «Mejor precio» era 2.050.000)
-        self.assertEqual(precios["MLA81055912"], 3499999)
+        self.assertEqual(precios["MLA45515203"], 2378080)  # 19/12: relectura 08:56, vendedor tercero rhttecno (18/12 eran 2.500.000)
+        self.assertEqual(precios["MLA81055912"], 3158749)  # 19/12: relectura 08:48 (18/12 eran 3.499.999)
         for privado in (1849999, 3426969, 2094995, 3599999):
             self.assertNotIn(privado, precios.values())
 
@@ -148,7 +148,7 @@ class TestPaginas(unittest.TestCase):
         tj = visible("components/TarjetaTop.tsx")
         self.assertIn("textoVisto(p.leido_en)", tj)
         self.assertIn("puede cambiar", tj)
-        self.assertIn("paginaML(", tj)
+        self.assertIn("paginaProducto(", tj)
         self.assertIn('rel="sponsored nofollow noopener"', tj)
         for f in ("app/celulares-para-regalar-segun-presupuesto/page.tsx", "app/regalos-papa-noel/page.tsx", "app/consolas-para-regalar-en-navidad/page.tsx", "app/galaxy-s25-ultra-vs-motorola-signature-27/page.tsx"):
             src = visible(f)
@@ -237,7 +237,7 @@ class TestValidacionNode(unittest.TestCase):
     def test_lista_de_celulares_valida_y_sin_internos(self):
         d = json.loads((FRONT / "data" / "celulares-regalo.json").read_text(encoding="utf-8"))
         r = _node(f"const r = m.validarLista({json.dumps(d)}, new Date('2026-12-18T12:00:00-03:00')); console.log(JSON.stringify(r));")
-        self.assertEqual([p["id"] for p in r["productos"]], ["MLA45515203", "MLA81055912"])
+        self.assertEqual([p["id"] for p in r["productos"]], ["MLA45515203", "MLA81055912", "MLA1055308917", "MLA1055308835"])
         self.assertEqual(_node(f"console.log(JSON.stringify(m.validarLista({json.dumps(d)}, new Date('2026-12-30T12:00:00-03:00')).productos));"), [])
 
 

@@ -46,7 +46,7 @@ class TestEsquemaJson(unittest.TestCase):
         d = datos()
         self.assertIn("actualizado", d)
         ps = d["productos"]
-        self.assertTrue(8 <= len(ps) <= 16, len(ps))
+        self.assertTrue(8 <= len(ps) <= 20, len(ps))
         for p in ps:
             for k in ("id", "titulo", "categoria", "precio", "comision_pct", "ganancia_estimada_por_clic", "url", "leido_en", "orden"):
                 self.assertIn(k, p, f"{p.get('id')}: falta {k}")
@@ -132,7 +132,7 @@ class TestPaginaSinInternosNiPalabrasProhibidas(unittest.TestCase):
         self.assertIn("textoVisto(p.leido_en)", src)
         self.assertIn("puede cambiar", src)
         self.assertIn('rel="sponsored nofollow noopener"', src)
-        self.assertIn("paginaML(", src)  # matt_tool=37267219 sale de lib/afiliado.paginaML
+        self.assertIn("paginaProducto(", src)  # matt_tool=37267219 sale de lib/links-oficiales.paginaProducto (que cae en afiliado.paginaML)
         self.assertIn("matt_tool=37267219", leer("lib/afiliado.ts"))
         self.assertIn("visto el ${diaHora(iso)} en Mercado Libre", sin_comentarios(LISTA_TS.read_text(encoding="utf-8")))
 
@@ -192,7 +192,7 @@ def _node(js: str):
 
 @pytest.mark.skipif(NODE is None, reason="node no disponible")
 class TestValidacionTs(unittest.TestCase):
-    AHORA = "2026-12-17T23:00:00-03:00"
+    AHORA = "2026-12-19T23:00:00-03:00"  # después de las lecturas del 19/12 (el 18/12 de las consolas sigue dentro de los 7 días)
 
     def _lista(self, productos, extra=""):
         doc = {"actualizado": "2026-12-14T00:00:00-03:00", "productos": productos}
@@ -217,7 +217,7 @@ class TestValidacionTs(unittest.TestCase):
             {**base, "id": "MLA333333", "leido_en": "2026-12-01T10:00:00-03:00"},
             {**base, "id": "MLA444444", "url": "https://ejemplo.com/x"},
             {**base, "id": "MLA555555", "precio": -5},
-            {**base, "id": "MLA666666", "leido_en": "2026-12-20T10:00:00-03:00"},
+            {**base, "id": "MLA666666", "leido_en": "2026-12-25T10:00:00-03:00"},
             {**base, "id": "MLA777777", "titulo": "Compresor 1/2 HP silencioso"},  # potencia: sí pasa
             {**base, "id": "MLA888888", "titulo": "Notebook HP Victus Gamer RTX"},  # excepción 17/12: sí pasa
         ]
@@ -252,7 +252,8 @@ class TestScript(unittest.TestCase):
         return lambda p: S.lector_fixture(FIXTURE)(p)
 
     def test_precios_del_fixture_reordenan_y_sacan_no_disponibles(self):
-        res = S.actualizar(self._actual(), [], S.lector_fixture(FIXTURE), self.AHORA)
+        # la lista tiene más productos que el tope de relecturas por corrida: se lee todo para no depender de qué fichas son las más viejas
+        res = S.actualizar(self._actual(), [], S.lector_fixture(FIXTURE), self.AHORA, max_lecturas=100)
         ids = [p["id"] for p in res["productos"]]
         self.assertNotIn("MLAU126361700", ids)  # no disponible
         self.assertTrue(any(p["id"] == "MLAU126361700" for p, _ in res["salieron"]))
@@ -332,7 +333,7 @@ class TestScript(unittest.TestCase):
             self.assertEqual(rc, 0)
             self.assertEqual(j.read_text(encoding="utf-8"), antes)
             self.assertFalse(reg.exists())
-            rc = S.main(["--fixture", str(FIXTURE), "--json", str(j), "--registro-dir", str(reg)])
+            rc = S.main(["--fixture", str(FIXTURE), "--json", str(j), "--registro-dir", str(reg), "--max-lecturas", "100"])
             self.assertEqual(rc, 0)
             nuevo = json.loads(j.read_text(encoding="utf-8"))
             self.assertNotEqual(json.dumps(nuevo), antes)

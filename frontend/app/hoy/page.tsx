@@ -13,7 +13,7 @@ import { cargarLoMasVendido } from '@/lib/lo-mas-vendido-datos'
 import { armarDestacado, precioBarraFija } from '@/lib/destacado-portada'
 import configDestacado from '@/data/destacado-portada.json'
 import { SLUG_GUIA_CAROS } from '@/lib/guia-caros-viva'
-import { paginaML } from '@/lib/afiliado'
+import { paginaProducto } from '@/lib/links-oficiales'
 import AnclaVerificador from '@/components/AnclaVerificador'
 import ExtensionCTA from '@/components/ExtensionCTA'
 import Verificador from '@/components/Verificador'
@@ -70,6 +70,8 @@ import CarruselRegalos from '@/components/CarruselRegalos'
 import LoMasVendido from '@/components/LoMasVendido'
 import EnTendencia from '@/components/EnTendencia'
 import { cargarEnTendencia } from '@/lib/en-tendencia'
+import LleganAntes from '@/components/LleganAntes'
+import { cargarLleganAntes } from '@/lib/llegan-antes'
 import RegalosPorPrecio from '@/components/RegalosPorPrecio'
 // DEALS_URL: dominio propio de la marca de ofertas; su raíz sirve esta página
 // (rewrite en next.config.mjs), así que el canonical consolida todo ahí.
@@ -217,6 +219,7 @@ export default async function HoyPage() {
   // lista no tiene ninguno, queda el criterio anterior. Antes: rangoQueVende ($300 mil a $1,5 M) → top5.
   const listaTop = (await cargarLoMasVendido()).productos
   const enTendencia = await cargarEnTendencia() // null si hay menos de 3 con precio de ≤ 7 días
+  const lleganAntes = await cargarLleganAntes() // null si la lectura no es de hoy, ya es 24/12 o hay menos de 2
   const regalosTop = listaTop.filter(p => p.precio >= 1_000_000)
   // 15/12 (Vercel Analytics: mucha gente en la portada, casi nadie en las páginas caras): arriba de todo va el regalo
   // destacado (data/destacado-portada.json; precio solo si se leyó hoy) y el acceso a la guía de regalos de Navidad.
@@ -225,7 +228,7 @@ export default async function HoyPage() {
     id_ml: regalosTop[0].id,
     titulo: regalosTop[0].titulo,
     precio_actual: regalosTop[0].precio,
-    url_producto: paginaML(regalosTop[0].url),
+    url_producto: paginaProducto(regalosTop[0].url),
     url_imagen: regalosTop[0].imagen ?? null,
     precio_visto: regalosTop[0].leido_en.slice(0, 10),
   }
@@ -438,6 +441,8 @@ export default async function HoyPage() {
               </ul>
             </section>
           )}
+          {/* 19/12: ticket alto en oferta con FULL y entrega leída hoy (data/llegan-antes-del-24.json; se oculta solo). */}
+          {lleganAntes && <LleganAntes lista={lleganAntes} />}
           {enlaceNavidadVigente() && (
             <nav aria-label="Guía de regalos de Navidad" data-seccion="hoy_guia_regalos" className="mt-3">
               <Link
@@ -475,7 +480,7 @@ export default async function HoyPage() {
               </ol>
               <a href="/lo-mas-vendido" className="mt-2 inline-block text-sm font-bold text-yellow-400 hover:underline">Ver todos los regalos top →</a>
               <p className="mt-1 text-sm text-zinc-400">
-                <Link href="/regalos-papa-noel" className="font-bold text-yellow-400 hover:underline">Regalos de Papá Noel</Link> · <Link href="/celulares-para-regalar-segun-presupuesto" className="font-bold text-yellow-400 hover:underline">Celulares según presupuesto</Link> · <Link href="/consolas-para-regalar-en-navidad" className="font-bold text-yellow-400 hover:underline">Consolas para regalar</Link> · <Link href="/guias/ps5-o-nintendo-switch-2-cual-regalar" className="font-bold text-yellow-400 hover:underline">PS5 o Switch 2</Link> · <Link href="/guias/regalos-caros-navidad-2026-casa-cocina-tecnologia" className="font-bold text-yellow-400 hover:underline">Regalos caros</Link>
+                <Link href="/regalos-papa-noel" className="font-bold text-yellow-400 hover:underline">Regalos de Papá Noel</Link> · <Link href="/celulares-para-regalar-segun-presupuesto" className="font-bold text-yellow-400 hover:underline">Celulares según presupuesto</Link> · <Link href="/consolas-para-regalar-en-navidad" className="font-bold text-yellow-400 hover:underline">Consolas para regalar</Link> · <Link href="/colchones-en-caja-para-navidad" className="font-bold text-yellow-400 hover:underline">Colchones en caja</Link> · <Link href="/guias/ps5-o-nintendo-switch-2-cual-regalar" className="font-bold text-yellow-400 hover:underline">PS5 o Switch 2</Link> · <Link href="/guias/regalos-caros-navidad-2026-casa-cocina-tecnologia" className="font-bold text-yellow-400 hover:underline">Regalos caros</Link>
               </p>
             </section>
           )}

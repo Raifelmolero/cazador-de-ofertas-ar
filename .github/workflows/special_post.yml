@@ -14,6 +14,10 @@ on:
         description: 'Solo simular (no publica)'
         type: boolean
         default: false
+      con_threads:
+        description: 'Publicar también en Threads (por defecto NO)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -44,8 +48,8 @@ jobs:
         env:
           DEAL_JSON: ${{ inputs.deal_json }}
           DRY_RUN: ${{ inputs.dry_run == true && '1' || '0' }}
+          CON_THREADS: ${{ inputs.con_threads == true && '1' || '0' }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          ML_AFFILIATE_ID: ${{ secrets.ML_AFFILIATE_ID }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}

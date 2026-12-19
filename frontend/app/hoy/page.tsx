@@ -13,6 +13,7 @@ import { cargarLoMasVendido } from '@/lib/lo-mas-vendido-datos'
 import { armarDestacado, precioBarraFija } from '@/lib/destacado-portada'
 import configDestacado from '@/data/destacado-portada.json'
 import { SLUG_GUIA_CAROS } from '@/lib/guia-caros-viva'
+import { SLUG_REGALOS_EL, SLUG_REGALOS_ELLA } from '@/lib/guias-regalos-1219'
 import { paginaProducto } from '@/lib/links-oficiales'
 import AnclaVerificador from '@/components/AnclaVerificador'
 import ExtensionCTA from '@/components/ExtensionCTA'
@@ -459,6 +460,14 @@ export default async function HoyPage() {
               <Link href="/regalos-navidad" data-evento="navidad_enlace" className="mt-1.5 inline-flex min-h-11 items-center text-sm font-bold text-yellow-400 hover:underline">
                 O buscá regalos por presupuesto →
               </Link>
+              <p className="flex flex-wrap gap-x-4">
+                <Link href={`/guias/${SLUG_REGALOS_EL}`} data-evento="navidad_guia_el_portada" className="inline-flex min-h-11 items-center text-sm font-bold text-yellow-400 hover:underline">
+                  Regalos para él →
+                </Link>
+                <Link href={`/guias/${SLUG_REGALOS_ELLA}`} data-evento="navidad_guia_ella_portada" className="inline-flex min-h-11 items-center text-sm font-bold text-yellow-400 hover:underline">
+                  Regalos para ella →
+                </Link>
+              </p>
             </nav>
           )}
           <VidrieraTecno

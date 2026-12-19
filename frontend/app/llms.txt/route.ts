@@ -20,6 +20,7 @@ import { GUIAS_DIC_1212 } from '@/lib/guias-dic-1212'
 import { GUIAS_INSTRUMENTOS_0912 } from '@/lib/guias-instrumentos-0912'
 import { GUIAS_BORDEADORA_1012 } from '@/lib/guias-bordeadora-1012'
 import { GUIAS_NAVIDAD_1313 } from '@/lib/guias-navidad-1313'
+import { GUIAS_REGALOS_1219 } from '@/lib/guias-regalos-1219'
 import { getPrecioHoy, precioHoyVisible, type PrecioHoy } from '@/lib/preciohoy'
 import { BOT_ALERTAS_URL, CALC_URL, INSTAGRAM_URL, THREADS_URL, TELEGRAM_URL, WHATSAPP_URL } from '@/lib/marca'
 
@@ -184,6 +185,7 @@ ${[...GUIAS_VERANO_0912, ...GUIAS_DIC_1212].map(g => `  [${g.titulo}](https://ca
 ${GUIAS_INSTRUMENTOS_0912.map(g => `  [${g.titulo}](https://cazadordeofertas.com.ar/guias/${g.slug}): ${primeraFrase(g.respuestaCorta)}`).join('\n')}
 ${GUIAS_BORDEADORA_1012.map(g => `  [${g.titulo}](https://cazadordeofertas.com.ar/guias/${g.slug}): ${primeraFrase(g.respuestaCorta)}`).join('\n')}
 ${GUIAS_NAVIDAD_1313.map(g => `  [${g.titulo}](https://cazadordeofertas.com.ar/guias/${g.slug}): ${g.descripcion}`).join('\n')}
+${GUIAS_REGALOS_1219.map(g => `  [${g.titulo}](https://cazadordeofertas.com.ar/guias/${g.slug}): ${g.descripcion}`).join('\n')}
 - Fichas de historial de precio (último precio visto en cada página, sin inventar montos):
   [Nintendo Switch 2 + Mario Kart World](https://cazadordeofertas.com.ar/precio/consola-nintendo-switch-2-juego-descargable-mario-kart-world-mla80242025),
   [Consola Nintendo Switch 2](https://cazadordeofertas.com.ar/precio/consola-nintendo-switch-2-mla48921521),

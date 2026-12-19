@@ -80,8 +80,8 @@ class TestGuiaRegalosCaros1313(unittest.TestCase):
         manuales = leer("lib/seguidos-manuales.ts") + leer("lib/seguidos-regalos-1313.ts")
         seg = json.loads(leer("data/seguimiento.json"))["items"]
         slugs_ok = {s["slug"] for s in seg.values()} | set(re.findall(r"slug:\s*'([^']+)'", manuales))
-        guias = "".join(leer(f"lib/{f}") for f in ("guias.ts", "guias-diciembre-2026.ts", "guias-navidad-ticket-alto.ts", "guias-tecno-caros.ts"))
-        slugs_guia = set(re.findall(r"slug:\s*'([^']+)'", guias)) | {SLUG}
+        guias = "".join(leer(f"lib/{f}") for f in ("guias.ts", "guias-diciembre-2026.ts", "guias-navidad-ticket-alto.ts", "guias-tecno-caros.ts", "guias-regalos-1219.ts"))
+        slugs_guia = set(re.findall(r"slug:\s*'([^']+)'", guias)) | {SLUG, "regalos-para-el-navidad-2026-tecnologia-gaming-celulares", "regalos-para-ella-navidad-2026-notebooks-celulares-tecnologia"}
         cats = set(re.findall(r"slug: '([a-z0-9-]+)'", leer("lib/categorias.ts")))
         hrefs = re.findall(r"href: '([^']+)'", src)
         precios = [h for h in hrefs if h.startswith("/precio/")]

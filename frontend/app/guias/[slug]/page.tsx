@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import GuiasNavidad from '@/components/GuiasNavidad'
 import GuiaCarosBloque from '@/components/GuiaCarosBloque'
+import GuiaRegalosBloque from '@/components/GuiaRegalosBloque'
+import { cargarRegalos1219, esGuiaRegalos1219, MIN_REGALOS_VIGENTES } from '@/lib/guias-regalos-1219'
 import Link from 'next/link'
 import { descripcionSeo, tituloSeo } from '@/lib/seo'
 import { guiaCarosViva, SLUG_GUIA_CAROS } from '@/lib/guia-caros-viva'
@@ -103,6 +105,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const g = getGuia((await params).slug)
   if (!g) return {}
   const url = `${DEALS_URL}/guias/${g.slug}`
+  // Regalos para él / para ella: con menos de MIN_REGALOS_VIGENTES productos vigentes (dato de más de 48 h) queda noindex.
+  const regalosIndexables = !esGuiaRegalos1219(g.slug) || ((await cargarRegalos1219(g.slug))?.productos.length ?? 0) >= MIN_REGALOS_VIGENTES
   // T-002 (15/11): guías con muchas vistas y pocos clics en Search Console. Año 2026 y, si hoy hay
   // equipos, «desde $X» (el más barato de los que muestra la guía). Solo las de esta lista.
   let titulo = tituloSeo(g.titulo, [n => `${n} — Cazador de Ofertas AR`, n => n])
@@ -142,7 +146,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: descripcion,
     alternates: { canonical: url },
     // Guía con equipos que hoy no llega al mínimo, o un rally fuera de ventana / sin fichas: noindex.
-    ...(!g.borrador && guiaIndexable(g) && guiaRallyIndexable(g.slug, new Date(), slugsSeguidos())
+    ...(!g.borrador && guiaIndexable(g) && guiaRallyIndexable(g.slug, new Date(), slugsSeguidos()) && regalosIndexables
       ? {}
       : { robots: { index: false, follow: true } }),
     openGraph: {
@@ -163,6 +167,8 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
   if (!base) notFound()
   // Regalos caros de Navidad: respuesta corta y preguntas con los precios leídos hoy (mismos JSON que /lo-mas-vendido).
   const viva = base.slug === SLUG_GUIA_CAROS ? await guiaCarosViva() : null
+  // Regalos para él / para ella (19/12): productos con precio y entrega leídos, ocultos solos si el dato tiene más de 48 h.
+  const regalos = esGuiaRegalos1219(base.slug) ? await cargarRegalos1219(base.slug) : null
   const g = viva
     ? { ...base, respuestaCorta: viva.respuestaCorta, faq: [...viva.faq, ...(base.faq ?? []).filter(f => !/llegue antes del 24|aseguro de que llegue/i.test(f.q))] }
     : base
@@ -465,6 +471,8 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
         )}
 
         {viva?.bloque && <GuiaCarosBloque b={viva.bloque} />}
+
+        {regalos && <GuiaRegalosBloque b={regalos} urlGuia={url} />}
 
         {g.tabla && (
           <section className="mb-8" aria-label={g.tabla.titulo}>

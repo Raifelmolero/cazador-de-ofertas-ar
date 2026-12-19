@@ -62,7 +62,6 @@ export default function EstudioPage() {
       license: LICENCIA,
       datePublished: PUBLICADO,
       inLanguage: 'es-AR',
-      isPartOf: { '@id': WEBSITE_ID },
       distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${DEALS_URL}/datos/estudio.csv` }],
     },
     {

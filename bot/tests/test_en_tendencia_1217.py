@@ -81,7 +81,7 @@ class TestCodigo(unittest.TestCase):
 
     def test_componente_usa_etiqueta_de_afiliado_y_fecha_hora(self):
         src = sin_comentarios(leer("components/EnTendencia.tsx"))
-        self.assertIn("paginaML(", src)
+        self.assertIn("paginaProducto(", src)
         self.assertIn("textoVisto(", src)
         self.assertIn("sponsored", src)
         self.assertNotRegex(re.sub(r"(?m)^import .*$", "", src), r"(?i)comisi[oó]n|afiliad|ranking|concurso|premio")

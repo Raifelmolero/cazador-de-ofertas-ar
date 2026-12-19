@@ -58,7 +58,7 @@ class TestEstatico(unittest.TestCase):
 
     def test_link_con_etiqueta_y_rel_sponsored(self):
         comp = leer("components/GuiaCarosBloque.tsx")
-        self.assertIn("paginaML(p.url)", comp)
+        self.assertIn("paginaProducto(p.url)", comp)
         self.assertIn('rel="sponsored nofollow noopener"', comp)
         self.assertIn("textoVisto(p.leido_en)", comp)
         self.assertIn("AVISO_PRECIOS", comp)

@@ -13,7 +13,7 @@ import { cargarLoMasVendido } from '@/lib/lo-mas-vendido-datos'
 import { armarDestacado, precioBarraFija } from '@/lib/destacado-portada'
 import configDestacado from '@/data/destacado-portada.json'
 import { SLUG_GUIA_CAROS } from '@/lib/guia-caros-viva'
-import { paginaML } from '@/lib/afiliado'
+import { paginaProducto } from '@/lib/links-oficiales'
 import AnclaVerificador from '@/components/AnclaVerificador'
 import ExtensionCTA from '@/components/ExtensionCTA'
 import Verificador from '@/components/Verificador'
@@ -228,7 +228,7 @@ export default async function HoyPage() {
     id_ml: regalosTop[0].id,
     titulo: regalosTop[0].titulo,
     precio_actual: regalosTop[0].precio,
-    url_producto: paginaML(regalosTop[0].url),
+    url_producto: paginaProducto(regalosTop[0].url),
     url_imagen: regalosTop[0].imagen ?? null,
     precio_visto: regalosTop[0].leido_en.slice(0, 10),
   }

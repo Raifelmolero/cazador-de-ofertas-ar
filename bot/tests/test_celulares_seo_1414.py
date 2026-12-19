@@ -148,7 +148,7 @@ class TestPaginas(unittest.TestCase):
         tj = visible("components/TarjetaTop.tsx")
         self.assertIn("textoVisto(p.leido_en)", tj)
         self.assertIn("puede cambiar", tj)
-        self.assertIn("paginaML(", tj)
+        self.assertIn("paginaProducto(", tj)
         self.assertIn('rel="sponsored nofollow noopener"', tj)
         for f in ("app/celulares-para-regalar-segun-presupuesto/page.tsx", "app/regalos-papa-noel/page.tsx", "app/consolas-para-regalar-en-navidad/page.tsx", "app/galaxy-s25-ultra-vs-motorola-signature-27/page.tsx"):
             src = visible(f)

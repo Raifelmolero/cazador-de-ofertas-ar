@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import { BOTON_ML } from '@/components/PartesTarjeta'
-import { paginaML } from '@/lib/afiliado'
+import { paginaProducto } from '@/lib/links-oficiales'
 import { miniaturaML } from '@/lib/imagenml'
 import { descuentoPct, pesos, textoVisto, type ListaLlega } from '@/lib/lo-mas-vendido-lista'
 
@@ -13,7 +13,7 @@ export default function LleganAntes({ lista, seccion = 'llegan_antes_home' }: { 
       <p className="mt-0.5 text-base text-zinc-400">Con envío Full y en oferta. La entrega es la que mostraba la publicación hoy y puede cambiar según tu código postal.</p>
       <ul className="mt-3 grid min-w-0 grid-cols-1 gap-3 min-[480px]:grid-cols-2">
         {lista.productos.map(p => {
-          const href = paginaML(p.url)
+          const href = paginaProducto(p.url)
           const pct = descuentoPct(p)
           return (
             <li key={p.id} id={`llega-${p.id}`} className="min-w-0 overflow-hidden rounded-2xl border border-yellow-400/30 bg-zinc-900">

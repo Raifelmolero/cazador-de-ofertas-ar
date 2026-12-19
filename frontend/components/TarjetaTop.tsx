@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import { BOTON_ML } from '@/components/PartesTarjeta'
-import { paginaML } from '@/lib/afiliado'
+import { paginaProducto } from '@/lib/links-oficiales'
 import { miniaturaML } from '@/lib/imagenml'
 import { descuentoPct, pesos, textoVisto, type ProductoTop } from '@/lib/lo-mas-vendido-lista'
 
@@ -37,7 +37,7 @@ export default function TarjetaTop({
   cuotasVisto?: string
 }) {
   const off = descuentoPct(p)
-  const href = paginaML(p.url)
+  const href = paginaProducto(p.url)
   return (
     <li id={p.id} className="scroll-mt-20 overflow-hidden rounded-2xl border border-yellow-400/30 bg-zinc-900">
       <div className="sm:flex">

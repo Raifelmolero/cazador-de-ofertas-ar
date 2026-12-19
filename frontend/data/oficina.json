@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-18T23:32:19+00:00",
+  "generado": "2026-12-19T22:56:21+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -10,17 +10,17 @@
       "frecuencia": "3 veces por día (12:00, 17:00 y 21:00)",
       "badge": "Automático · 3×/día",
       "ventana_horas": 18,
-      "ultima_actividad": "2026-12-18T23:32:18+00:00",
+      "ultima_actividad": "2026-12-19T22:56:20+00:00",
       "agentes": [
         {
           "nombre": "Cazador (bot)",
-          "tarea": "Revisó 5234 productos en la última corrida"
+          "tarea": "Revisó 4864 productos en la última corrida"
         }
       ],
       "metricas": [
         {
           "label": "Facebook",
-          "valor": 8
+          "valor": 11
         },
         {
           "label": "whatsapp_kit",
@@ -28,19 +28,19 @@
         },
         {
           "label": "Telegram",
-          "valor": 3
+          "valor": 4
         },
         {
           "label": "Threads",
-          "valor": 3
+          "valor": 4
         },
         {
           "label": "Instagram",
-          "valor": 2
+          "valor": 3
         }
       ],
       "metricas_titulo": "Publicaciones en las últimas 24 h",
-      "ultimo_trabajo": "Notebook Hp 15.3 Ryzen 7 8745hx Rtx 5060 1tb Ssd 16gb Negro Gris"
+      "ultimo_trabajo": "Notebook Asus TUF Gaming A15 FA506NCG-HN204 AMD Ryzen 7 7445HS 16GB DDR5 512GB S"
     },
     {
       "id": "investigacion",
@@ -66,11 +66,11 @@
       "entregas": [
         {
           "fecha": "2026-09-25",
-          "titulo": "piloto fase1"
+          "titulo": "gastronomia hoteleria"
         },
         {
           "fecha": "2026-09-25",
-          "titulo": "gastronomia hoteleria"
+          "titulo": "piloto fase1"
         }
       ]
     },
@@ -202,7 +202,7 @@
       "automatico": true,
       "frecuencia": "Diario (08:00)",
       "badge": "Diario 08:00",
-      "ultima_actividad": "2026-12-18T16:37:14+00:00",
+      "ultima_actividad": "2026-12-19T15:41:10+00:00",
       "ventana_horas": 26,
       "agentes": [
         {
@@ -214,7 +214,7 @@
       "entregas": [
         {
           "fecha": "",
-          "titulo": "✖ Última publicación hace 13 h"
+          "titulo": "✔ Última publicación hace 12 h"
         },
         {
           "fecha": "",

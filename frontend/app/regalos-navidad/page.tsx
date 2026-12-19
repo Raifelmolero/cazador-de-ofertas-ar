@@ -658,9 +658,16 @@ export default function RegalosNavidadPage() {
             </li>
           </ol>
           <div className="flex flex-wrap gap-3">
+            {/* Celular: el bloque #verificador está oculto; ir directo a #verificador-movil evita esperar al script que lo redirige (clics muertos en Clarity) */}
+            <a
+              href={`${DEALS_URL}/#verificador-movil`}
+              className="sm:hidden inline-block text-sm font-bold bg-yellow-400 hover:bg-yellow-300 text-black rounded-xl px-5 py-2.5 transition-colors"
+            >
+              Verificar un descuento
+            </a>
             <a
               href={`${DEALS_URL}/#verificador`}
-              className="inline-block text-sm font-bold bg-yellow-400 hover:bg-yellow-300 text-black rounded-xl px-5 py-2.5 transition-colors"
+              className="hidden sm:inline-block text-sm font-bold bg-yellow-400 hover:bg-yellow-300 text-black rounded-xl px-5 py-2.5 transition-colors"
             >
               Verificar un descuento
             </a>

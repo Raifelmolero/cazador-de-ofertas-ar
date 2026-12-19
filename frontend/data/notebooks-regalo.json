@@ -1,6 +1,6 @@
 {
-  "_nota": "Notebooks de /notebooks-para-regalar-segun-presupuesto. Precio PÚBLICO de la ficha de Mercado Libre (columna «En cuotas»/precio de lista), releído el 18/12/2026 entre las 08:00 y las 08:07; sin el «Mejor precio» ni el cupón de la cuenta lectora. Sin tachados. Salieron el 18/12 por mostrar solo «Ver opciones de compra» (sin vendedor con compra directa): Lenovo IdeaPad Slim 3 15, IdeaPad Slim 3i, IdeaPad 5 2en1, Yoga 7 2en1 y Legion Pro 5. La página agrupa por precio; `orden` es de menor a mayor precio. Sin lectura en el rango hasta $800.000 la página no lo muestra.",
-  "actualizado": "2026-12-18T08:07:00-03:00",
+  "_nota": "Notebooks de /notebooks-para-regalar-segun-presupuesto. Precio PÚBLICO de la ficha de Mercado Libre (columna «En cuotas»/precio de lista), releído el 18/12/2026 entre las 08:00 y las 08:07; sin el «Mejor precio» ni el cupón de la cuenta lectora. Sin tachados. Salieron el 18/12 por mostrar solo «Ver opciones de compra» (sin vendedor con compra directa): Lenovo IdeaPad Slim 3 15, IdeaPad Slim 3i, IdeaPad 5 2en1, Yoga 7 2en1 y Legion Pro 5. La página agrupa por precio; `orden` es de menor a mayor precio. Sin lectura en el rango hasta $800.000 la página no lo muestra. 18/12 (12:15): se sumaron productos leídos entre las 11:30 y las 12:15 en la columna pública «En cuotas» (ver lo-mas-vendido.json).",
+  "actualizado": "2026-12-18T12:15:00-03:00",
   "productos": [
     {
       "id": "MLA69124900",
@@ -34,6 +34,16 @@
       "nota": "Vendedor: tienda oficial Apple (vendido por MERCADOLIBRE_IMPORTACIONES, Full). La publicación mostraba «12x $223.292,39 con Mercado Crédito». Llegaba gratis hoy según la publicación."
     },
     {
+      "id": "MLA83732279",
+      "titulo": "Notebook Acer Aspire 14 AI A14-52MT-59DP Core Ultra 5 226V 16GB 1TB SSD 14\" táctil",
+      "categoria": "Notebooks",
+      "precio": 1783829,
+      "url": "https://www.mercadolibre.com.ar/p/MLA83732279",
+      "leido_en": "2026-12-18T11:38:00-03:00",
+      "orden": 4,
+      "nota": "Vendedor: tienda oficial Electro World Group, MercadoLíder Platinum. La publicación mostraba «9 cuotas de $247.914,58 con Mercado Crédito». Llegaba gratis mañana sábado según la publicación."
+    },
+    {
       "id": "MLA78830231",
       "titulo": "Notebook Lenovo LOQ con Ryzen 7, 16GB RAM y 512GB SSD, RTX 4050, 15.6\" Full HD",
       "categoria": "Notebooks",
@@ -41,7 +51,7 @@
       "url": "https://www.mercadolibre.com.ar/notebook-lenovo-loq-con-ryzen-7-16gb-ram-y-512gb-ssd-rtx-4050-156-full-hd/p/MLA78830231",
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_2X_850177-MLA117082512279_092026-F.webp",
       "leido_en": "2026-12-18T08:01:00-03:00",
-      "orden": 4,
+      "orden": 5,
       "nota": "Vendedor: tienda oficial ACUARIO INSUMOS Y TECNOLOGIA. La publicación mostraba «Mismo precio en 6 cuotas de $522.497,67 con Mercado Crédito». Llegaba gratis mañana sábado según la publicación."
     },
     {
@@ -52,7 +62,7 @@
       "url": "https://www.mercadolibre.com.ar/p/MLA1066159867",
       "leido_en": "2026-12-18T08:07:00-03:00",
       "nota": "Vendedor: tienda oficial Apple (vendido por MERCADOLIBRE_IMPORTACIONES, Full). «Mismo precio en 12 cuotas de $283.333,25», según la publicación. Llegaba gratis hoy según la publicación.",
-      "orden": 5
+      "orden": 6
     },
     {
       "id": "MLA80705739",
@@ -61,8 +71,28 @@
       "precio": 3925589,
       "url": "https://www.mercadolibre.com.ar/notebook-asus-tuf-gaming-16-intel-core-i5-rtx-5050-16gb-512gb-w11-144hz/p/MLA80705739",
       "leido_en": "2026-12-18T08:00:00-03:00",
-      "orden": 6,
+      "orden": 7,
       "nota": "Vendedor: tienda oficial ASUS. La publicación mostraba «Mismo precio en 6 cuotas de $654.264,84 con Mercado Crédito». Llegaba gratis hoy según la publicación."
+    },
+    {
+      "id": "MLAU3668115603",
+      "titulo": "Samsung Galaxy Book4 Intel Core i5 16GB 512GB SSD Silver",
+      "categoria": "Notebooks",
+      "precio": 2467028,
+      "url": "https://www.mercadolibre.com.ar/galaxy-book4-i5/up/MLAU3668115603",
+      "leido_en": "2026-12-18T11:30:00-03:00",
+      "orden": 8,
+      "nota": "Vendedor: tienda oficial Samsung, MercadoLíder Platinum. La publicación mostraba «Mismo precio en 12 cuotas de $205.585,64». Llegaba gratis mañana sábado según la publicación."
+    },
+    {
+      "id": "MLA72201391",
+      "titulo": "Notebook Lenovo V15 Gen 5 15.6\" Full HD Core i5 16GB 512GB SSD",
+      "categoria": "Notebooks",
+      "precio": 1769999,
+      "url": "https://www.mercadolibre.com.ar/p/MLA72201391",
+      "leido_en": "2026-12-18T11:30:00-03:00",
+      "orden": 9,
+      "nota": "Vendedor: tienda oficial PC CENTER COMPUTERS. La publicación mostraba «9 cuotas de $245.992,49 con Mercado Crédito». Llegaba gratis el lunes según la publicación."
     }
   ]
 }

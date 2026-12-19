@@ -17,10 +17,10 @@ import { descripcionSeo, tituloSeo } from '@/lib/seo'
 export const revalidate = 3600 // = REVALIDAR_SEGUNDOS (Next exige literal)
 
 const URL = `${DEALS_URL}/notebooks-para-regalar-segun-presupuesto`
-const TITULO = 'Notebooks para regalar según tu presupuesto'
+const TITULO = 'Notebooks para regalar: precio hoy, cuotas, Acer y Lenovo'
 const H1 = 'Notebooks para regalar según tu presupuesto: modelos y precios de hoy en Mercado Libre'
 const DESCRIPCION =
-  'Qué notebook regalar según tu presupuesto: modelos Lenovo, Apple y ASUS por rango de precio, con el precio leído en Mercado Libre y su fecha y hora.'
+  'Qué notebook regalar según tu presupuesto: Acer, Lenovo, Samsung, Apple y ASUS, con el precio y las cuotas leídos en Mercado Libre y su fecha y hora.'
 
 export const metadata: Metadata = {
   title: tituloSeo(TITULO, [t => `${t} — Cazador de Ofertas AR`, t => t]),
@@ -172,6 +172,7 @@ export default async function NotebooksRegaloPage() {
             <li><Link href="/celulares-para-regalar-segun-presupuesto" className={a}>Celulares para regalar según presupuesto</Link></li>
             <li><Link href="/regalos-papa-noel" className={a}>Regalos de Papá Noel por destinatario</Link></li>
             <li><Link href="/consolas-para-regalar-en-navidad" className={a}>Consolas para regalar en Navidad</Link></li>
+            <li><Link href="/colchones-en-caja-para-navidad" className={a}>Colchones en caja para Navidad</Link></li>
             <li><Link href="/guias/regalos-caros-navidad-2026-casa-cocina-tecnologia" className={a}>Regalos caros de Navidad 2026</Link></li>
             <li><Link href="/hasta-cuando-comprar-para-navidad" className={a}>Hasta cuándo comprar para que llegue antes de Navidad</Link></li>
           </ul>

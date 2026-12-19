@@ -1,6 +1,6 @@
 {
-  "_nota": "Orden: Switch 2 fijadas (fijar_primero), luego notebooks/celulares/consolas de ticket alto, luego el resto. Precios releídos el 18/12 entre las 07:59 y las 08:03 en la ficha pública (columna «En cuotas»/precio de lista), sin el «Mejor precio» ni el cupón de la cuenta lectora. S26 Ultra y S25 Ultra: vendedor tercero MercadoLíder, sin tienda oficial (S26 con aprobación expresa del dueño el 14/12). Legion Pro 5 salió el 18/12: la ficha solo mostraba «Ver opciones de compra».",
-  "actualizado": "2026-12-18T08:03:00-03:00",
+  "_nota": "Orden: Switch 2 fijadas (fijar_primero), luego notebooks/celulares/consolas de ticket alto, luego el resto. Precios releídos el 18/12 entre las 07:59 y las 08:03 en la ficha pública (columna «En cuotas»/precio de lista), sin el «Mejor precio» ni el cupón de la cuenta lectora. S26 Ultra y S25 Ultra: vendedor tercero MercadoLíder, sin tienda oficial (S26 con aprobación expresa del dueño el 14/12). Legion Pro 5 salió el 18/12: la ficha solo mostraba «Ver opciones de compra». 18/12 (12:15): se sumaron Acer Aspire 14, iPhone 17 lavanda, Galaxy Book4, Lenovo V15 y cuatro colchones en caja, leídos entre las 11:30 y las 12:15 en la columna pública «En cuotas». El iPhone 16 Pro Max no tiene tienda oficial ni MercadoLíder con producto nuevo: no entra.",
+  "actualizado": "2026-12-18T12:15:00-03:00",
   "productos": [
     {
       "id": "MLA80242025",
@@ -107,6 +107,19 @@
       "nota": "Vendedor tercero (SMTECH1, MercadoLíder), sin tienda oficial de Samsung. «Mismo precio en 9 cuotas de $277.777,78»; la ficha mostraba 2 unidades disponibles. Llegaba gratis hoy según la publicación."
     },
     {
+      "id": "MLA1055308835",
+      "titulo": "Apple iPhone 17 256 GB lavanda (distribuidor autorizado)",
+      "categoria": "Celulares",
+      "precio": 2499999,
+      "precio_tachado": 2929999,
+      "comision_pct": 7.0,
+      "ganancia_estimada_por_clic": 8750,
+      "url": "https://www.mercadolibre.com.ar/p/MLA1055308835",
+      "leido_en": "2026-12-18T11:30:00-03:00",
+      "orden": 9,
+      "nota": "Vendedor: tienda oficial Apple (distribuidor autorizado). La publicación mostraba «Mismo precio en 12 cuotas de $208.333,25». Llegaba gratis mañana sábado según la publicación."
+    },
+    {
       "id": "MLA1055308917",
       "titulo": "Apple iPhone 17 256 GB negro",
       "categoria": "Celulares",
@@ -118,8 +131,21 @@
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_908347-MLA104127137314_012026-O.webp",
       "leido_en": "2026-12-18T08:01:00-03:00",
       "nota": "Vendedor: tienda oficial Apple. «Mismo precio en 18 cuotas de $138.888,83», según la publicación. Llegaba gratis hoy según la publicación.",
-      "orden": 9,
+      "orden": 10,
       "cuotas_sin_interes": 18
+    },
+    {
+      "id": "MLAU3668115603",
+      "titulo": "Samsung Galaxy Book4 Intel Core i5 16GB 512GB SSD Silver",
+      "categoria": "Notebooks",
+      "precio": 2467028,
+      "precio_tachado": 3159999,
+      "comision_pct": 7.0,
+      "ganancia_estimada_por_clic": 8635,
+      "url": "https://www.mercadolibre.com.ar/galaxy-book4-i5/up/MLAU3668115603",
+      "leido_en": "2026-12-18T11:30:00-03:00",
+      "orden": 11,
+      "nota": "Vendedor: tienda oficial Samsung, MercadoLíder Platinum. La publicación mostraba «Mismo precio en 12 cuotas de $205.585,64». Llegaba gratis mañana sábado según la publicación."
     },
     {
       "id": "MLA1066172675",
@@ -131,8 +157,34 @@
       "ganancia_estimada_por_clic": 7000,
       "url": "https://www.mercadolibre.com.ar/apple-2026-macbook-neo-de-13-pulgadas-chip-a18-pro-de-apple-con-cpu-de-6-nucleos-y-gpu-de-5-nucleos-8gb-memoria-unificada-256gb-rosa-rubor-distribuidor-autorizado/p/MLA1066172675",
       "leido_en": "2026-12-18T08:02:00-03:00",
-      "orden": 10,
+      "orden": 12,
       "nota": "Vendedor: tienda oficial Apple (vendido por MERCADOLIBRE_IMPORTACIONES, Full). La publicación mostraba «12x $223.292,39 con Mercado Crédito». Llegaba gratis hoy según la publicación."
+    },
+    {
+      "id": "MLA83732279",
+      "titulo": "Notebook Acer Aspire 14 AI A14-52MT-59DP Core Ultra 5 226V 16GB 1TB SSD 14\" táctil",
+      "categoria": "Notebooks",
+      "precio": 1783829,
+      "precio_tachado": 2299999,
+      "comision_pct": 7.0,
+      "ganancia_estimada_por_clic": 6243,
+      "url": "https://www.mercadolibre.com.ar/p/MLA83732279",
+      "leido_en": "2026-12-18T11:38:00-03:00",
+      "orden": 13,
+      "nota": "Vendedor: tienda oficial Electro World Group, MercadoLíder Platinum. La publicación mostraba «9 cuotas de $247.914,58 con Mercado Crédito». Llegaba gratis mañana sábado según la publicación."
+    },
+    {
+      "id": "MLA72201391",
+      "titulo": "Notebook Lenovo V15 Gen 5 15.6\" Full HD Core i5 16GB 512GB SSD",
+      "categoria": "Notebooks",
+      "precio": 1769999,
+      "precio_tachado": 2082395,
+      "comision_pct": 7.0,
+      "ganancia_estimada_por_clic": 6195,
+      "url": "https://www.mercadolibre.com.ar/p/MLA72201391",
+      "leido_en": "2026-12-18T11:30:00-03:00",
+      "orden": 14,
+      "nota": "Vendedor: tienda oficial PC CENTER COMPUTERS. La publicación mostraba «9 cuotas de $245.992,49 con Mercado Crédito». Llegaba gratis el lunes según la publicación."
     },
     {
       "id": "MLA69124900",
@@ -144,7 +196,7 @@
       "url": "https://www.mercadolibre.com.ar/notebook-acer-aspire-go-15-156-full-hd-ryzen-7-7730u-16gb-ram-512gb-ssd-wifi-6-windows-11-home-plateada/p/MLA69124900",
       "leido_en": "2026-12-18T08:02:00-03:00",
       "nota": "Vendedor: tienda oficial Espacio Electronica. La publicación mostraba «9 cuotas de $236.541,93 con Mercado Crédito». Llegaba hoy entre las 10 y las 12 según la publicación.",
-      "orden": 11,
+      "orden": 15,
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_2X_876025-MLA111198115363_052026-F.webp"
     },
     {
@@ -157,7 +209,7 @@
       "url": "https://www.mercadolibre.com.ar/sony-playstation-5-consola-slim-standard-juego-astro-bot-y-gt7/p/MLA63094251",
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_736294-MLA101162877425_122025-O.webp",
       "leido_en": "2026-12-18T08:03:00-03:00",
-      "orden": 12,
+      "orden": 16,
       "nota": "Vendedor: tienda oficial. La publicación mostraba «12x $245.621,64 con Mercado Crédito». Llegaba gratis hoy según la publicación."
     },
     {
@@ -170,7 +222,7 @@
       "url": "https://www.mercadolibre.com.ar/taladro-percutor-bosch-brushless-gsb-18v150nm-2-baterias/up/MLAU126361700",
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_915328-MLA100965590029_122025-O.webp",
       "leido_en": "2026-12-18T08:03:00-03:00",
-      "orden": 13,
+      "orden": 17,
       "nota": "Vendedor: tienda oficial MERCADODEHERRAMIENTAS. La publicación mostraba «6x $182.905,49 con Mercado Crédito» y 2 unidades disponibles. Llegaba gratis hoy según la publicación."
     },
     {
@@ -182,7 +234,7 @@
       "ganancia_estimada_por_clic": 4550,
       "url": "https://www.mercadolibre.com.ar/smart-tv-65-4k-qled-65p7l-google-tv-hasta-120-hz-dolby-vision/p/MLA70269412",
       "leido_en": "2026-12-18T08:03:00-03:00",
-      "orden": 14,
+      "orden": 18,
       "precio_tachado": 1499999,
       "nota": "Vendedor: tienda oficial Baires IT. La publicación mostraba «6x $252.709,41 con Mercado Crédito». Llegaba gratis el sábado 26 de diciembre según la publicación (después de Navidad)."
     },
@@ -195,7 +247,7 @@
       "ganancia_estimada_por_clic": 561,
       "url": "https://www.mercadolibre.com.ar/p/MLA54106888",
       "leido_en": "2026-12-18T08:03:00-03:00",
-      "orden": 15,
+      "orden": 19,
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_2X_889162-MLA92242288687_092025-F.webp",
       "nota": "Vendedor tercero (DISA1659985, MercadoLíder Platinum). La publicación mostraba «6x $74.749,88 con Mercado Crédito». Llegaba gratis entre el 28/12 y el 4/1 según la publicación (después de Navidad).",
       "precio_tachado": 649999

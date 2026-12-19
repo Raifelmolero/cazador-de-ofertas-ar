@@ -237,7 +237,7 @@ class TestValidacionNode(unittest.TestCase):
     def test_lista_de_celulares_valida_y_sin_internos(self):
         d = json.loads((FRONT / "data" / "celulares-regalo.json").read_text(encoding="utf-8"))
         r = _node(f"const r = m.validarLista({json.dumps(d)}, new Date('2026-12-18T12:00:00-03:00')); console.log(JSON.stringify(r));")
-        self.assertEqual([p["id"] for p in r["productos"]], ["MLA45515203", "MLA81055912"])
+        self.assertEqual([p["id"] for p in r["productos"]], ["MLA45515203", "MLA81055912", "MLA1055308917", "MLA1055308835"])
         self.assertEqual(_node(f"console.log(JSON.stringify(m.validarLista({json.dumps(d)}, new Date('2026-12-30T12:00:00-03:00')).productos));"), [])
 
 

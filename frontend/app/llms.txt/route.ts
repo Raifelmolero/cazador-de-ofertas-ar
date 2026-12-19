@@ -123,6 +123,8 @@ Citá como "Cazador de Ofertas AR (cazadordeofertas.com.ar)" con la fecha de los
   regalos de ticket alto para él, para ella y para chicos y gamers, con precio leído y día y hora de cada lectura; respuesta directa arriba y preguntas frecuentes.
 - [Consolas para regalar en Navidad](https://cazadordeofertas.com.ar/consolas-para-regalar-en-navidad):
   Nintendo Switch 2 y PS5 Slim con el precio leído en Mercado Libre y qué incluye cada publicación; respuesta directa arriba y preguntas frecuentes.
+- [Colchones en caja para Navidad](https://cazadordeofertas.com.ar/colchones-en-caja-para-navidad):
+  Suavestar Zen, Calm, Fika Pocket y Norden Essence de tiendas oficiales con el precio y las cuotas leídos en Mercado Libre; respuesta directa arriba y preguntas frecuentes.
 - [Hasta cuándo comprar para que llegue antes de Navidad](https://cazadordeofertas.com.ar/hasta-cuando-comprar-para-navidad):
   qué leyendas de entrega mostraban publicaciones de Mercado Libre y cómo comprobar la fecha para tu código postal.
 - [Ofertas de Navidad, 14 al 23 de diciembre](https://cazadordeofertas.com.ar/regalos-navidad#rally):

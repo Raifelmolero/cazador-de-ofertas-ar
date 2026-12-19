@@ -111,6 +111,7 @@ export const GUIAS_NAVIDAD_1313: Guia[] = [
       { href: '/celulares-para-regalar-segun-presupuesto', texto: 'Celulares para regalar según presupuesto' },
       { href: '/regalos-papa-noel', texto: 'Regalos de Papá Noel por destinatario' },
       { href: '/consolas-para-regalar-en-navidad', texto: 'Consolas para regalar en Navidad' },
+      { href: '/colchones-en-caja-para-navidad', texto: 'Colchones en caja para Navidad' },
       { href: '/hasta-cuando-comprar-para-navidad', texto: 'Hasta cuándo comprar para que llegue antes de Navidad' },
       { href: '/guias/notebook-para-regalar-en-navidad-2026', texto: 'Notebooks para regalar en Navidad' },
       { href: '/guias/celular-para-regalar-en-navidad-2026', texto: 'Celulares para regalar en Navidad' },

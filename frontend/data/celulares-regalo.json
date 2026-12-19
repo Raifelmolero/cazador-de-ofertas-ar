@@ -1,6 +1,6 @@
 {
-  "_nota": "Celulares de /celulares-para-regalar-segun-presupuesto y de la comparativa Galaxy S25 Ultra vs Motorola Signature 27. Precio PÚBLICO de la ficha de Mercado Libre releído el 18/12/2026 (08:00 y 08:02, domicilio CABA), columna «En cuotas»/precio de lista, sin el «Mejor precio» ni el cupón privado de la cuenta. Quedan afuera a propósito: iPhone 17 Pro (el precio público se había inferido, no leído). El Galaxy S26 Ultra solo se publica en /lo-mas-vendido (vendedor tercero). Sin tachados: no se muestran. `fichas` guarda lo leído en la ficha para la comparativa. Lo reescribe a mano quien relea; la página descarta precios de más de 7 días.",
-  "actualizado": "2026-12-18T08:02:00-03:00",
+  "_nota": "Celulares de /celulares-para-regalar-segun-presupuesto y de la comparativa Galaxy S25 Ultra vs Motorola Signature 27. Precio PÚBLICO de la ficha de Mercado Libre releído el 18/12/2026 (08:00 y 08:02, domicilio CABA), columna «En cuotas»/precio de lista, sin el «Mejor precio» ni el cupón privado de la cuenta. Quedan afuera a propósito: iPhone 17 Pro (el precio público se había inferido, no leído). El Galaxy S26 Ultra solo se publica en /lo-mas-vendido (vendedor tercero). Sin tachados: no se muestran. `fichas` guarda lo leído en la ficha para la comparativa. Lo reescribe a mano quien relea; la página descarta precios de más de 7 días. 18/12 (12:15): se sumaron productos leídos entre las 11:30 y las 12:15 en la columna pública «En cuotas» (ver lo-mas-vendido.json).",
+  "actualizado": "2026-12-18T12:15:00-03:00",
   "productos": [
     {
       "id": "MLA45515203",
@@ -22,6 +22,28 @@
       "leido_en": "2026-12-18T08:00:00-03:00",
       "orden": 2,
       "nota": "Vendedor: tienda oficial Mercado Libre (Full)."
+    },
+    {
+      "id": "MLA1055308917",
+      "titulo": "Apple iPhone 17 256 GB negro",
+      "categoria": "Celulares",
+      "precio": 2499999,
+      "url": "https://www.mercadolibre.com.ar/apple-iphone-17-256-gb-negro-distribuidor-autorizado/p/MLA1055308917",
+      "imagen": "https://http2.mlstatic.com/D_NQ_NP_908347-MLA104127137314_012026-O.webp",
+      "leido_en": "2026-12-18T08:01:00-03:00",
+      "nota": "Vendedor: tienda oficial Apple. «Mismo precio en 18 cuotas de $138.888,83», según la publicación. Llegaba gratis hoy según la publicación.",
+      "orden": 3,
+      "cuotas_sin_interes": 18
+    },
+    {
+      "id": "MLA1055308835",
+      "titulo": "Apple iPhone 17 256 GB lavanda (distribuidor autorizado)",
+      "categoria": "Celulares",
+      "precio": 2499999,
+      "url": "https://www.mercadolibre.com.ar/p/MLA1055308835",
+      "leido_en": "2026-12-18T11:30:00-03:00",
+      "orden": 4,
+      "nota": "Vendedor: tienda oficial Apple (distribuidor autorizado). La publicación mostraba «Mismo precio en 12 cuotas de $208.333,25». Llegaba gratis mañana sábado según la publicación."
     }
   ],
   "fichas": {

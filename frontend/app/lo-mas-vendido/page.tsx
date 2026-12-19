@@ -157,6 +157,7 @@ export default async function LoMasVendidoPage() {
             <li><Link href="/celulares-para-regalar-segun-presupuesto" className={a}>Celulares para regalar según presupuesto</Link></li>
             <li><Link href="/regalos-papa-noel" className={a}>Regalos de Papá Noel por destinatario</Link></li>
             <li><Link href="/consolas-para-regalar-en-navidad" className={a}>Consolas para regalar en Navidad</Link></li>
+            <li><Link href="/colchones-en-caja-para-navidad" className={a}>Colchones en caja para Navidad</Link></li>
             <li><Link href="/hasta-cuando-comprar-para-navidad" className={a}>Hasta cuándo comprar para que llegue antes de Navidad</Link></li>
             <li><Link href="/comparador/notebooks" className={a}>Comparador de notebooks</Link></li>
             <li><a href={DEALS_URL} className={a}>Ofertas de hoy en Mercado Libre</a></li>

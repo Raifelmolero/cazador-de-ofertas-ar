@@ -17,7 +17,7 @@ import { descripcionSeo, tituloSeo } from '@/lib/seo'
 export const revalidate = 3600 // = REVALIDAR_SEGUNDOS (Next exige literal)
 
 const URL = `${DEALS_URL}/consolas-para-regalar-en-navidad`
-const TITULO = 'Consolas para regalar en Navidad: Switch 2 y PS5 hoy'
+const TITULO = 'Switch 2 y PS5: precio hoy y cuotas para regalar en Navidad'
 const H1 = 'Consolas para regalar en Navidad: Nintendo Switch 2 y PS5 con el precio de hoy'
 const DESCRIPCION =
   'Switch 2 (con Mario Kart World y sola) y PS5 Slim con Astro Bot y GT7: precio leído en Mercado Libre con fecha y hora, y qué incluye cada una.'

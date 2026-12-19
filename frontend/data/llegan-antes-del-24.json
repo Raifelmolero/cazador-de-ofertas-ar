@@ -1,0 +1,76 @@
+{
+  "_nota": "Sección «Llegan antes del 24» de la portada (/hoy). Solo ticket alto (desde $1.500.000) con oferta verificada (precio tachado en la misma lectura), «Almacenado y enviado por Full» y texto de entrega leído en la ficha pública viva el mismo día. Precio = el PÚBLICO (nunca «Mejor precio», «Lo viste a…» ni cupones). La entrega depende del día y del código postal: la sección se oculta sola si la lectura no es de hoy, desde el 24/12 o con menos de 2 productos. Leídos el 19/12/2026 entre las 10:35 y las 10:38 (hora argentina).",
+  "actualizado": "2026-12-19T10:38:00-03:00",
+  "productos": [
+    {
+      "id": "MLA1066172678",
+      "titulo": "Apple MacBook Neo 13 A18 Pro 8GB 256GB Índigo",
+      "categoria": "Notebooks",
+      "precio": 1799999,
+      "precio_tachado": 2369999,
+      "full": true,
+      "entrega": "Llega gratis mañana domingo",
+      "url": "https://www.mercadolibre.com.ar/p/MLA1066172678",
+      "imagen": "https://http2.mlstatic.com/D_NQ_NP_634656-MLA107398730850_032026-O.webp",
+      "nota": "Vendedor: MERCADOLIBRE_IMPORTACIONES (Tienda oficial Apple). Almacenado y enviado por Full. La publicación mostraba «Llega gratis mañana domingo».",
+      "leido_en": "2026-12-19T10:37:00-03:00",
+      "orden": 1
+    },
+    {
+      "id": "MLAU3668115603",
+      "titulo": "Samsung Galaxy Book4 Intel Core i5 16GB 512GB SSD Silver",
+      "categoria": "Notebooks",
+      "precio": 2467027,
+      "precio_tachado": 3159999,
+      "full": true,
+      "entrega": "Llega gratis mañana domingo",
+      "url": "https://www.mercadolibre.com.ar/galaxy-book4-i5/up/MLAU3668115603",
+      "imagen": "https://http2.mlstatic.com/D_NQ_NP_731450-MLA100864639795_122025-O.webp",
+      "nota": "Vendedor: Tienda oficial Samsung. Almacenado y enviado por Full. La publicación mostraba «Llega gratis mañana domingo».",
+      "leido_en": "2026-12-19T10:36:00-03:00",
+      "orden": 2
+    },
+    {
+      "id": "MLA1055308917",
+      "titulo": "Apple iPhone 17 256 GB negro",
+      "categoria": "Celulares",
+      "precio": 2499999,
+      "precio_tachado": 2999999,
+      "full": true,
+      "entrega": "Llega gratis mañana domingo",
+      "url": "https://www.mercadolibre.com.ar/apple-iphone-17-256-gb-negro-distribuidor-autorizado/p/MLA1055308917",
+      "imagen": "https://http2.mlstatic.com/D_NQ_NP_908347-MLA104127137314_012026-O.webp",
+      "nota": "Vendedor: MERCADOLIBRE_IMPORTACIONES (Tienda oficial Apple, MercadoLíder Platinum). Almacenado y enviado por Full. La publicación mostraba «Llega gratis mañana domingo».",
+      "leido_en": "2026-12-19T10:36:00-03:00",
+      "orden": 3
+    },
+    {
+      "id": "MLA1066159867",
+      "titulo": "MacBook Air 13 M5 512GB Azul cielo",
+      "categoria": "Notebooks",
+      "precio": 3399999,
+      "precio_tachado": 3889999,
+      "full": true,
+      "entrega": "Llega gratis mañana domingo",
+      "url": "https://www.mercadolibre.com.ar/p/MLA1066159867",
+      "imagen": "https://http2.mlstatic.com/D_NQ_NP_856257-MLA108047646197_032026-O.webp",
+      "nota": "Vendedor: MERCADOLIBRE_IMPORTACIONES (Tienda oficial Apple). Almacenado y enviado por Full. La publicación mostraba «Llega gratis mañana domingo».",
+      "leido_en": "2026-12-19T10:37:00-03:00",
+      "orden": 4
+    },
+    {
+      "id": "MLA81055912",
+      "titulo": "Celular Motorola Signature 27 512 GB Gris",
+      "categoria": "Celulares",
+      "precio": 3158749,
+      "precio_tachado": 3499999,
+      "full": true,
+      "entrega": "Llega gratis mañana domingo",
+      "url": "https://www.mercadolibre.com.ar/p/MLA81055912",
+      "imagen": "https://http2.mlstatic.com/D_NQ_NP_997869-MLA118593992652_102026-O.webp",
+      "nota": "Vendedor: Tienda oficial Mercado Libre. Almacenado y enviado por Full. La publicación mostraba «Llega gratis mañana domingo».",
+      "leido_en": "2026-12-19T10:38:00-03:00",
+      "orden": 5
+    }
+  ]
+}

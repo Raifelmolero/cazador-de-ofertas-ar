@@ -16,10 +16,10 @@ import { descripcionSeo, tituloSeo } from '@/lib/seo'
 export const revalidate = 3600 // = REVALIDAR_SEGUNDOS (Next exige literal)
 
 const URL = `${DEALS_URL}/celulares-para-regalar-segun-presupuesto`
-const TITULO = 'Celulares para regalar según tu presupuesto'
+const TITULO = 'Celulares para regalar: precio hoy, cuotas, iPhone y Samsung'
 const H1 = 'Celulares para regalar según tu presupuesto: modelos y precios de hoy en Mercado Libre'
 const DESCRIPCION =
-  'Qué celular regalar según cuánto querés gastar: modelos Samsung y Motorola por rango de precio, con el precio leído en Mercado Libre y su fecha y hora.'
+  'Qué celular regalar según tu presupuesto: iPhone 17, Samsung y Motorola, con el precio y las cuotas leídos en Mercado Libre y su fecha y hora.'
 
 export const metadata: Metadata = {
   title: tituloSeo(TITULO, [t => `${t} — Cazador de Ofertas AR`, t => t]),
@@ -178,6 +178,7 @@ export default async function CelularesRegaloPage() {
             <li><Link href="/lo-mas-vendido" className={a}>Lo más vendido y regalos top con precio de hoy</Link></li>
             <li><Link href="/notebooks-para-regalar-segun-presupuesto" className={a}>Notebooks para regalar según presupuesto</Link></li>
             <li><Link href="/consolas-para-regalar-en-navidad" className={a}>Consolas para regalar en Navidad</Link></li>
+            <li><Link href="/colchones-en-caja-para-navidad" className={a}>Colchones en caja para Navidad</Link></li>
             <li><Link href="/regalos-papa-noel" className={a}>Regalos de Papá Noel por destinatario</Link></li>
             <li><Link href="/guias/celular-para-regalar-en-navidad-2026" className={a}>Qué celular regalar en Navidad</Link></li>
             <li><Link href="/comparador/celulares" className={a}>Comparador de celulares</Link></li>

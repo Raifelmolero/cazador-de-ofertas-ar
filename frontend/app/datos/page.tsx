@@ -11,7 +11,7 @@ import { getEstudio } from '@/lib/estudio'
 import { getHistorial } from '@/lib/historial'
 import { getInfladas } from '@/lib/infladas'
 import { categoriaDeSeguido, getSeguidos } from '@/lib/seguimiento'
-import { DEALS_URL, MARCA, ORG_ID, WEBSITE_ID } from '@/lib/marca'
+import { DEALS_URL, MARCA, ORG_ID } from '@/lib/marca'
 
 const URL = `${DEALS_URL}/datos`
 const TITULO = 'Datos abiertos: precios y descuentos inflados en Mercado Libre Argentina'
@@ -56,7 +56,6 @@ export default function DatosPage() {
     license: LICENCIA,
     creator: { '@type': 'Organization', '@id': ORG_ID, name: MARCA, url: DEALS_URL },
     publisher: { '@type': 'Organization', '@id': ORG_ID, name: MARCA, url: DEALS_URL },
-    isPartOf: { '@id': WEBSITE_ID },
     ...(e.desde && e.hasta ? { temporalCoverage: `${e.desde}/${e.hasta}` } : {}),
     ...(e.ultima ? { dateModified: e.ultima } : {}),
     spatialCoverage: { '@type': 'Place', name: 'Argentina' },

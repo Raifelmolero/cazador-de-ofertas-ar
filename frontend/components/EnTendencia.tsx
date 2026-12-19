@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import { BOTON_ML } from '@/components/PartesTarjeta'
-import { paginaML } from '@/lib/afiliado'
+import { paginaProducto } from '@/lib/links-oficiales'
 import { miniaturaML } from '@/lib/imagenml'
 import { pesos, textoVisto, type ListaTop } from '@/lib/lo-mas-vendido-lista'
 
@@ -13,7 +13,7 @@ export default function EnTendencia({ lista, seccion = 'en_tendencia_home' }: { 
       <p className="mt-0.5 text-base text-zinc-400">Celulares y notebooks de tienda oficial que Mercado Libre marca como «Más vendido». Precio leído en la publicación.</p>
       <ul className="mt-3 grid min-w-0 grid-cols-1 gap-3 min-[480px]:grid-cols-2 lg:grid-cols-3">
         {lista.productos.map(p => {
-          const href = paginaML(p.url)
+          const href = paginaProducto(p.url)
           return (
             <li key={p.id} id={`tendencia-${p.id}`} className="min-w-0 overflow-hidden rounded-2xl border border-yellow-400/30 bg-zinc-900">
               <a href={href} target="_blank" rel="sponsored nofollow noopener" aria-label={`Ver ${p.titulo} en Mercado Libre`} className="relative block h-40 w-full bg-white">

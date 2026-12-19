@@ -1,46 +1,46 @@
 {
-  "_nota": "Colchones en caja de /colchones-en-caja-para-navidad. Se escribe a mano. Precio PÚBLICO de la ficha de Mercado Libre leído el 18/12/2026 entre las 11:30 y las 12:15 (columna «En cuotas»/precio de lista), sin el «Mejor precio» ni el cupón de la cuenta lectora; solo tiendas oficiales o MercadoLíder. La página descarta precios de más de 7 días. No lo toca el script nocturno de lo-mas-vendido.",
-  "actualizado": "2026-12-18T12:15:00-03:00",
+  "_nota": "Colchones en caja de /colchones-en-caja-para-navidad. Se escribe a mano. Precio PÚBLICO de la ficha de Mercado Libre releído el 19/12/2026 entre las 08:45 y las 08:51 (columna «En cuotas»/precio de lista), sin el «Mejor precio» ni el cupón de la cuenta lectora; solo tiendas oficiales o MercadoLíder. La página descarta precios de más de 7 días. No lo toca el script nocturno de lo-mas-vendido.",
+  "actualizado": "2026-12-19T08:55:00-03:00",
   "productos": [
     {
       "id": "MLA34015798",
       "titulo": "Colchón en caja Suavestar Zen 2 plazas 140x190 espuma",
       "categoria": "Colchones",
-      "precio": 344273,
+      "precio": 384305,
       "url": "https://www.mercadolibre.com.ar/p/MLA34015798",
-      "leido_en": "2026-12-18T11:30:00-03:00",
+      "leido_en": "2026-12-19T08:46:00-03:00",
       "orden": 1,
-      "nota": "Vendedor: tienda oficial Suavestar, MercadoLíder Platinum. La publicación mostraba «6 cuotas de $66.924,01 con Mercado Crédito». Llegaba gratis mañana sábado según la publicación."
+      "nota": "Vendedor: tienda oficial Suavestar. La publicación mostraba «Mismo precio en 6 cuotas de $64.050,83 (sin interés)». +50 disponibles, envío gratis hoy."
     },
     {
       "id": "MLAU5253251899",
       "titulo": "Colchón Calm 2 plazas 140x190 en caja espuma",
       "categoria": "Colchones",
-      "precio": 427443,
+      "precio": 427442,
       "url": "https://www.mercadolibre.com.ar/up/MLAU5253251899",
-      "leido_en": "2026-12-18T11:30:00-03:00",
+      "leido_en": "2026-12-19T08:47:00-03:00",
       "orden": 2,
-      "nota": "Vendedor: tienda oficial Mercado Libre (Calm), MercadoLíder Platinum. La publicación mostraba «6 cuotas de $83.091,40 con Mercado Crédito». Llegaba gratis el martes según la publicación."
+      "nota": "Vendedor: tienda oficial Mercado Libre. La publicación mostraba «6x $82.955,34 con Mercado Crédito (con interés)». +5 disponibles, Full, llega martes."
     },
     {
       "id": "MLA63548072",
       "titulo": "Colchón Fika Pocket en caja 1 plaza 80x190 20 cm espuma y resortes",
       "categoria": "Colchones",
-      "precio": 174599,
+      "precio": 194969,
       "url": "https://www.mercadolibre.com.ar/p/MLA63548072",
-      "leido_en": "2026-12-18T11:30:00-03:00",
+      "leido_en": "2026-12-19T08:47:00-03:00",
       "orden": 3,
-      "nota": "Vendedor: tienda oficial FIKA, MercadoLíder Platinum. La publicación mostraba «6 cuotas de $33.940,65 con Mercado Crédito». Llegaba gratis mañana sábado según la publicación."
+      "nota": "Vendedor: tienda oficial FIKA. La publicación mostraba «Mismo precio en 6 cuotas de $32.494,84 (sin interés)». +50 disponibles, Full, envío gratis hoy."
     },
     {
       "id": "MLA78194759",
       "titulo": "Colchón Norden Essence en caja 1 plaza 80x190 firme espuma premium 28D",
       "categoria": "Colchones",
-      "precio": 195999,
+      "precio": 239950,
       "url": "https://www.mercadolibre.com.ar/p/MLA78194759",
-      "leido_en": "2026-12-18T11:30:00-03:00",
+      "leido_en": "2026-12-19T08:47:00-03:00",
       "orden": 4,
-      "nota": "Vendedor: tienda oficial GEOTEK (Nordenhome), MercadoLíder Platinum. La publicación mostraba «6 cuotas de $38.100,74 con Mercado Crédito». Llegaba gratis mañana sábado según la publicación."
+      "nota": "Vendedor: tienda oficial GEOTEK / NORDENHOME. La publicación mostraba «Mismo precio en 6 cuotas de $39.991,67 (sin interés)». +50 disponibles, envío gratis hoy."
     }
   ]
 }

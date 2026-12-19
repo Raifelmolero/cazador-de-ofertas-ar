@@ -166,7 +166,9 @@ console.log(JSON.stringify([
         self.assertIn("pueden cambiar", txt)
         entrega = next(f["a"] for f in b["faq"] if f["q"] == "¿Llega antes del 24?")
         self.assertIn("Mercado Libre no publica una fecha de corte", entrega)
-        self.assertIn("Después de Navidad", entrega)  # el TV (26/12) llega tarde según su nota
+        # "Después de Navidad" aparece si y solo si alguna nota de los datos lo dice (el 18/12 el TV llegaba el 26/12; el 19/12 llega el lunes)
+        hay_tarde = any(re.search(r"despu[eé]s de Navidad", p.get("nota", ""), re.I) for p in self.caros)
+        self.assertEqual("Después de Navidad" in entrega, hay_tarde)
         self.assertRegex(entrega, r"las fichas el \d\d/\d\d (a las|entre las) ")
         self.assertNotRegex(txt, r"\d\s?%|18 cuotas")
 

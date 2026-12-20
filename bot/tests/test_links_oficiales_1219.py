@@ -24,9 +24,9 @@ class TestLinksOficiales(unittest.TestCase):
             vistos.add(l)
 
     def test_cada_id_existe_en_los_datos_del_sitio(self):
-        texto = "".join((FRONT / "data" / f).read_text(encoding="utf-8") for f in (
-            "lo-mas-vendido.json", "notebooks-regalo.json", "celulares-regalo.json", "colchones-en-caja.json",
-            "llegan-antes-del-24.json", "en-tendencia.json"))
+        # los ids pueden vivir en los JSON de data/ o en lib/*.ts y app/**/*.tsx (lote 2, 20/12)
+        archivos = list((FRONT / "data").glob("*.json")) + list((FRONT / "lib").glob("*.ts")) + list((FRONT / "app").rglob("*.tsx"))
+        texto = "".join(f.read_text(encoding="utf-8") for f in archivos if f.name != "links-oficiales.json")
         for i in mapa():
             self.assertIn(i, texto, i)
 

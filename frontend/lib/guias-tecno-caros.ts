@@ -9,6 +9,7 @@ const FECHA_NB = '2026-12-14'
 const FECHA_CEL = '2026-12-16'
 const FECHA_TVP = '2026-12-17'
 const FECHA_NBP = '2026-12-19'
+const FECHA_AIRE = '2026-12-20'
 
 export const GUIAS_TECNO_CAROS: Guia[] = [
   {
@@ -413,6 +414,77 @@ export const GUIAS_TECNO_CAROS: Guia[] = [
     ],
   },
   {
+    slug: 'que-aire-acondicionado-comprar-segun-presupuesto-diciembre-2026',
+    titulo: '¿Qué aire acondicionado comprar en diciembre 2026 según tu presupuesto? Con precios',
+    seoTitulo: 'Qué aire acondicionado comprar según tu presupuesto (precios 12/2026)',
+    seoDescripcion:
+      'Qué aire acondicionado comprar en Argentina según cuánto gastes: portátil Broksonic $489.999, split Alaska $694.519, split inverter Likon 3200F $719.999 y Sansei 3225 fg $729.999, con fecha.',
+    descripcion: 'Qué aire acondicionado comprar en diciembre de 2026 según tu presupuesto: portátil o split, frigorías y precios vistos en Mercado Libre con su fecha.',
+    pregunta: '¿Qué aire acondicionado conviene comprar según el presupuesto?',
+    respuestaCorta:
+      'Hasta $500.000: aire portátil frío/calor, por ejemplo el Broksonic Sky1R-1C a $489.999 (visto el 19/12/2026). Hasta $700.000: el Noblex portátil NXP26HC9BN a $516.999, el BGH portátil 3000F a $649.999 o el split Alaska AS26WCEW de 2236 frigorías a $694.519 (los tres vistos el 19/12). Hasta $750.000, un split inverter frío/calor de unas 3000 frigorías: Likon 3200F a $719.999 o Sansei de 3225 frigorías a $729.999 (19/12). Los precios cambian a diario: confirmalos antes de pagar y sumá la instalación.',
+    tabla: {
+      titulo: 'Qué aire acondicionado conviene según tu presupuesto: modelos y precios vistos (19/12/2026)',
+      columnas: ['Presupuesto', 'Modelo', 'Tipo y potencia', 'Precio visto', 'Conviene si…'],
+      filas: [
+        ['Hasta $500.000', 'Broksonic Sky1R-1C', 'Portátil frío/calor', '$489.999 (19/12)', 'es para un dormitorio chico, no podés instalar un split o alquilás'],
+        ['Hasta $700.000', 'Noblex NXP26HC9BN', 'Portátil frío/calor, 2650 W', '$516.999 (19/12)', 'querés marca conocida y el precio más bajo en portátil de potencia media'],
+        ['Hasta $700.000', 'BGH BP35WCEW', 'Portátil frío/calor, 3000 F', '$649.999 (19/12)', 'necesitás más potencia sin obra de instalación'],
+        ['Hasta $700.000', 'Philco PHP32HC6AN', 'Portátil frío/calor, 3200 W', '$657.199 (19/12)', 'preferís Philco y su service'],
+        ['Hasta $700.000', 'Alaska AS26WCEW', 'Split frío/calor, 2236 frigorías (R32)', '$694.519 (19/12)', 'el ambiente tiene hasta unos 15 m² y querés un split fijo'],
+        ['Hasta $750.000', 'Likon 3200F', 'Split inverter frío/calor, 3200 F', '$719.999 (19/12)', 'el ambiente tiene hasta unos 22 m² y vas a usarlo muchas horas'],
+        ['Hasta $750.000', 'Sansei 3225 fg', 'Split inverter frío/calor, 3750 W', '$729.999 (19/12)', 'querés el mismo rango de ambiente con marca con service'],
+        ['Cerca de $800.000', 'Boher BO-AV3000', 'De ventana, solo frío, 2800 frigorías', '$797.242 (19/12)', 'solo necesitás frío y no podés colgar una unidad exterior'],
+      ],
+      nota: 'Precios de lista de Mercado Libre vistos el 19/12/2026, sin sumar cuotas ni promos de tu banco. No tomes como referencia el precio tachado de la publicación: comparalo con el historial. La instalación del split no está incluida. Para ambientes de más de 22 m² mirá la guía de 4500 frigorías.',
+    },
+    secciones: [
+      {
+        h: 'Portátil o split: cuál elegir',
+        p: [
+          'El portátil se enchufa y se mueve, no necesita obra y sirve para alquilar, pero tiene un caño de salida de aire caliente y suele ser más ruidoso y menos eficiente. Rinde bien en un dormitorio o ambiente chico.',
+          'El split se instala fija (unidad interior y exterior), enfría y calienta de forma más eficiente y silenciosa, y el inverter ajusta el compresor en vez de prender y apagar. Si lo vas a usar muchas horas por día, el consumo menor se nota en la factura.',
+        ],
+        link: { href: '/guias/mejor-aire-acondicionado-2026', texto: 'Mejor aire acondicionado inverter: 3000 o 4500 frigorías' },
+      },
+      {
+        h: 'Cuántas frigorías necesitás',
+        p: [
+          'Hasta 15 m², entre 2250 y 2600 frigorías; de 15 a 22 m², unas 3000; de 22 a 35 m², 4500. Sumá un 10 a 20 por ciento si el ambiente da al oeste, es último piso o suele haber mucha gente.',
+          'Elegir un equipo chico para ahorrar hace que trabaje al máximo y gaste más luz. Confirmá en la publicación la potencia declarada y usá la calculadora de frigorías del sitio.',
+        ],
+        link: { href: '/calculadora-frigorias', texto: 'Calculadora de frigorías' },
+      },
+      {
+        h: 'Qué mirar antes de pagar',
+        p: [
+          'Frío solo o frío/calor: el frío/calor te sirve en invierno; el solo frío es más barato.',
+          'Garantía oficial en Argentina y service: preferí tiendas oficiales o vendedores con buena reputación. Pedí presupuesto de instalación a un técnico matriculado antes de comprar y sumalo al total.',
+          'Con el consumo en la mano, hacé la cuenta con la calculadora de consumo eléctrico antes de elegir la potencia.',
+        ],
+        link: { href: '/calculadora-consumo-electrico', texto: 'Calculadora de consumo eléctrico' },
+      },
+    ],
+    categoria: { slug: 'aire-acondicionado', nombre: 'aires acondicionados' },
+    comparativa: 'mejores-aires-acondicionados',
+    cta: { href: '/mejores/mejores-aires-acondicionados', titulo: 'Aires acondicionados en oferta hoy, comparados', boton: 'Ver la comparativa de aires ❄️' },
+    faq: [
+      { q: '¿Qué aire acondicionado conviene comprar hasta $500.000?', a: 'Un portátil frío/calor: el Broksonic Sky1R-1C estaba a $489.999 (visto el 19/12/2026). Para un dormitorio chico alcanza; para más de 15 m² conviene pasar a un split.' },
+      { q: '¿Cuánto cuesta un aire split inverter frío/calor de 3000 frigorías?', a: 'Unos $720.000 a $730.000: el Likon 3200F estaba a $719.999 y el Sansei de 3225 frigorías a $729.999, ambos vistos el 19/12/2026.' },
+      { q: '¿Conviene un aire portátil o un split?', a: 'El portátil no requiere instalación y sirve si alquilás o es para un ambiente chico; el split es más eficiente y silencioso y conviene si lo vas a usar muchas horas por día.' },
+      { q: '¿Cuántas frigorías necesito para un ambiente de 20 m²?', a: 'Unas 3000 frigorías como referencia; sumá un 10 a 20 por ciento si da al oeste, es último piso o suele haber mucha gente.' },
+      { q: '¿Conviene comprar el aire antes de Navidad?', a: 'Si el precio está igual o por debajo de su historial, sí: así asegurás la entrega y la instalación antes de las olas de calor, cuando los técnicos tardan más. Si hoy está cara frente a su historial y no te urge, esperá.' },
+    ],
+    enlaces: [
+      { href: '/guias/mejor-aire-acondicionado-2026', texto: 'Mejor aire acondicionado inverter 2026' },
+      { href: '/guias/que-aire-acondicionado-comprar', texto: 'Qué aire acondicionado comprar' },
+      { href: '/guias/aire-acondicionado-cuantas-frigorias-necesito', texto: 'Cuántas frigorías necesito' },
+      { href: '/guias/cuanto-consume-un-aire-acondicionado', texto: 'Cuánto consume un aire acondicionado' },
+      { href: '/mejores/mejores-aires-acondicionados', texto: 'Aires acondicionados, comparados' },
+      { href: '/precio-hoy/aire-acondicionado-inverter', texto: 'Aire acondicionado inverter: precio hoy' },
+    ],
+  },
+  {
     slug: 'ps5-o-nintendo-switch-2-cual-regalar',
     titulo: 'PS5 o Nintendo Switch 2: cuál regalar',
     seoTitulo: 'PS5 o Nintendo Switch 2: cuál regalar en Navidad 2026',
@@ -453,4 +525,4 @@ export const GUIAS_TECNO_CAROS: Guia[] = [
   },
 ]
 
-export const FECHAS_GUIAS_TECNO_CAROS = Object.fromEntries(GUIAS_TECNO_CAROS.map(g => [g.slug, { publicada: FECHA, modificada: g.slug === 'smart-tv-65-pulgadas-cual-comprar' ? FECHA_65 : g.slug === 'mejor-notebook-calidad-precio-para-estudiar-y-trabajar' ? FECHA_NB : g.slug === 'que-celular-comprar-segun-presupuesto-diciembre-2026' ? FECHA_CEL : g.slug === 'que-smart-tv-comprar-segun-presupuesto-diciembre-2026' ? FECHA_TVP : g.slug === 'que-notebook-comprar-segun-presupuesto-diciembre-2026' ? FECHA_NBP : FECHA }]))
+export const FECHAS_GUIAS_TECNO_CAROS = Object.fromEntries(GUIAS_TECNO_CAROS.map(g => [g.slug, { publicada: FECHA, modificada: g.slug === 'smart-tv-65-pulgadas-cual-comprar' ? FECHA_65 : g.slug === 'mejor-notebook-calidad-precio-para-estudiar-y-trabajar' ? FECHA_NB : g.slug === 'que-celular-comprar-segun-presupuesto-diciembre-2026' ? FECHA_CEL : g.slug === 'que-smart-tv-comprar-segun-presupuesto-diciembre-2026' ? FECHA_TVP : g.slug === 'que-notebook-comprar-segun-presupuesto-diciembre-2026' ? FECHA_NBP : g.slug === 'que-aire-acondicionado-comprar-segun-presupuesto-diciembre-2026' ? FECHA_AIRE : FECHA }]))

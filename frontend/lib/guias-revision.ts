@@ -111,6 +111,7 @@ export const REVISION_GUIAS: Record<string, string> = {
   'que-celular-comprar-segun-presupuesto-diciembre-2026': '2026-12-16',
   'que-smart-tv-comprar-segun-presupuesto-diciembre-2026': '2026-12-17',
   'que-notebook-comprar-segun-presupuesto-diciembre-2026': '2026-12-19',
+  'que-aire-acondicionado-comprar-segun-presupuesto-diciembre-2026': '2026-12-20',
   'smart-tv-55-pulgadas-cual-comprar': '2026-12-11',
   'smart-tv-65-pulgadas-cual-comprar': '2026-12-13',
   'smart-tv-para-navidad-2026': '2026-12-08',

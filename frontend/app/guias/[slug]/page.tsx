@@ -504,7 +504,13 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
                           </th>
                         ) : (
                           <td key={j} className="px-3 py-2">
-                            {v}
+                            {j === 1 && g.tabla?.enlacesFila?.[f[0]] ? (
+                              <Link href={g.tabla.enlacesFila[f[0]]} data-seccion="guia_tabla_fila" className="font-semibold text-yellow-400 underline">
+                                {v} →
+                              </Link>
+                            ) : (
+                              v
+                            )}
                           </td>
                         ),
                       )}

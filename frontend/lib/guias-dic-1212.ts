@@ -23,7 +23,14 @@ export const GUIAS_DIC_1212: Guia[] = [
         ['Salir', 'Bicicleta o monopatín', 'Altura y dónde lo va a guardar'],
         ['Estudiar', 'Monitor, notebook o silla', 'Espacio del escritorio'],
       ],
-      nota: 'Ideas orientativas: nadie conoce mejor que vos a quien lo recibe.',
+      nota: 'Ideas orientativas: nadie conoce mejor que vos a quien lo recibe. Tocá el regalo para ver opciones.',
+      // Clarity 19-21/12: tocaban «Jugar» y «Consola, joystick…» y no pasaba nada.
+      enlacesFila: {
+        'La música': '/mejores/mejores-auriculares',
+        Jugar: '/gamer',
+        Salir: '/mejores/mejores-bicicletas',
+        Estudiar: '/mejores/mejores-monitores',
+      },
     },
     secciones: [
       {

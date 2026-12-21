@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-20T23:20:06+00:00",
+  "generado": "2026-12-21T03:50:00+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -10,11 +10,11 @@
       "frecuencia": "3 veces por día (12:00, 17:00 y 21:00)",
       "badge": "Automático · 3×/día",
       "ventana_horas": 18,
-      "ultima_actividad": "2026-12-20T23:20:05+00:00",
+      "ultima_actividad": "2026-12-21T03:50:00+00:00",
       "agentes": [
         {
           "nombre": "Cazador (bot)",
-          "tarea": "Revisó 4688 productos en la última corrida"
+          "tarea": "Revisó 3920 productos en la última corrida"
         }
       ],
       "metricas": [
@@ -31,16 +31,16 @@
           "valor": 3
         },
         {
-          "label": "Threads",
+          "label": "Instagram",
           "valor": 2
         },
         {
-          "label": "Instagram",
-          "valor": 2
+          "label": "Threads",
+          "valor": 1
         }
       ],
       "metricas_titulo": "Publicaciones en las últimas 24 h",
-      "ultimo_trabajo": "Macbook Pro 16 18cpu 20gpu 24 Gb 1 Tb Ssd- Negro Espacial"
+      "ultimo_trabajo": "Pc Gamer Amd Ryzen 7 8700g Ddr5 32gb 960gb Monitor Curvo 27 1 Tb 32 Gb Amd Radeo"
     },
     {
       "id": "investigacion",

@@ -84,10 +84,11 @@ def test_cuotas_fuera_de_rango_no_se_muestran():
 def test_config_real_valida_y_sin_rallies():
     cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
     # 16/12: la ficha no mostraba cuotas sin interés y Raifel eligió sacarlas; la tarjeta va sin cuotas.
-    assert cfg["id"] == "MLA80242025" and "cuotas_sin_interes" not in cfg and "cuotas_visto_en" not in cfg
-    d = armar(cfg, [PROD], "2026-12-16T22:00:00-03:00")
+    # 20/12 23:15: el destacado pasó a la Notebook Acer Aspire 14 AI (pedido de Raifel), hasta el 21/12.
+    assert cfg["id"] == "MLA83732279" and "cuotas_sin_interes" not in cfg and "cuotas_visto_en" not in cfg
+    d = armar(cfg, [dict(PROD, id=cfg["id"], titulo="Notebook Acer Aspire 14 AI", categoria="Notebooks")], "2026-12-16T22:00:00-03:00")
     assert "cuotas_sin_interes" not in d["p"] and d.get("cuotasVistoEn") is None
-    assert barra(d, "MLA80242025") == "Ver precio de hoy"
+    assert barra(d, cfg["id"]) == "Ver precio de hoy"
     publico = json.dumps({k: v for k, v in cfg.items() if not k.startswith("_")}, ensure_ascii=False).lower()
     for palabra in ("rally", "rallies", "concurso", "premio"):
         assert palabra not in publico

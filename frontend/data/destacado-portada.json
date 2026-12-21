@@ -1,6 +1,6 @@
 {
-  "_nota": "Bloque de arriba de la portada (15/12, pedido de Raifel). Va sin cuotas: el 16/12 la ficha de Mercado Libre no mostraba cuotas sin interés (solo cuotas con Mercado Crédito) y Raifel eligió sacarlas. Si se vuelven a confirmar en la ficha, se cargan acá con cuotas_sin_interes y cuotas_visto_en. El precio NO se escribe acá: sale de lo-mas-vendido.json y se muestra solo si se leyó hoy. Sin rallies, concursos ni premios.",
-  "id": "MLA80242025",
-  "kicker": "Regalo destacado",
-  "hasta": "2026-12-24"
+  "_nota": "Bloque de arriba de la portada (15/12, pedido de Raifel). 20/12 23:15 (pedido de Raifel): Notebook Acer Aspire 14 AI, precio público «En cuotas» $1.783.829 (9 cuotas con interés de Mercado Crédito, no sin interés), entrega leída «Llega mañana» (21/12), sin Full; el precio de $1.599.529 («Mejor precio») NO se usa. Hasta el 21/12. Antes: Switch 2. Va sin cuotas: el 16/12 la ficha de Mercado Libre no mostraba cuotas sin interés (solo cuotas con Mercado Crédito) y Raifel eligió sacarlas. Si se vuelven a confirmar en la ficha, se cargan acá con cuotas_sin_interes y cuotas_visto_en. El precio NO se escribe acá: sale de lo-mas-vendido.json y se muestra solo si se leyó hoy. Sin rallies, concursos ni premios.",
+  "id": "MLA83732279",
+  "kicker": "Llega 3 días antes de Navidad",
+  "hasta": "2026-12-21"
 }

@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-21T20:03:22+00:00",
+  "generado": "2026-12-21T22:29:51+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -10,7 +10,7 @@
       "frecuencia": "3 veces por día (12:00, 17:00 y 21:00)",
       "badge": "Automático · 3×/día",
       "ventana_horas": 18,
-      "ultima_actividad": "2026-12-21T03:50:00+00:00",
+      "ultima_actividad": "2026-12-21T22:29:51+00:00",
       "agentes": [
         {
           "nombre": "Cazador (bot)",
@@ -20,23 +20,27 @@
       "metricas": [
         {
           "label": "Facebook",
-          "valor": 5
+          "valor": 8
+        },
+        {
+          "label": "Telegram",
+          "valor": 3
         },
         {
           "label": "whatsapp_kit",
           "valor": 3
         },
         {
-          "label": "Telegram",
+          "label": "Instagram",
           "valor": 2
         },
         {
-          "label": "Instagram",
+          "label": "Threads",
           "valor": 1
         }
       ],
       "metricas_titulo": "Publicaciones en las últimas 24 h",
-      "ultimo_trabajo": "Pc Gamer Amd Ryzen 7 8700g Ddr5 32gb 960gb Monitor Curvo 27 1 Tb 32 Gb Amd Radeo"
+      "ultimo_trabajo": "Notebook Gamer Acer Nitro V 15 Con Ryzen 5 7535HS, RTX 4050, 32GB RAM y 1TB SSD"
     },
     {
       "id": "investigacion",

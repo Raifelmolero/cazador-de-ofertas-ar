@@ -10,6 +10,7 @@ const FECHA_CEL = '2026-12-16'
 const FECHA_TVP = '2026-12-17'
 const FECHA_NBP = '2026-12-19'
 const FECHA_AIRE = '2026-12-20'
+const FECHA_LAV = '2026-12-21'
 
 export const GUIAS_TECNO_CAROS: Guia[] = [
   {
@@ -485,6 +486,82 @@ export const GUIAS_TECNO_CAROS: Guia[] = [
     ],
   },
   {
+    slug: 'que-lavarropas-comprar-segun-presupuesto-diciembre-2026',
+    titulo: '¿Qué lavarropas comprar en diciembre 2026 según tu presupuesto? Con precios',
+    seoTitulo: 'Qué lavarropas comprar según tu presupuesto (12/2026)',
+    seoDescripcion:
+      'Qué lavarropas comprar en Argentina según cuánto gastes: semiautomático Goodstar 10 kg $179.999, Drean 8 kg $264.999, automático inverter Boher $640.699 y Drean 1400 rpm $740.531, con fecha.',
+    descripcion: 'Qué lavarropas comprar en diciembre de 2026 según tu presupuesto: semiautomático o automático, kilos, inverter y precios vistos en Mercado Libre con su fecha.',
+    pregunta: '¿Qué lavarropas conviene comprar según el presupuesto?',
+    respuestaCorta:
+      'Hasta $300.000: un semiautomático, por ejemplo el Goodstar de 10 kg a $179.999 o el Drean LTDR87SB0 de 8 kg a $264.999 (vistos el 21/12/2026). Hasta $550.000: un automático básico, como el Philco PHLF64BN inverter de 6 kg a $532.431. Hasta $750.000: un automático inverter de 8 kg o más, como el Boher de 8 kg y 1200 rpm a $640.699 o el Drean Lcfdr0814sb de 8 kg y 1400 rpm a $740.531. Para una familia de 4 o más, elegí 8 kg como mínimo.',
+    tabla: {
+      titulo: 'Qué lavarropas conviene según tu presupuesto: modelos y precios vistos (21/12/2026)',
+      columnas: ['Presupuesto', 'Modelo', 'Tipo y capacidad', 'Precio visto', 'Conviene si…'],
+      filas: [
+        ['Hasta $300.000', 'Goodstar 10 kg', 'Semiautomático, 10 kg', '$179.999 (21/12)', 'querés el precio más bajo y no te molesta pasar la ropa al secarropas a mano'],
+        ['Hasta $300.000', 'Drean LTDR87SB0', 'Semiautomático, 8 kg', '$264.999 (21/12)', 'preferís una marca con service y una capacidad para 3 o 4 personas'],
+        ['Hasta $300.000', 'Wanke Comfort Lwbe105t3earb', 'Semiautomático, 10 kg', '$283.646 (21/12)', 'lavás mucho volumen y tenés lugar para dos tambores'],
+        ['Hasta $550.000', 'Boher carga frontal Invert', 'Automático inverter, 7 kg, 1000 rpm', '$512.999 (21/12)', 'querés automático inverter al menor precio en carga frontal'],
+        ['Hasta $550.000', 'Philco PHLF64BN', 'Automático inverter, 6 kg, 1200 rpm', '$532.431 (21/12)', 'vivís en pareja o solo y buscás marca conocida'],
+        ['Hasta $750.000', 'Boher carga frontal 1200 rpm', 'Automático inverter, 8 kg', '$640.699 (21/12)', 'es para una familia de 3 o 4 y querés inverter'],
+        ['Hasta $750.000', 'Gadnic carga frontal', 'Automático inverter, 10,5 kg, 1200 rpm', '$737.799 (21/12)', 'necesitás mucha capacidad por poco más'],
+        ['Hasta $750.000', 'Drean Lcfdr0814sb', 'Automático inverter, 8 kg, 1400 rpm', '$740.531 (21/12)', 'querés más centrifugado para que la ropa salga menos húmeda'],
+        ['Cerca de $1.000.000', 'Whirlpool WNQ90AB', 'Automático inverter, 9 kg, 1400 rpm', '$1.046.681 (21/12)', 'priorizás una marca de línea blanca y un equipo para años de uso'],
+      ],
+      nota: 'Precios de lista de Mercado Libre vistos el 21/12/2026, sin sumar cuotas ni promos de tu banco. No tomes como referencia el precio tachado de la publicación: comparalo con el historial. Los kilos son los que declara la publicación: confirmalos antes de pagar.',
+    },
+    secciones: [
+      {
+        h: 'Semiautomático o automático: cuál elegir',
+        p: [
+          'El semiautomático tiene dos tambores: lavás en uno y centrifugás en el otro, y pasás la ropa a mano. Es mucho más barato y soporta bien volúmenes grandes, pero te exige estar presente.',
+          'El automático hace todo el ciclo solo, gasta menos agua y es más cómodo. Si es inverter, el motor ajusta la velocidad: es más silencioso y consume menos energía que uno convencional.',
+        ],
+        link: { href: '/guias/lavarropas-inverter-que-es-y-conviene', texto: 'Lavarropas inverter: qué es y si conviene' },
+      },
+      {
+        h: 'Cuántos kilos necesitás',
+        p: [
+          'Una persona o pareja: 6 kg alcanza. Familia de 3 o 4: 8 kg. Más de 4, o si lavás acolchados y ropa de cama seguido: 10 kg o más.',
+          'Un tambor muy justo hace que laves en dos tandas y gastes más agua y luz; uno muy grande a media carga también desperdicia. Elegí por lo que lavás en una semana típica.',
+        ],
+      },
+      {
+        h: 'Carga frontal o superior',
+        p: [
+          'La carga frontal suele lavar mejor, usa menos agua y deja la parte de arriba libre para apoyar cosas. La carga superior ocupa menos espacio al frente y no te obliga a agacharte.',
+        ],
+        link: { href: '/guias/lavarropas-carga-frontal-o-superior', texto: 'Lavarropas de carga frontal o superior' },
+      },
+      {
+        h: 'Qué mirar antes de pagar',
+        p: [
+          'Garantía oficial en Argentina y service cerca: preferí tiendas oficiales o vendedores con buena reputación.',
+          'Revisá la tensión (220 V), las medidas del lugar donde va y el costo del envío o de la instalación, que algunos vendedores no incluyen.',
+        ],
+      },
+    ],
+    categoria: { slug: 'lavarropas', nombre: 'lavarropas' },
+    comparativa: 'mejores-lavarropas',
+    cta: { href: '/mejores/mejores-lavarropas', titulo: 'Lavarropas en oferta hoy, comparados', boton: 'Ver la comparativa de lavarropas 🧺' },
+    faq: [
+      { q: '¿Qué lavarropas conviene comprar hasta $300.000?', a: 'Un semiautomático: el Goodstar de 10 kg estaba a $179.999 y el Drean LTDR87SB0 de 8 kg a $264.999 (vistos el 21/12/2026). Lavan bien y rinden por precio, pero tenés que pasar la ropa al centrifugado a mano.' },
+      { q: '¿Cuánto cuesta un lavarropas automático inverter de 8 kg?', a: 'Entre unos $640.000 y $740.000: el Boher de 8 kg y 1200 rpm estaba a $640.699 y el Drean Lcfdr0814sb de 8 kg y 1400 rpm a $740.531, ambos vistos el 21/12/2026.' },
+      { q: '¿Conviene un lavarropas inverter?', a: 'Si lo vas a usar varias veces por semana, sí: es más silencioso y gasta menos energía. Si lo usás poco, un automático convencional o un semiautomático puede alcanzar.' },
+      { q: '¿De cuántos kilos tiene que ser el lavarropas para una familia de 4?', a: 'De 8 kg como mínimo; con 10 kg o más lavás acolchados y ropa de cama sin dividir en tandas.' },
+      { q: '¿Conviene comprar el lavarropas antes de Navidad?', a: 'Si el precio está igual o por debajo de su historial, sí: así asegurás la entrega antes de las fiestas. Si hoy está cara frente a su historial y no te urge, esperá.' },
+    ],
+    enlaces: [
+      { href: '/guias/que-lavarropas-comprar', texto: 'Qué lavarropas comprar' },
+      { href: '/guias/lavarropas-inverter-que-es-y-conviene', texto: 'Lavarropas inverter: qué es y si conviene' },
+      { href: '/guias/lavarropas-carga-frontal-o-superior', texto: 'Carga frontal o superior' },
+      { href: '/mejores/mejores-lavarropas', texto: 'Lavarropas, comparados' },
+      { href: '/mejor/lavarropas', texto: 'Mejor lavarropas' },
+      { href: '/precio-hoy/lavarropas-automatico', texto: 'Lavarropas automático: precio hoy' },
+    ],
+  },
+  {
     slug: 'ps5-o-nintendo-switch-2-cual-regalar',
     titulo: 'PS5 o Nintendo Switch 2: cuál regalar',
     seoTitulo: 'PS5 o Nintendo Switch 2: cuál regalar en Navidad 2026',
@@ -525,4 +602,4 @@ export const GUIAS_TECNO_CAROS: Guia[] = [
   },
 ]
 
-export const FECHAS_GUIAS_TECNO_CAROS = Object.fromEntries(GUIAS_TECNO_CAROS.map(g => [g.slug, { publicada: FECHA, modificada: g.slug === 'smart-tv-65-pulgadas-cual-comprar' ? FECHA_65 : g.slug === 'mejor-notebook-calidad-precio-para-estudiar-y-trabajar' ? FECHA_NB : g.slug === 'que-celular-comprar-segun-presupuesto-diciembre-2026' ? FECHA_CEL : g.slug === 'que-smart-tv-comprar-segun-presupuesto-diciembre-2026' ? FECHA_TVP : g.slug === 'que-notebook-comprar-segun-presupuesto-diciembre-2026' ? FECHA_NBP : g.slug === 'que-aire-acondicionado-comprar-segun-presupuesto-diciembre-2026' ? FECHA_AIRE : FECHA }]))
+export const FECHAS_GUIAS_TECNO_CAROS = Object.fromEntries(GUIAS_TECNO_CAROS.map(g => [g.slug, { publicada: FECHA, modificada: g.slug === 'smart-tv-65-pulgadas-cual-comprar' ? FECHA_65 : g.slug === 'mejor-notebook-calidad-precio-para-estudiar-y-trabajar' ? FECHA_NB : g.slug === 'que-celular-comprar-segun-presupuesto-diciembre-2026' ? FECHA_CEL : g.slug === 'que-smart-tv-comprar-segun-presupuesto-diciembre-2026' ? FECHA_TVP : g.slug === 'que-notebook-comprar-segun-presupuesto-diciembre-2026' ? FECHA_NBP : g.slug === 'que-aire-acondicionado-comprar-segun-presupuesto-diciembre-2026' ? FECHA_AIRE : g.slug === 'que-lavarropas-comprar-segun-presupuesto-diciembre-2026' ? FECHA_LAV : FECHA }]))

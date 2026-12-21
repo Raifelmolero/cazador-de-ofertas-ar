@@ -149,7 +149,7 @@ class TestPaginaSinInternosNiPalabrasProhibidas(unittest.TestCase):
         d = json.loads((FRONT / "data" / "notebooks-regalo.json").read_text(encoding="utf-8"))
         self.assertGreaterEqual(len(d["productos"]), 6)
         for p in d["productos"]:
-            self.assertRegex(p["leido_en"], r"^2026-12-1\d")
+            self.assertRegex(p["leido_en"], r"^2026-12-(1\d|20)")
             self.assertIsNone(re.search(EXCLUIDAS, p["titulo"].lower()), p["titulo"])
             for k in INTERNOS:
                 self.assertNotIn(k, p)
@@ -192,7 +192,7 @@ def _node(js: str):
 
 @pytest.mark.skipif(NODE is None, reason="node no disponible")
 class TestValidacionTs(unittest.TestCase):
-    AHORA = "2026-12-19T23:00:00-03:00"  # después de las lecturas del 19/12 (el 18/12 de las consolas sigue dentro de los 7 días)
+    AHORA = "2026-12-20T23:30:00-03:00"  # después de las lecturas del 20/12 23:15 (el 18/12 de las consolas sigue dentro de los 7 días)
 
     def _lista(self, productos, extra=""):
         doc = {"actualizado": "2026-12-14T00:00:00-03:00", "productos": productos}

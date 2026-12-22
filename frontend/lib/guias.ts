@@ -2215,28 +2215,28 @@ export const GUIAS: Guia[] = [
     titulo: '¿Qué pileta comprar para el verano? Estructural, inflable o de lona',
     seoTitulo: 'Qué pileta comprar en 2026: litros, tipos y precios',
     seoDescripcion:
-      'Qué pileta comprar este verano: inflable, de lona o estructural, cómo calcular los litros según las medidas y precios vistos en Mercado Libre.',
+      'Qué pileta comprar este verano: inflable, de lona o estructural, cómo calcular los litros según las medidas y modelos para comparar.',
     descripcion:
       'Cómo elegir una pileta para el verano en Argentina: estructural, inflable o de lona, litros y medidas según el patio y cuántos la usan, terreno, filtro y cloro, seguridad con chicos, agua, armado y guardado.',
     pregunta: '¿Qué pileta conviene comprar para el verano?',
     respuestaCorta:
-      'Con hasta $220.000 y filtro incluido: Bestway redonda 366 x 76 cm con bomba a $215.591. Para una familia con armazón y hasta $300.000: Sol de Verano S-300 a $258.599 o Intex Metal Frame 244 x 76 cm a $232.999. Para chicos chicos alcanza una de 500 a 1.000 litros, como la Mor de 1.000 L a $79.999. Precios vistos en Mercado Libre el 9/12/2026: cambian seguido, confirmalos antes de pagar y medí el patio.',
+      'Depende del patio. Para chicos alcanza una de 500 a 1.000 litros, como la Mor de 1.000 L. Para una familia, una con armazón como la Sol de Verano S-300 o la Intex Metal Frame 244 x 76 cm; si la querés con bomba incluida, mirá la Bestway redonda de 366 x 76 cm. Confirmá el precio en la publicación y medí el patio.',
     tabla: {
-      titulo: 'Qué pileta comprar según presupuesto (precios vistos el 9/12/2026)',
-      columnas: ['Presupuesto', 'Modelo', 'Tipo y litros o medida', 'Precio visto', 'Conviene si…'],
+      titulo: 'Qué pileta comprar: modelos por tipo y tamaño',
+      columnas: ['Modelo', 'Tipo y litros o medida', 'Conviene si…'],
       filas: [
-        ['Hasta $100.000', 'Mor 001002', 'Estructural rectangular, 1.000 L', '$79.999', 'son chicos chicos y el patio es chico'],
-        ['Hasta $100.000', 'Bestway Steel Pro 10473', 'Estructural rectangular, 1.000 L', '$95.511', 'querés una estructural chica'],
-        ['Hasta $130.000', 'Sol de Verano 200 Fun', 'Lona, 1.500 L', '$120.654', 'entran un par de chicos y un adulto sentado'],
-        ['Hasta $200.000', 'Philco rectangular 258 x 179 cm', 'Estructural, 2.612 L', '$184.299', 'familia chica con poco lugar'],
-        ['Hasta $200.000', 'Bestway Steel Pro 244 x 61 cm', 'Estructural redonda, 1.724 L', '$199.999', 'el patio pide una redonda chica'],
-        ['Hasta $220.000', 'Bestway 57274, 366 x 76 cm', 'Inflable de aro, con filtro bomba', '$215.591', 'querés el filtro resuelto en la compra'],
-        ['Hasta $300.000', 'Intex Metal Frame 244 x 76 cm', 'Estructural redonda', '$232.999', 'querés caños de metal y 76 cm de alto'],
-        ['Hasta $300.000', 'Sol de Verano S-300 Fun Play', 'Estructural desarmable', '$258.599', 'la querés guardar al terminar la temporada'],
-        ['Hasta $1.000.000', 'Bestway 56488', 'Estructural redonda, 14.970 L, con bomba', '$930.692', 'tenés patio grande y van a nadar'],
-        ['Más de $1.000.000', 'Pelopincho RD14', 'Circular, 14.000 L', '$1.479.925', 'priorizás una estructura reforzada'],
+        ['Mor 001002', 'Estructural rectangular, 1.000 L', 'son chicos chicos y el patio es chico'],
+        ['Bestway Steel Pro 10473', 'Estructural rectangular, 1.000 L', 'querés una estructural chica'],
+        ['Sol de Verano 200 Fun', 'Lona, 1.500 L', 'entran un par de chicos y un adulto sentado'],
+        ['Philco rectangular 258 x 179 cm', 'Estructural, 2.612 L', 'familia chica con poco lugar'],
+        ['Bestway Steel Pro 244 x 61 cm', 'Estructural redonda, 1.724 L', 'el patio pide una redonda chica'],
+        ['Bestway 57274, 366 x 76 cm', 'Inflable de aro, con filtro bomba', 'querés el filtro resuelto en la compra'],
+        ['Intex Metal Frame 244 x 76 cm', 'Estructural redonda', 'querés caños de metal y 76 cm de alto'],
+        ['Sol de Verano S-300 Fun Play', 'Estructural desarmable', 'la querés guardar al terminar la temporada'],
+        ['Bestway 56488', 'Estructural redonda, 14.970 L, con bomba', 'tenés patio grande y van a nadar'],
+        ['Pelopincho RD14', 'Circular, 14.000 L', 'priorizás una estructura reforzada'],
       ],
-      nota: 'Precios de nuestro catálogo de ofertas de Mercado Libre, vistos el 9/12/2026. No incluyen el envío ni se garantizan hoy: tocá el botón y confirmá el precio final en la publicación. Salvo donde dice «con bomba», asumí que el filtro se compra aparte y revisá la ficha. No elijas por el % de descuento: compará precio final entre piletas de los mismos litros.',
+      nota: 'Sin precios fijos: el precio vigente está en la publicación. Salvo donde dice «con bomba», asumí que el filtro se compra aparte y revisá la ficha. Compará precio final entre piletas de los mismos litros.',
     },
     secciones: [
       {
@@ -2304,7 +2304,7 @@ export const GUIAS: Guia[] = [
       {
         h: 'Cuánto sale',
         p: [
-          'El precio cambia mucho según tipo, litros y si trae filtro. Como referencia, el 9/12/2026 vimos en Mercado Libre estructurales chicas (hasta 1.000 L) desde $79.999, modelos familiares de 2.300 a 3.700 L entre $163.599 y $201.699 y una estructural de 14.970 L con bomba a $930.692.',
+          'El precio cambia mucho según tipo, litros y si trae filtro, y se mueve todos los días: compará en la publicación entre piletas de los mismos litros.',
           'En diciembre la categoría de piletas y juegos de agua es de las que más crece en Mercado Libre, y los precios suben a medida que se acerca el calor: si ya sabés qué medida querés, conviene no dejarlo para enero.',
           'En la comparativa de piletas están las que están en oferta hoy, con el precio actual y el historial de precios que registramos para cada una.',
         ],
@@ -2336,11 +2336,11 @@ export const GUIAS: Guia[] = [
       },
       {
         q: '¿Cuánto sale una pileta de lona en diciembre de 2026?',
-        a: 'El 9/12/2026 vimos en Mercado Libre una Sol de Verano de 1.500 litros a $120.654, una de 2.700 litros a $199.500 y una Summer Sun rectangular de 3.700 litros a $201.699. Los precios cambian todos los días.',
+        a: 'Los precios cambian todos los días. Compará en la publicación modelos de los mismos litros, como las Sol de Verano o la Summer Sun rectangular.',
       },
       {
-        q: '¿Qué pileta con bomba se consigue por menos de $300.000?',
-        a: 'El 9/12/2026 la Bestway redonda de 366 x 76 cm con filtro bomba (código 57274) estaba a $215.591 en Mercado Libre. Es inflable de aro, no de caños. Confirmá el precio y que la publicación incluya la bomba antes de pagar.',
+        q: '¿Qué pileta viene con bomba incluida?',
+        a: 'La Bestway redonda de 366 x 76 cm (código 57274) se vende con filtro bomba. Es inflable de aro, no de caños. Confirmá en la publicación que incluya la bomba y el precio antes de pagar.',
       },
       {
         q: '¿Qué pileta conviene para chicos chicos?',
@@ -2714,15 +2714,15 @@ export const GUIAS: Guia[] = [
       'Para inflar cubiertas, pelotas y la pileta alcanza un compresor portátil de 12 V o inalámbrico. Para la casa y el taller (sopletear, inflar, pintar de vez en cuando con soplete) el más elegido es uno de 50 litros y 2 a 2,5 HP, con 8 bar (116 PSI); entre el 1 y el 3 de diciembre de 2026 los vimos en Mercado Libre desde $218.598 (Kroner 50 L 2,5 HP) hasta $311.264 (Logus sin aceite silencioso). Para uso de muchas horas o herramientas neumáticas pesadas, uno a correa de 100 litros o más. Guía actualizada el 4/12/2026.',
     tabla: {
       titulo: 'Qué compresor de aire necesito según el uso (precios vistos en Mercado Libre)',
-      columnas: ['Uso', 'Tipo de compresor', 'Ejemplo en oferta', 'Precio visto'],
+      columnas: ['Uso', 'Tipo de compresor', 'Ejemplo en oferta'],
       filas: [
-        ['Inflar cubiertas del auto, bici, pelotas', 'Portátil 12 V (encendedor del auto)', 'Spica Tools IDA-50', '$61.499 (2/12)'],
-        ['Inflar cubiertas, económico', 'Portátil 12 V doble pistón', 'JD Air Master 150 PSI', '$39.265 (2/12)'],
-        ['Casa, uso liviano y silencioso', 'Sin aceite, tanque chico (6 L)', 'Black+Decker 6 L 1 HP silencioso', '$179.989 (1/12)'],
-        ['Casa y taller: inflar, sopletear, pintar', '50 L, 2 a 2,5 HP, 8 bar', 'Lusqtoff LC2550B-8 50 L 2,5 HP', '$290.999 (3/12)'],
-        ['Casa y taller, marca conocida', '50 L, 2 HP, 8 bar', 'Stanley 50 L 2 HP 116 PSI', '$299.999 (2/12)'],
-        ['Taller donde se trabaja con ruido limitado', '50 L sin aceite, silencioso', 'Logus 50 L 2 HP sin aceite', '$311.264 (1/12)'],
-        ['Uso intensivo, herramientas neumáticas', 'A correa, 100 L, bicilíndrico', 'Pektra 100 L 1,5 HP a correa', '$423.404 (1/12)'],
+        ['Inflar cubiertas del auto, bici, pelotas', 'Portátil 12 V (encendedor del auto)', 'Spica Tools IDA-50'],
+        ['Inflar cubiertas, económico', 'Portátil 12 V doble pistón', 'JD Air Master 150 PSI'],
+        ['Casa, uso liviano y silencioso', 'Sin aceite, tanque chico (6 L)', 'Black+Decker 6 L 1 HP silencioso'],
+        ['Casa y taller: inflar, sopletear, pintar', '50 L, 2 a 2,5 HP, 8 bar', 'Lusqtoff LC2550B-8 50 L 2,5 HP'],
+        ['Casa y taller, marca conocida', '50 L, 2 HP, 8 bar', 'Stanley 50 L 2 HP 116 PSI'],
+        ['Taller donde se trabaja con ruido limitado', '50 L sin aceite, silencioso', 'Logus 50 L 2 HP sin aceite'],
+        ['Uso intensivo, herramientas neumáticas', 'A correa, 100 L, bicilíndrico', 'Pektra 100 L 1,5 HP a correa'],
       ],
       nota: 'Precios tomados de nuestro catálogo de ofertas de Mercado Libre en la fecha indicada; cambian todos los días. Los botones de abajo llevan a las ofertas con el precio de hoy. No elijas por el % de descuento: compará el precio final con envío entre compresores de los mismos litros y HP.',
     },

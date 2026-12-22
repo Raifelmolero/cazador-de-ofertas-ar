@@ -152,14 +152,17 @@ def render_feed(deal: dict, image_bytes: bytes, out_path: str | Path) -> Path:
     card_bottom = card_top + card_w
     img.paste(card, (card_left, card_top), mask)
 
-    badge_f = _font(56)
-    badge_txt = f"-{deal['discount']}%"
-    tw = d.textlength(badge_txt, font=badge_f)
-    bx1, byc = card_left + card_w + 25, 205
-    bx0 = bx1 - tw - 66
-    d.rounded_rectangle([bx0, byc - 50, bx1, byc + 50], radius=38, fill=AMBER)
-    d.rounded_rectangle([bx0, byc - 50, bx1, byc + 50], radius=38, outline=BG, width=6)
-    d.text(((bx0 + bx1) // 2, byc + 2), badge_txt, font=badge_f, fill=BLACK, anchor="mm")
+    # Sin descuento declarado (discount 0) no hay cartel «-X%»: regla del sitio
+    # de no mostrar porcentajes que no sean reales.
+    if deal.get("discount"):
+        badge_f = _font(56)
+        badge_txt = f"-{deal['discount']}%"
+        tw = d.textlength(badge_txt, font=badge_f)
+        bx1, byc = card_left + card_w + 25, 205
+        bx0 = bx1 - tw - 66
+        d.rounded_rectangle([bx0, byc - 50, bx1, byc + 50], radius=38, fill=AMBER)
+        d.rounded_rectangle([bx0, byc - 50, bx1, byc + 50], radius=38, outline=BG, width=6)
+        d.text(((bx0 + bx1) // 2, byc + 2), badge_txt, font=badge_f, fill=BLACK, anchor="mm")
 
     # Don Ofertín abajo a la izquierda, pisando la esquina de la tarjeta; el
     # sello pasa a la derecha para no taparlo.
@@ -179,11 +182,15 @@ def render_feed(deal: dict, image_bytes: bytes, out_path: str | Path) -> Path:
         y += 58
 
     prev_f = _font(40, bold=False)
-    prev_txt = f"Antes {_fmt(deal['price_prev'])}"
-    pw = d.textlength(prev_txt, font=prev_f)
     py = 1128
-    d.text((FW // 2, py), prev_txt, font=prev_f, fill=GRAY, anchor="mm")
-    d.line([(FW - pw) // 2 - 8, py, (FW + pw) // 2 + 8, py], fill=GRAY, width=4)
+    if deal.get("price_prev") and deal["price_prev"] > deal["price_cur"]:
+        prev_txt = f"Antes {_fmt(deal['price_prev'])}"
+        pw = d.textlength(prev_txt, font=prev_f)
+        d.text((FW // 2, py), prev_txt, font=prev_f, fill=GRAY, anchor="mm")
+        d.line([(FW - pw) // 2 - 8, py, (FW + pw) // 2 + 8, py], fill=GRAY, width=4)
+    elif deal.get("nota_placa"):
+        # p. ej. «Visto el 19/12 a las 08:45 · puede cambiar»
+        d.text((FW // 2, py), deal["nota_placa"], font=_font(34, bold=False), fill=GRAY, anchor="mm")
 
     d.text((FW // 2, 1210), _fmt(deal["price_cur"]), font=_font(92), fill=AMBER, anchor="mm")
 

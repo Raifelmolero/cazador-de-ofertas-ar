@@ -24,6 +24,8 @@ import { FECHAS_GUIAS_DIC_1212, GUIAS_DIC_1212 } from './guias-dic-1212'
 import { TEXTO_MODIFICADO_ISO } from './sitemap-fechas'
 import { REVISION_GUIAS } from './guias-revision'
 import { FECHA_REVISION_BF, esGuiaBF } from './bf-guias'
+import { FECHAS_GUIAS_NAVIDAD_1313, GUIAS_NAVIDAD_1313 } from './guias-navidad-1313'
+import { FECHAS_GUIAS_REGALOS_1219, GUIAS_REGALOS_1219 } from './guias-regalos-1219'
 
 export interface Guia {
   slug: string
@@ -77,6 +79,8 @@ export const GUIAS: Guia[] = [
   ...GUIAS_INSTRUMENTOS_0912,
   ...GUIAS_BORDEADORA_1012,
   ...GUIAS_NAVIDAD_TICKET_ALTO,
+  ...GUIAS_NAVIDAD_1313,
+  ...GUIAS_REGALOS_1219,
   ...GUIAS_BF_2026,
   ...GUIAS_TECNO,
   ...GUIAS_TICKET_ALTO,
@@ -3109,6 +3113,8 @@ export const FECHAS_GUIAS: Record<string, { publicada: string; modificada: strin
   ...FECHAS_GUIAS_INSTRUMENTOS_0912,
   ...FECHAS_GUIAS_BORDEADORA_1012,
   ...FECHAS_GUIAS_NAVIDAD_TICKET_ALTO,
+  ...FECHAS_GUIAS_NAVIDAD_1313,
+  ...FECHAS_GUIAS_REGALOS_1219,
   'climatizador-o-ventilador-o-aire': { publicada: '2026-10-03', modificada: '2026-10-03' },
   'que-bicicleta-comprar': { publicada: '2026-10-03', modificada: '2026-10-03' },
   'que-parrilla-comprar': { publicada: '2026-10-03', modificada: '2026-10-03' },

@@ -306,3 +306,6 @@ Trello #31.
   Los links siguen saliendo con `matt_word=web` en el HTML, `/ofertas-hoy.json` y el JSON-LD; `clics-ml.tsx`
   los cambia a `sitio` justo antes del clic dentro del sitio. Panel desde el 21/10: `sitio` = clics nuestros,
   `web` = links copiados/usados fuera del sitio. **No crear `webcopia`, ya está cubierto.**
+
+## Regla de pestañas del navegador (Raifel, 13/12)
+- Cuando termines, cerrá TODAS las pestañas del navegador que abriste (Chrome, Brave o el panel integrado), antes del resumen final. Si quedan abiertas la PC se pone muy lenta. Vale para sesiones y tareas programadas.

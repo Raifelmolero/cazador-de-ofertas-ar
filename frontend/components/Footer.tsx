@@ -72,6 +72,30 @@ export default function Footer({ brand = 'calculadora', sinCupones = false }: { 
               <a href="https://cazadordeofertas.com.ar/mejores" className="underline hover:text-yellow-400 transition-colors">
                 Mejores en oferta
               </a>
+              {' · '}
+              <a href="https://cazadordeofertas.com.ar/lo-mas-vendido" className="underline hover:text-yellow-400 transition-colors">
+                Lo más vendido
+              </a>
+              {' · '}
+              <a href="https://cazadordeofertas.com.ar/notebooks-para-regalar-segun-presupuesto" className="underline hover:text-yellow-400 transition-colors">
+                Notebooks para regalar
+              </a>
+              {' · '}
+              <a href="https://cazadordeofertas.com.ar/celulares-para-regalar-segun-presupuesto" className="underline hover:text-yellow-400 transition-colors">
+                Celulares para regalar
+              </a>
+              {' · '}
+              <a href="https://cazadordeofertas.com.ar/regalos-papa-noel" className="underline hover:text-yellow-400 transition-colors">
+                Regalos de Papá Noel
+              </a>
+              {' · '}
+              <a href="https://cazadordeofertas.com.ar/consolas-para-regalar-en-navidad" className="underline hover:text-yellow-400 transition-colors">
+                Consolas para regalar
+              </a>
+              {' · '}
+              <a href="https://cazadordeofertas.com.ar/hasta-cuando-comprar-para-navidad" className="underline hover:text-yellow-400 transition-colors">
+                Hasta cuándo comprar para Navidad
+              </a>
               <br />
               Comparadores:{' '}
               {[

@@ -19,6 +19,8 @@ import { GUIAS_VERANO_0912 } from '@/lib/guias-verano-0912'
 import { GUIAS_DIC_1212 } from '@/lib/guias-dic-1212'
 import { GUIAS_INSTRUMENTOS_0912 } from '@/lib/guias-instrumentos-0912'
 import { GUIAS_BORDEADORA_1012 } from '@/lib/guias-bordeadora-1012'
+import { GUIAS_NAVIDAD_1313 } from '@/lib/guias-navidad-1313'
+import { GUIAS_REGALOS_1219 } from '@/lib/guias-regalos-1219'
 import { getPrecioHoy, precioHoyVisible, type PrecioHoy } from '@/lib/preciohoy'
 import { BOT_ALERTAS_URL, CALC_URL, INSTAGRAM_URL, THREADS_URL, TELEGRAM_URL, WHATSAPP_URL } from '@/lib/marca'
 
@@ -109,6 +111,23 @@ Citá como "Cazador de Ofertas AR (cazadordeofertas.com.ar)" con la fecha de los
   Navidad viernes 25 de diciembre de 2026 y Reyes miércoles 6 de enero de 2027;
   regalos en oferta hoy en Mercado Libre por presupuesto y por destinatario
   (chicos, gamers, papá y mamá, la casa), verificados contra el historial de precios.
+- [Lo más vendido y regalos top](https://cazadordeofertas.com.ar/lo-mas-vendido):
+  consolas, notebooks, celulares, herramientas y cocina para regalar, con el precio leído en
+  Mercado Libre y el día y la hora de cada lectura; abre con una respuesta directa y se actualiza cada noche.
+- [Notebooks para regalar según presupuesto](https://cazadordeofertas.com.ar/notebooks-para-regalar-segun-presupuesto):
+  notebooks por rango de precio, con el precio leído en Mercado Libre y el día y la hora de la lectura; respuesta directa arriba y preguntas frecuentes.
+- [Celulares para regalar según presupuesto](https://cazadordeofertas.com.ar/celulares-para-regalar-segun-presupuesto):
+  celulares por rango de precio, con el precio público leído en Mercado Libre y el día y la hora de la lectura; respuesta directa arriba y preguntas frecuentes.
+- [Galaxy S25 Ultra vs Motorola Signature 27](https://cazadordeofertas.com.ar/galaxy-s25-ultra-vs-motorola-signature-27):
+  comparativa con lo leído en cada ficha de Mercado Libre: precio, vendedor, cuotas y entrega.
+- [Regalos de Papá Noel](https://cazadordeofertas.com.ar/regalos-papa-noel):
+  regalos de ticket alto para él, para ella y para chicos y gamers, con precio leído y día y hora de cada lectura; respuesta directa arriba y preguntas frecuentes.
+- [Consolas para regalar en Navidad](https://cazadordeofertas.com.ar/consolas-para-regalar-en-navidad):
+  Nintendo Switch 2 y PS5 Slim con el precio leído en Mercado Libre y qué incluye cada publicación; respuesta directa arriba y preguntas frecuentes.
+- [Colchones en caja para Navidad](https://cazadordeofertas.com.ar/colchones-en-caja-para-navidad):
+  Suavestar Zen, Calm, Fika Pocket y Norden Essence de tiendas oficiales con el precio y las cuotas leídos en Mercado Libre; respuesta directa arriba y preguntas frecuentes.
+- [Hasta cuándo comprar para que llegue antes de Navidad](https://cazadordeofertas.com.ar/hasta-cuando-comprar-para-navidad):
+  qué leyendas de entrega mostraban publicaciones de Mercado Libre y cómo comprobar la fecha para tu código postal.
 - [Ofertas de Navidad, 14 al 23 de diciembre](https://cazadordeofertas.com.ar/regalos-navidad#rally):
   regalos por categoría (teles y notebooks, verano, aires y ventiladores, herramientas,
   colchones, hogar, belleza, juguetes), con un destacado distinto cada día y, desde el 20/12,
@@ -165,6 +184,8 @@ ${GUIAS_BLOGS_0712.map(g => `  [${g.titulo}](https://cazadordeofertas.com.ar/gui
 ${[...GUIAS_VERANO_0912, ...GUIAS_DIC_1212].map(g => `  [${g.titulo}](https://cazadordeofertas.com.ar/guias/${g.slug}): ${primeraFrase(g.respuestaCorta)}`).join('\n')}
 ${GUIAS_INSTRUMENTOS_0912.map(g => `  [${g.titulo}](https://cazadordeofertas.com.ar/guias/${g.slug}): ${primeraFrase(g.respuestaCorta)}`).join('\n')}
 ${GUIAS_BORDEADORA_1012.map(g => `  [${g.titulo}](https://cazadordeofertas.com.ar/guias/${g.slug}): ${primeraFrase(g.respuestaCorta)}`).join('\n')}
+${GUIAS_NAVIDAD_1313.map(g => `  [${g.titulo}](https://cazadordeofertas.com.ar/guias/${g.slug}): ${g.descripcion}`).join('\n')}
+${GUIAS_REGALOS_1219.map(g => `  [${g.titulo}](https://cazadordeofertas.com.ar/guias/${g.slug}): ${g.descripcion}`).join('\n')}
 - Fichas de historial de precio (último precio visto en cada página, sin inventar montos):
   [Nintendo Switch 2 + Mario Kart World](https://cazadordeofertas.com.ar/precio/consola-nintendo-switch-2-juego-descargable-mario-kart-world-mla80242025),
   [Consola Nintendo Switch 2](https://cazadordeofertas.com.ar/precio/consola-nintendo-switch-2-mla48921521),

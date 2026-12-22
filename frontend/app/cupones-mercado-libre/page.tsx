@@ -1,7 +1,7 @@
 // Guía de cupones y códigos de descuento de Mercado Libre Argentina. Nace de
 // la única búsqueda de Google que trajo un clic ("codigos descuento mercado
 // libre"). Regla: NO se inventan códigos ni porcentajes. Todo dato de Mercado
-// Libre sale de una página oficial leída en la fecha VERIFICADO (con curl);
+// Libre sale de una página oficial leída (con curl) y se cita sin fecha vieja;
 // lo que no se pudo leer (páginas de ayuda que cargan por JS, "primera
 // compra") se omite. Al actualizar, volver a leer las fuentes y cambiar la fecha.
 import Link from 'next/link'
@@ -16,27 +16,26 @@ import { slugPorId } from '@/lib/seguimiento'
 import { DEALS_URL, ORG_ID, WEBSITE_ID } from '@/lib/marca'
 import { getComparativa, indexable } from '@/lib/comparativas'
 import { getCategoria, enCategoria } from '@/lib/categorias'
-import { cuponesVigentes, textoCupon } from '@/lib/cupones'
+import { cuponesConfirmadosHoy, textoCupon } from '@/lib/cupones'
+import { diasDesde, DIAS_PRECIO_RECIENTE } from '@/lib/frescura'
+import CuponesHoy from '@/components/CuponesHoy'
 import VidrieraTecno from '@/components/VidrieraTecno'
 import { vidrieraTecno } from '@/lib/vidrieratecno'
 
 const URL = `${DEALS_URL}/cupones-mercado-libre`
-const TITULO = 'Cupones y códigos de descuento de Mercado Libre Argentina: cómo usarlos'
+const TITULO = 'Cupones de Mercado Libre hoy: códigos de descuento y cómo usarlos'
 const DESCRIPCION =
   'Cupones y códigos de descuento de Mercado Libre Argentina: dónde verlos, cómo usarlos, qué pasa con Meli+ y los bancos, y cómo saber si el descuento es real. Sin códigos inventados.'
-/** Día en que se leyeron las fuentes oficiales citadas abajo. */
-const VERIFICADO = '28/09/2026'
-/** Última edición de esta guía (ISO, para JSON-LD y el texto visible). */
-const MODIFICADO = '2026-10-20'
-const MODIFICADO_TXT = '20/10/2026'
+/** Última edición del texto de esta guía (solo para el JSON-LD; no se muestra: la fecha visible es la de la lectura de cupones). */
+const MODIFICADO = '2026-12-14'
 /** Comparativas de ticket alto: donde un cupón con tope rinde más. */
 const TICKET_ALTO = ['mejores-aires-acondicionados', 'mejores-smart-tv', 'mejores-heladeras', 'mejores-lavarropas', 'mejores-notebooks', 'mejores-celulares']
 const MAX_OFERTAS = 8
 
-// Con cupón del día vigente, el título y la descripción lo nombran: es lo que
-// se busca ("cupón mercado libre hoy"). Se evalúa en cada build (varios por día).
+// Con un cupón confirmado hoy al momento del build, el título y la descripción lo
+// nombran; si no, queda el título genérico (no depende de la fecha del build).
 export function generateMetadata(): Metadata {
-  const [c] = cuponesVigentes()
+  const [c] = cuponesConfirmadosHoy()
   const titulo = c
     ? `Cupón de Mercado Libre hoy: ${c.codigo} ($${c.descuento.toLocaleString('es-AR')} OFF) y cómo usarlo`
     : TITULO
@@ -84,14 +83,21 @@ const FAQS = [
   },
 ]
 
+/** Solo precios leídos hace pocos días (los cargados a mano traen `precio_visto`; el resto, la fecha del scraper). */
+function esReciente(precioVisto: string | undefined, scrapedAt: string): boolean {
+  const d = diasDesde(precioVisto ?? scrapedAt)
+  return d !== null && d <= DIAS_PRECIO_RECIENTE
+}
+
 export default function CuponesPage() {
   const scrapedAt = getScrapedAt().toISOString()
-  const cupones = cuponesVigentes()
+  const cupones = cuponesConfirmadosHoy()
   const historial = slugPorId()
   // Quien busca cupones es comprador de casa: sin equipamiento gastronómico industrial
   const gastro = getCategoria('equipamiento-gastronomico')
   const ofertas: OfertaLight[] = getOfertas()
     .filter(o => !gastro || !enCategoria(gastro, o.titulo))
+    .filter(o => esReciente(o.precio_visto, scrapedAt))
     .slice(0, MAX_OFERTAS)
     .map(o => ({
       id_ml: o.id_ml,
@@ -109,7 +115,10 @@ export default function CuponesPage() {
   // Celulares y notebooks donde rinde el cupón vigente (superan su compra mínima),
   // sin repetir las 4 ofertas de arriba.
   const cupon = cupones[0]
-  const tecno = vidrieraTecno({ cantidad: 4, minimo: cupon?.minimo ?? 0, excluir: ofertas.slice(0, 4).map(o => o.id_ml) })
+  // Solo con precio leído hace pocos días: sin eso la fila no se muestra (nada de precios congelados).
+  const tecno = vidrieraTecno({ cantidad: 12, minimo: cupon?.minimo ?? 0, excluir: ofertas.slice(0, 4).map(o => o.id_ml) })
+    .filter(i => esReciente(i.precio_visto, scrapedAt))
+    .slice(0, 4)
 
   const comparativas = TICKET_ALTO.map(getComparativa).filter(
     (c): c is NonNullable<typeof c> => !!c && indexable(c),
@@ -155,44 +164,13 @@ export default function CuponesPage() {
 
       <article className="max-w-3xl mx-auto px-4 py-10 sm:py-14">
         <p className="text-xs font-bold tracking-widest text-yellow-400 mb-3">
-          GUÍA · ACTUALIZADA EL <time dateTime={MODIFICADO}>{MODIFICADO_TXT}</time> · FUENTES LEÍDAS EL {VERIFICADO}
+          GUÍA · CUPONES CONFIRMADOS EN MERCADO LIBRE EL MISMO DÍA
         </p>
         <h1 className="font-display text-3xl sm:text-5xl font-black leading-[1.05] tracking-tight mb-6 [text-wrap:balance]">
-          Cupones y códigos de descuento de Mercado Libre Argentina: cómo usarlos
+          Cupones de Mercado Libre hoy: códigos de descuento y cómo usarlos
         </h1>
 
-        {cupones.map(c => (
-          <div key={c.codigo} data-seccion="cupon_del_dia" className="rounded-2xl border-2 border-green-400/50 bg-green-500/10 px-5 py-4 mb-6">
-            <p className="text-xs font-bold text-green-300 mb-2">🎟️ CUPÓN DE HOY{c.campania ? ` · ${c.campania.toUpperCase()}` : ''}</p>
-            <p className="font-display text-3xl sm:text-4xl font-black tracking-wider text-zinc-50 select-all">{c.codigo}</p>
-            <p className="text-zinc-200 mt-2">{textoCupon(c)}</p>
-            <p className="text-xs text-zinc-500 mt-1">
-              Lo publicó Mercado Libre en un canal oficial. Se carga en el carrito antes de pagar; si el descuento no
-              aparece en el resumen, no aplica a esa compra.
-            </p>
-            {c.link && (
-              <a
-                href={paginaML(c.link)}
-                target="_blank"
-                rel="sponsored nofollow noopener"
-                className="mt-3 flex items-center justify-center rounded-xl bg-green-400 px-4 py-3 font-black text-black hover:bg-green-300 transition-colors"
-              >
-                Ver las ofertas donde usarlo ↗
-              </a>
-            )}
-          </div>
-        ))}
-
-        {cupones.length === 0 && (
-          <a
-            href={paginaML('https://www.mercadolibre.com.ar/cupones')}
-            target="_blank"
-            rel="sponsored nofollow noopener"
-            className="flex items-center justify-center rounded-xl bg-yellow-400 px-4 py-3 mb-6 font-black text-black hover:bg-yellow-300 transition-colors"
-          >
-            Ver mis cupones en Mercado Libre ↗
-          </a>
-        )}
+        <CuponesHoy inicial={cupones} />
 
         <VidrieraTecno
           items={tecno}
@@ -294,21 +272,17 @@ export default function CuponesPage() {
               Muchos “descuentos” de Mercado Libre no son cupones sino beneficios por suscripción o por medio de pago.
               En la{' '}
               <a href={paginaML('https://www.mercadolibre.com.ar/l/promociones')} rel="sponsored nofollow noopener" target="_blank" className={a}>página de promociones</a>{' '}
-              (leída el {VERIFICADO}) figuran, entre otros:
+              de Mercado Libre figuran, según el día:
             </p>
             <ul className="mt-3 space-y-2 list-disc pl-5">
               <li>
-                Envío gratis con Meli+ en productos nuevos seleccionados desde $15.000 con la etiqueta MELI+ (con
-                excepciones, por ejemplo Supermercado y Compras Internacionales).
-              </li>
-              <li>
-                Prueba gratis de Meli+ Esencial por 1 mes, del 14/09/2026 al 18/10/2026, para quien nunca tuvo la
-                suscripción; después se renueva sola al precio vigente si no la cancelás.
+                Envío gratis con Meli+ en productos seleccionados, con un monto mínimo y excepciones que define
+                Mercado Libre.
               </li>
               <li>
                 Cuotas sin interés y reintegros con tarjetas de bancos puntuales, pagando a través de Mercado Pago.
                 Cambian seguido (muchas vencen a fin de mes), así que no las detallamos: fijate en esa página qué
-                está vigente para tu tarjeta el día que compres.
+                está vigente para tu tarjeta el día que compres. Las condiciones de Meli+ también cambian: leelas ahí.
               </li>
             </ul>
             <p className="mt-3">
@@ -385,6 +359,9 @@ export default function CuponesPage() {
                 <Link href="/precio" className={a}>Historial de precios de productos de ticket alto</Link>
               </li>
               <li>
+                <Link href="/lo-mas-vendido" className={a}>Lo más vendido y regalos top con el precio de hoy</Link>
+              </li>
+              <li>
                 <a href={DEALS_URL} className={a}>Todas las ofertas de hoy en Mercado Libre</a>
               </li>
             </ul>
@@ -400,7 +377,7 @@ export default function CuponesPage() {
           ))}
         </div>
 
-        <h2 className="font-display text-lg font-black mt-10 mb-2">Fuentes (leídas el {VERIFICADO})</h2>
+        <h2 className="font-display text-lg font-black mt-10 mb-2">Fuentes</h2>
         <ul className="text-sm space-y-1 list-disc pl-5 text-zinc-400">
           {FUENTES.map(f => (
             <li key={f.href}>

@@ -29,7 +29,7 @@ class NombreBusqueda(unittest.TestCase):
     def test_casos(self):
         js = (f"import({json.dumps(LIB.as_uri())}).then(m=>console.log(JSON.stringify("
               f"{json.dumps(list(CASOS))}.map(t=>m.nombreBusqueda(t)))))")
-        r = subprocess.run(["node", "--experimental-strip-types", "-e", js], capture_output=True, text=True)
+        r = subprocess.run(["node", "--experimental-strip-types", "-e", js], capture_output=True, text=True, encoding="utf-8")
         if "bad option" in r.stderr:
             self.skipTest("node sin soporte de TypeScript")
         self.assertEqual(r.returncode, 0, r.stderr)

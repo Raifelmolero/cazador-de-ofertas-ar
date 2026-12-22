@@ -5,7 +5,8 @@
 // `excluye` las saca de la lista de equipos (sobre el título normalizado).
 import type { Guia } from './guias'
 
-const SIN_EXCLUIDAS = /\b(hp|omen|victus|omnibook|bgh|vivobook|likon)\b/
+// 17/12/2026 (pedido del dueño): HP, Omen, Victus, Omnibook y Vivobook permitidas; solo BGH y Likon excluidas.
+const SIN_EXCLUIDAS = /\b(bgh|likon)\b/
 
 export const GUIAS_NAVIDAD_TICKET_ALTO: Guia[] = [
   {
@@ -80,6 +81,7 @@ export const GUIAS_NAVIDAD_TICKET_ALTO: Guia[] = [
       { href: '/precio-hoy/notebook-16gb-ram', texto: 'Notebooks con 16 GB de RAM: precio hoy' },
       { href: '/comparador/notebooks', texto: 'Comparador de notebooks' },
       { href: '/guias/que-notebook-comprar', texto: 'Qué notebook comprar' },
+      { href: '/notebooks-para-regalar-segun-presupuesto', texto: 'Notebooks para regalar según presupuesto' },
       { href: '/regalos-navidad', texto: 'Regalos de Navidad por presupuesto' },
     ],
   },
@@ -153,6 +155,8 @@ export const GUIAS_NAVIDAD_TICKET_ALTO: Guia[] = [
       { href: '/precio-hoy/iphone', texto: 'Cuánto sale un iPhone hoy' },
       { href: '/precio-hoy/samsung-galaxy-s', texto: 'Samsung Galaxy S: precio hoy' },
       { href: '/comparador/celulares', texto: 'Comparador de celulares' },
+      { href: '/celulares-para-regalar-segun-presupuesto', texto: 'Celulares para regalar según presupuesto' },
+      { href: '/galaxy-s25-ultra-vs-motorola-signature-27', texto: 'Galaxy S25 Ultra vs Motorola Signature 27' },
       { href: '/regalos-navidad', texto: 'Regalos de Navidad por presupuesto' },
     ],
   },

@@ -70,6 +70,13 @@ const nextConfig = {
       '/guias/rally-nintendo-que-consola-y-juegos-regalar-2026': '/guias/regalos-gamer-navidad-2026',
       '/guias/rally-loreal-que-comprar-en-diciembre-2026': '/guias/regalos-para-mama-navidad-2026',
     }
+    // Links cortados que llegan desde afuera (copiados a medias de una story o un post):
+    // 404 en Vercel del 17/12. Van con 301 a la página completa.
+    const cortados = {
+      '/noteb': '/notebooks-para-regalar-segun-presupuesto',
+      '/notebooks-par': '/notebooks-para-regalar-segun-presupuesto',
+      '/notebooks-para-regalar-segun-presupues': '/notebooks-para-regalar-segun-presupuesto',
+    }
     // Cyber Monday (2 al 4/11) ya pasó: todas sus URLs van con 301 al Black Friday
     // (BF-1). Los rubros que tienen comparativa propia de Black Friday
     // (lib/comparativas.ts: black-friday-celulares/notebooks/smart-tv/heladeras/
@@ -119,6 +126,7 @@ const nextConfig = {
       ...cyber,
       ...aOfertas,
       ...Object.entries(guiasDuplicadas).map(([source, destination]) => ({ source, destination, statusCode: 301 })),
+      ...Object.entries(cortados).map(([source, destination]) => ({ source, destination, statusCode: 301 })),
       ...Object.entries(cortos).map(([source, destination]) => ({ source, destination, permanent: false })),
     ]
   },

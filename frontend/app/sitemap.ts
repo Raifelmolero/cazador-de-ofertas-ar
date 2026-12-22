@@ -59,7 +59,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'daily' as const,
       priority: 0.8,
     })),
-    ...COMPARATIVAS.filter(indexable).map(c => ({
+    // 15/12 (Search Console «Página con redirección»): /mejores/*cyber-monday* tienen 301 a Black Friday
+    // en next.config.ts; el sitemap solo lista URLs finales, sin redirección.
+    ...COMPARATIVAS.filter(c => indexable(c) && !c.slug.includes('cyber-monday')).map(c => ({
       url: `${DEALS_URL}/mejores/${c.slug}`,
       lastModified: comparativasModificado,
       changeFrequency: 'weekly' as const,
@@ -89,6 +91,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${DEALS_URL}/dia-de-la-madre`, lastModified, changeFrequency: 'daily' as const, priority: 0.9 },
     { url: `${DEALS_URL}/ofertas-de-la-semana`, lastModified, changeFrequency: 'daily' as const, priority: 0.8 },
     { url: `${DEALS_URL}/regalos-navidad`, lastModified, changeFrequency: 'daily' as const, priority: 0.9 },
+    { url: `${DEALS_URL}/lo-mas-vendido`, lastModified, changeFrequency: 'daily' as const, priority: 0.9 },
+    { url: `${DEALS_URL}/notebooks-para-regalar-segun-presupuesto`, lastModified, changeFrequency: 'daily' as const, priority: 0.8 },
+    { url: `${DEALS_URL}/celulares-para-regalar-segun-presupuesto`, lastModified, changeFrequency: 'daily' as const, priority: 0.8 },
+    { url: `${DEALS_URL}/galaxy-s25-ultra-vs-motorola-signature-27`, lastModified, changeFrequency: 'daily' as const, priority: 0.8 },
+    { url: `${DEALS_URL}/regalos-papa-noel`, lastModified, changeFrequency: 'daily' as const, priority: 0.8 },
+    { url: `${DEALS_URL}/consolas-para-regalar-en-navidad`, lastModified, changeFrequency: 'daily' as const, priority: 0.8 },
+    { url: `${DEALS_URL}/colchones-en-caja-para-navidad`, lastModified, changeFrequency: 'daily' as const, priority: 0.8 },
+    { url: `${DEALS_URL}/hasta-cuando-comprar-para-navidad`, lastModified, changeFrequency: 'daily' as const, priority: 0.8 },
     { url: `${DEALS_URL}/navidad-mercado-libre`, lastModified, changeFrequency: 'daily' as const, priority: 0.9 },
     { url: `${DEALS_URL}/verano`, lastModified, changeFrequency: 'daily' as const, priority: 0.9 },
     ...[...PERSONAS_NAVIDAD, ...RANGOS_NAVIDAD].map(x => ({ url: `${DEALS_URL}${x.href}`, lastModified, changeFrequency: 'daily' as const, priority: 0.8 })),

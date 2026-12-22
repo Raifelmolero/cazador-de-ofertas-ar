@@ -45,12 +45,15 @@ export function categoriaPrioritaria(titulo: string): string | null {
 }
 
 /** HP Omen no se muestra en /hoy, /black-friday ni las comparativas (decisión de Raifel), sea cual sea su fecha. */
-export const esOmen = (titulo: string) => /\bomen\b/.test(normalizar(titulo))
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export const esOmen = (_titulo: string) => false // 17/12/2026: Omen vuelve a poder mostrarse (excepción del dueño)
 export const sinOmen = <T extends { titulo: string }>(lista: T[]): T[] => lista.filter(o => !esOmen(o.titulo))
 
 /** Marcas que nunca van en lo destacado (decisión de Raifel 29/11): HP, OMEN, Victus, Omnibook, BGH, Vivobook, Likon.
  *  «hp» después de un número es potencia (bomba de pileta 1 hp), no la marca. */
-const MARCAS_EXCLUIDAS = /(?<!\d\s?)\bhp\b|\b(omen|victus|omnibook|bgh|vivobook|likon)\b/
+// EXCEPCIÓN 17/12/2026 (pedido del dueño): HP, Hewlett, Omen, Victus, Omnibook y Vivobook YA PUEDEN aparecer en todo el
+// sitio. Siguen excluidas BGH y Likon.
+const MARCAS_EXCLUIDAS = /\b(bgh|likon)\b/
 export const esMarcaExcluida = (titulo: string) => MARCAS_EXCLUIDAS.test(normalizar(titulo))
 
 /** Plan 10M #5 (5/12): ganancia esperada = precio × tasa del panel de afiliados. 15 % herramientas eléctricas,

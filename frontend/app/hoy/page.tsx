@@ -2,11 +2,19 @@ import Image from 'next/image'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { getOfertas, getScrapedAt } from '@/lib/productos'
-import { disponibilidadLD } from '@/lib/bf-jsonld'
+import { disponibilidadLD, precioLD } from '@/lib/bf-jsonld'
 import OfertasGrid from '@/components/OfertasGrid'
 import { conDestacada, conSpark, ofertasHoyLight } from '@/lib/ofertashoy'
 import BackToTop from '@/components/BackToTop'
 import CtaFijoML from '@/components/CtaFijoML'
+import TarjetaTop from '@/components/TarjetaTop'
+import type { OfertaLight } from '@/components/OfertaCard'
+import { cargarLoMasVendido } from '@/lib/lo-mas-vendido-datos'
+import { armarDestacado, precioBarraFija } from '@/lib/destacado-portada'
+import configDestacado from '@/data/destacado-portada.json'
+import { SLUG_GUIA_CAROS } from '@/lib/guia-caros-viva'
+import { SLUG_REGALOS_EL, SLUG_REGALOS_ELLA } from '@/lib/guias-regalos-1219'
+import { paginaProducto } from '@/lib/links-oficiales'
 import AnclaVerificador from '@/components/AnclaVerificador'
 import ExtensionCTA from '@/components/ExtensionCTA'
 import Verificador from '@/components/Verificador'
@@ -61,6 +69,10 @@ import { diasDesde, edadVieja } from '@/lib/frescura'
 import { DEALS_URL, ORG_ID, TELEGRAM_URL, WEBSITE_ID } from '@/lib/marca'
 import CarruselRegalos from '@/components/CarruselRegalos'
 import LoMasVendido from '@/components/LoMasVendido'
+import EnTendencia from '@/components/EnTendencia'
+import { cargarEnTendencia } from '@/lib/en-tendencia'
+import LleganAntes from '@/components/LleganAntes'
+import { cargarLleganAntes } from '@/lib/llegan-antes'
 import RegalosPorPrecio from '@/components/RegalosPorPrecio'
 // DEALS_URL: dominio propio de la marca de ofertas; su raíz sirve esta página
 // (rewrite en next.config.mjs), así que el canonical consolida todo ahí.
@@ -100,7 +112,7 @@ const COMPARATIVAS_PRIMERO = [
 ]
 const esBF = (slug: string) => slug === 'ofertas-black-friday' || slug.startsWith('black-friday-')
 
-export default function HoyPage() {
+export default async function HoyPage() {
   const ofertas = conDestacada(corregirConcurso(getOfertas()))
   const scrapedAt = getScrapedAt().toISOString()
   const minimos = ofertas.filter(o => o.minimo_historico).length
@@ -203,7 +215,25 @@ export default function HoyPage() {
   const rangoQueVende = [...notebooks, ...top5].filter(
     o => o.precio_actual >= 300_000 && o.precio_actual <= 1_500_000 && precioReciente(o.precio_visto),
   )
-  const anclaHome = elegirAncla(rangoQueVende, top5, ofertasLight.filter(o => precioReciente(o.precio_visto)))
+  // 14/12 (panel 7 días: 1.018 clics, 37 pedidos, $294.011; se vende barato): el botón grande y la barra
+  // pegajosa empujan primero un regalo top de «Lo más vendido» (precio leído esta semana, >= $1 M); si la
+  // lista no tiene ninguno, queda el criterio anterior. Antes: rangoQueVende ($300 mil a $1,5 M) → top5.
+  const listaTop = (await cargarLoMasVendido()).productos
+  const enTendencia = await cargarEnTendencia() // null si hay menos de 3 con precio de ≤ 7 días
+  const lleganAntes = await cargarLleganAntes() // null si la lectura no es de hoy, ya es 24/12 o hay menos de 2
+  const regalosTop = listaTop.filter(p => p.precio >= 1_000_000)
+  // 15/12 (Vercel Analytics: mucha gente en la portada, casi nadie en las páginas caras): arriba de todo va el regalo
+  // destacado (data/destacado-portada.json; precio solo si se leyó hoy) y el acceso a la guía de regalos de Navidad.
+  const destacado = armarDestacado(configDestacado, listaTop, new Date())
+  const anclaTop: OfertaLight | undefined = regalosTop[0] && {
+    id_ml: regalosTop[0].id,
+    titulo: regalosTop[0].titulo,
+    precio_actual: regalosTop[0].precio,
+    url_producto: paginaProducto(regalosTop[0].url),
+    url_imagen: regalosTop[0].imagen ?? null,
+    precio_visto: regalosTop[0].leido_en.slice(0, 10),
+  }
+  const anclaHome = anclaTop ?? elegirAncla(rangoQueVende, top5, ofertasLight.filter(o => precioReciente(o.precio_visto)))
   const top3Ids = new Set(top5.map(o => o.id_ml))
   const mezclaTendencia = porGanancia(elegirMezcla(ofertasLight, 6, [...top3Ids, ...premiumIds]))
   const sacarIds = ofertasLight.filter(esExcluidaDeDestacados).map(o => o.id_ml)
@@ -244,7 +274,7 @@ export default function HoyPage() {
     name: 'Ofertas de hoy — Cazador de Ofertas AR',
     url: DEALS_URL,
     numberOfItems: ofertas.length,
-    itemListElement: sinOmen(ofertas).slice(0, 20).map((o, i) => edadVieja(diasDesde(o.precio_visto))
+    itemListElement: sinOmen(ofertas).slice(0, 20).map((o, i) => (edadVieja(diasDesde(o.precio_visto)) || precioLD(o.precio_actual) === null)
     ? { '@type': 'ListItem', position: i + 1, name: o.titulo, url: conEtiqueta(o.url_producto, ETIQUETA_JSONLD) }
     : {
       '@type': 'ListItem',
@@ -256,7 +286,7 @@ export default function HoyPage() {
         ...(o.url_imagen ? { image: o.url_imagen } : {}),
         offers: {
           '@type': 'Offer',
-          price: Math.round(o.precio_actual),
+          price: precioLD(o.precio_actual),
           priceCurrency: 'ARS',
           availability: disponibilidadLD(o.precio_actual),
           itemCondition: 'https://schema.org/NewCondition',
@@ -405,6 +435,41 @@ export default function HoyPage() {
               </span>
             )}
           </p>
+          {destacado && (
+            <section data-seccion="hoy_destacado" aria-label={destacado.kicker} className="mt-4">
+              <ul>
+                <TarjetaTop p={destacado.p} kicker={destacado.kicker} sinPrecio={!destacado.mostrarPrecio} cuotasVisto={destacado.cuotasVistoEn} />
+              </ul>
+            </section>
+          )}
+          {/* 19/12: ticket alto en oferta con FULL y entrega leída hoy (data/llegan-antes-del-24.json; se oculta solo). */}
+          {lleganAntes && <LleganAntes lista={lleganAntes} />}
+          {enlaceNavidadVigente() && (
+            <nav aria-label="Guía de regalos de Navidad" data-seccion="hoy_guia_regalos" className="mt-3">
+              <Link
+                href={`/guias/${SLUG_GUIA_CAROS}`}
+                data-evento="navidad_guia_portada"
+                className="presionable flex min-h-14 items-center justify-between gap-3 rounded-2xl bg-[#FACC15] px-4 py-3 text-black shadow-md hover:bg-yellow-300"
+              >
+                <span className="min-w-0">
+                  <span className="block font-display text-lg font-black leading-tight">🎄 Guía de regalos de Navidad</span>
+                  <span className="block text-sm font-semibold leading-snug">Notebooks, celulares y consolas, con el precio revisado</span>
+                </span>
+                <span aria-hidden="true" className="font-display text-2xl font-black">→</span>
+              </Link>
+              <Link href="/regalos-navidad" data-evento="navidad_enlace" className="mt-1.5 inline-flex min-h-11 items-center text-sm font-bold text-yellow-400 hover:underline">
+                O buscá regalos por presupuesto →
+              </Link>
+              <p className="flex flex-wrap gap-x-4">
+                <Link href={`/guias/${SLUG_REGALOS_EL}`} data-evento="navidad_guia_el_portada" className="inline-flex min-h-11 items-center text-sm font-bold text-yellow-400 hover:underline">
+                  Regalos para él →
+                </Link>
+                <Link href={`/guias/${SLUG_REGALOS_ELLA}`} data-evento="navidad_guia_ella_portada" className="inline-flex min-h-11 items-center text-sm font-bold text-yellow-400 hover:underline">
+                  Regalos para ella →
+                </Link>
+              </p>
+            </nav>
+          )}
           <VidrieraTecno
             items={corregirConcurso(buscado)}
             titulo="🔎 Lo más buscado en tecnología"
@@ -414,16 +479,33 @@ export default function HoyPage() {
             columnas="sm:grid-cols-3 lg:grid-cols-4"
             className="mt-4 mb-4"
           />
-          {anclaHome && <CtaAncla producto={anclaHome} seccion="ancla_home" titulo="Oferta para ver ahora" />}
+          {regalosTop.length > 1 && (
+            <section data-seccion="hoy_regalos_top" aria-labelledby="regalos-top-hoy" className="mt-4">
+              <h2 id="regalos-top-hoy" className="mb-2 font-display text-lg font-black">🛒 Regalos top, con el precio leído hoy</h2>
+              <ol className="space-y-3">
+                {regalosTop.slice(1, 4).map((p, i) => (
+                  <TarjetaTop key={p.id} p={p} n={i + 2} />
+                ))}
+              </ol>
+              <a href="/lo-mas-vendido" className="mt-2 inline-block text-sm font-bold text-yellow-400 hover:underline">Ver todos los regalos top →</a>
+              <p className="mt-1 text-sm text-zinc-400">
+                <Link href="/regalos-papa-noel" className="font-bold text-yellow-400 hover:underline">Regalos de Papá Noel</Link> · <Link href="/celulares-para-regalar-segun-presupuesto" className="font-bold text-yellow-400 hover:underline">Celulares según presupuesto</Link> · <Link href="/consolas-para-regalar-en-navidad" className="font-bold text-yellow-400 hover:underline">Consolas para regalar</Link> · <Link href="/colchones-en-caja-para-navidad" className="font-bold text-yellow-400 hover:underline">Colchones en caja</Link> · <Link href="/guias/ps5-o-nintendo-switch-2-cual-regalar" className="font-bold text-yellow-400 hover:underline">PS5 o Switch 2</Link> · <Link href="/guias/regalos-caros-navidad-2026-casa-cocina-tecnologia" className="font-bold text-yellow-400 hover:underline">Regalos caros</Link>
+              </p>
+            </section>
+          )}
+          {anclaHome && anclaHome.id_ml !== destacado?.p.id && <CtaAncla producto={anclaHome} seccion="ancla_home" titulo="Oferta para ver ahora" />}
           <div className="mt-4 space-y-3">
             <ChipsHero titulo="¿Cuánto querés gastar?" chips={chipsPresupuesto} />
             <ChipsHero titulo="¿Qué buscás?" chips={chipsRubro} />
           </div>
           {(navidad.length > 0 || verano.length > 0) && (
             <nav aria-label="Ofertas de temporada" data-seccion="temporada_hero" className="mt-3 flex flex-wrap gap-2">
+              <Link href="/lo-mas-vendido" data-evento="hero_regalos_top" className="chip presionable flex min-h-11 items-center rounded-full border border-yellow-400/50 bg-yellow-400/10 px-4 text-base font-bold text-yellow-100 hover:border-yellow-300">
+                🎁 Notebooks, celulares y consolas
+              </Link>
               {navidad.length > 0 && (
-                <a href="#navidad-hoy" className="chip presionable flex min-h-11 items-center rounded-full border border-green-400/40 bg-zinc-950/60 px-4 text-base font-bold text-green-100 hover:border-green-300">
-                  🎄 Navidad: árboles y combos
+                <a href="#navidad-hoy" className="chip presionable flex min-h-11 items-center rounded-full border border-zinc-600 bg-zinc-950/60 px-4 text-sm font-semibold text-zinc-300 hover:border-zinc-400">
+                  Decoración navideña
                 </a>
               )}
               {verano.length > 0 && (
@@ -483,6 +565,8 @@ export default function HoyPage() {
       />
       {/* 30/11: bundle de prueba para subir el ticket de la notebook (lib/bundles-notebook). */}
       <CompletaTuCompra items={accesorios} />
+      {/* 17/12: ticket alto de tienda oficial marcado «Más vendido» (data/en-tendencia.json; sin ≥ 3 vigentes no aparece). */}
+      {enTendencia && <EnTendencia lista={enTendencia} />}
       {/* 7/12: lo que más ventas generó, con foto; reemplaza a la lista «Más elegidos» de más abajo. */}
       <RegalosPorPrecio seccion="regalos_por_precio_home" className="max-w-7xl mx-auto px-4 sm:px-6 pt-6" />
       <CarruselRegalos />
@@ -517,8 +601,8 @@ export default function HoyPage() {
       <SeccionTemporada
         grupos={navidad}
         id="navidad-hoy"
-        titulo="🎄 Navidad: árboles, combos y regalos"
-        bajada="Combos y árboles grandes primero. Si lo querés para el 24, mirá la fecha de entrega antes de pagar."
+        titulo="🎄 Más para Navidad: decoración y combos"
+        bajada="Para completar el regalo grande. Si lo querés para el 24, mirá la fecha de entrega antes de pagar."
         seccion="navidad_vidriera_home"
         verMas={{ href: '/regalos-navidad', texto: 'Ver regalos' }}
       />
@@ -850,6 +934,8 @@ export default function HoyPage() {
             {/* 1/12: arriba Navidad y Verano; el Black Friday (27/11) queda al final, como algo que ya pasó. */}
             {[
               ['/regalos-navidad', '🎄 Regalos de Navidad'],
+              ['/lo-mas-vendido', '🛒 Lo más vendido'],
+              ['/hasta-cuando-comprar-para-navidad', '📦 Hasta cuándo comprar'],
               ['/verano', '☀️ Ofertas de verano'],
             ].map(([href, texto]) => (
               <li key={href}>
@@ -930,7 +1016,7 @@ export default function HoyPage() {
       {anclaHome && (
         <CtaFijoML
           titulo={anclaHome.titulo}
-          precio={'$' + Math.round(anclaHome.precio_actual).toLocaleString('es-AR')}
+          precio={precioBarraFija(destacado, anclaHome.id_ml) ?? '$' + Math.round(anclaHome.precio_actual).toLocaleString('es-AR')}
           url={anclaHome.url_producto}
           desde={420}
           sobreNav

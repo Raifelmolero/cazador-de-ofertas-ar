@@ -15,7 +15,10 @@ import re
 import unicodedata
 
 # Marcas por palabra completa (sin tildes, minúsculas). Likon es de BGH.
-MARCAS_EXCLUIDAS = ("hp", "hewlett", "omen", "victus", "omnibook", "bgh", "vivobook", "likon")
+# EXCEPCIÓN 17/12/2026 (pedido del dueño): HP, Hewlett, Omen, Victus, Omnibook y Vivobook YA PUEDEN aparecer
+# en todo el sitio y los canales; antes estaban excluidas desde el 24/11. Siguen excluidas BGH y Likon.
+# (La lógica de «HP» como unidad de potencia queda por si la marca vuelve a la lista.)
+MARCAS_EXCLUIDAS = ("bgh", "likon")
 
 _PALABRAS = re.compile(r"\b(" + "|".join(m for m in MARCAS_EXCLUIDAS if m != "hp") + r")\b")
 _HP = re.compile(r"\bhp\b")
@@ -33,9 +36,10 @@ def marca_excluida(titulo: str) -> bool:
     t = _norm(titulo)
     if _PALABRAS.search(t):
         return True
-    for m in _HP.finditer(t):
-        if not _UNIDAD_ANTES.search(t[: m.start()]):
-            return True
+    if "hp" in MARCAS_EXCLUIDAS:
+        for m in _HP.finditer(t):
+            if not _UNIDAD_ANTES.search(t[: m.start()]):
+                return True
     return False
 
 

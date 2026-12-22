@@ -22,7 +22,8 @@ import { DEALS_URL } from '@/lib/marca'
 import { proEnCalculadoras } from '@/lib/pro'
 
 /** Marcas que no van en el cuadro de las calculadoras (además de MARCAS_PROHIBIDAS y las de CTA). */
-export const MARCAS_EXCLUIDAS_CALC = /\b(bgh|hp|omen|victus|omnibook|vivobook|likon)\b/i
+// 17/12/2026 (pedido del dueño): HP, Omen, Victus, Omnibook y Vivobook permitidas; solo BGH y Likon excluidas.
+export const MARCAS_EXCLUIDAS_CALC = /\b(bgh|likon)\b/i
 /** El Noblex de $634.500 tampoco va (pedido del 25/11), aunque vuelva al catálogo. */
 const NOBLEX_EXCLUIDO = (p: ProductoBF) => /\bnoblex\b/i.test(p.nombre) && p.precio === 634_500
 
@@ -100,6 +101,9 @@ function verMas(): CtaDestacado['verMas'] {
 export const ENLACES_CALCULADORA: { href: string; texto: string }[] = [
   { href: `${DEALS_URL}/regalos-navidad`, texto: 'Regalos de Navidad' },
   { href: `${DEALS_URL}/hoy`, texto: 'Ofertas de hoy' },
+  { href: `${DEALS_URL}/lo-mas-vendido`, texto: 'Lo más vendido: notebooks, celulares y consolas con precio de hoy' },
+  { href: `${DEALS_URL}/notebooks-para-regalar-segun-presupuesto`, texto: 'Notebooks según presupuesto' },
+  { href: `${DEALS_URL}/celulares-para-regalar-segun-presupuesto`, texto: 'Celulares según presupuesto' },
   { href: `${DEALS_URL}/verano`, texto: 'Ofertas de verano' },
   { href: `${DEALS_URL}/mejores/mejores-ventiladores`, texto: 'Ventiladores' },
   { href: `${DEALS_URL}/categoria/piletas`, texto: 'Piletas' },

@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-13T02:33:48+00:00",
+  "generado": "2026-12-21T22:29:51+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -10,21 +10,37 @@
       "frecuencia": "3 veces por día (12:00, 17:00 y 21:00)",
       "badge": "Automático · 3×/día",
       "ventana_horas": 18,
-      "ultima_actividad": "2026-12-12T13:32:05+00:00",
+      "ultima_actividad": "2026-12-21T22:29:51+00:00",
       "agentes": [
         {
           "nombre": "Cazador (bot)",
-          "tarea": "Revisó 6152 productos en la última corrida"
+          "tarea": "Revisó 4073 productos en la última corrida"
         }
       ],
       "metricas": [
         {
+          "label": "Facebook",
+          "valor": 8
+        },
+        {
           "label": "Telegram",
+          "valor": 3
+        },
+        {
+          "label": "whatsapp_kit",
+          "valor": 3
+        },
+        {
+          "label": "Instagram",
           "valor": 2
+        },
+        {
+          "label": "Threads",
+          "valor": 1
         }
       ],
       "metricas_titulo": "Publicaciones en las últimas 24 h",
-      "ultimo_trabajo": "Celular Samsung Galaxy S26 512gb 12gb Ram"
+      "ultimo_trabajo": "Notebook Gamer Acer Nitro V 15 Con Ryzen 5 7535HS, RTX 4050, 32GB RAM y 1TB SSD"
     },
     {
       "id": "investigacion",
@@ -66,7 +82,7 @@
       "automatico": false,
       "frecuencia": "A demanda",
       "badge": "A demanda",
-      "ultima_actividad": "2026-12-12T01:16:11Z",
+      "ultima_actividad": "2026-12-14T00:46:32Z",
       "agentes": [
         {
           "nombre": "marketing-seo",
@@ -76,7 +92,7 @@
       "metricas": [
         {
           "label": "Guías publicadas",
-          "valor": 211
+          "valor": 212
         },
         {
           "label": "Comparativas",
@@ -146,7 +162,7 @@
       "automatico": true,
       "frecuencia": "Semanal (domingo)",
       "badge": "Semanal",
-      "ultima_actividad": "2026-12-07T10:53:58+00:00",
+      "ultima_actividad": "2026-12-21T08:19:07+00:00",
       "ventana_horas": 192,
       "agentes": [
         {
@@ -157,18 +173,18 @@
       "metricas": [
         {
           "label": "Seguidores IG",
-          "valor": 1479,
-          "delta": 0
+          "valor": 1482,
+          "delta": 2
         },
         {
           "label": "Seguidores Threads",
-          "valor": 110,
+          "valor": 111,
           "delta": 0
         },
         {
           "label": "Suscriptores TG",
-          "valor": 17,
-          "delta": 0
+          "valor": 19,
+          "delta": 1
         },
         {
           "label": "Seguidores FB",
@@ -186,7 +202,7 @@
       "automatico": true,
       "frecuencia": "Diario (08:00)",
       "badge": "Diario 08:00",
-      "ultima_actividad": "2026-12-13T02:33:48+00:00",
+      "ultima_actividad": "2026-12-21T20:03:21+00:00",
       "ventana_horas": 26,
       "agentes": [
         {
@@ -198,7 +214,7 @@
       "entregas": [
         {
           "fecha": "",
-          "titulo": "✖ Última publicación hace 13 h"
+          "titulo": "✖ Última publicación hace 16 h"
         },
         {
           "fecha": "",

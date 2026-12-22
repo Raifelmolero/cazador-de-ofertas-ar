@@ -6,6 +6,7 @@
 - /hoy: guías /mejores de ticket alto (tecno, Navidad, verano) justo después de las vidrieras.
 """
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -46,7 +47,7 @@ class TestFlagPro(unittest.TestCase):
     def test_flag_on_y_off_en_runtime(self):
         expr = re.search(r"proEnCalculadoras = \(\): boolean => (.+)\n", self.pro).group(1)
         js = f"const f = () => {expr}; const r = [f()]; process.env.NEXT_PUBLIC_PRO_EN_CALC = '1'; r.push(f()); process.env.NEXT_PUBLIC_PRO_EN_CALC = '0'; r.push(f()); process.stdout.write(JSON.stringify(r))"
-        res = subprocess.run(["node", "-e", js], capture_output=True, text=True, timeout=30, env={"PATH": "/usr/bin:/bin:/usr/local/bin"})
+        res = subprocess.run(["node", "-e", js], capture_output=True, text=True, timeout=30, env={"PATH": "/usr/bin:/bin:/usr/local/bin", **{k: os.environ[k] for k in ("SystemRoot", "SYSTEMROOT", "WINDIR", "PATHEXT") if k in os.environ}})
         self.assertEqual(res.returncode, 0, res.stderr)
         self.assertEqual(json.loads(res.stdout), [False, True, False])
 

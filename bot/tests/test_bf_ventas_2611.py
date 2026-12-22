@@ -19,7 +19,8 @@ RAIZ = Path(__file__).resolve().parents[2]
 FRONT = RAIZ / "frontend"
 CATALOGO = FRONT / "data" / "productos_rentables.json"
 TS = FRONT / "node_modules" / "typescript"
-EXCLUIDAS = re.compile(r"\b(bgh|hp|omen|victus|omnibook|vivobook|likon)\b", re.I)
+# Excepción 17/12/2026 (pedido del dueño): HP, Hewlett, Omen, Victus, Omnibook y Vivobook YA PUEDEN aparecer; solo BGH y Likon siguen excluidas.
+EXCLUIDAS = re.compile(r"\b(bgh|likon)\b", re.I)
 SIN_DESCUENTOS = re.compile(r"\d+\s*%|tachad|m[ií]nimo hist|cup[oó]n|\bestaba\b", re.I)
 GUIAS_NUEVAS = {
     "que-heladera-comprar-black-friday-2026": "black-friday-heladeras",
@@ -68,10 +69,12 @@ class TestAlternativas(unittest.TestCase):
         self.assertIn("const alt = alternativaVigente(it, hoy)", self.src)
         self.assertIn("if (precio === null) continue", self.src)
 
-    def test_marcas_excluidas_tambien_omnibook(self):
-        self.assertIn("omnibook|vivobook|likon", self.src)
+    def test_marcas_excluidas_solo_bgh_y_likon(self):
+        # Excepción 17/12/2026: Omnibook, Vivobook, HP, Omen y Victus se permiten; solo quedan BGH y Likon.
+        self.assertIn("(bgh|likon)", self.src)
         cta = _leer("lib/cta-destacados.ts")
-        self.assertRegex(cta, r"MARCAS_EXCLUIDAS_CTA = /\\b\([^)]*omnibook\|vivobook\)")
+        self.assertRegex(cta, r"MARCAS_EXCLUIDAS_CTA = /\\b\(bgh\|likon\)\\b/i")
+        self.assertNotRegex(cta, r"MARCAS_EXCLUIDAS_CTA = /[^\n]*(omnibook|vivobook|omen|victus|hp)")
 
 
 class TestCuadrosConPrecioPrimero(unittest.TestCase):

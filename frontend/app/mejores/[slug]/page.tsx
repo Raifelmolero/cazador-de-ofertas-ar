@@ -11,7 +11,7 @@ import Footer from '@/components/Footer'
 import AvisoBFRubro from '@/components/AvisoBFRubro'
 import LastUpdated from '@/components/LastUpdated'
 import { getScrapedAt } from '@/lib/productos'
-import { disponibilidadLD } from '@/lib/bf-jsonld'
+import { disponibilidadLD, precioLD, validoDesdeLD } from '@/lib/bf-jsonld'
 import { COMPARATIVAS, MIN_PRODUCTOS_INDEXABLE, categoriaDe, getComparativa, indexable, productosDe } from '@/lib/comparativas'
 import { getGuia } from '@/lib/guias'
 import { getSeguidosPrincipales, seguidosDeCategoria, slugPorId } from '@/lib/seguimiento'
@@ -235,7 +235,9 @@ export default async function ComparativaPage({ params }: { params: Promise<{ sl
             '@type': 'ItemList',
             name: tituloVis,
             numberOfItems: productos.length,
-            itemListElement: productos.map((p, i) => ({
+            itemListElement: productos.map((p, i) => precioLD(p.precio_actual) === null
+              ? { '@type': 'ListItem', position: i + 1, name: p.titulo, url: conEtiqueta(p.url_producto, ETIQUETA_JSONLD) }
+              : {
               '@type': 'ListItem',
               position: i + 1,
               item: {
@@ -245,14 +247,15 @@ export default async function ComparativaPage({ params }: { params: Promise<{ sl
                 ...(p.url_imagen ? { image: p.url_imagen } : {}),
                 offers: {
                   '@type': 'Offer',
-                  price: p.precio_actual,
+                  price: precioLD(p.precio_actual),
                   priceCurrency: 'ARS',
                   availability: disponibilidadLD(p.precio_actual),
                   itemCondition: 'https://schema.org/NewCondition',
+                  ...validoDesdeLD(p.precio_visto),
                   url: conEtiqueta(p.url_producto, ETIQUETA_JSONLD),
                 },
               },
-            })),
+            }),
           },
         ]
       : []),

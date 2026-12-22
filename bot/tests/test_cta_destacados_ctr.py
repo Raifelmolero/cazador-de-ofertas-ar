@@ -173,7 +173,7 @@ class TestTitlesYMetas(unittest.TestCase):
     def test_jugar_recupera_la_consulta_exacta(self):
         titulos, _ = self._formatos("/guias/mejor-celular-para-jugar")
         for t in titulos:
-            self.assertTrue(t.startswith("Mejor celular para jugar"), t)
+            self.assertRegex(t, r"^Mejor(es)? celulares? para jugar", t)
 
     def test_samsung_nombra_galaxy_a_y_s(self):
         titulos, _ = self._formatos("/guias/samsung-galaxy-a-o-s-cual-conviene")
@@ -199,7 +199,7 @@ class TestTitlesYMetas(unittest.TestCase):
         self.assertNotIn("Black Friday", _sin_comentarios(bloque))
         self.assertIn("Cuánto sale un iPhone", bloque)
         self.assertIn("iPhone nuevo", bloque)
-        d = re.search(r"`(Cuánto sale un iPhone nuevo[^`]+)`", bloque).group(1)
+        d = re.search(r"`(\$\{modelo\} nuevo[^`]+)`", bloque).group(1).replace("${modelo}", "iPhone 16 128 GB")
         d = d.replace("${desde}", "$2.999.999").replace("${ofertas(n)}", "15 ofertas")
         self.assertLessEqual(len(d), 158, d)
 

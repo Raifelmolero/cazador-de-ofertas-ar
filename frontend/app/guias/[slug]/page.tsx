@@ -1,8 +1,12 @@
 import RegalosPorPrecio from '@/components/RegalosPorPrecio'
 import type { Metadata } from 'next'
 import GuiasNavidad from '@/components/GuiasNavidad'
+import GuiaCarosBloque from '@/components/GuiaCarosBloque'
+import GuiaRegalosBloque from '@/components/GuiaRegalosBloque'
+import { cargarRegalos1219, esGuiaRegalos1219, MIN_REGALOS_VIGENTES } from '@/lib/guias-regalos-1219'
 import Link from 'next/link'
 import { descripcionSeo, tituloSeo } from '@/lib/seo'
+import { guiaCarosViva, SLUG_GUIA_CAROS } from '@/lib/guia-caros-viva'
 import { notFound } from 'next/navigation'
 import Footer from '@/components/Footer'
 import AvisoBFRubro from '@/components/AvisoBFRubro'
@@ -102,6 +106,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const g = getGuia((await params).slug)
   if (!g) return {}
   const url = `${DEALS_URL}/guias/${g.slug}`
+  // Regalos para él / para ella: con menos de MIN_REGALOS_VIGENTES productos vigentes (dato de más de 48 h) queda noindex.
+  const regalosIndexables = !esGuiaRegalos1219(g.slug) || ((await cargarRegalos1219(g.slug))?.productos.length ?? 0) >= MIN_REGALOS_VIGENTES
   // T-002 (15/11): guías con muchas vistas y pocos clics en Search Console. Año 2026 y, si hoy hay
   // equipos, «desde $X» (el más barato de los que muestra la guía). Solo las de esta lista.
   let titulo = tituloSeo(g.titulo, [n => `${n} — Cazador de Ofertas AR`, n => n])
@@ -141,7 +147,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: descripcion,
     alternates: { canonical: url },
     // Guía con equipos que hoy no llega al mínimo, o un rally fuera de ventana / sin fichas: noindex.
-    ...(!g.borrador && guiaIndexable(g) && guiaRallyIndexable(g.slug, new Date(), slugsSeguidos())
+    ...(!g.borrador && guiaIndexable(g) && guiaRallyIndexable(g.slug, new Date(), slugsSeguidos()) && regalosIndexables
       ? {}
       : { robots: { index: false, follow: true } }),
     openGraph: {
@@ -158,8 +164,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function GuiaPage({ params }: { params: Promise<{ slug: string }> }) {
-  const g = getGuia((await params).slug)
-  if (!g) notFound()
+  const base = getGuia((await params).slug)
+  if (!base) notFound()
+  // Regalos caros de Navidad: respuesta corta y preguntas con los precios leídos hoy (mismos JSON que /lo-mas-vendido).
+  const viva = base.slug === SLUG_GUIA_CAROS ? await guiaCarosViva() : null
+  // Regalos para él / para ella (19/12): productos con precio y entrega leídos, ocultos solos si el dato tiene más de 48 h.
+  const regalos = esGuiaRegalos1219(base.slug) ? await cargarRegalos1219(base.slug) : null
+  const g = viva
+    ? { ...base, respuestaCorta: viva.respuestaCorta, faq: [...viva.faq, ...(base.faq ?? []).filter(f => !/llegue antes del 24|aseguro de que llegue/i.test(f.q))] }
+    : base
   // Guías de Black Friday 2026 (lib/guias-bf-2026.ts): recomendado y botón de afiliado arriba, sin descuentos.
   if (g.bf) return <GuiaBFPage g={g} />
   const url = `${DEALS_URL}/guias/${g.slug}`
@@ -201,7 +214,7 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
   const propios = (g.enlaces ?? []).filter(e => !/^\/(vs|mejor)\//.test(e.href) || vivos.has(e.href))
   const ya = new Set(propios.map(e => e.href))
   const enlaces = [...propios, ...puentesDeGuia(g.slug).filter(e => !ya.has(e.href))]
-  const fechas = fechasGuia(g.slug)
+  const fechas = viva ? { ...fechasGuia(g.slug), modificada: viva.modificada } : fechasGuia(g.slug)
   // Guías que mencionan «los duelos» en el texto: los /vs vivos van arriba, no solo al final.
   const duelosArriba = /duelo/i.test(JSON.stringify([g.respuestaCorta, g.secciones, g.faq])) ? enlaces.filter(e => e.href.startsWith('/vs/')).slice(0, 4) : []
   // 3 guías relacionadas: primero las del mismo rubro, después las vecinas en la lista (nunca borradores).
@@ -254,6 +267,7 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
         ...queConviene.map(c => ({ name: c.titulo, url: c.url })),
         ...(destacadoGuia?.productos ?? []).map(c => ({ name: c.nombre, url: c.url })),
         ...ofertas.map(p => ({ name: p.titulo, url: p.url_producto })),
+        ...(viva?.bloque?.tabla ?? []).map(p => ({ name: p.titulo })),
         ...(g.tabla?.filas ?? []).map(f => ({ name: String(f[0]) })),
       ].filter((r, i, a) => !esMarcaExcluida(r.name) && a.findIndex(x => x.name === r.name) === i)
   // Regalos sin lista de productos (mamá): las recomendaciones son sus secciones visibles.
@@ -479,6 +493,10 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
             </p>
           </section>
         )}
+
+        {viva?.bloque && <GuiaCarosBloque b={viva.bloque} />}
+
+        {regalos && <GuiaRegalosBloque b={regalos} urlGuia={url} />}
 
         {g.tabla && (
           <section className="mb-8" aria-label={g.tabla.titulo}>

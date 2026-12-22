@@ -19,7 +19,8 @@
 import { productosDeItems, type ItemBF, type ProductoBF } from '@/lib/black-friday-landings'
 
 /** Marcas que no van en ningún bloque destacado (Omnibook y Vivobook sumadas el 26/11: regla de copy). */
-export const MARCAS_EXCLUIDAS_CTA = /\b(bgh|likon|hp|omen|victus|omnibook|vivobook)\b/i
+// 17/12/2026 (pedido del dueño): HP, Omen, Victus, Omnibook y Vivobook permitidas; solo BGH y Likon excluidas.
+export const MARCAS_EXCLUIDAS_CTA = /\b(bgh|likon)\b/i
 /** Ids que no van aunque el título no nombre la marca. */
 export const IDS_EXCLUIDOS_CTA = new Set(['MLA80862058'])
 
@@ -191,12 +192,12 @@ export const SEO_CTA: Record<string, SeoCta> = {
   // 1.514 imp / 28 días en posición 5,3 con 0,79 por ciento de CTR: el título no decía año ni precio.
   '/guias/samsung-galaxy-a-o-s-cual-conviene': {
     titulo: desde => [
-      () => `Samsung Galaxy A o S: cuál es mejor en 2026${coma(desde)}`,
-      () => `Galaxy A o S: cuál es mejor en 2026${coma(desde)}`,
-      () => 'Samsung Galaxy A o S: cuál es mejor en 2026',
+      () => `¿Qué Samsung conviene, Galaxy A o S? (2026)${coma(desde)}`,
+      () => `¿Qué Samsung conviene: Galaxy A o S?${coma(desde)}`,
+      () => '¿Qué Samsung conviene, Galaxy A o S? Guía 2026',
     ],
     descripcion: desde =>
-      `¿Samsung Galaxy A o S? Compará cámara, pantalla y actualizaciones del A56, S26 FE y S26 Ultra y elegí.${hoyEnML(desde)}`,
+      `¿Qué Samsung conviene, Galaxy A o S? Compará cámara, pantalla y actualizaciones del A56, S26 FE y S26 Ultra y elegí.${hoyEnML(desde)}`,
   },
   // 1.494 imp / 28 días, 0,40 por ciento de CTR. El automático armaba «…comprar (2026): desde $X» (doble dos puntos).
   '/guias/que-motorola-comprar-moto-g-o-edge': {
@@ -211,22 +212,22 @@ export const SEO_CTA: Record<string, SeoCta> = {
   // 1.170 imp / 28 días, 0,43 por ciento de CTR.
   '/guias/que-xiaomi-redmi-comprar': {
     titulo: desde => [
-      () => `Cuál es el mejor Redmi en 2026${coma(desde)}`,
-      () => `Mejor Redmi 2026${coma(desde)}`,
+      () => `Cuál Redmi comprar en 2026: el mejor según tu uso${coma(desde)}`,
+      () => `Cuál Redmi comprar en 2026${coma(desde)}`,
       () => 'Cuál es el mejor Redmi en 2026: Redmi o Redmi Note',
     ],
     descripcion: desde =>
-      `Redmi, Redmi Note o Poco: cuál conviene según tu uso y cuánta memoria elegir. Entrá y compará.${hoyEnML(desde)}`,
+      `Cuál Redmi comprar: Redmi, Redmi Note o Poco según tu uso y cuánta memoria elegir. Compará y elegí.${hoyEnML(desde)}`,
   },
   // 3.024 imp / 28 días, 0,13 por ciento de CTR. El title del PR #85 había perdido «mejor celular para jugar».
   '/guias/mejor-celular-para-jugar': {
     titulo: desde => [
-      () => `Mejor celular para jugar Free Fire${coma(desde)}`,
-      () => `Mejor celular para jugar en 2026${coma(desde)}`,
-      () => 'Mejor celular para jugar Free Fire en 2026',
+      () => `Mejores celulares para jugar Free Fire (2026)${coma(desde)}`,
+      () => `Mejores celulares para jugar Free Fire${coma(desde)}`,
+      () => 'Mejores celulares para jugar Free Fire en 2026',
     ],
     descripcion: desde =>
-      `Qué mirar para jugar Free Fire: procesador, RAM y 120 Hz. Compará Galaxy A57, Edge 70 Fusion y Redmi Note 15 Pro+.${desde ? ` Hoy${desde}.` : ''}`,
+      `Los mejores celulares para jugar Free Fire: procesador, RAM y 120 Hz. Compará Galaxy A57, Edge 70 Fusion y Redmi Note 15 Pro+.${desde ? ` Hoy${desde}.` : ''}`,
   },
   // Lote 2 (24/11): 2.017 imp / 28 días en posición 9,4 con 0,10 por ciento de CTR. El seoTitulo
   // («¿Qué es una cocina multigas?») era informativo; ahora pide la compra y sigue nombrando multigas.

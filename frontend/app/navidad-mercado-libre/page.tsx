@@ -11,6 +11,7 @@ import { getComparativa, productosDe } from '@/lib/comparativas'
 import { getCategoria, ofertasDeCategoria } from '@/lib/categorias'
 import { esMarcaExcluida, porGanancia } from '@/lib/prioridades'
 import { miniaturaML } from '@/lib/imagenml'
+import { disponibilidadLD, precioLD, validoDesdeLD } from '@/lib/bf-jsonld'
 import { nombreCorto } from '@/lib/nombrecorto'
 
 const DEALS_URL = 'https://cazadordeofertas.com.ar'
@@ -92,16 +93,25 @@ export default function NavidadMercadoLibrePage() {
             '@context': 'https://schema.org',
             '@type': 'ItemList',
             name: TITULO,
-            itemListElement: mostrados.map((p, i) => ({
+            itemListElement: mostrados.map((p, i) => precioLD(p.precio_actual) === null
+              ? { '@type': 'ListItem', position: i + 1, name: p.titulo, url: p.url_producto }
+              : {
               '@type': 'ListItem',
               position: i + 1,
               item: {
                 '@type': 'Product',
                 name: p.titulo,
                 ...(p.url_imagen ? { image: p.url_imagen } : {}),
-                offers: { '@type': 'Offer', price: p.precio_actual, priceCurrency: 'ARS', url: p.url_producto },
+                offers: {
+                  '@type': 'Offer',
+                  price: precioLD(p.precio_actual),
+                  priceCurrency: 'ARS',
+                  availability: disponibilidadLD(p.precio_actual),
+                  ...validoDesdeLD(p.precio_visto),
+                  url: p.url_producto,
+                },
               },
-            })),
+            }),
           },
         ]
       : []),

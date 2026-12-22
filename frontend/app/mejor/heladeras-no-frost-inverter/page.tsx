@@ -26,11 +26,11 @@ const masLitrosPorPeso = [...conLitros].sort((a, b) => a.precio / (a.litros as n
 const masGrande = [...conLitros].sort((a, b) => (b.litros as number) - (a.litros as number))[0]
 const porLitro = (h: { precio: number; litros: number | null }) => (h.litros ? pesos(Math.round(h.precio / h.litros)) : '—')
 const corto = (t: string) => t.replace(/^Heladera\s+/i, '').replace(/\s+/g, ' ').trim()
-const TITULO = 'Mejor heladera no frost inverter: cuál comprar hasta $1,2 millones (precios de hoy)'
+const TITULO = 'Mejor heladera no frost inverter: cuál comprar y precios de hoy'
 
 const DESC = descripcionSeo(
   masBarata
-    ? `Qué heladera no frost inverter comprar hasta $1,2 millones: ${HASTA_TOPE.length} modelos desde ${pesos(masBarata.precio)}${actualizado ? ` (precios vistos hasta el ${actualizado})` : ''}, litros según tu hogar y consumo.`
+    ? `Qué heladera no frost inverter comprar: ${HELADERAS.length} modelos desde ${pesos(masBarata.precio)}${actualizado ? ` (precios vistos hasta el ${actualizado})` : ''}, litros según tu hogar y consumo.`
     : 'Cómo elegir una heladera no frost inverter: litros según tu hogar, tipo, consumo y cómo detectar un descuento inflado.'
 )
 
@@ -58,7 +58,7 @@ const LITROS = [
 const FAQS = [
   ...(masLitrosPorPeso
     ? [{
-        q: '¿Qué heladera no frost inverter conviene comprar hasta $1.200.000?',
+        q: '¿Qué heladera no frost inverter conviene comprar?',
         a: `Según el listado${actualizado ? ` (precios vistos hasta el ${actualizado})` : ''}: para 2 o 3 personas, las de 244 a 334 L son las más baratas; para 4 o más, buscá 350 L o más. Dentro del tope, la de mejor relación litros/precio es ${corto(masLitrosPorPeso.titulo)} (${masLitrosPorPeso.litros} L, ${pesos(masLitrosPorPeso.precio)}). Antes de pagar, medí el hueco y la puerta de entrada, y comprobá el precio final y las cuotas en Mercado Libre.`,
       }]
     : []),

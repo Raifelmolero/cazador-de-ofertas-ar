@@ -1,4 +1,4 @@
-// «Consolas para regalar en Navidad»: Switch 2 (con Mario Kart World y sola) y PS5 Slim con Astro Bot y GT7, con el precio
+// «Consolas para regalar en Navidad»: Switch 2 (con Mario Kart World y sola), con el precio
 // PÚBLICO leído en la ficha de Mercado Libre y el día y la hora de la lectura. Datos: data/lo-mas-vendido.json (de `main`).
 // Sin accesorios (no hay lectura confirmada en ficha). Cuotas, vendedor y entrega salen de la `nota` del JSON (redacción de la ficha, con la hora de `leido_en`);
 // no se hardcodea ninguna lectura acá. Ninguna fecha límite inventada.
@@ -17,10 +17,10 @@ import { descripcionSeo, tituloSeo } from '@/lib/seo'
 export const revalidate = 3600 // = REVALIDAR_SEGUNDOS (Next exige literal)
 
 const URL = `${DEALS_URL}/consolas-para-regalar-en-navidad`
-const TITULO = 'Switch 2 y PS5: precio hoy y cuotas para regalar en Navidad'
-const H1 = 'Consolas para regalar en Navidad: Nintendo Switch 2 y PS5 con el precio de hoy'
+const TITULO = 'Switch 2: precio hoy y cuotas para regalar en Navidad'
+const H1 = 'Consolas para regalar en Navidad: Nintendo Switch 2 con el precio de hoy'
 const DESCRIPCION =
-  'Switch 2 (con Mario Kart World y sola) y PS5 Slim con Astro Bot y GT7: precio leído en Mercado Libre con fecha y hora, y qué incluye cada una.'
+  'Switch 2 (con Mario Kart World y sola): precio leído en Mercado Libre con fecha y hora, y qué incluye cada una.'
 
 export const metadata: Metadata = {
   title: tituloSeo(TITULO, [t => `${t} — Cazador de Ofertas AR`, t => t]),
@@ -30,13 +30,12 @@ export const metadata: Metadata = {
   openGraph: { title: TITULO, description: descripcionSeo(DESCRIPCION), url: URL, type: 'article', locale: 'es_AR', siteName: 'Cazador de Ofertas AR' },
 }
 
-const IDS = ['MLA80242025', 'MLA49200061', 'MLA63094251']
+const IDS = ['MLA80242025', 'MLA49200061']
 
 /** Qué incluye cada publicación (de su título). Precio, cuotas, vendedor, entrega y hora de lectura salen del JSON de datos (`nota` y `leido_en`), no se repiten acá. */
 const INCLUYE: Record<string, string> = {
   MLA80242025: 'Consola Switch 2 de 256 GB con Mario Kart World (descargable) y 3 meses de Switch Online.',
   MLA49200061: 'Consola Switch 2 de 256 GB, negra, sin juego incluido.',
-  MLA63094251: 'PlayStation 5 Slim Standard con los juegos Astro Bot y Gran Turismo 7.',
 }
 
 /** Frase literal de la ficha entre «», tomada de la nota del JSON (p. ej. las cuotas). */
@@ -133,7 +132,7 @@ export default async function ConsolasRegaloPage() {
 
         {productos.length > 0 && (
           <section aria-labelledby="consolas" className="mb-8">
-            <h2 id="consolas" className="font-display text-xl sm:text-2xl font-black mb-3">Switch 2 y PS5, con precio leído</h2>
+            <h2 id="consolas" className="font-display text-xl sm:text-2xl font-black mb-3">Switch 2, con precio leído</h2>
             <div data-seccion="consolas_regalo_lista" className="space-y-4">
               {productos.map(p => (
                 <div key={p.id}>
@@ -154,7 +153,7 @@ export default async function ConsolasRegaloPage() {
           <h2 id="elegir" className="font-display text-xl sm:text-2xl font-black mb-3 text-zinc-100">Cómo elegir entre las dos</h2>
           <ul className="space-y-2 list-disc pl-5">
             <li>Si ya tiene una consola, regalá la otra o los juegos que le falten: la compatibilidad depende de cada juego.</li>
-            <li>Mirá qué incluye la publicación: la de Switch 2 con Mario Kart World trae juego y 3 meses de Switch Online; la PS5 Slim trae Astro Bot y Gran Turismo 7.</li>
+            <li>Mirá qué incluye la publicación: la de Switch 2 con Mario Kart World trae juego y 3 meses de Switch Online.</li>
             <li>Confirmá la fecha de entrega para tu código postal antes de pagar.</li>
           </ul>
           <p className="mt-3">

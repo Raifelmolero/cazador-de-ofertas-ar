@@ -29,11 +29,6 @@ export const LEYENDAS: LeyendaEntrega[] = [
     url: 'https://www.mercadolibre.com.ar/notebook-asus-tuf-gaming-16-intel-core-i5-rtx-5050-16gb-512gb-w11-144hz/p/MLA80705739?matt_word=web&matt_tool=37267219',
   },
   {
-    producto: 'Sony PlayStation 5 Slim + Astro Bot + Gran Turismo 7',
-    leyenda: 'LLEGA ANTES DE NAVIDAD · Llega gratis hoy',
-    url: 'https://www.mercadolibre.com.ar/sony-playstation-5-consola-slim-standard-juego-astro-bot-y-gt7/p/MLA63094251?matt_word=web&matt_tool=37267219',
-  },
-  {
     producto: 'Samsung Galaxy S25 Ultra 512 GB (tienda oficial)',
     leyenda: 'LLEGA ANTES DE NAVIDAD · Llega gratis hoy',
     url: 'https://www.mercadolibre.com.ar/samsung-galaxy-s25-ultra-512gb-titanium-gray-5g/p/MLA45515203?matt_word=web&matt_tool=37267219',

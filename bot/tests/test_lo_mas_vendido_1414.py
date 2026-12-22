@@ -262,8 +262,7 @@ class TestScript(unittest.TestCase):
         self.assertEqual(lec["MLA78830231"]["leido_en"], self.AHORA.isoformat())
         self.assertEqual(lec["MLA45515203"]["precio_tachado"], 2300000)
         # salto de precio de más de 50 %: no se acepta
-        self.assertNotEqual(lec["MLA63094251"]["precio"], 9999999)
-        self.assertTrue(any("MLA63094251" in c and "NO se aceptó" in c for c in res["cambios"]))
+        self.assertNotIn("MLA63094251", lec)  # 22/12: sacada de la lista (la ficha ya no es tienda oficial)
         libres = [p for p in res["productos"] if not p.get("fijar_primero")]
         self.assertEqual(libres, sorted(libres, key=S.clave_orden))
         self.assertEqual([p.get("fijar_primero") for p in res["productos"][:2]], [1, 2])  # Switch 2 primero

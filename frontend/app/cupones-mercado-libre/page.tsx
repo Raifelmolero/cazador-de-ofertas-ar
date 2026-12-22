@@ -185,13 +185,7 @@ export default function CuponesPage() {
 
         <div className="rounded-2xl border border-yellow-400/30 bg-yellow-400/5 px-5 py-4 mb-8">
           <p className="text-xs font-bold text-yellow-400 mb-1">RESPUESTA CORTA</p>
-          <p className="text-zinc-200 leading-relaxed">
-            No hay un código mágico que sirva para todos. Los cupones de Mercado Libre se ven con tu cuenta en{' '}
-            <a href={paginaML('https://www.mercadolibre.com.ar/cupones')} target="_blank" rel="sponsored nofollow noopener" className={a}>mercadolibre.com.ar/cupones</a>, cada uno con sus condiciones, y en general se usa uno por compra. Acá no
-            vas a encontrar códigos inventados: te explicamos dónde están los reales y cómo comprobar que el precio
-            con descuento sea de verdad bajo.
-          </p>
-          <div data-seccion="cupones_hero" className="mt-4 flex flex-col gap-2">
+          <div data-seccion="cupones_hero_arriba" className="mb-3">
             <a
               href={paginaML('https://www.mercadolibre.com.ar/cupones')}
               target="_blank"
@@ -200,6 +194,14 @@ export default function CuponesPage() {
             >
               🎟️ Ver mis cupones en Mercado Libre ↗
             </a>
+          </div>
+          <p className="text-zinc-200 leading-relaxed">
+            No hay un código mágico que sirva para todos. Los cupones de Mercado Libre se ven con tu cuenta en{' '}
+            <a href={paginaML('https://www.mercadolibre.com.ar/cupones')} target="_blank" rel="sponsored nofollow noopener" className={a}>mercadolibre.com.ar/cupones</a>, cada uno con sus condiciones, y en general se usa uno por compra. Acá no
+            vas a encontrar códigos inventados: te explicamos dónde están los reales y cómo comprobar que el precio
+            con descuento sea de verdad bajo.
+          </p>
+          <div data-seccion="cupones_hero" className="mt-4 flex flex-col gap-2">
             <a
               href="#ofertas-hoy"
               className="flex items-center justify-center rounded-xl border border-yellow-400/40 px-4 py-3 font-bold text-yellow-200 hover:border-yellow-400 transition-colors"

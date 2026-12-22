@@ -403,6 +403,7 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
         h: 'Frigorías: el primer dato',
         p: [
           'Las frigorías tienen que ir con los metros cuadrados, la altura, el sol que recibe el ambiente y la cantidad de gente. Un dormitorio chico y un living con ventanal al oeste piden equipos muy distintos.',
+          'Referencia rápida: hasta 15 m², entre 2250 y 2600 frigorías; de 15 a 22 m², unas 3000; de 22 a 35 m², 4500. Sumá un 10 a 20 por ciento si el ambiente da al oeste, es último piso o suele haber mucha gente.',
           'Para no adivinar, usá la calculadora de frigorías del sitio y después fijate en la publicación que el equipo declare esa potencia.',
         ],
       },
@@ -440,6 +441,10 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
         a: 'Si lo usás muchas horas por día, sí: consume menos y es más estable y silencioso. Para uso ocasional puede no compensar.',
       },
       {
+        q: '¿3000 o 4500 frigorías: cuál conviene?',
+        a: 'Con 3000 frigorías cubrís ambientes de hasta unos 22 m². Entre 22 y 35 m², o si hay mucho sol, conviene 4500. Elegir uno chico para ahorrar hace que trabaje al máximo y gaste más luz.',
+      },
+      {
         q: '¿La instalación está incluida?',
         a: 'Casi nunca. Pedí presupuesto de instalación antes de comprar y sumalo al costo total.',
       },
@@ -450,6 +455,8 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
       { href: '/calculadora-frigorias', texto: 'Calculadora de frigorías' },
       { href: '/calculadora-consumo-electrico', texto: 'Calculadora de consumo eléctrico' },
       { href: '/guias/que-aire-acondicionado-comprar', texto: 'Qué aire acondicionado comprar' },
+      { href: '/guias/aire-acondicionado-cuantas-frigorias-necesito', texto: 'Cuántas frigorías necesito' },
+      { href: '/guias/cuanto-consume-un-aire-acondicionado', texto: 'Cuánto consume un aire acondicionado' },
     ],
   },
   {

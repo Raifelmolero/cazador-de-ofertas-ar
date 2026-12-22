@@ -1,3 +1,4 @@
+import RegalosPorPrecio from '@/components/RegalosPorPrecio'
 import type { Metadata } from 'next'
 import GuiasNavidad from '@/components/GuiasNavidad'
 import GuiaCarosBloque from '@/components/GuiaCarosBloque'
@@ -214,6 +215,8 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
   const ya = new Set(propios.map(e => e.href))
   const enlaces = [...propios, ...puentesDeGuia(g.slug).filter(e => !ya.has(e.href))]
   const fechas = viva ? { ...fechasGuia(g.slug), modificada: viva.modificada } : fechasGuia(g.slug)
+  // Guías que mencionan «los duelos» en el texto: los /vs vivos van arriba, no solo al final.
+  const duelosArriba = /duelo/i.test(JSON.stringify([g.respuestaCorta, g.secciones, g.faq])) ? enlaces.filter(e => /^\/vs\//.test(e.href)).slice(0, 4) : []
   // 3 guías relacionadas: primero las del mismo rubro, después las vecinas en la lista (nunca borradores).
   const otras = GUIAS.filter(x => x.slug !== g.slug && !x.borrador && !x.slug.includes('rally') && !esMarcaExcluida(x.titulo))
   const i0 = Math.max(0, GUIAS.findIndex(x => x.slug === g.slug))
@@ -387,6 +390,11 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
         {/* Guías de rubros que se regalan (notebooks, celulares, TV, juguetes…): link a /regalos-navidad */}
         {(guiaLlevaNavidad(g.slug) || conModoBF) && <EnlaceNavidad seccion={`navidad_guia_${g.slug}`} className="mb-6" />}
 
+        {/* 16/12 Estratega: Clarity 14-16/12, la guía de regalos por presupuesto = 3 sesiones, 3 quick backs. Atajos por precio en la primera pantalla. */}
+        {respuestaArriba && /regal/.test(g.slug) && g.slug !== 'regalos-de-navidad-hasta-100000-pesos' && (
+          <RegalosPorPrecio seccion="regalos_por_precio_guia" className="mb-6" />
+        )}
+
         {!respuestaArriba && cajaRespuesta}
 
         {/* Enlazado interno a /black-friday y sus landings (lib/bf-enlaces.ts, guías top de GSC). */}
@@ -416,7 +424,7 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
             <ul className="flex gap-3 overflow-x-auto px-4 sm:px-0 pb-1 snap-x">
               {ofertas.map(p => (
                 <li key={p.id_ml} className="snap-start shrink-0 w-40 rounded-2xl border border-zinc-800 bg-zinc-900 p-2">
-                  <a href={p.url_producto} rel="sponsored nofollow noopener" target="_blank" className="block">
+                  <a href={p.url_producto} rel="sponsored nofollow noopener" target="_blank" data-seccion={`guia_${g.slug}_oferta_hoy`} className="block">
                     <div className="h-28 rounded-xl bg-white overflow-hidden">
                       {p.url_imagen && (
                         // eslint-disable-next-line @next/next/no-img-element
@@ -433,6 +441,22 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
           </section>
         )}
 
+        {/* 17/12 Estratega: Clarity 15-17/12, /guias/iphone-o-samsung-cual-conviene-argentina = 8 clics muertos (el texto habla de «los duelos» y no había link arriba). */}
+        {duelosArriba.length >= 2 && (
+          <nav aria-label="Duelos modelo a modelo" className="mb-6">
+            <p className="mb-2 text-sm font-bold text-zinc-300">Duelos modelo a modelo, con el precio de hoy</p>
+            <ul className="flex flex-wrap gap-2">
+              {duelosArriba.map(e => (
+                <li key={e.href}>
+                  <a href={e.href} data-seccion="guia_duelos_arriba" className="inline-flex min-h-11 items-center rounded-xl border border-zinc-700 px-4 py-2 text-sm font-bold text-zinc-200 hover:border-yellow-400">
+                    {e.texto}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+
         {equipos.length > 0 && (
           <section className="mb-8" aria-label={g.equipos!.titulo}>
             <p className="text-xs font-bold tracking-widest text-yellow-400 mb-1">🔥 PRECIOS DE HOY EN MERCADO LIBRE</p>
@@ -441,7 +465,7 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
               {equipos.map(e => (
                 <li key={e.id}>
                   {/* Toda la fila es el link: Clarity 17/11, se tocaba «Precio de referencia» sin respuesta */}
-                  <a href={e.url} target="_blank" rel="sponsored nofollow noopener" className="group flex gap-3 rounded-xl border border-zinc-800 bg-zinc-900/60 p-3 hover:border-yellow-400/50 transition-colors">
+                  <a href={e.url} target="_blank" rel="sponsored nofollow noopener" data-seccion={`guia_${g.slug}_equipo_fila`} className="group flex gap-3 rounded-xl border border-zinc-800 bg-zinc-900/60 p-3 hover:border-yellow-400/50 transition-colors">
                   {e.img && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={e.img} alt="" loading="lazy" className="h-16 w-16 shrink-0 rounded-lg bg-white object-contain p-1" />
@@ -498,7 +522,13 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
                           </th>
                         ) : (
                           <td key={j} className="px-3 py-2">
-                            {v}
+                            {j === 1 && g.tabla?.enlacesFila?.[f[0]] ? (
+                              <Link href={g.tabla.enlacesFila[f[0]]} data-seccion="guia_tabla_fila" className="font-semibold text-yellow-400 underline">
+                                {v} →
+                              </Link>
+                            ) : (
+                              v
+                            )}
                           </td>
                         ),
                       )}

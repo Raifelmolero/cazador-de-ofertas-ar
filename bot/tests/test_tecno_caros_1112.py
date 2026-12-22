@@ -11,7 +11,8 @@ class TecnoCaros1112(unittest.TestCase):
         src = (LIB / "guias-tecno-caros.ts").read_text(encoding="utf-8")
         txt = "\n".join(l for l in src.splitlines() if not l.startswith(("//", "import")))
         self.assertIsNone(re.search(r"%|rally|concurso|premio|afiliad|ganancia|mínimo histórico|la más barata", txt, re.I))
-        self.assertIsNone(re.search(r"\b(hp|omen|victus|omnibook|bgh|vivobook|likon)\b", txt, re.I))
+        # 17/12 (pedido del dueño): HP, Omen, Victus, Omnibook y Vivobook permitidas.
+        self.assertIsNone(re.search(r"\b(bgh|likon)\b", txt, re.I))
         for t in re.findall(r"seoTitulo: '(.+?)',\n", src):
             self.assertLessEqual(len(t), 60, t)
         for d in re.findall(r"seoDescripcion:\s*'(.+?)',\n", src):

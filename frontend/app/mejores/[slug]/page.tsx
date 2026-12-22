@@ -349,14 +349,14 @@ export default async function ComparativaPage({ params }: { params: Promise<{ sl
               {productos.map(p => (
                 <li key={p.id_ml} className="rounded-2xl border border-zinc-800 bg-zinc-900 p-3">
                   <div className="flex gap-3">
-                    <div className="w-24 h-24 shrink-0 rounded-xl bg-white overflow-hidden">
+                    <a href={p.url_producto} rel="sponsored nofollow noopener" target="_blank" data-seccion="mejores_foto" aria-label={`Ver ${nombreCorto(p.titulo)} en Mercado Libre`} className="block w-24 h-24 shrink-0 rounded-xl bg-white overflow-hidden">
                       {p.url_imagen && (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={miniaturaML(p.url_imagen, 'chica')} alt="" width={96} height={96} sizes="96px" loading="lazy" decoding="async" className="w-full h-full object-contain p-1" />
                       )}
-                    </div>
+                    </a>
                     <div className="min-w-0 flex-1">
-                      <a href={p.url_producto} rel="sponsored nofollow noopener" target="_blank" className="text-base leading-snug text-zinc-200 hover:text-yellow-400 line-clamp-2">
+                      <a href={p.url_producto} rel="sponsored nofollow noopener" target="_blank" data-seccion="mejores_titulo_movil" className="text-base leading-snug text-zinc-200 hover:text-yellow-400 line-clamp-2">
                         {nombreCorto(p.titulo)}
                       </a>
                       <p className="mt-1 font-display text-xl font-black leading-tight tabular-nums text-yellow-400">{precio(p.precio_actual)}</p>
@@ -365,7 +365,7 @@ export default async function ComparativaPage({ params }: { params: Promise<{ sl
                     </div>
                   </div>
                   <div className="mt-3 flex gap-2">
-                    <a href={p.url_producto} rel="sponsored nofollow noopener" target="_blank" className={`${BOTON_ML} flex-1`}>
+                    <a href={p.url_producto} rel="sponsored nofollow noopener" target="_blank" data-seccion="mejores_boton_movil" className={`${BOTON_ML} flex-1`}>
                       Ver en Mercado Libre
                     </a>
                     {historial[p.id_ml] && (
@@ -393,7 +393,7 @@ export default async function ComparativaPage({ params }: { params: Promise<{ sl
                     <tr key={p.id_ml} className="border-t border-zinc-800 align-top">
                       <td className="px-3 py-2 text-zinc-500">{i + 1}</td>
                       <td className="px-3 py-2 text-zinc-300">
-                        <a href={p.url_producto} rel="sponsored nofollow" target="_blank" className="hover:text-yellow-400">
+                        <a href={p.url_producto} rel="sponsored nofollow" target="_blank" data-seccion="mejores_titulo" className="hover:text-yellow-400">
                           {p.titulo}
                         </a>
                         <span className="block mt-1 space-x-2">
@@ -406,15 +406,17 @@ export default async function ComparativaPage({ params }: { params: Promise<{ sl
                         </span>
                       </td>
                       <td className="px-3 py-2 text-base text-zinc-100 font-semibold">
-                        {precio(p.precio_actual)}
+                        <a href={p.url_producto} rel="sponsored nofollow noopener" target="_blank" data-seccion="mejores_precio" className="hover:text-yellow-400">{precio(p.precio_actual)}</a>
                         <span className="font-normal"><UltVerificacion fecha={p.precio_visto} /></span>
                         {edadVieja(diasDesde(p.precio_visto)) && <span className="block font-normal text-amber-300">Confirmalo en ML</span>}
                       </td>
                       <td className="px-3 py-2 whitespace-nowrap text-zinc-400">
-                        {p.precio_minimo_registrado ? precio(p.precio_minimo_registrado) : '—'}
+                        {p.precio_minimo_registrado ? (
+                          <a href={p.url_producto} rel="sponsored nofollow noopener" target="_blank" data-seccion="mejores_referencia" className="hover:text-yellow-400">{precio(p.precio_minimo_registrado)}</a>
+                        ) : '—'}
                       </td>
                       <td className="px-3 py-2">
-                        <a href={p.url_producto} rel="sponsored nofollow noopener" target="_blank" className={BOTON_ML}>
+                        <a href={p.url_producto} rel="sponsored nofollow noopener" target="_blank" data-seccion="mejores_boton" className={BOTON_ML}>
                           Ver en Mercado Libre
                         </a>
                       </td>

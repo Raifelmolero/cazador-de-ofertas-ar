@@ -57,7 +57,7 @@ export const PERFILES: Perfil[] = [
     id: 'jugar-o-editar',
     titulo: 'Para jugar o editar',
     intro: 'Notebooks con placa de video dedicada (la Gigabyte es la de más memoria y almacenamiento de la lista) y consolas.',
-    ids: ['MLA78830231', 'MLA80705739', 'MLA52362391', 'MLA63094251', 'MLA80242025', 'MLA49200061'],
+    ids: ['MLA78830231', 'MLA80705739', 'MLA52362391', 'MLA80242025', 'MLA49200061'],
   },
   {
     id: 'para-sacar-fotos',
@@ -69,7 +69,7 @@ export const PERFILES: Perfil[] = [
     id: 'para-la-familia',
     titulo: 'Para toda la familia',
     intro: 'La tele del living y consolas con juego incluido. Mirá la entrega del TV en la sección de abajo.',
-    ids: ['MLA70269412', 'MLA80242025', 'MLA63094251'],
+    ids: ['MLA70269412', 'MLA80242025'],
   },
 ]
 
@@ -84,7 +84,7 @@ export function perfilesConItems(ps: ProductoTop[]): PerfilConItems[] {
 
 /** Productos de la tabla: primero estos ids (si siguen vigentes), después se completa con los demás hasta el máximo. */
 export const IDS_TABLA = [
-  'MLA70269412', 'MLA80242025', 'MLA69124900', 'MLA1066172675', 'MLA63094251',
+  'MLA70269412', 'MLA80242025', 'MLA69124900', 'MLA1066172675',
   'MLA1055308917', 'MLA45515203', 'MLA78830231', 'MLA80705739', 'MLA81055912',
 ]
 export const MAX_TABLA = 10

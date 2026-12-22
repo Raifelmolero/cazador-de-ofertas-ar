@@ -157,23 +157,4 @@ export const SEGUIDOS_REGALOS_1313: SeguidoManual[] = [
     seoDescripcion:
       'Taladro Percutor 20v 13mm Dewalt Dcd796: ver precio en Mercado Libre y entrar a la publicación.',
   },
-  {
-    id: 'MLA63094251',
-    slug: 'sony-playstation-5-consola-slim-standard-juego-astro-bot-mla63094251',
-    titulo: 'Sony Playstation 5 consola Slim Standard + Juego Astro Bot Y Gt7',
-    url: 'https://www.mercadolibre.com.ar/sony-playstation-5-consola-slim-standard-juego-astro-bot-y-gt7/p/MLA63094251?matt_word=web&matt_tool=37267219',
-    img: 'https://http2.mlstatic.com/D_NQ_NP_736294-MLA101162877425_122025-O.webp',
-    precio_lista: 2199999,
-    ultimo_visto: '2026-12-18',
-    relampago: false,
-    min: 2199999,
-    min_ts: '2026-12-18',
-    desde: '2026-12-18',
-    serie: [
-      ['2026-12-18', 2199999],
-    ],
-    seoTitulo: 'Sony Playstation 5 consola Slim Standard +: precio hoy',
-    seoDescripcion:
-      'Sony Playstation 5 consola Slim Standard +: ver precio en Mercado Libre y entrar a la publicación.',
-  },
 ]

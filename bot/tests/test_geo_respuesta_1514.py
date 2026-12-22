@@ -170,7 +170,7 @@ class TestFunciones(unittest.TestCase):
         todos = list({p["id"]: p for f in ("lo-mas-vendido", "notebooks-regalo", "celulares-regalo") for p in self._prods(f)}.values())
         r = _node(f"const ps = {json.dumps(todos)}; console.log(JSON.stringify(m.respuestaGuiaCaros(ps)));")
         self.assertIsNotNone(r)
-        ids = ("MLA1066172675", "MLA45515203", "MLA63094251")
+        ids = ("MLA1066172675", "MLA45515203")
         for i in ids:
             p = next(x for x in todos if x["id"] == i)
             self.assertIn("$" + f"{p['precio']:,}".replace(",", "."), r["texto"])

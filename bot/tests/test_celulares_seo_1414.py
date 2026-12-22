@@ -162,7 +162,7 @@ class TestPaginas(unittest.TestCase):
         self.assertIn("LEYENDAS", src)
         self.assertIn("LECTURA", src)
         self.assertIsNone(re.search(r"hasta el \d{1,2} de diciembre|antes del \d{1,2}/12", src))
-        for id_ in ("MLA70269412", "MLA1066172675", "MLA54106888", "MLA80242025", "MLA63094251"):
+        for id_ in ("MLA70269412", "MLA1066172675", "MLA54106888", "MLA80242025"):
             self.assertIn(id_, src)
 
     def test_papa_noel_solo_ids_con_precio_publico_en_los_json(self):
@@ -178,10 +178,10 @@ class TestPaginas(unittest.TestCase):
         self.assertNotIn("MLA1055308781", ids)
         self.assertNotIn("MLA65503984", ids)
 
-    def test_consolas_solo_las_tres_consolas(self):
+    def test_consolas_solo_las_dos_consolas(self):
         src = visible("app/consolas-para-regalar-en-navidad/page.tsx")
         ids = set(re.findall(r"MLA\d+", src))
-        self.assertEqual(ids, {"MLA80242025", "MLA49200061", "MLA63094251"})
+        self.assertEqual(ids, {"MLA80242025", "MLA49200061"})
         self.assertNotRegex(src, r"Joy-Con|Portal|Pro Controller|DualSense")
 
     def test_sitemap_llms_footer_y_enlaces_internos(self):

@@ -74,7 +74,7 @@ export const REVISION_GUIAS: Record<string, string> = {
   'que-notebook-comprar-cyber-monday': '2026-12-09',
   'que-notebook-regalar-en-navidad': '2026-11-30',
   'que-parrilla-comprar': '2026-12-08',
-  'que-pileta-comprar': '2026-12-08',
+  'que-pileta-comprar': '2026-12-22',
   'que-regalar-el-dia-de-la-madre': '2026-12-09',
   'que-regalar-en-navidad-segun-presupuesto': '2026-12-05',
   'que-regalarle-a-un-chico-en-navidad': '2026-12-05',

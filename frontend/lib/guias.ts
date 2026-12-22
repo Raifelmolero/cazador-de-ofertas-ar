@@ -2220,24 +2220,23 @@ export const GUIAS: Guia[] = [
       'Cómo elegir una pileta para el verano en Argentina: estructural, inflable o de lona, litros y medidas según el patio y cuántos la usan, terreno, filtro y cloro, seguridad con chicos, agua, armado y guardado.',
     pregunta: '¿Qué pileta conviene comprar para el verano?',
     respuestaCorta:
-      'Para chicos chicos alcanza una inflable o estructural de hasta 1.000 litros ($55.000 a $110.000); para una familia, una de lona estructural de 2.500 a 6.000 litros ($165.000 a $260.000); y para nadar un poco, una de 10.000 litros o más (desde $1.060.000). Son precios vistos en Mercado Libre entre fines de noviembre y principios de diciembre de 2026. Antes de comprar, medí el patio y confirmá que el piso esté nivelado.',
+      'Con hasta $220.000 y filtro incluido: Bestway redonda 366 x 76 cm con bomba a $215.591. Para una familia con armazón y hasta $300.000: Sol de Verano S-300 a $258.599 o Intex Metal Frame 244 x 76 cm a $232.999. Para chicos chicos alcanza una de 500 a 1.000 litros, como la Mor de 1.000 L a $79.999. Precios vistos en Mercado Libre el 9/12/2026: cambian seguido, confirmalos antes de pagar y medí el patio.',
     tabla: {
-      titulo: 'Qué pileta comprar según cuántos la usan (precios vistos en Mercado Libre)',
-      columnas: ['Para quién', 'Tipo y litros', 'Ejemplo en oferta', 'Precio visto'],
+      titulo: 'Qué pileta comprar según presupuesto (precios vistos el 9/12/2026)',
+      columnas: ['Presupuesto', 'Modelo', 'Tipo y litros o medida', 'Precio visto', 'Conviene si…'],
       filas: [
-        ['Bebés y chicos chicos, balcón o patio chico', 'Inflable, menos de 1.000 L', 'Bestway gomón 940 L', '$54.992 (29/11)'],
-        ['Chicos, patio chico', 'Inflable rectangular 210 x 145 x 68 cm', 'Alberca inflable rectangular', '$69.840 (1/12)'],
-        ['Chicos, que dure más de una temporada', 'Estructural chica, 500 L (1,10 x 1,50 m)', 'Bestway 10472', '$83.062 (30/11)'],
-        ['Chicos y un adulto, patio chico', 'Estructural, 1.000 L (1,85 x 1,45 m)', 'Pelopincho 1020', '$109.999 (1/12)'],
-        ['Familia chica', 'Lona estructural, 2.612 L (2,58 x 1,79 m)', 'Avenli 17805 rectangular', '$164.990 (1/12)'],
-        ['Familia, patio mediano', 'Lona estructural redonda, 6.125 L (3,60 m x 76 cm)', 'Avenli 17799 circular', '$237.999 (1/12)'],
-        ['Familia, patio mediano', 'Lona estructural, 4.600 L (3 x 2,2 m)', 'Sol de Verano S300', '$259.999 (1/12)'],
-        ['Familia grande, patio mediano', 'Rectangular de PVC, 7.800 L (4,5 x 2,2 m)', 'Sol de Verano 7.800 L', '$431.650 (22/11)'],
-        ['Adultos y chicos, patio grande', 'Estructural redonda, 10.250 L', 'Bestway 56420', '$1.059.999 (1/12)'],
-        ['Adultos, patio grande', 'Estructural, 16.015 L', 'Bestway 56438', '$1.322.687 (1/12)'],
-        ['Adultos, patio grande', 'Estructural, 16.000 L', 'Pelopincho PXLRC16', '$1.367.998 (4/12)'],
+        ['Hasta $100.000', 'Mor 001002', 'Estructural rectangular, 1.000 L', '$79.999', 'son chicos chicos y el patio es chico'],
+        ['Hasta $100.000', 'Bestway Steel Pro 10473', 'Estructural rectangular, 1.000 L', '$95.511', 'querés una estructural chica'],
+        ['Hasta $130.000', 'Sol de Verano 200 Fun', 'Lona, 1.500 L', '$120.654', 'entran un par de chicos y un adulto sentado'],
+        ['Hasta $200.000', 'Philco rectangular 258 x 179 cm', 'Estructural, 2.612 L', '$184.299', 'familia chica con poco lugar'],
+        ['Hasta $200.000', 'Bestway Steel Pro 244 x 61 cm', 'Estructural redonda, 1.724 L', '$199.999', 'el patio pide una redonda chica'],
+        ['Hasta $220.000', 'Bestway 57274, 366 x 76 cm', 'Inflable de aro, con filtro bomba', '$215.591', 'querés el filtro resuelto en la compra'],
+        ['Hasta $300.000', 'Intex Metal Frame 244 x 76 cm', 'Estructural redonda', '$232.999', 'querés caños de metal y 76 cm de alto'],
+        ['Hasta $300.000', 'Sol de Verano S-300 Fun Play', 'Estructural desarmable', '$258.599', 'la querés guardar al terminar la temporada'],
+        ['Hasta $1.000.000', 'Bestway 56488', 'Estructural redonda, 14.970 L, con bomba', '$930.692', 'tenés patio grande y van a nadar'],
+        ['Más de $1.000.000', 'Pelopincho RD14', 'Circular, 14.000 L', '$1.479.925', 'priorizás una estructura reforzada'],
       ],
-      nota: 'Precios tomados de nuestro catálogo de ofertas de Mercado Libre en la fecha indicada; cambian todos los días y en diciembre suben con la demanda. Los botones de abajo llevan a las ofertas con el precio de hoy. No elijas por el % de descuento: una pileta con 40 % o más de descuento suele tener el precio tachado inflado. Compará el precio final con envío entre piletas de los mismos litros.',
+      nota: 'Precios de nuestro catálogo de ofertas de Mercado Libre, vistos el 9/12/2026. No incluyen el envío ni se garantizan hoy: tocá el botón y confirmá el precio final en la publicación. Salvo donde dice «con bomba», asumí que el filtro se compra aparte y revisá la ficha. No elijas por el % de descuento: compará precio final entre piletas de los mismos litros.',
     },
     secciones: [
       {
@@ -2305,7 +2304,7 @@ export const GUIAS: Guia[] = [
       {
         h: 'Cuánto sale',
         p: [
-          'El precio cambia mucho según tipo, litros y si trae filtro. Como referencia, entre fines de noviembre y principios de diciembre de 2026 vimos en Mercado Libre inflables y estructurales chicas (hasta 1.000 L) de $55.000 a $110.000, lonas estructurales familiares (2.500 a 6.000 L) de $165.000 a $260.000 y estructurales grandes (10.000 L o más) desde $1.060.000.',
+          'El precio cambia mucho según tipo, litros y si trae filtro. Como referencia, el 9/12/2026 vimos en Mercado Libre estructurales chicas (hasta 1.000 L) desde $79.999, modelos familiares de 2.300 a 3.700 L entre $163.599 y $201.699 y una estructural de 14.970 L con bomba a $930.692.',
           'En diciembre la categoría de piletas y juegos de agua es de las que más crece en Mercado Libre, y los precios suben a medida que se acerca el calor: si ya sabés qué medida querés, conviene no dejarlo para enero.',
           'En la comparativa de piletas están las que están en oferta hoy, con el precio actual y el historial de precios que registramos para cada una.',
         ],
@@ -2337,7 +2336,11 @@ export const GUIAS: Guia[] = [
       },
       {
         q: '¿Cuánto sale una pileta de lona en diciembre de 2026?',
-        a: 'Entre fines de noviembre y principios de diciembre de 2026 vimos en Mercado Libre piletas chicas (inflables o estructurales de hasta 1.000 litros) entre $55.000 y $110.000, lonas estructurales familiares de 2.500 a 6.000 litros entre $165.000 y $260.000, y estructurales de 10.000 litros o más desde $1.060.000. Los precios cambian todos los días.',
+        a: 'El 9/12/2026 vimos en Mercado Libre una Sol de Verano de 1.500 litros a $120.654, una de 2.700 litros a $199.500 y una Summer Sun rectangular de 3.700 litros a $201.699. Los precios cambian todos los días.',
+      },
+      {
+        q: '¿Qué pileta con bomba se consigue por menos de $300.000?',
+        a: 'El 9/12/2026 la Bestway redonda de 366 x 76 cm con filtro bomba (código 57274) estaba a $215.591 en Mercado Libre. Es inflable de aro, no de caños. Confirmá el precio y que la publicación incluya la bomba antes de pagar.',
       },
       {
         q: '¿Qué pileta conviene para chicos chicos?',
@@ -2354,6 +2357,8 @@ export const GUIAS: Guia[] = [
     ],
     enlaces: [
       { href: '/mejores/mejores-piletas', texto: 'Comparativa de piletas' },
+      { href: '/guias/pileta-estructural-o-inflable', texto: '¿Pileta estructural o inflable?' },
+      { href: '/guias/como-mantener-el-agua-de-la-pileta', texto: 'Cómo mantener el agua de la pileta' },
       { href: '/precio/pileta-estructural-pelopincho-pxlrc16-16000-litros-mla22099002', texto: 'Precio de la Pelopincho PXLRC16 de 16.000 litros' },
       { href: '/verano', texto: 'Ofertas de verano' },
       { href: '/mejores/mejores-muebles-de-jardin', texto: 'Muebles de jardín en oferta' },
@@ -3121,7 +3126,7 @@ export const FECHAS_GUIAS: Record<string, { publicada: string; modificada: strin
   'que-mesa-plegable-comprar': { publicada: '2026-11-22', modificada: '2026-12-03' },
   'aire-acondicionado-portatil-o-split': { publicada: '2026-10-02', modificada: '2026-10-02' },
   'que-ventilador-comprar': { publicada: '2026-10-02', modificada: '2026-10-02' },
-  'que-pileta-comprar': { publicada: '2026-10-02', modificada: '2026-12-08' },
+  'que-pileta-comprar': { publicada: '2026-10-02', modificada: '2026-12-22' },
   'que-freezer-comprar': { publicada: '2026-10-02', modificada: '2026-10-02' },
   'que-aspiradora-comprar': { publicada: '2026-10-02', modificada: '2026-10-02' },
   'que-smartwatch-comprar': { publicada: '2026-10-02', modificada: '2026-10-02' },

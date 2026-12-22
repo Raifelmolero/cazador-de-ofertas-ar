@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-22T05:24:13+00:00",
+  "generado": "2026-12-22T16:57:14+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -78,7 +78,7 @@
       "automatico": false,
       "frecuencia": "A demanda",
       "badge": "A demanda",
-      "ultima_actividad": "2026-12-14T00:46:32Z",
+      "ultima_actividad": "2026-12-22T13:36:19-03:00",
       "agentes": [
         {
           "nombre": "marketing-seo",
@@ -88,7 +88,7 @@
       "metricas": [
         {
           "label": "Guías publicadas",
-          "valor": 212
+          "valor": 217
         },
         {
           "label": "Comparativas",

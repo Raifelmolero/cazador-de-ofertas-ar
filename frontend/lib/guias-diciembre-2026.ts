@@ -389,34 +389,21 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
   },
   {
     slug: 'mejor-aire-acondicionado-2026',
-    titulo: 'Mejor aire acondicionado inverter para este verano: 3000 o 4500 frigorías, con precios',
-    seoTitulo: 'Mejor aire acondicionado inverter 2026: 3000 o 4500 fg (precios)',
+    titulo: 'Mejor aire acondicionado para este verano: frigorías, inverter y consumo',
+    seoTitulo: 'Mejor aire acondicionado para el verano 2026: guía',
     seoDescripcion:
-      'Qué aire acondicionado inverter comprar este verano: Sansei 3225 fg $729.999 y Likon 3200F $719.999 (10/12/2026), cuándo conviene 4500 frigorías, consumo e instalación.',
+      'Cómo elegir el mejor aire acondicionado para el verano 2026: frigorías según el ambiente, inverter, consumo e instalación. Precios de hoy al final.',
     descripcion:
       'Qué mirar para elegir el mejor aire acondicionado del verano: frigorías según los metros cuadrados, ventajas del inverter, consumo eléctrico, ruido e instalación.',
     pregunta: '¿Cuál es el mejor aire acondicionado para este verano?',
     respuestaCorta:
-      'Para un ambiente de hasta 22 m², un split inverter frío/calor de unas 3000 frigorías: el Sansei SAIN37HA2AN (3225 fg) estaba $729.999 y el Likon 3200F, $719.999, ambos vistos en Mercado Libre el 10/12/2026. Si el ambiente tiene entre 22 y 35 m² o mucho sol, subí a 4500 frigorías (por ejemplo, el Sansei 4730 fg, $1.054.999 el 1/12). Los precios cambian a diario: confirmalos antes de pagar y sumá la instalación.',
-    tabla: {
-      titulo: 'Aires split inverter frío/calor: modelos y precios vistos (diciembre 2026)',
-      columnas: ['Modelo', 'Frigorías', 'Precio visto', 'Conviene si…'],
-      filas: [
-        ['Likon Split Inverter 3200F', '3200', '$719.999 (10/12)', 'dormitorio o living de hasta 22 m² y buscás el precio más bajo'],
-        ['Sansei SAIN37HA2AN', '3225 (3750 W)', '$729.999 (10/12)', 'querés marca con service y el mismo rango de ambiente'],
-        ['Hyundai Wi-Fi HY11INV-3200FCW', '2752 (3200 W)', '$760.052 (1/12)', 'te sirve manejarlo desde el celular'],
-        ['Philco PHIN37HA2AN', '3225 (3750 W)', '$789.998 (1/12)', 'preferís Philco y su service'],
-        ['Samsung AR40F12C0AM2BG', '2580 (3000 W)', '$869.470 (1/12)', 'dormitorio de hasta 15 m² y querés Samsung'],
-        ['Sansei SAIN55HA2AN', '4730 (5500 W)', '$1.054.999 (1/12)', 'el ambiente tiene entre 22 y 35 m² o da al oeste'],
-      ],
-      nota: 'Precios de lista de Mercado Libre en la fecha indicada (los del 1/12 pueden haber cambiado), sin cuotas ni promos del banco. No tomes como referencia el precio tachado de la publicación: comparalo con el historial. La instalación no está incluida.',
-    },
+      'El mejor es el que tiene las frigorías justas para tu ambiente: si queda corto no enfría y si sobra gasta de más. Un split inverter frío/calor suele ser la mejor compra a mediano plazo porque consume menos y se banca el uso diario del verano. Sumá la instalación al presupuesto y compará el precio de hoy con el historial.',
     secciones: [
       {
         h: 'Frigorías: el primer dato',
         p: [
           'Las frigorías tienen que ir con los metros cuadrados, la altura, el sol que recibe el ambiente y la cantidad de gente. Un dormitorio chico y un living con ventanal al oeste piden equipos muy distintos.',
-          'Referencia rápida: hasta 15 m², entre 2250 y 2600 frigorías; de 15 a 22 m², unas 3000; de 22 a 35 m², 4500. Sumá un 10 a 20 % si el ambiente da al oeste, es último piso o suele haber mucha gente.',
+          'Referencia rápida: hasta 15 m², entre 2250 y 2600 frigorías; de 15 a 22 m², unas 3000; de 22 a 35 m², 4500. Sumá un 10 a 20 por ciento si el ambiente da al oeste, es último piso o suele haber mucha gente.',
           'Para no adivinar, usá la calculadora de frigorías del sitio y después fijate en la publicación que el equipo declare esa potencia.',
         ],
       },
@@ -456,10 +443,6 @@ export const GUIAS_DICIEMBRE_2026: Guia[] = [
       {
         q: '¿3000 o 4500 frigorías: cuál conviene?',
         a: 'Con 3000 frigorías cubrís ambientes de hasta unos 22 m². Entre 22 y 35 m², o si hay mucho sol, conviene 4500. Elegir uno chico para ahorrar hace que trabaje al máximo y gaste más luz.',
-      },
-      {
-        q: '¿Cuánto sale un aire acondicionado split inverter en Argentina?',
-        a: 'En Mercado Libre, los de unas 3000 frigorías estaban cerca de $720.000 a $730.000 (Likon 3200F y Sansei 3225 fg, vistos el 10/12/2026); los de 4500 frigorías, alrededor de $1.050.000 (Sansei 4730 fg, 1/12/2026).',
       },
       {
         q: '¿La instalación está incluida?',

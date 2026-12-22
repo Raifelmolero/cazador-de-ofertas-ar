@@ -107,8 +107,9 @@ RUTAS = {
     "/hoy": None,
 }
 
-NOMBRES_EXCLUIDOS = ["BGH Silent Air 3000", "Aire Likon 2600", "Notebook HP 15", "Notebook Omen 16", "HP Victus 15"]
-NOMBRES_OK = ["Lenovo IdeaPad Slim 3", "Samsung Galaxy A56", "Philips XL Series"]
+# 17/12 (pedido del dueño): HP, Omen y Victus permitidas; solo BGH y Likon excluidas.
+NOMBRES_EXCLUIDOS = ["BGH Silent Air 3000", "Aire Likon 2600"]
+NOMBRES_OK = ["Notebook HP 15", "Notebook Omen 16", "HP Victus 15", "Lenovo IdeaPad Slim 3", "Samsung Galaxy A56", "Philips XL Series"]
 
 # Frases que en hoy/últimas/terminó dirían que el Black Friday todavía no empezó.
 FUTURO = re.compile(r"(?i)\bfalta|todav[ií]a no|vamos a|empieza|pr[oó]ximo evento|pr[oó]ximos eventos|para el black friday 2026")

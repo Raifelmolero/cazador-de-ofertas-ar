@@ -16,9 +16,9 @@ export const GUIAS_TECNO_CAROS: Guia[] = [
   {
     slug: 'mejor-notebook-calidad-precio-para-estudiar-y-trabajar',
     titulo: 'Mejor notebook calidad-precio para estudiar y trabajar (diciembre 2026, con precios)',
-    seoTitulo: 'Mejor notebook calidad-precio para estudiar y trabajar (precios 12/2026)',
+    seoTitulo: 'Mejor notebook calidad-precio para estudiar (12/2026)',
     seoDescripcion:
-      'Qué notebook comprar para estudiar o trabajar en Argentina: Lenovo IdeaPad Slim 3 Ryzen 5 desde $889.049, Acer Aspire Go 15 Ryzen 7 $1.413.600 y Lenovo V15 i5 $1.699.299, con fecha de lectura.',
+      'Notebook para estudiar o trabajar: IdeaPad Slim 3 $889.049, Acer Aspire Go 15 $1.413.600 y Lenovo V15 i5 $1.699.299, con fecha de lectura.',
     descripcion: 'Qué notebook comprar para estudiar o trabajar en diciembre de 2026: modelos, RAM, SSD y precios vistos en Mercado Libre con su fecha.',
     pregunta: '¿Cuál es la mejor notebook calidad-precio para estudiar y trabajar?',
     respuestaCorta:
@@ -216,7 +216,7 @@ export const GUIAS_TECNO_CAROS: Guia[] = [
     titulo: '¿Qué celular comprar en diciembre 2026 según tu presupuesto? Con precios',
     seoTitulo: 'Qué celular comprar según tu presupuesto (precios 12/2026)',
     seoDescripcion:
-      'Qué celular comprar en Argentina según cuánto gastes: Galaxy A16 $349.999, Moto G17 $359.999, Galaxy A37 5G $799.999, iPhone 16 $1.999.999, con fecha de lectura.',
+      'Qué celular comprar según cuánto gastes: Galaxy A16 $349.999, Moto G17 $359.999, Galaxy A37 5G $799.999, iPhone 16 $1.999.999, con fecha.',
     descripcion: 'Qué celular comprar en diciembre de 2026 según tu presupuesto: modelos y precios vistos en Mercado Libre con su fecha.',
     pregunta: '¿Qué celular conviene comprar según el presupuesto?',
     respuestaCorta:
@@ -283,11 +283,11 @@ export const GUIAS_TECNO_CAROS: Guia[] = [
     titulo: '¿Qué smart TV comprar en diciembre 2026 según tu presupuesto? Con precios',
     seoTitulo: 'Qué smart TV comprar según tu presupuesto (precios 12/2026)',
     seoDescripcion:
-      'Qué smart TV comprar en Argentina según cuánto gastes: LG 32 $349.999, BGH 43 Full HD $399.999, Noblex 50 4K $563.999, TCL 55 QLED $854.499, Samsung 65 $1.176.999, con fecha.',
+      'Qué smart TV comprar en Argentina según cuánto gastes: LG 32 $349.999, Noblex 50 4K $563.999, TCL 55 QLED $854.499, Samsung 65 $1.176.999, con fecha.',
     descripcion: 'Qué smart TV comprar en diciembre de 2026 según tu presupuesto: modelos y precios vistos en Mercado Libre con su fecha.',
     pregunta: '¿Qué smart TV conviene comprar según el presupuesto?',
     respuestaCorta:
-      'Hasta $400.000: BGH Full HD de 43 pulgadas, $399.999 (visto el 12/12/2026), o LG HD de 32, $349.999 (10/12). Hasta $700.000, en 4K de 50 pulgadas: Noblex Google TV, $563.999 (10/12), o BGH, $659.599 (12/12). Hasta $900.000 en 55 pulgadas: TCL QLED 4K, $854.499 (10/12). Cerca de $1.200.000, en 65 pulgadas: Samsung Crystal UHD U8000F, $1.176.999 (10/12), o TCL QLED, $1.229.999 (12/12). Los precios cambian a diario: confirmalos antes de pagar.',
+      'Hasta $400.000: LG HD de 32 pulgadas, $349.999 (visto el 10/12/2026). Hasta $700.000, en 4K de 50 pulgadas: Noblex Google TV, $563.999 (10/12). Hasta $900.000 en 55 pulgadas: TCL QLED 4K, $854.499 (10/12). Cerca de $1.200.000, en 65 pulgadas: Samsung Crystal UHD U8000F, $1.176.999 (10/12), o TCL QLED, $1.229.999 (12/12). Los precios cambian a diario: confirmalos antes de pagar.',
     categoria: { slug: 'smart-tv', nombre: 'smart TV' },
     equipos: {
       comparador: 'smart-tv',
@@ -301,9 +301,7 @@ export const GUIAS_TECNO_CAROS: Guia[] = [
       columnas: ['Presupuesto', 'Modelo', 'Precio visto', 'Conviene si…'],
       filas: [
         ['Hasta $400.000', 'LG HD de 32 pulgadas (32LR650)', '$349.999 (10/12)', 'es para una cocina o un dormitorio chico'],
-        ['Hasta $400.000', 'BGH Full HD de 43 pulgadas, Vidaa', '$399.999 (12/12)', 'querés un segundo televisor barato y más grande'],
         ['Hasta $700.000', 'Noblex 50 pulgadas 4K, Google TV (DV50X8580)', '$563.999 (10/12)', 'querés 4K en 50 pulgadas con el menor gasto'],
-        ['Hasta $700.000', 'BGH 50 pulgadas 4K, Google TV (B5026UH6G)', '$659.599 (12/12)', 'preferís una marca con service en el país'],
         ['Hasta $900.000', 'TCL 55 pulgadas QLED 4K (55T6C)', '$854.499 (10/12)', 'buscás más color y brillo en un living mediano'],
         ['Hasta $1.000.000', 'Samsung QLED 4K de 55 pulgadas (Q65C)', '$999.099 (12/12)', 'querés QLED de Samsung en 55 pulgadas'],
         ['Cerca de $1.200.000', 'Samsung Crystal UHD de 65 pulgadas (U8000F)', '$1.176.999 (10/12)', 'querés la pantalla más grande sin pasar del millón doscientos'],
@@ -331,8 +329,8 @@ export const GUIAS_TECNO_CAROS: Guia[] = [
       },
     ],
     faq: [
-      { q: '¿Qué smart TV conviene comprar hasta $400.000?', a: 'Un Full HD de 43 pulgadas o un HD de 32: el BGH de 43 estaba $399.999 (visto el 12/12/2026) y el LG de 32 pulgadas, $349.999 (10/12/2026).' },
-      { q: '¿Cuánto sale un smart TV 4K de 50 pulgadas en Argentina?', a: 'En Mercado Libre rondaba entre $560.000 y $660.000: Noblex con Google TV $563.999 (10/12/2026) y BGH $659.599 (12/12/2026).' },
+      { q: '¿Qué smart TV conviene comprar hasta $400.000?', a: 'Un HD de 32 pulgadas: el LG estaba $349.999 (visto el 10/12/2026).' },
+      { q: '¿Cuánto sale un smart TV 4K de 50 pulgadas en Argentina?', a: 'En Mercado Libre, un Noblex con Google TV estaba $563.999 (visto el 10/12/2026).' },
       { q: '¿Cuánto cuesta un televisor de 65 pulgadas?', a: 'Cerca de $1.200.000: Samsung Crystal UHD U8000F $1.176.999 (10/12/2026) y TCL QLED $1.229.999 (12/12/2026).' },
       { q: '¿Conviene comprar el televisor antes de Navidad?', a: 'Si está igual o por debajo de su precio habitual, sí: así asegurás la entrega. Si hoy está caro frente a su historial y no te urge, esperá.' },
       { q: '¿Vale la pena pagar más por QLED?', a: 'Si el living tiene mucha luz o te importa el color, sí. Para series y fútbol en una pieza oscura, un LED 4K cumple y ahorrás.' },
@@ -351,7 +349,7 @@ export const GUIAS_TECNO_CAROS: Guia[] = [
     titulo: '¿Qué notebook comprar en diciembre 2026 según tu presupuesto? Con precios',
     seoTitulo: 'Qué notebook comprar según tu presupuesto (precios 12/2026)',
     seoDescripcion:
-      'Qué notebook comprar en Argentina según cuánto gastes: HP Core i3 $508.187, Lenovo IdeaPad Slim 3 Ryzen 5 $889.049, Asus Vivobook 14 16 GB $1.169.999, Acer Aspire Go 15 Ryzen 7 $1.410.999, con fecha.',
+      'Qué notebook comprar según tu presupuesto: HP i3 $508.187, IdeaPad Slim 3 $889.049, Vivobook 14 $1.169.999, Aspire Go 15 $1.410.999, con fecha.',
     descripcion: 'Qué notebook comprar en diciembre de 2026 según tu presupuesto: modelos, RAM, SSD y precios vistos en Mercado Libre con su fecha.',
     pregunta: '¿Qué notebook conviene comprar según el presupuesto?',
     respuestaCorta:
@@ -417,23 +415,21 @@ export const GUIAS_TECNO_CAROS: Guia[] = [
   {
     slug: 'que-aire-acondicionado-comprar-segun-presupuesto-diciembre-2026',
     titulo: '¿Qué aire acondicionado comprar en diciembre 2026 según tu presupuesto? Con precios',
-    seoTitulo: 'Qué aire acondicionado comprar según tu presupuesto (precios 12/2026)',
+    seoTitulo: 'Qué aire comprar según tu presupuesto (precios 12/2026)',
     seoDescripcion:
-      'Qué aire acondicionado comprar en Argentina según cuánto gastes: portátil Broksonic $489.999, split Alaska $694.519, split inverter Likon 3200F $719.999 y Sansei 3225 fg $729.999, con fecha.',
+      'Qué aire comprar según cuánto gastes: portátil Broksonic $489.999, split Alaska $694.519, inverter Sansei $729.999, con fecha.',
     descripcion: 'Qué aire acondicionado comprar en diciembre de 2026 según tu presupuesto: portátil o split, frigorías y precios vistos en Mercado Libre con su fecha.',
     pregunta: '¿Qué aire acondicionado conviene comprar según el presupuesto?',
     respuestaCorta:
-      'Hasta $500.000: aire portátil frío/calor, por ejemplo el Broksonic Sky1R-1C a $489.999 (visto el 19/12/2026). Hasta $700.000: el Noblex portátil NXP26HC9BN a $516.999, el BGH portátil 3000F a $649.999 o el split Alaska AS26WCEW de 2236 frigorías a $694.519 (los tres vistos el 19/12). Hasta $750.000, un split inverter frío/calor de unas 3000 frigorías: Likon 3200F a $719.999 o Sansei de 3225 frigorías a $729.999 (19/12). Los precios cambian a diario: confirmalos antes de pagar y sumá la instalación.',
+      'Hasta $500.000: aire portátil frío/calor, por ejemplo el Broksonic Sky1R-1C a $489.999 (visto el 19/12/2026). Hasta $700.000: el Noblex portátil NXP26HC9BN a $516.999 o el split Alaska AS26WCEW de 2236 frigorías a $694.519 (los dos vistos el 19/12). Hasta $750.000, un split inverter frío/calor de unas 3000 frigorías: Sansei de 3225 frigorías a $729.999 (19/12). Los precios cambian a diario: confirmalos antes de pagar y sumá la instalación.',
     tabla: {
       titulo: 'Qué aire acondicionado conviene según tu presupuesto: modelos y precios vistos (19/12/2026)',
       columnas: ['Presupuesto', 'Modelo', 'Tipo y potencia', 'Precio visto', 'Conviene si…'],
       filas: [
         ['Hasta $500.000', 'Broksonic Sky1R-1C', 'Portátil frío/calor', '$489.999 (19/12)', 'es para un dormitorio chico, no podés instalar un split o alquilás'],
         ['Hasta $700.000', 'Noblex NXP26HC9BN', 'Portátil frío/calor, 2650 W', '$516.999 (19/12)', 'querés marca conocida y el precio más bajo en portátil de potencia media'],
-        ['Hasta $700.000', 'BGH BP35WCEW', 'Portátil frío/calor, 3000 F', '$649.999 (19/12)', 'necesitás más potencia sin obra de instalación'],
         ['Hasta $700.000', 'Philco PHP32HC6AN', 'Portátil frío/calor, 3200 W', '$657.199 (19/12)', 'preferís Philco y su service'],
         ['Hasta $700.000', 'Alaska AS26WCEW', 'Split frío/calor, 2236 frigorías (R32)', '$694.519 (19/12)', 'el ambiente tiene hasta unos 15 m² y querés un split fijo'],
-        ['Hasta $750.000', 'Likon 3200F', 'Split inverter frío/calor, 3200 F', '$719.999 (19/12)', 'el ambiente tiene hasta unos 22 m² y vas a usarlo muchas horas'],
         ['Hasta $750.000', 'Sansei 3225 fg', 'Split inverter frío/calor, 3750 W', '$729.999 (19/12)', 'querés el mismo rango de ambiente con marca con service'],
         ['Cerca de $800.000', 'Boher BO-AV3000', 'De ventana, solo frío, 2800 frigorías', '$797.242 (19/12)', 'solo necesitás frío y no podés colgar una unidad exterior'],
       ],
@@ -471,7 +467,7 @@ export const GUIAS_TECNO_CAROS: Guia[] = [
     cta: { href: '/mejores/mejores-aires-acondicionados', titulo: 'Aires acondicionados en oferta hoy, comparados', boton: 'Ver la comparativa de aires ❄️' },
     faq: [
       { q: '¿Qué aire acondicionado conviene comprar hasta $500.000?', a: 'Un portátil frío/calor: el Broksonic Sky1R-1C estaba a $489.999 (visto el 19/12/2026). Para un dormitorio chico alcanza; para más de 15 m² conviene pasar a un split.' },
-      { q: '¿Cuánto cuesta un aire split inverter frío/calor de 3000 frigorías?', a: 'Unos $720.000 a $730.000: el Likon 3200F estaba a $719.999 y el Sansei de 3225 frigorías a $729.999, ambos vistos el 19/12/2026.' },
+      { q: '¿Cuánto cuesta un aire split inverter frío/calor de 3000 frigorías?', a: 'Unos $730.000: el Sansei de 3225 frigorías estaba a $729.999 (visto el 19/12/2026).' },
       { q: '¿Conviene un aire portátil o un split?', a: 'El portátil no requiere instalación y sirve si alquilás o es para un ambiente chico; el split es más eficiente y silencioso y conviene si lo vas a usar muchas horas por día.' },
       { q: '¿Cuántas frigorías necesito para un ambiente de 20 m²?', a: 'Unas 3000 frigorías como referencia; sumá un 10 a 20 por ciento si da al oeste, es último piso o suele haber mucha gente.' },
       { q: '¿Conviene comprar el aire antes de Navidad?', a: 'Si el precio está igual o por debajo de su historial, sí: así asegurás la entrega y la instalación antes de las olas de calor, cuando los técnicos tardan más. Si hoy está cara frente a su historial y no te urge, esperá.' },
@@ -490,7 +486,7 @@ export const GUIAS_TECNO_CAROS: Guia[] = [
     titulo: '¿Qué lavarropas comprar en diciembre 2026 según tu presupuesto? Con precios',
     seoTitulo: 'Qué lavarropas comprar según tu presupuesto (12/2026)',
     seoDescripcion:
-      'Qué lavarropas comprar en Argentina según cuánto gastes: semiautomático Goodstar 10 kg $179.999, Drean 8 kg $264.999, automático inverter Boher $640.699 y Drean 1400 rpm $740.531, con fecha.',
+      'Qué lavarropas comprar según cuánto gastes: Goodstar 10 kg $179.999, Drean 8 kg $264.999, Boher inverter $640.699, Drean 1400 rpm $740.531, con fecha.',
     descripcion: 'Qué lavarropas comprar en diciembre de 2026 según tu presupuesto: semiautomático o automático, kilos, inverter y precios vistos en Mercado Libre con su fecha.',
     pregunta: '¿Qué lavarropas conviene comprar según el presupuesto?',
     respuestaCorta:

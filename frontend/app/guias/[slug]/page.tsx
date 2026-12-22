@@ -216,7 +216,7 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
   const enlaces = [...propios, ...puentesDeGuia(g.slug).filter(e => !ya.has(e.href))]
   const fechas = viva ? { ...fechasGuia(g.slug), modificada: viva.modificada } : fechasGuia(g.slug)
   // Guías que mencionan «los duelos» en el texto: los /vs vivos van arriba, no solo al final.
-  const duelosArriba = /duelo/i.test(JSON.stringify([g.respuestaCorta, g.secciones, g.faq])) ? enlaces.filter(e => e.href.startsWith('/vs/')).slice(0, 4) : []
+  const duelosArriba = /duelo/i.test(JSON.stringify([g.respuestaCorta, g.secciones, g.faq])) ? enlaces.filter(e => /^\/vs\//.test(e.href)).slice(0, 4) : []
   // 3 guías relacionadas: primero las del mismo rubro, después las vecinas en la lista (nunca borradores).
   const otras = GUIAS.filter(x => x.slug !== g.slug && !x.borrador && !x.slug.includes('rally') && !esMarcaExcluida(x.titulo))
   const i0 = Math.max(0, GUIAS.findIndex(x => x.slug === g.slug))

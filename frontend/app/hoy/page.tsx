@@ -8,6 +8,7 @@ import { conDestacada, conSpark, ofertasHoyLight } from '@/lib/ofertashoy'
 import BackToTop from '@/components/BackToTop'
 import CtaFijoML from '@/components/CtaFijoML'
 import TarjetaTop from '@/components/TarjetaTop'
+import PortadaCaras from '@/components/PortadaCaras'
 import type { OfertaLight } from '@/components/OfertaCard'
 import { cargarLoMasVendido } from '@/lib/lo-mas-vendido-datos'
 import { armarDestacado, precioBarraFija } from '@/lib/destacado-portada'
@@ -442,6 +443,7 @@ export default async function HoyPage() {
               </ul>
             </section>
           )}
+          <PortadaCaras />
           {/* 19/12: ticket alto en oferta con FULL y entrega leída hoy (data/llegan-antes-del-24.json; se oculta solo). */}
           {lleganAntes && <LleganAntes lista={lleganAntes} />}
           {enlaceNavidadVigente() && (

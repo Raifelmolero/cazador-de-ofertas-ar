@@ -76,7 +76,7 @@ export const DUELOS: Duelo[] = [
   { slug: 'moto-g06-vs-moto-g15', comparador: 'celulares', a: MOTO_G06, b: MOTO_G15, contexto: 'Los Motorola de menor precio: qué ganás pagando el G15 en vez del G06.' },
   { slug: 'moto-g15-vs-moto-g17', comparador: 'celulares', a: MOTO_G15, b: MOTO_G17, contexto: 'El G15 y su sucesor, cara a cara con los precios de hoy.' },
   { slug: 'moto-g15-vs-samsung-galaxy-a16', comparador: 'celulares', a: MOTO_G15, b: GALAXY_A16, contexto: 'Los dos celulares de precio medio más buscados en Argentina, Motorola contra Samsung.' },
-  { slug: 'moto-g17-vs-samsung-galaxy-a17', comparador: 'celulares', a: MOTO_G17, b: GALAXY_A17, contexto: 'Motorola contra Samsung en la camada nueva de gama media.' },
+  { slug: 'moto-g17-vs-samsung-galaxy-a17', comparador: 'celulares', a: MOTO_G17, b: GALAXY_A17, contexto: 'Motorola contra Samsung en la camada nueva de gama media.', seoTitulo: 'Motorola G17 vs Samsung A17: cuál conviene (2026)', seoCierre: ' Mirá cuál conviene.' },
   { slug: 'xiaomi-redmi-15c-vs-moto-g15', comparador: 'celulares', a: REDMI_15C, b: MOTO_G15, contexto: 'Xiaomi contra Motorola en el rango de precio más vendido.' },
   { slug: 'motorola-edge-70-fusion-vs-samsung-galaxy-a37', comparador: 'celulares', a: EDGE_70_FUSION, b: GALAXY_A37, contexto: 'Gama media alta: el Edge de Motorola contra el A37 de Samsung.' },
   { slug: 'iphone-17-vs-iphone-17e', comparador: 'celulares', a: IPHONE_17, b: IPHONE_17E, contexto: 'El iPhone 17 contra su versión más accesible: cuánto cambia el precio entre los dos hoy.' },

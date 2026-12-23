@@ -24,6 +24,16 @@ def datos():
     return json.loads(JSON_PATH.read_text(encoding="utf-8"))
 
 
+def _hoy():
+    """Día (AAAA-MM-DD) en que se leyeron los productos: el archivo rota con commits `datos:`."""
+    return datos()["productos"][0]["leido_en"][:10]
+
+
+def _manana():
+    import datetime as _d
+    return (_d.date.fromisoformat(_hoy()) + _d.timedelta(days=1)).isoformat()
+
+
 class TestJson(unittest.TestCase):
     def test_campos_y_reglas_de_cada_producto(self):
         ps = datos()["productos"]
@@ -37,7 +47,7 @@ class TestJson(unittest.TestCase):
             self.assertIs(p["full"], True, p["id"])
             self.assertGreaterEqual(p["precio"], 1_500_000, p["id"])
             self.assertGreater(p["precio_tachado"], p["precio"], p["id"])
-            self.assertRegex(p["leido_en"], r"^2026-12-(19|20)T\d\d:\d\d:\d\d-03:00$", p["id"])
+            self.assertRegex(p["leido_en"], r"^2026-12-(19|20|21|22|23)T\d\d:\d\d:\d\d-03:00$", p["id"])
             self.assertNotIn("comision_pct", p)
 
     def test_links_sin_etiqueta_y_textos_limpios(self):
@@ -73,14 +83,14 @@ def _node(js: str):
 @pytest.mark.skipif(NODE is None, reason="node no disponible")
 class TestVigencia(unittest.TestCase):
     def _ids(self, ahora: str, productos=None):
-        doc = {"actualizado": "2026-12-20T12:00:00-03:00", "productos": productos or datos()["productos"]}
+        doc = {"actualizado": f"{_hoy()}T12:00:00-03:00", "productos": productos or datos()["productos"]}
         return _node(f"const r = m.lleganAntesVigente({json.dumps(doc)}, new Date('{ahora}')); console.log(JSON.stringify(r && r.productos.map(p => p.id)));")
 
     def test_hoy_aparecen_todos(self):
-        self.assertEqual(len(self._ids("2026-12-20T20:00:00-03:00")), len(datos()["productos"]))
+        self.assertEqual(len(self._ids(f"{_hoy()}T20:00:00-03:00")), len(datos()["productos"]))
 
     def test_al_dia_siguiente_la_entrega_ya_no_vale_y_se_oculta(self):
-        self.assertIsNone(self._ids("2026-12-21T09:00:00-03:00"))
+        self.assertIsNone(self._ids(f"{_manana()}T09:00:00-03:00"))
 
     def test_desde_el_24_no_aparece(self):
         ps = [dict(p, leido_en="2026-12-24T09:00:00-03:00") for p in datos()["productos"]]
@@ -89,12 +99,12 @@ class TestVigencia(unittest.TestCase):
     def test_sin_full_o_sin_tachado_o_barato_se_descarta(self):
         ps = datos()["productos"]
         sin_full = [dict(p, full=False) for p in ps]
-        self.assertIsNone(self._ids("2026-12-20T20:00:00-03:00", sin_full))
+        self.assertIsNone(self._ids(f"{_hoy()}T20:00:00-03:00", sin_full))
         sin_tachado = [{k: v for k, v in p.items() if k != "precio_tachado"} for p in ps]
-        self.assertIsNone(self._ids("2026-12-20T20:00:00-03:00", sin_tachado))
+        self.assertIsNone(self._ids(f"{_hoy()}T20:00:00-03:00", sin_tachado))
         baratos = [dict(p, precio=900_000, precio_tachado=1_200_000) for p in ps]
-        self.assertIsNone(self._ids("2026-12-20T20:00:00-03:00", baratos))
+        self.assertIsNone(self._ids(f"{_hoy()}T20:00:00-03:00", baratos))
 
     def test_con_menos_de_dos_no_hay_seccion(self):
         ps = datos()["productos"]
-        self.assertIsNone(self._ids("2026-12-20T20:00:00-03:00", ps[:1]))
+        self.assertIsNone(self._ids(f"{_hoy()}T20:00:00-03:00", ps[:1]))

@@ -75,7 +75,7 @@
       "ganancia_estimada_por_clic": 10972,
       "url": "https://www.mercadolibre.com.ar/notebook-lenovo-loq-con-ryzen-7-16gb-ram-y-512gb-ssd-rtx-4050-156-full-hd/p/MLA78830231",
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_2X_850177-MLA117082512279_092026-F.webp",
-      "leido_en": "2026-12-19T08:48:00-03:00",
+      "leido_en": "2026-12-23T20:20:00-03:00",
       "orden": 6,
       "nota": "Vendedor: tienda oficial ACUARIO INSUMOS Y TECNOLOGIA. La publicación mostraba «Mismo precio en 6 cuotas de $522.497,67 (sin interés)». +25 disponibles."
     },
@@ -122,19 +122,6 @@
       "cuotas_sin_interes": 18
     },
     {
-      "id": "MLAU3668115603",
-      "titulo": "Samsung Galaxy Book4 Intel Core i5 16GB 512GB SSD Silver",
-      "categoria": "Notebooks",
-      "precio": 2467027,
-      "precio_tachado": 3159999,
-      "comision_pct": 7.0,
-      "ganancia_estimada_por_clic": 8635,
-      "url": "https://www.mercadolibre.com.ar/galaxy-book4-i5/up/MLAU3668115603",
-      "leido_en": "2026-12-19T08:46:00-03:00",
-      "orden": 10,
-      "nota": "Vendedor: tienda oficial Samsung. La publicación mostraba «Mismo precio en 12 cuotas de $205.585,64 (sin interés)». +10 disponibles, Full, envío gratis mañana."
-    },
-    {
       "id": "MLA45515203",
       "titulo": "Samsung Galaxy S25 Ultra 512gb Titanium Gray 5G",
       "categoria": "Celulares",
@@ -144,7 +131,7 @@
       "url": "https://www.mercadolibre.com.ar/samsung-galaxy-s25-ultra-512gb-titanium-gray-5g/p/MLA45515203",
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_2X_878082-MLA107519518875_022026-F.webp",
       "leido_en": "2026-12-19T08:49:00-03:00",
-      "orden": 11,
+      "orden": 10,
       "nota": "Vendedor: rhttecno (tercero, no MercadoLíder visible; Tienda oficial Samsung solo en otra oferta). La publicación mostraba «12x $265.068,72 con Mercado Crédito (con interés)». (2 disponibles)."
     },
     {
@@ -157,7 +144,7 @@
       "ganancia_estimada_por_clic": 7091,
       "url": "https://www.mercadolibre.com.ar/p/MLA72201391",
       "leido_en": "2026-12-19T08:46:00-03:00",
-      "orden": 12,
+      "orden": 11,
       "nota": "Vendedor: tienda oficial PC CENTER COMPUTERS. La publicación mostraba «12 cuotas de $225.810,14 con Mercado Crédito (con interés)». +50 disponibles, envío gratis lunes."
     },
     {
@@ -170,7 +157,7 @@
       "ganancia_estimada_por_clic": 7000,
       "url": "https://www.mercadolibre.com.ar/apple-2026-macbook-neo-de-13-pulgadas-chip-a18-pro-de-apple-con-cpu-de-6-nucleos-y-gpu-de-5-nucleos-8gb-memoria-unificada-256gb-rosa-rubor-distribuidor-autorizado/p/MLA1066172675",
       "leido_en": "2026-12-19T08:49:00-03:00",
-      "orden": 13,
+      "orden": 12,
       "nota": "Vendedor: Distribuidor autorizado Apple (Tienda oficial Apple). La publicación mostraba «12x $222.926,56 con Mercado Crédito (con interés)». +25 disponibles."
     },
     {
@@ -183,7 +170,7 @@
       "ganancia_estimada_por_clic": 6032,
       "url": "https://www.mercadolibre.com.ar/p/MLA83732279",
       "leido_en": "2026-12-21T15:30:00-03:00",
-      "orden": 14,
+      "orden": 13,
       "nota": "Vendedor: tienda oficial Electro World Group (MercadoLíder Platinum). La publicación mostraba «9 cuotas de $238.332,08 con Mercado Crédito (con interés)» y «Llega gratis mañana» (22/12), con la insignia «Llega 2 días antes de Navidad».",
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_2X_683762-MLA122303769795_112026-F.webp"
     },
@@ -197,7 +184,7 @@
       "url": "https://www.mercadolibre.com.ar/notebook-acer-aspire-go-15-156-full-hd-ryzen-7-7730u-16gb-ram-512gb-ssd-wifi-6-windows-11-home-plateada/p/MLA69124900",
       "leido_en": "2026-12-19T08:49:00-03:00",
       "nota": "Vendedor: tienda oficial ESPACIO ELECTRONICA. La publicación mostraba «9 cuotas de $236.154,44 con Mercado Crédito (con interés)». +50 disponibles, llega hoy.",
-      "orden": 15,
+      "orden": 14,
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_2X_876025-MLA111198115363_052026-F.webp"
     },
     {
@@ -210,19 +197,19 @@
       "url": "https://www.mercadolibre.com.ar/taladro-percutor-bosch-brushless-gsb-18v150nm-2-baterias/up/MLAU126361700",
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_915328-MLA100965590029_122025-O.webp",
       "leido_en": "2026-12-19T08:49:00-03:00",
-      "orden": 16,
+      "orden": 15,
       "nota": "Vendedor: tienda oficial MERCADODEHERRAMIENTAS. La publicación mostraba «6x $182.605,96 con Mercado Crédito (con interés)». ÚLTIMAS 2 UNIDADES."
     },
     {
       "id": "MLA70269412",
       "titulo": "Smart TV TCL 65 4K QLED 65P7L Google TV",
       "categoria": "Televisores",
-      "precio": 1531510,
+      "precio": 1499999,
       "comision_pct": 7.0,
-      "ganancia_estimada_por_clic": 5360,
+      "ganancia_estimada_por_clic": 5250,
       "url": "https://www.mercadolibre.com.ar/smart-tv-65-4k-qled-65p7l-google-tv-hasta-120-hz-dolby-vision/p/MLA70269412",
-      "leido_en": "2026-12-19T08:50:00-03:00",
-      "orden": 17,
+      "leido_en": "2026-12-23T20:20:00-03:00",
+      "orden": 16,
       "precio_tachado": 1499999,
       "nota": "Vendedor: tienda oficial Baires IT. La publicación mostraba «6x $255.251,79 con Mercado Crédito (con interés)». +10 disponibles, envío gratis lunes."
     },
@@ -235,7 +222,7 @@
       "ganancia_estimada_por_clic": 561,
       "url": "https://www.mercadolibre.com.ar/p/MLA54106888",
       "leido_en": "2026-12-19T08:50:00-03:00",
-      "orden": 18,
+      "orden": 17,
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_2X_889162-MLA92242288687_092025-F.webp",
       "nota": "Vendedor: DISA1659985 (MercadoLíder, tercero). La publicación mostraba «6x $74.749,88 con Mercado Crédito (con interés)». +25 disponibles.",
       "precio_tachado": 649999

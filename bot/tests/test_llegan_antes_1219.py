@@ -67,10 +67,12 @@ class TestCodigo(unittest.TestCase):
         self.assertNotIn("generateStaticParams", c + leer("lib/llegan-antes.ts"))
         self.assertFalse((FRONT / "app" / "llegan-antes").exists())
 
-    def test_portada_lo_incluye_condicionado(self):
+    def test_portada_ya_no_muestra_llegan_antes(self):
+        # 23/12 20:30: retirada de /hoy (las fichas ya decían «sábado»); la portada se regenera cada hora (ISR)
         h = leer("app/hoy/page.tsx")
-        self.assertIn("cargarLleganAntes", h)
-        self.assertIn("{lleganAntes && <LleganAntes", h)
+        self.assertNotIn("cargarLleganAntes", h)
+        self.assertNotIn("<LleganAntes", h)
+        self.assertIn("export const revalidate = 3600", h)
 
 
 def _node(js: str):

@@ -108,3 +108,8 @@ class TestVigencia(unittest.TestCase):
     def test_con_menos_de_dos_no_hay_seccion(self):
         ps = datos()["productos"]
         self.assertIsNone(self._ids(f"{_hoy()}T20:00:00-03:00", ps[:1]))
+
+
+def test_retirado_oculta_la_lista():
+    lib = LISTA_TS.read_text(encoding="utf-8")
+    assert "raw.retirado === true" in lib

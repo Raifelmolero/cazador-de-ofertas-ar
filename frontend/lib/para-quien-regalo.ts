@@ -25,7 +25,6 @@ export const PARA_QUIEN: Record<string, string> = {
   // Consolas
   MLA80242025: 'quien quiere una Nintendo con Mario Kart World incluido',
   MLA49200061: 'quien prefiere elegir sus juegos (viene sin juego)',
-  MLA63094251: 'quien prefiere PlayStation, con Astro Bot y Gran Turismo 7',
   // Otros regalos caros
   MLA70269412: 'el living (65 pulgadas, 4K QLED)',
   MLA54106888: 'quien quiere auriculares Apple',

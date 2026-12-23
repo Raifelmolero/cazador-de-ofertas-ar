@@ -64,9 +64,9 @@ export function faqHastaCuando(ids: Iterable<string>, rubro: string): PreguntaFa
 }
 
 /** Para la guía de regalos caros: el párrafo de «respuesta corta» armado con los precios leídos hoy; null si hay pocos. */
-export const IDS_GUIA_CAROS = ['MLA1066172675', 'MLA45515203', 'MLA63094251']
+export const IDS_GUIA_CAROS = ['MLA1066172675', 'MLA45515203']
 /** Publicaciones de la guía cuya leyenda de entrega se cita en «¿hasta cuándo conviene comprar?». */
-export const IDS_GUIA_ENTREGA = ['MLA1066172675', 'MLA80705739', 'MLA45515203', 'MLA63094251', 'MLA70269412', 'MLA63160585']
+export const IDS_GUIA_ENTREGA = ['MLA1066172675', 'MLA80705739', 'MLA45515203', 'MLA70269412', 'MLA63160585']
 
 export function respuestaGuiaCaros(productos: ProductoTop[]): { texto: string; fecha: string } | null {
   const porId = new Map(productos.map(p => [p.id, p]))

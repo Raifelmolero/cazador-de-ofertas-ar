@@ -51,7 +51,7 @@ const SECCIONES = [
     id: 'para-chicos-y-gamers',
     titulo: 'Para chicos y gamers',
     intro: 'Consolas con juego incluido y notebooks con placa de video dedicada.',
-    ids: ['MLA80242025', 'MLA49200061', 'MLA63094251', 'MLA78830231', 'MLA80705739', 'MLA63160585'],
+    ids: ['MLA80242025', 'MLA49200061', 'MLA78830231', 'MLA80705739', 'MLA63160585'],
   },
 ]
 

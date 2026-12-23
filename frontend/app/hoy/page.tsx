@@ -408,8 +408,11 @@ export default async function HoyPage() {
       <section aria-labelledby="hero-titulo" data-seccion="hero_filtro" className="hero-filtro relative overflow-hidden border-b border-zinc-900">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-5 sm:pt-12 sm:pb-10">
           <h1 id="hero-titulo" className="font-display text-[1.7rem] sm:text-5xl font-black leading-[1.02] tracking-tight [text-wrap:balance]">
-            <span className="text-zinc-400">Mercado Libre tiene millones de productos.</span>{' '}
-            Acá quedan solo <span className="subrayado-oferta text-yellow-400">las ofertas reales</span>.
+            {/* Clarity 20-22/12: el título era lo más tocado sin respuesta; ahora baja a las ofertas. */}
+            <a href="#ofertas" data-seccion="hoy_hero_titulo" className="block">
+              <span className="text-zinc-400">Mercado Libre tiene millones de productos.</span>{' '}
+              Acá quedan solo <span className="subrayado-oferta text-yellow-400">las ofertas reales</span>.
+            </a>
           </h1>
           <p className="mt-3 text-sm sm:text-base text-zinc-300 leading-relaxed [text-wrap:pretty]">
             {pasada ? (

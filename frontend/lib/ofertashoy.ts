@@ -5,6 +5,7 @@ import type { OfertaLight } from '@/components/OfertaCard'
 import { getOfertas } from '@/lib/productos'
 import { corregirConcurso } from '@/lib/topconcurso'
 import { seguidoPorId, slugPorId } from '@/lib/seguimiento'
+import { selloDe } from '@/lib/sello'
 import { BAJO_PROMEDIO_PCT, leerPrecio, muestrear } from '@/lib/lectura-precio'
 import { enCategoria, getCategoria } from '@/lib/categorias'
 import { esExcluidaDeDestacados } from '@/lib/prioridades'
@@ -69,6 +70,7 @@ export function ofertasHoyLight(): OfertaLight[] {
     historial: historial[o.id_ml],
     rubro: rubroDe(o.titulo),
     vs_promedio: vsPromedio(o.id_ml, o.precio_actual),
+    sello: selloDe(o.id_ml, o.precio_actual, o.precio_visto),
   }))
 }
 

@@ -31,7 +31,7 @@ export default function CajaQueConviene({
       <ul className={`grid gap-2.5 ${items.length > 1 ? 'sm:grid-cols-3' : ''}`}>
         {items.map((it, i) => (
           <li key={it.id} data-ticket-alto={it.precio >= TICKET_ALTO_DESDE ? '' : undefined} className="flex min-w-0 flex-col gap-2.5 rounded-xl border border-zinc-800 bg-zinc-950/60 p-2">
-            <span className="flex gap-3 sm:flex-col">
+            <a href={it.url} target="_blank" rel="sponsored nofollow noopener" className="presionable flex gap-3 sm:flex-col">
               <span className="h-24 w-24 shrink-0 overflow-hidden rounded-lg bg-white sm:w-full">
                 {it.img && (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -53,7 +53,7 @@ export default function CajaQueConviene({
                 <span className="mt-1 font-display text-xl font-black leading-tight tabular-nums text-yellow-400">{pesos(it.precio)}</span>
                 <UltVerificacion fecha={it.visto} />
               </span>
-            </span>
+            </a>
             <a href={it.url} target="_blank" rel="sponsored nofollow noopener" className={`${BOTON_ML} mt-auto`}>
               Ver en Mercado Libre
             </a>

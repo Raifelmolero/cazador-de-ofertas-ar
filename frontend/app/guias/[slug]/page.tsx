@@ -518,7 +518,13 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
                       {f.map((v, j) =>
                         j === 0 ? (
                           <th key={j} scope="row" className="px-3 py-2 font-semibold text-zinc-200">
-                            {v}
+                            {g.tabla?.enlacesFila?.[f[0]] ? (
+                              <Link href={g.tabla.enlacesFila[f[0]]} data-seccion="guia_tabla_fila" className="underline decoration-yellow-400/60 underline-offset-4">
+                                {v}
+                              </Link>
+                            ) : (
+                              v
+                            )}
                           </th>
                         ) : (
                           <td key={j} className="px-3 py-2">

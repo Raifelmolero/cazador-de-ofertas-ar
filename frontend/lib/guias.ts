@@ -2447,12 +2447,25 @@ export const GUIAS: Guia[] = [
   {
     slug: 'aire-acondicionado-portatil-o-split',
     titulo: '¿Aire acondicionado portátil o split? Eficiencia, ruido, instalación y cuál conviene',
+    seoTitulo: 'Aire portátil o split frío/calor: cuál conviene',
+    seoDescripcion: 'Aire portátil frío/calor o split: cuándo conviene cada uno, instalación, consumo, ruido y modelos para comparar antes de pagar.',
     descripcion:
       'Portátil vs split en Argentina: cuál enfría mejor, cuál gasta menos luz, ruido, manguera por la ventana, alquileres y departamentos. Además: inverter u on-off y frío solo o frío/calor.',
     pregunta: '¿Qué conviene, un aire acondicionado portátil o un split?',
     respuestaCorta:
       'Si podés instalarlo, el split conviene casi siempre: enfría mejor, gasta menos luz y hace menos ruido porque el compresor queda afuera. El portátil sirve cuando no se puede instalar un split (alquiler sin permiso, consorcio que no deja poner la unidad exterior, uso ocasional o para mover entre ambientes), pero hay que sacar la manguera de aire caliente por una ventana y rinde menos. En los dos casos, primero calculá las frigorías que necesitás y compará la etiqueta de eficiencia energética, obligatoria en Argentina.',
     secciones: [
+      {
+        h: 'Cuál conviene según tu caso',
+        p: [
+          'Alquilás y no te dejan perforar, o el consorcio no permite la unidad exterior: portátil, siempre que tengas una ventana para la manguera.',
+          'Lo vas a usar para dormir o muchas horas por día: split, en lo posible inverter, por ruido y consumo.',
+          'Ambiente chico y uso de pocos días al año: un portátil te ahorra la instalación.',
+          'También querés calefaccionar en invierno: elegí un modelo que diga frío/calor, sea portátil o split.',
+          'Para comparar precio de verdad, al split sumale el presupuesto de instalación de un técnico.',
+        ],
+        link: { href: '/mejor/aires-acondicionados', texto: 'Ver más aires con precio' },
+      },
       {
         h: 'Cómo funciona cada uno',
         p: [
@@ -2488,6 +2501,10 @@ export const GUIAS: Guia[] = [
     comparativa: 'mejores-aires-acondicionados',
     faq: [
       {
+        q: '¿Cuándo conviene un aire portátil frío/calor en vez de un split?',
+        a: 'Cuando no podés instalar un split (alquiler sin permiso o consorcio que no deja poner la unidad exterior), cuando lo vas a mover entre ambientes o cuando el uso es ocasional. Si va a estar muchas horas prendido en el mismo ambiente, conviene el split.',
+      },
+      {
         q: '¿El aire portátil enfría igual que un split?',
         a: 'En general no: a igual capacidad, el split rinde más porque el compresor y el calor quedan afuera. El portátil enfría, pero conviene elegirlo con algo de margen sobre las frigorías que necesitás y sellar bien la salida de la manguera.',
       },
@@ -2512,6 +2529,8 @@ export const GUIAS: Guia[] = [
     enlaces: [
       { href: '/guias/cuantas-frigorias-necesito-aire-acondicionado', texto: '¿Cuántas frigorías necesito? ❄️' },
       { href: '/mejores/mejores-aires-acondicionados', texto: 'Comparativa de aires' },
+      { href: '/mejor/aires-acondicionados', texto: 'Mejores aires hoy' },
+      { href: '/guias/ventilador-o-aire-portatil', texto: 'Ventilador o aire portátil' },
       { href: '/calculadora-consumo-electrico', texto: 'Calculadora de consumo ⚡' },
       { href: '/hoy', texto: 'Ofertas de hoy' },
     ],
@@ -3124,7 +3143,7 @@ export const FECHAS_GUIAS: Record<string, { publicada: string; modificada: strin
   'que-bicicleta-comprar': { publicada: '2026-10-03', modificada: '2026-10-03' },
   'que-parrilla-comprar': { publicada: '2026-10-03', modificada: '2026-10-03' },
   'que-mesa-plegable-comprar': { publicada: '2026-11-22', modificada: '2026-12-03' },
-  'aire-acondicionado-portatil-o-split': { publicada: '2026-10-02', modificada: '2026-10-02' },
+  'aire-acondicionado-portatil-o-split': { publicada: '2026-10-02', modificada: '2026-12-23' },
   'que-ventilador-comprar': { publicada: '2026-10-02', modificada: '2026-10-02' },
   'que-pileta-comprar': { publicada: '2026-10-02', modificada: '2026-12-22' },
   'que-freezer-comprar': { publicada: '2026-10-02', modificada: '2026-10-02' },

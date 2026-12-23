@@ -147,6 +147,13 @@ const nextConfig = {
           has: [{ type: 'host', value: host }],
           destination: '/favicon-ofertas.png',
         })),
+        // Lo mismo con /icon.svg (app/icon.svg es el de la calculadora): sin esto
+        // las guías y fichas del dominio de ofertas mostraban una calculadora.
+        ...dealsHosts.map(host => ({
+          source: '/icon.svg',
+          has: [{ type: 'host', value: host }],
+          destination: '/favicon-ofertas.png',
+        })),
         // Cada host lista solo sus URLs. app/sitemap.ts es el de ofertas y es
         // estático; cualquier otro host (calculadoraml, previews) recibe el de la
         // calculadora. Antes se elegía con headers() y eso volvía el sitemap

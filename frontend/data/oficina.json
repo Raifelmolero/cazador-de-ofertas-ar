@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-22T20:46:52+00:00",
+  "generado": "2026-12-23T04:40:39+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -10,7 +10,7 @@
       "frecuencia": "3 veces por día (12:00, 17:00 y 21:00)",
       "badge": "Automático · 3×/día",
       "ventana_horas": 18,
-      "ultima_actividad": "2026-12-22T20:46:51+00:00",
+      "ultima_actividad": "2026-12-23T04:40:38+00:00",
       "agentes": [
         {
           "nombre": "Cazador (bot)",
@@ -20,23 +20,27 @@
       "metricas": [
         {
           "label": "Facebook",
-          "valor": 6
+          "valor": 5
         },
         {
           "label": "Telegram",
           "valor": 3
         },
         {
-          "label": "Instagram",
-          "valor": 2
+          "label": "whatsapp_kit",
+          "valor": 3
         },
         {
           "label": "Threads",
           "valor": 2
+        },
+        {
+          "label": "Instagram",
+          "valor": 1
         }
       ],
       "metricas_titulo": "Publicaciones en las últimas 24 h",
-      "ultimo_trabajo": "Notebook Gamer Asus Tuf Gaming F16 15.6\" FX607 Intel Core 5 16gb 512gb NVIDIA Ge"
+      "ultimo_trabajo": "65 Oled S90f 4k Samsung Vision Ai Smart Tv"
     },
     {
       "id": "investigacion",

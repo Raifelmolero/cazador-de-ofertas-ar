@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-23T04:40:39+00:00",
+  "generado": "2026-12-23T16:44:04+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -23,12 +23,12 @@
           "valor": 5
         },
         {
-          "label": "Telegram",
+          "label": "whatsapp_kit",
           "valor": 3
         },
         {
-          "label": "whatsapp_kit",
-          "valor": 3
+          "label": "Telegram",
+          "valor": 2
         },
         {
           "label": "Threads",

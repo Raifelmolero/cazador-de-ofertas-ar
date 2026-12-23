@@ -28,6 +28,8 @@ export interface OfertaLight {
   rubro?: string
   /** % por debajo de NUESTRO promedio (lib/lectura-precio); solo si es ≥ 5 % con ≥ 3 días de serie */
   vs_promedio?: number
+  /** sello propio amarillo (lib/sello) */
+  sello?: 'bajo' | 'pedido' | 'oportunidad'
   /** puntos del mini gráfico: solo las tarjetas que vienen en el HTML (lib/ofertashoy conSpark) */
   spark?: number[]
 }
@@ -141,6 +143,7 @@ function Tarjeta({
         <BadgeVeracidad
           minimo={producto.minimo_historico}
           vsPromedio={producto.vs_promedio}
+          sello={producto.sello}
           className="absolute bottom-1.5 left-1.5 z-[1] max-w-[calc(100%-0.75rem)] shadow-sm shadow-black/30"
         />
         <ShareButton producto={producto} />

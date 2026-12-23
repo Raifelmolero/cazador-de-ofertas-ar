@@ -391,9 +391,9 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
               {precio(hoy)}
             </a>
             {verificadoSerie && (
-              <span className="mt-1 inline-flex rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-xs font-semibold text-emerald-300">
-                Precio verificado el {verificadoSerie}
-              </span>
+              <a href={s.url} data-seccion="precio_sello" target="_blank" rel="sponsored nofollow noopener" className="presionable mt-1 inline-flex rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-xs font-semibold text-emerald-300">
+                Precio verificado el {verificadoSerie} →
+              </a>
             )}
             <UltVerificacion fecha={verificado} />
             {!verificado && <p className="text-base leading-snug text-zinc-300">último precio registrado</p>}
@@ -504,7 +504,7 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
         <section className="mb-10">
           <h2 className="font-display text-xl sm:text-2xl font-black mb-3">Evolución del precio</h2>
           {s.serie.length >= 2 ? (
-            <Grafico serie={s.serie} min={piso.min} promedio={lectura?.promedio} />
+            <Grafico serie={s.serie} min={piso.min} promedio={lectura?.promedio} url={s.url} />
           ) : s.serie.length === 1 ? (
             <p className="text-sm text-zinc-500">
               Empezamos a guardar la serie diaria el {fecha(s.serie[0][0])}; el gráfico aparece a partir del segundo día.
@@ -721,7 +721,7 @@ function MomentoDeCompra({ lectura, enOferta, min, url }: { lectura: Lectura | n
   )
 }
 
-function Grafico({ serie, min, promedio }: { serie: [string, number][]; min: number; promedio?: number }) {
+function Grafico({ serie, min, promedio, url }: { serie: [string, number][]; min: number; promedio?: number; url: string }) {
   const W = 600
   const H = 200
   const P = 10
@@ -752,7 +752,7 @@ function Grafico({ serie, min, promedio }: { serie: [string, number][]; min: num
       </svg>
       <figcaption className="mt-1 flex flex-wrap justify-between gap-x-3 text-xs text-zinc-400">
         <span>{fecha(serie[0][0])}</span>
-        <span className="text-emerald-400">- - más bajo {precio(min)}</span>
+        <a href={url} data-seccion="precio_minimo" target="_blank" rel="sponsored nofollow noopener" className="text-emerald-400 underline underline-offset-4">- - más bajo {precio(min)}</a>
         {promedio && <span>·· promedio {precio(promedio)}</span>}
         <span>máximo {precio(hi)}</span>
         <span>{fecha(serie[serie.length - 1][0])}</span>

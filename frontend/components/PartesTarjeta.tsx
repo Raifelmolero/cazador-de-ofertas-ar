@@ -3,6 +3,7 @@
 // Van en components/ y no en lib/ porque Tailwind solo busca clases en app/ y components/.
 import { ActualizadoHoy } from '@/components/ActualizadoHoy'
 import { leyendaActualizado } from '@/lib/actualizado'
+import type { Sello } from '@/lib/sello'
 
 /** Botón a Mercado Libre: amarillo de marca, texto negro, 48 px de alto. Para un <a> o un <span> dentro del link. */
 export const BOTON_ML =
@@ -12,9 +13,23 @@ export const BOTON_ML =
  * Badge de veracidad (rediseño 27/11). Solo con datos propios:
  * - `minimo`: el bot lo marcó por debajo de su precio habitual (≥ 3 días de historial).
  * - `vsPromedio`: % por debajo de nuestro promedio (lib/lectura-precio, ≥ 5 %).
- * Sin ninguno de los dos, no hay badge: nunca uno «de relleno».
+ * - `sello` (lib/sello): amarillo/negro, manda sobre los otros dos.
+ * Sin ninguno, no hay badge: nunca uno «de relleno».
  */
-export function BadgeVeracidad({ minimo, vsPromedio, className = '' }: { minimo?: boolean; vsPromedio?: number; className?: string }) {
+// Acá y no en lib/sello: este archivo lo usa un componente cliente y lib/sello lee datos del servidor.
+const TEXTO_SELLO: Record<Sello, string> = {
+  bajo: 'Bajó de precio',
+  pedido: 'Lo más pedido',
+  oportunidad: 'Oportunidad',
+}
+
+export function BadgeVeracidad({ minimo, vsPromedio, sello, className = '' }: { minimo?: boolean; vsPromedio?: number; sello?: Sello; className?: string }) {
+  if (sello)
+    return (
+      <span className={`sello-entra brillo-minimo inline-flex items-center rounded-md border-2 border-black bg-[#FACC15] px-1.5 py-0.5 text-[13px] font-black leading-tight text-black ${className}`}>
+        {TEXTO_SELLO[sello]}
+      </span>
+    )
   if (minimo)
     return (
       <span className={`brillo-minimo inline-flex items-center gap-1 rounded-md bg-emerald-400 px-1.5 py-0.5 text-[13px] font-black leading-tight text-emerald-950 ${className}`}>

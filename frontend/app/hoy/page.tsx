@@ -73,6 +73,8 @@ import LoMasVendido from '@/components/LoMasVendido'
 import EnTendencia from '@/components/EnTendencia'
 import { cargarEnTendencia } from '@/lib/en-tendencia'
 import LleganAntes from '@/components/LleganAntes'
+import RegalosReyes from '@/components/RegalosReyes'
+import { cargarReyes } from '@/lib/reyes'
 import { cargarLleganAntes } from '@/lib/llegan-antes'
 import RegalosPorPrecio from '@/components/RegalosPorPrecio'
 // DEALS_URL: dominio propio de la marca de ofertas; su raíz sirve esta página
@@ -221,6 +223,7 @@ export default async function HoyPage() {
   // lista no tiene ninguno, queda el criterio anterior. Antes: rangoQueVende ($300 mil a $1,5 M) → top5.
   const listaTop = (await cargarLoMasVendido()).productos
   const enTendencia = await cargarEnTendencia() // null si hay menos de 3 con precio de ≤ 7 días
+  const reyes = await cargarReyes() // 25/12–5/1: null fuera de fecha, con precios de más de 7 días o con menos de 3
   const lleganAntes = await cargarLleganAntes() // null si la lectura no es de hoy, ya es 24/12 o hay menos de 2
   const regalosTop = listaTop.filter(p => p.precio >= 1_000_000)
   // 15/12 (Vercel Analytics: mucha gente en la portada, casi nadie en las páginas caras): arriba de todo va el regalo
@@ -449,6 +452,8 @@ export default async function HoyPage() {
           <PortadaCaras />
           {/* 19/12: ticket alto en oferta con FULL y entrega leída hoy (data/llegan-antes-del-24.json; se oculta solo). */}
           {lleganAntes && <LleganAntes lista={lleganAntes} />}
+          {/* 25/12: pasa de «Llegan antes del 24» a regalos caros para Reyes (data/reyes-caros.json; se oculta solo). */}
+          {reyes && <RegalosReyes lista={reyes} />}
           {enlaceNavidadVigente() && (
             <nav aria-label="Guía de regalos de Navidad" data-seccion="hoy_guia_regalos" className="mt-3">
               <Link

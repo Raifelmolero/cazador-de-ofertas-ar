@@ -1,0 +1,69 @@
+{
+  "_nota": "Sección «Regalos caros para Reyes» (portada /hoy), borrador del 23/12 para entrar desde el 25/12 (hasta el 5/1). Solo ticket alto (desde $800.000), precio PÚBLICO de la ficha (nunca «Mejor precio», cupones ni precio de cuenta). El tachado se muestra solo si la ficha lo traía en la misma lectura; el aire no lo muestra (tachado dudoso). La sección se oculta sola si la lectura tiene más de 7 días o quedan menos de 3. Releer en la ficha el 25/12 y antes de cada deploy: precio, Full y tachado. Pendientes: consolas (Switch 2: el bloque de precio de la ficha es ambiguo) y notebook gamer (el tachado de la ASUS TUF es inflado, 50 % OFF).",
+  "actualizado": "2026-12-23T14:35:00-03:00",
+  "productos": [
+    {
+      "id": "MLA1055308917",
+      "titulo": "Apple iPhone 17 256 GB negro",
+      "categoria": "Celulares",
+      "precio": 2499999,
+      "precio_tachado": 2999999,
+      "full": true,
+      "url": "https://www.mercadolibre.com.ar/p/MLA1055308917",
+      "imagen": "https://http2.mlstatic.com/D_NQ_NP_908347-MLA104127137314_012026-O.webp",
+      "leido_en": "2026-12-23T14:35:00-03:00",
+      "orden": 1,
+      "nota": "Ficha pública leída el 23/12 14:15: Full, precio público y tachado de la misma lectura."
+    },
+    {
+      "id": "MLA81055912",
+      "titulo": "Celular Motorola Signature 27 512 GB Gris",
+      "categoria": "Celulares",
+      "precio": 3158749,
+      "precio_tachado": 3499999,
+      "full": true,
+      "url": "https://www.mercadolibre.com.ar/p/MLA81055912",
+      "imagen": "https://http2.mlstatic.com/D_NQ_NP_997869-MLA118593992652_102026-O.webp",
+      "leido_en": "2026-12-23T14:35:00-03:00",
+      "orden": 2,
+      "nota": "Ficha pública leída el 23/12 14:15: Full, precio público y tachado de la misma lectura."
+    },
+    {
+      "id": "MLA1066172678",
+      "titulo": "Apple MacBook Neo 13 A18 Pro 8GB 256GB Índigo",
+      "categoria": "Notebooks",
+      "precio": 1799999,
+      "precio_tachado": 2369999,
+      "full": true,
+      "url": "https://www.mercadolibre.com.ar/p/MLA1066172678",
+      "imagen": "https://http2.mlstatic.com/D_NQ_NP_634656-MLA107398730850_032026-O.webp",
+      "leido_en": "2026-12-23T14:35:00-03:00",
+      "orden": 3,
+      "nota": "Ficha pública leída el 23/12 14:15: Full, precio público y tachado de la misma lectura."
+    },
+    {
+      "id": "MLA1066159867",
+      "titulo": "MacBook Air 13 M5 512GB Azul cielo",
+      "categoria": "Notebooks",
+      "precio": 3399999,
+      "precio_tachado": 3879999,
+      "full": true,
+      "url": "https://www.mercadolibre.com.ar/p/MLA1066159867",
+      "imagen": "https://http2.mlstatic.com/D_NQ_NP_856257-MLA108047646197_032026-O.webp",
+      "leido_en": "2026-12-23T14:35:00-03:00",
+      "orden": 4,
+      "nota": "Ficha pública leída el 23/12 14:15: Full, precio público y tachado de la misma lectura."
+    },
+    {
+      "id": "MLA60932288",
+      "titulo": "Aire Samsung split inverter frío/calor 2580F",
+      "categoria": "Aires",
+      "precio": 1049999,
+      "full": false,
+      "url": "https://www.mercadolibre.com.ar/p/MLA60932288",
+      "leido_en": "2026-12-23T14:35:00-03:00",
+      "orden": 5,
+      "nota": "Ficha pública leída el 23/12 14:35: Tienda oficial Samsung, bloque «Mismo precio en 6 cuotas»."
+    }
+  ]
+}

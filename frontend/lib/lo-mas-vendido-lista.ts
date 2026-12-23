@@ -219,6 +219,7 @@ export interface ListaLlega {
 /** Lista de «Llegan antes del 24»: null si ya pasó el 23/12, si la lectura no es de hoy o si quedan menos de MIN. */
 export function lleganAntesVigente(raw: unknown, ahora: Date = new Date()): ListaLlega | null {
   if (!esObj(raw) || !Array.isArray(raw.productos)) return null
+  if (raw.retirado === true) return null // relectura del día: ya no prometen entrega antes del 24
   const hoy = diaISO(ahora.toISOString())
   if (hoy >= FIN_LLEGAN_ANTES) return null
   const vistos = new Set<string>()

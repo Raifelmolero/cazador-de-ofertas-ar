@@ -1,5 +1,5 @@
 {
-  "_nota": "Sección «Llegan antes del 24» de la portada (/hoy). Solo ticket alto (desde $1.500.000) con oferta verificada (precio tachado en la misma lectura), «Almacenado y enviado por Full» y texto de entrega leído en la ficha pública viva el mismo día. Precio = el PÚBLICO (nunca «Mejor precio», «Lo viste a…» ni cupones). La entrega depende del día y del código postal: la sección se oculta sola si la lectura no es de hoy, desde el 24/12 o con menos de 2 productos. Leídos el 23/12/2026 a las 08:03 (hora argentina). La Galaxy Book4 salió: su precio bajó de $2.467.027 a $1.642.352 (48% OFF) en tres días y el tachado no es confiable. Hay que releer antes de las 20: si la ficha ya dice «sábado» o no figura Full, sacar el producto.",
+  "_nota": "RETIRADA el 23/12 a las 19:40: las 4 fichas (MacBook Neo, iPhone 17 negro, MacBook Air M5, Moto Signature 27) ya dicen «Llega gratis el sábado», así que no prometen entrega antes del 24. La sección queda oculta (retirado = true). Sección «Llegan antes del 24» de la portada (/hoy). Solo ticket alto (desde $1.500.000) con oferta verificada (precio tachado en la misma lectura), «Almacenado y enviado por Full» y texto de entrega leído en la ficha pública viva el mismo día. Precio = el PÚBLICO (nunca «Mejor precio», «Lo viste a…» ni cupones). La entrega depende del día y del código postal: la sección se oculta sola si la lectura no es de hoy, desde el 24/12 o con menos de 2 productos. Leídos el 23/12/2026 a las 08:03 (hora argentina). La Galaxy Book4 salió: su precio bajó de $2.467.027 a $1.642.352 (48% OFF) en tres días y el tachado no es confiable. Hay que releer antes de las 20: si la ficha ya dice «sábado» o no figura Full, sacar el producto.",
   "actualizado": "2026-12-23T08:03:00-03:00",
   "productos": [
     {
@@ -58,5 +58,6 @@
       "leido_en": "2026-12-23T08:03:00-03:00",
       "orden": 4
     }
-  ]
+  ],
+  "retirado": true
 }

@@ -41,7 +41,7 @@ class TestGuiasRegalos1219(unittest.TestCase):
             self.assertIn(p["para"], ("el", "ella"))
             self.assertIsInstance(p["precio"], int)
             self.assertGreater(p["precio"], 100000, "ticket alto")
-            self.assertRegex(p["leido_en"], r"^2026-12-(19|20)T\d\d:\d\d:\d\d-03:00$")
+            self.assertRegex(p["leido_en"], r"^2026-12-(19|20|23)T\d\d:\d\d:\d\d-03:00$")
             self.assertTrue(p["entrega"], "solo con entrega leída en la ficha")
             self.assertNotIn("precio_tachado", p, "sin descuentos ni %")
             self.assertIsNone(re.search(r"sin inter[eé]s", p.get("cuotas", ""), re.I), p["id"])

@@ -5,7 +5,7 @@ import { MARCAS_EXCLUIDAS_CTA } from './cta-destacados'
 
 const FECHA = '2026-12-11'
 const FECHA_65 = '2026-12-13'
-const FECHA_NB = '2026-12-14'
+const FECHA_NB = '2026-12-24'
 const FECHA_CEL = '2026-12-16'
 const FECHA_TVP = '2026-12-17'
 const FECHA_NBP = '2026-12-19'
@@ -15,11 +15,11 @@ const FECHA_LAV = '2026-12-21'
 export const GUIAS_TECNO_CAROS: Guia[] = [
   {
     slug: 'mejor-notebook-calidad-precio-para-estudiar-y-trabajar',
-    titulo: 'Mejor notebook calidad-precio para estudiar y trabajar (diciembre 2026)',
-    seoTitulo: 'Mejor notebook calidad-precio para estudiar (12/2026)',
+    titulo: 'Mejor notebook calidad-precio para estudiar y trabajar en 2027',
+    seoTitulo: 'Mejor notebook para estudiar en 2027: calidad-precio',
     seoDescripcion:
-      'Notebook para estudiar o trabajar: qué procesador, RAM y SSD pedir, con modelos de Lenovo, Asus y Acer para comparar.',
-    descripcion: 'Qué notebook comprar para estudiar o trabajar en diciembre de 2026: modelos, RAM y SSD, y qué mirar antes de pagar.',
+      'Qué notebook comprar para estudiar en 2027: procesador, RAM y SSD que pedir, y modelos de HP y Lenovo para comparar.',
+    descripcion: 'Qué notebook comprar para estudiar o trabajar en 2027: modelos, RAM y SSD, y qué mirar antes de pagar.',
     pregunta: '¿Cuál es la mejor notebook calidad-precio para estudiar y trabajar?',
     respuestaCorta:
       'Una con Ryzen 5 o Core i5, 16 GB de RAM (8 GB como mínimo) y SSD de 512 GB. Para empezar, mirá la Lenovo IdeaPad Slim 3 con Ryzen 5; con 16 GB, la Acer Aspire Go 15 con Ryzen 7 7730U o la Lenovo V15 Gen 5 con Core i5. El precio cambia todos los días: miralo en la lista de abajo y confirmalo en la publicación antes de pagar.',
@@ -72,12 +72,13 @@ export const GUIAS_TECNO_CAROS: Guia[] = [
       { q: '¿Alcanzan 8 GB de RAM para estudiar?', a: 'Sí para documentos, navegador y videollamadas. Si programás o dejás muchas pestañas abiertas, conviene 16 GB.' },
       { q: '¿Qué conviene para trabajar desde casa?', a: 'Ryzen 5 o Core i5, 16 GB de RAM y SSD de 512 GB, con cámara y Wi-Fi que figuren en la publicación.' },
       { q: '¿Cuánto sale una buena notebook para estudiar en Argentina?', a: 'Cambia todos los días según modelo, RAM y vendedor. Compará las de Ryzen 5 o Core i5 con SSD de 512 GB en la lista y confirmá el precio en la publicación.' },
-      { q: '¿Conviene comprarla antes de Navidad?', a: 'Si el modelo está igual o por debajo de su precio habitual (figura en la lista de arriba), sí: comprando antes asegurás la entrega. Si hoy está caro frente a su historial y no te urge, esperá.' },
+      { q: '¿Conviene comprarla en vacaciones o esperar a que empiecen las clases?', a: 'Si el modelo está igual o por debajo de su precio habitual, compralo ahora y llegás a las clases con la notebook probada. Si hoy está caro frente a su historial, esperá y volvé a mirar. Nadie puede asegurar cuánto va a costar en marzo.' },
+      { q: '¿14 o 15,6 pulgadas para la facultad?', a: 'De 14 si la llevás todos los días en la mochila; de 15,6 si queda casi siempre en el escritorio y querés ver planillas más cómodo.' },
       { q: '¿Sirve una notebook con Celeron o 4 GB?', a: 'Solo para navegar y tareas livianas. Para estudiar toda una carrera queda corta enseguida.' },
     ],
     enlaces: [
       { href: '/guias/notebook-para-la-facultad', texto: 'Notebook para la facultad según la carrera' },
-      { href: '/guias/que-notebook-regalar-en-navidad', texto: 'Qué notebook regalar en Navidad' },
+      { href: '/guias/que-notebook-comprar-segun-presupuesto-diciembre-2026', texto: 'Qué notebook comprar según tu presupuesto' },
       { href: '/guias/notebook-14-o-15-pulgadas', texto: 'Notebook de 14 o 15 pulgadas' },
       { href: '/precio-hoy/notebook', texto: 'Precio de las notebooks hoy' },
       { href: '/comparador/notebooks', texto: 'Comparador de notebooks' },

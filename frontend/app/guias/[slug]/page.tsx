@@ -8,6 +8,7 @@ import Link from 'next/link'
 import { descripcionSeo, tituloSeo } from '@/lib/seo'
 import { guiaCarosViva, SLUG_GUIA_CAROS } from '@/lib/guia-caros-viva'
 import { airesPortatilSplit, SLUG_PORTATIL_SPLIT } from '@/lib/aires-portatil-split-vivo'
+import { notebooksEstudio, SLUG_NOTEBOOK_ESTUDIO } from '@/lib/notebooks-estudio-vivo'
 import { notFound } from 'next/navigation'
 import Footer from '@/components/Footer'
 import AvisoBFRubro from '@/components/AvisoBFRubro'
@@ -173,10 +174,13 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
   const regalos = esGuiaRegalos1219(base.slug) ? await cargarRegalos1219(base.slug) : null
   // Aire portátil o split: tabla y precios del catálogo, solo si se leyeron hoy o ayer.
   const aires = base.slug === SLUG_PORTATIL_SPLIT ? airesPortatilSplit(getProductos()) : null
+  // Notebook para estudiar: mismo criterio (tabla y frase solo con precios leídos hoy o ayer).
+  const estudio = base.slug === SLUG_NOTEBOOK_ESTUDIO ? notebooksEstudio(getProductos()) : null
+  const conPrecio = aires ?? estudio
   const g = viva
     ? { ...base, respuestaCorta: viva.respuestaCorta, faq: [...viva.faq, ...(base.faq ?? []).filter(f => !/llegue antes del 24|aseguro de que llegue/i.test(f.q))] }
-    : aires
-    ? { ...base, respuestaCorta: `${base.respuestaCorta} ${aires.frase}`, tabla: aires.tabla }
+    : conPrecio
+    ? { ...base, respuestaCorta: `${base.respuestaCorta} ${conPrecio.frase}`, tabla: conPrecio.tabla }
     : base
   // Guías de Black Friday 2026 (lib/guias-bf-2026.ts): recomendado y botón de afiliado arriba, sin descuentos.
   if (g.bf) return <GuiaBFPage g={g} />

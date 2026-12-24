@@ -23,6 +23,8 @@ export const metadata: Metadata = {
   other: {
     'p:domain_verify': '3c5e4d7f4737f0be87f52b88e610cc68',
     'mitgo-verification': '867ba166-b7a2-45b6-bea4-60f61c7def59',
+    // Verificación de FlexOffers (24/12/2026).
+    'fo-verify': '6608fc9d-0789-4eb5-8360-505c97a50ce3',
   },
   title: 'CalculadoraML — Productos rentables de Mercado Libre',
   description: 'Descubrí los 50 productos más rentables de Mercado Libre hoy. Calculadora de ganancia incluida, gratis y actualizada a diario.',

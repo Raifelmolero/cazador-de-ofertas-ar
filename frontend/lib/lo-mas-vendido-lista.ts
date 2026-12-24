@@ -219,6 +219,7 @@ export interface ListaLlega {
 /** Lista de «Llegan antes del 24»: null si ya pasó el 23/12, si la lectura no es de hoy o si quedan menos de MIN. */
 export function lleganAntesVigente(raw: unknown, ahora: Date = new Date()): ListaLlega | null {
   if (!esObj(raw) || !Array.isArray(raw.productos)) return null
+  if (raw.retirado === true) return null // relectura del día: ya no prometen entrega antes del 24
   const hoy = diaISO(ahora.toISOString())
   if (hoy >= FIN_LLEGAN_ANTES) return null
   const vistos = new Set<string>()
@@ -240,4 +241,42 @@ export function lleganAntesVigente(raw: unknown, ahora: Date = new Date()): List
   if (productos.length < MIN_LLEGAN_ANTES) return null
   const actualizado = fechaOk(raw.actualizado) ? raw.actualizado : productos.reduce((m, p) => (p.leido_en > m ? p.leido_en : m), '')
   return { actualizado, productos: productos.slice(0, MAX_LLEGAN_ANTES) }
+}
+
+// ── «Regalos caros para Reyes» (portada, desde el 25/12/2026) ───────────────────────────────────────────────
+// Reemplaza a «Llegan antes del 24» cuando éste se apaga. Ticket alto con precio público leído hace ≤ MAX_DIAS_PRECIO
+// días; el tachado solo si la ficha lo traía; sin promesa de entrega (no depende del día). Se oculta solo fuera de fecha.
+export const INICIO_REYES = '2026-12-25'
+export const FIN_REYES = '2027-01-05'
+export const PISO_REYES = 800_000
+export const MIN_REYES = 3
+export const MAX_REYES = 6
+
+export interface ProductoReyes extends ProductoTop {
+  full: boolean
+}
+
+export interface ListaReyes {
+  actualizado: string
+  productos: ProductoReyes[]
+}
+
+export function reyesVigente(raw: unknown, ahora: Date = new Date()): ListaReyes | null {
+  if (!esObj(raw) || !Array.isArray(raw.productos)) return null
+  const hoy = diaISO(ahora.toISOString())
+  if (hoy < INICIO_REYES || hoy > FIN_REYES) return null
+  const vistos = new Set<string>()
+  const productos: ProductoReyes[] = []
+  for (const crudo of raw.productos) {
+    const base = validarProducto(crudo, ahora)
+    if (!base || !esObj(crudo)) continue
+    if (base.precio < PISO_REYES) continue
+    if (vistos.has(base.id)) continue
+    vistos.add(base.id)
+    productos.push({ ...base, full: crudo.full === true })
+  }
+  productos.sort((a, b) => a.orden - b.orden)
+  if (productos.length < MIN_REYES) return null
+  const actualizado = fechaOk(raw.actualizado) ? raw.actualizado : productos.reduce((m, p) => (p.leido_en > m ? p.leido_en : m), '')
+  return { actualizado, productos: productos.slice(0, MAX_REYES) }
 }

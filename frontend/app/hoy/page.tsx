@@ -8,6 +8,7 @@ import { conDestacada, conSpark, ofertasHoyLight } from '@/lib/ofertashoy'
 import BackToTop from '@/components/BackToTop'
 import CtaFijoML from '@/components/CtaFijoML'
 import TarjetaTop from '@/components/TarjetaTop'
+import PortadaCaras from '@/components/PortadaCaras'
 import type { OfertaLight } from '@/components/OfertaCard'
 import { cargarLoMasVendido } from '@/lib/lo-mas-vendido-datos'
 import { armarDestacado, precioBarraFija } from '@/lib/destacado-portada'
@@ -71,11 +72,15 @@ import CarruselRegalos from '@/components/CarruselRegalos'
 import LoMasVendido from '@/components/LoMasVendido'
 import EnTendencia from '@/components/EnTendencia'
 import { cargarEnTendencia } from '@/lib/en-tendencia'
-import LleganAntes from '@/components/LleganAntes'
-import { cargarLleganAntes } from '@/lib/llegan-antes'
+import RegalosReyes from '@/components/RegalosReyes'
+import { cargarReyes } from '@/lib/reyes'
 import RegalosPorPrecio from '@/components/RegalosPorPrecio'
 // DEALS_URL: dominio propio de la marca de ofertas; su raíz sirve esta página
 // (rewrite en next.config.mjs), así que el canonical consolida todo ahí.
+
+// 23/12: la portada se regenera sola cada hora (ISR): las secciones con fecha («Regalos caros para Reyes» desde el 25/12) aparecen
+// sin otro deploy, y los datos de GitHub raw (revalidate 1 h) se vuelven a leer. «Llegan antes del 24» se retiró de /hoy.
+export const revalidate = 3600
 
 export const metadata: Metadata = {
   title: 'Ofertas de Mercado Libre hoy: precios y cuál conviene comprar',
@@ -220,7 +225,7 @@ export default async function HoyPage() {
   // lista no tiene ninguno, queda el criterio anterior. Antes: rangoQueVende ($300 mil a $1,5 M) → top5.
   const listaTop = (await cargarLoMasVendido()).productos
   const enTendencia = await cargarEnTendencia() // null si hay menos de 3 con precio de ≤ 7 días
-  const lleganAntes = await cargarLleganAntes() // null si la lectura no es de hoy, ya es 24/12 o hay menos de 2
+  const reyes = await cargarReyes() // 25/12–5/1: null fuera de fecha, con precios de más de 7 días o con menos de 3
   const regalosTop = listaTop.filter(p => p.precio >= 1_000_000)
   // 15/12 (Vercel Analytics: mucha gente en la portada, casi nadie en las páginas caras): arriba de todo va el regalo
   // destacado (data/destacado-portada.json; precio solo si se leyó hoy) y el acceso a la guía de regalos de Navidad.
@@ -375,11 +380,11 @@ export default async function HoyPage() {
       {/* Header */}
       <header className="sticky top-0 z-10 border-b border-zinc-900 bg-zinc-950/85 backdrop-blur-md">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-1 sm:py-3.5 flex items-center justify-between gap-2">
-          {/* Clarity 21-23/10: el logo se tocaba sin respuesta; lleva a las ofertas */}
-          <a href="#ofertas" className="font-display text-base sm:text-lg font-extrabold tracking-tight flex min-h-11 min-w-0 items-center gap-2 leading-tight sm:shrink-0 sm:whitespace-nowrap">
+          {/* Clarity 21-23/10 y 22/12: el logo se tocaba sin respuesta; recarga la portada */}
+          <Link href="/" className="presionable font-display text-base sm:text-lg font-extrabold tracking-tight flex min-h-11 min-w-0 items-center gap-2 leading-tight sm:shrink-0 sm:whitespace-nowrap">
             <Image src="/personaje/avatar-64.webp" alt="Don Ofertín" width={32} height={32} className="rounded-full" priority />
             <span className="text-yellow-400">Cazador de Ofertas</span>
-          </a>
+          </Link>
           <nav aria-label="Rubros" className="hidden xl:flex items-center gap-3 whitespace-nowrap text-[13px] font-semibold text-zinc-400">
             {NICHOS.map(n => (
               <a key={n.slug} href={`/${n.slug}`} className="hover:text-yellow-300 transition-colors">
@@ -445,8 +450,9 @@ export default async function HoyPage() {
               </ul>
             </section>
           )}
-          {/* 19/12: ticket alto en oferta con FULL y entrega leída hoy (data/llegan-antes-del-24.json; se oculta solo). */}
-          {lleganAntes && <LleganAntes lista={lleganAntes} />}
+          <PortadaCaras />
+          {/* 25/12: pasa de «Llegan antes del 24» a regalos caros para Reyes (data/reyes-caros.json; se oculta solo). */}
+          {reyes && <RegalosReyes lista={reyes} />}
           {enlaceNavidadVigente() && (
             <nav aria-label="Guía de regalos de Navidad" data-seccion="hoy_guia_regalos" className="mt-3">
               <Link

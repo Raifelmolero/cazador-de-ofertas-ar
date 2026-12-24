@@ -1,6 +1,6 @@
 {
-  "_nota": "Sección «Llegan antes del 24» de la portada (/hoy). Solo ticket alto (desde $1.500.000) con oferta verificada (precio tachado en la misma lectura), «Almacenado y enviado por Full» y texto de entrega leído en la ficha pública viva el mismo día. Precio = el PÚBLICO (nunca «Mejor precio», «Lo viste a…» ni cupones). La entrega depende del día y del código postal: la sección se oculta sola si la lectura no es de hoy, desde el 24/12 o con menos de 2 productos. Leídos el 20/12/2026 entre las 09:12 y las 09:14 (hora argentina).",
-  "actualizado": "2026-12-20T09:14:00-03:00",
+  "_nota": "RETIRADA el 23/12 a las 19:40: las 4 fichas (MacBook Neo, iPhone 17 negro, MacBook Air M5, Moto Signature 27) ya dicen «Llega gratis el sábado», así que no prometen entrega antes del 24. La sección queda oculta (retirado = true). Sección «Llegan antes del 24» de la portada (/hoy). Solo ticket alto (desde $1.500.000) con oferta verificada (precio tachado en la misma lectura), «Almacenado y enviado por Full» y texto de entrega leído en la ficha pública viva el mismo día. Precio = el PÚBLICO (nunca «Mejor precio», «Lo viste a…» ni cupones). La entrega depende del día y del código postal: la sección se oculta sola si la lectura no es de hoy, desde el 24/12 o con menos de 2 productos. Leídos el 23/12/2026 a las 08:03 (hora argentina). La Galaxy Book4 salió: su precio bajó de $2.467.027 a $1.642.352 (48% OFF) en tres días y el tachado no es confiable. Hay que releer antes de las 20: si la ficha ya dice «sábado» o no figura Full, sacar el producto.",
+  "actualizado": "2026-12-23T08:03:00-03:00",
   "productos": [
     {
       "id": "MLA1066172678",
@@ -9,26 +9,12 @@
       "precio": 1799999,
       "precio_tachado": 2369999,
       "full": true,
-      "entrega": "Llega gratis mañana",
+      "entrega": "Llega antes de Navidad",
       "url": "https://www.mercadolibre.com.ar/p/MLA1066172678",
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_634656-MLA107398730850_032026-O.webp",
-      "nota": "Vendedor: MERCADOLIBRE_IMPORTACIONES (Tienda oficial Apple). Almacenado y enviado por Full. La publicación mostraba «Llega gratis mañana».",
-      "leido_en": "2026-12-20T09:12:00-03:00",
+      "nota": "Vendedor: MERCADOLIBRE_IMPORTACIONES (Tienda oficial Apple). Almacenado y enviado por Full. Ficha leída el 23/12 a las 08:03: «Llega gratis hoy» (comprando dentro del horario que marca la ficha); la leyenda dice «antes de Navidad» porque el horario de corte cambia en el día.",
+      "leido_en": "2026-12-23T08:03:00-03:00",
       "orden": 1
-    },
-    {
-      "id": "MLAU3668115603",
-      "titulo": "Samsung Galaxy Book4 Intel Core i5 16GB 512GB SSD Silver",
-      "categoria": "Notebooks",
-      "precio": 2467027,
-      "precio_tachado": 3159999,
-      "full": true,
-      "entrega": "Llega gratis mañana",
-      "url": "https://www.mercadolibre.com.ar/galaxy-book4-i5/up/MLAU3668115603",
-      "imagen": "https://http2.mlstatic.com/D_NQ_NP_731450-MLA100864639795_122025-O.webp",
-      "nota": "Vendedor: Tienda oficial Samsung. Almacenado y enviado por Full. La publicación mostraba «Llega gratis mañana».",
-      "leido_en": "2026-12-20T09:12:00-03:00",
-      "orden": 2
     },
     {
       "id": "MLA1055308917",
@@ -37,12 +23,12 @@
       "precio": 2499999,
       "precio_tachado": 2999999,
       "full": true,
-      "entrega": "Llega gratis mañana",
+      "entrega": "Llega antes de Navidad",
       "url": "https://www.mercadolibre.com.ar/apple-iphone-17-256-gb-negro-distribuidor-autorizado/p/MLA1055308917",
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_908347-MLA104127137314_012026-O.webp",
-      "nota": "Vendedor: MERCADOLIBRE_IMPORTACIONES (Tienda oficial Apple, MercadoLíder Platinum). Almacenado y enviado por Full. La publicación mostraba «Llega gratis mañana».",
-      "leido_en": "2026-12-20T09:14:00-03:00",
-      "orden": 3
+      "nota": "Vendedor: MERCADOLIBRE_IMPORTACIONES (Tienda oficial Apple, MercadoLíder Platinum). Almacenado y enviado por Full. Ficha leída el 23/12 a las 08:03: «Llega gratis hoy» (comprando dentro del horario que marca la ficha); la leyenda dice «antes de Navidad» porque el horario de corte cambia en el día.",
+      "leido_en": "2026-12-23T08:03:00-03:00",
+      "orden": 2
     },
     {
       "id": "MLA1066159867",
@@ -51,12 +37,12 @@
       "precio": 3399999,
       "precio_tachado": 3879999,
       "full": true,
-      "entrega": "Llega gratis mañana",
+      "entrega": "Llega antes de Navidad",
       "url": "https://www.mercadolibre.com.ar/p/MLA1066159867",
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_856257-MLA108047646197_032026-O.webp",
-      "nota": "Vendedor: MERCADOLIBRE_IMPORTACIONES (Tienda oficial Apple). Almacenado y enviado por Full. La publicación mostraba «Llega gratis mañana».",
-      "leido_en": "2026-12-20T09:13:00-03:00",
-      "orden": 4
+      "nota": "Vendedor: MERCADOLIBRE_IMPORTACIONES (Tienda oficial Apple). Almacenado y enviado por Full. Ficha leída el 23/12 a las 08:03: «Llega gratis hoy» (comprando dentro del horario que marca la ficha); la leyenda dice «antes de Navidad» porque el horario de corte cambia en el día.",
+      "leido_en": "2026-12-23T08:03:00-03:00",
+      "orden": 3
     },
     {
       "id": "MLA81055912",
@@ -65,12 +51,13 @@
       "precio": 3158749,
       "precio_tachado": 3499999,
       "full": true,
-      "entrega": "Llega gratis mañana",
+      "entrega": "Llega antes de Navidad",
       "url": "https://www.mercadolibre.com.ar/p/MLA81055912",
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_997869-MLA118593992652_102026-O.webp",
-      "nota": "Vendedor: Tienda oficial Mercado Libre. Almacenado y enviado por Full. La publicación mostraba «Llega gratis mañana».",
-      "leido_en": "2026-12-20T09:13:00-03:00",
-      "orden": 5
+      "nota": "Vendedor: Tienda oficial Mercado Libre. Almacenado y enviado por Full. Ficha leída el 23/12 a las 08:03: «Llega gratis hoy» (comprando dentro del horario que marca la ficha); la leyenda dice «antes de Navidad» porque el horario de corte cambia en el día.",
+      "leido_en": "2026-12-23T08:03:00-03:00",
+      "orden": 4
     }
-  ]
+  ],
+  "retirado": true
 }

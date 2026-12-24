@@ -147,7 +147,7 @@ export default async function ComparadorPage({ params }: { params: Promise<{ slu
             <span className="text-zinc-300">Comparador de {c.plural}</span>
           </nav>
           <h1 className="font-display text-3xl sm:text-5xl font-black leading-[1.05] tracking-tight mb-4 [text-wrap:balance]">{c.titulo}</h1>
-          <p className="max-w-3xl text-zinc-400 leading-relaxed [text-wrap:pretty] line-clamp-3 sm:line-clamp-none">{c.intro}</p>
+          <p className="max-w-3xl text-zinc-400 leading-relaxed [text-wrap:pretty] line-clamp-2 sm:line-clamp-none">{c.intro}</p>
           <p className="mt-3 text-sm text-zinc-500">
             {equipos.length} {c.plural} · {enOferta} en oferta hoy · <LastUpdated scrapedAt={getScrapedAt().toISOString()} />.
           </p>
@@ -165,7 +165,8 @@ export default async function ComparadorPage({ params }: { params: Promise<{ slu
                   <a href={e.url} target="_blank" rel="noopener noreferrer sponsored" className="group block h-full rounded-xl border border-zinc-800 bg-zinc-900/60 px-4 py-3 text-sm hover:border-yellow-400/50 transition-colors">
                     <span className="text-zinc-400">{q[0].toUpperCase() + q.slice(1)}:</span>{' '}
                     <span className="font-semibold text-zinc-100 group-hover:text-yellow-400">{e.titulo}</span>{' '}
-                    <strong className="text-yellow-400 whitespace-nowrap">{pesos(e.precio)} ↗</strong>
+                    <strong className="text-yellow-400 whitespace-nowrap">{pesos(e.precio)}</strong>
+                    <span className="mt-2 flex min-h-11 items-center justify-center rounded-lg bg-[#FACC15] font-bold text-black">Ver en Mercado Libre →</span>
                   </a>
                 </li>
               ))}

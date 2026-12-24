@@ -57,7 +57,11 @@ export default function ClicsML() {
         if (nuevo) a.href = nuevo
       })
     }
-    barrer()
+    // Calculadora (22/12): sin barrido. El panel contaba miles de clics `calcml` y 0 ventas, y en
+    // Analytics casi no había toques: los links se marcaban solos al cargar y los seguía cualquier
+    // robot. Ahí `calcml` sale solo cuando alguien toca el link (marcarSitio); si no, queda `web`.
+    const conBarrido = !(CALCULADORA.test(window.location.hostname) && etiqueta === ETIQUETA_CALC)
+    if (conBarrido) barrer()
     let pendiente = 0
     const mo = new MutationObserver(() => {
       if (pendiente) return
@@ -66,7 +70,7 @@ export default function ClicsML() {
         barrer()
       }, 300)
     })
-    mo.observe(document.body, { childList: true, subtree: true })
+    if (conBarrido) mo.observe(document.body, { childList: true, subtree: true })
     const eventos = ['pointerdown', 'touchstart', 'mousedown', 'click', 'auxclick', 'contextmenu', 'keydown'] as const
     for (const ev of eventos) document.addEventListener(ev, marcarSitio, { capture: true, passive: true })
     const onClick = (e: MouseEvent) => {

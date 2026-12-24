@@ -467,7 +467,7 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
         )}
 
         {equipos.length > 0 && (
-          <section className="mb-8" aria-label={g.equipos!.titulo}>
+          <section id="equipos" className="mb-8 scroll-mt-16" aria-label={g.equipos!.titulo}>
             <p className="text-xs font-bold tracking-widest text-yellow-400 mb-1">🔥 PRECIOS DE HOY EN MERCADO LIBRE</p>
             <h2 className="font-display text-lg sm:text-xl font-black mb-3">{g.equipos!.titulo}</h2>
             <ul className="space-y-2">
@@ -565,7 +565,7 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
                   <p key={t}>{t}</p>
                 ))}
                 {s.link && (
-                  <Link href={s.link.href} className="inline-flex min-h-11 items-center font-bold text-yellow-400 hover:underline">
+                  <Link href={s.link.href} data-seccion="guia_seccion_link" className="inline-flex min-h-11 items-center font-bold text-yellow-400 hover:underline">
                     {s.link.texto} →
                   </Link>
                 )}

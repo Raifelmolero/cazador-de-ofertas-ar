@@ -35,6 +35,7 @@ import { categoriaPrioritaria, cupoComputacion, elegirMezcla, esExcluidaDeDestac
 import { elegirAncla } from '@/lib/ancla-oferta'
 import CtaAncla from '@/components/CtaAncla'
 import AtajosCelular from '@/components/AtajosCelular'
+import CarruselCategorias from '@/components/CarruselCategorias'
 import ChipsHero, { BotonMinimos, type ChipHero } from '@/components/ChipsHero'
 import NavInferior from '@/components/NavInferior'
 import AvisoSeguir from '@/components/AvisoSeguir'
@@ -505,6 +506,7 @@ export default async function HoyPage() {
           {anclaHome && anclaHome.id_ml !== destacado?.p.id && <CtaAncla producto={anclaHome} seccion="ancla_home" titulo="Oferta para ver ahora" />}
           <div className="mt-4 space-y-3">
             <ChipsHero titulo="¿Cuánto querés gastar?" chips={chipsPresupuesto} />
+            <CarruselCategorias />
             <ChipsHero titulo="¿Qué buscás?" chips={chipsRubro} />
           </div>
           {(navidad.length > 0 || verano.length > 0) && (

@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-23T04:40:39+00:00",
+  "generado": "2026-12-24T04:46:02+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -10,11 +10,11 @@
       "frecuencia": "3 veces por día (12:00, 17:00 y 21:00)",
       "badge": "Automático · 3×/día",
       "ventana_horas": 18,
-      "ultima_actividad": "2026-12-23T04:40:38+00:00",
+      "ultima_actividad": "2026-12-24T04:46:02+00:00",
       "agentes": [
         {
           "nombre": "Cazador (bot)",
-          "tarea": "Revisó 3725 productos en la última corrida"
+          "tarea": "Revisó 3578 productos en la última corrida"
         }
       ],
       "metricas": [
@@ -23,12 +23,12 @@
           "valor": 5
         },
         {
-          "label": "Telegram",
+          "label": "whatsapp_kit",
           "valor": 3
         },
         {
-          "label": "whatsapp_kit",
-          "valor": 3
+          "label": "Telegram",
+          "valor": 2
         },
         {
           "label": "Threads",
@@ -40,7 +40,7 @@
         }
       ],
       "metricas_titulo": "Publicaciones en las últimas 24 h",
-      "ultimo_trabajo": "65 Oled S90f 4k Samsung Vision Ai Smart Tv"
+      "ultimo_trabajo": "Colchón Belmo Pocket 1 - 2 Plazas 190x140 28 Cm Altura Color Azul"
     },
     {
       "id": "investigacion",
@@ -202,7 +202,7 @@
       "automatico": true,
       "frecuencia": "Diario (08:00)",
       "badge": "Diario 08:00",
-      "ultima_actividad": "2026-12-22T17:51:21+00:00",
+      "ultima_actividad": "2026-12-23T17:43:57+00:00",
       "ventana_horas": 26,
       "agentes": [
         {
@@ -214,7 +214,7 @@
       "entregas": [
         {
           "fecha": "",
-          "titulo": "✖ Última publicación hace 12 h"
+          "titulo": "✖ Última publicación hace 13 h"
         },
         {
           "fecha": "",

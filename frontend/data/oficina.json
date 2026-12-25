@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-24T20:32:55+00:00",
+  "generado": "2026-12-25T04:30:03+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -10,37 +10,37 @@
       "frecuencia": "3 veces por día (12:00, 17:00 y 21:00)",
       "badge": "Automático · 3×/día",
       "ventana_horas": 18,
-      "ultima_actividad": "2026-12-24T20:32:55+00:00",
+      "ultima_actividad": "2026-12-25T04:30:03+00:00",
       "agentes": [
         {
           "nombre": "Cazador (bot)",
-          "tarea": "Revisó 3818 productos en la última corrida"
+          "tarea": "Revisó 3364 productos en la última corrida"
         }
       ],
       "metricas": [
         {
           "label": "Facebook",
-          "valor": 8
+          "valor": 7
+        },
+        {
+          "label": "whatsapp_kit",
+          "valor": 6
+        },
+        {
+          "label": "Telegram",
+          "valor": 3
         },
         {
           "label": "Threads",
           "valor": 3
         },
         {
-          "label": "whatsapp_kit",
-          "valor": 3
-        },
-        {
           "label": "Instagram",
-          "valor": 2
-        },
-        {
-          "label": "Telegram",
-          "valor": 2
+          "valor": 1
         }
       ],
       "metricas_titulo": "Publicaciones en las últimas 24 h",
-      "ultimo_trabajo": "Notebook Asus Zenbook 14 Oled Amd Ryzen 7 8840hs 16gb 1tb"
+      "ultimo_trabajo": "Pc Gamer Ryzen 9 9950x3d 32gb Ram 1tb M2 Rtx 5070 Ti 16gb 1 Tb 32 Gb Rtx 5070 Ti"
     },
     {
       "id": "investigacion",

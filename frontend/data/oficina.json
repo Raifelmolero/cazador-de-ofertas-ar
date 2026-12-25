@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-24T04:46:02+00:00",
+  "generado": "2026-12-25T04:30:03+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -10,29 +10,29 @@
       "frecuencia": "3 veces por día (12:00, 17:00 y 21:00)",
       "badge": "Automático · 3×/día",
       "ventana_horas": 18,
-      "ultima_actividad": "2026-12-24T04:46:02+00:00",
+      "ultima_actividad": "2026-12-25T04:30:03+00:00",
       "agentes": [
         {
           "nombre": "Cazador (bot)",
-          "tarea": "Revisó 3578 productos en la última corrida"
+          "tarea": "Revisó 3364 productos en la última corrida"
         }
       ],
       "metricas": [
         {
           "label": "Facebook",
-          "valor": 5
+          "valor": 7
         },
         {
           "label": "whatsapp_kit",
-          "valor": 3
+          "valor": 6
         },
         {
           "label": "Telegram",
-          "valor": 2
+          "valor": 3
         },
         {
           "label": "Threads",
-          "valor": 2
+          "valor": 3
         },
         {
           "label": "Instagram",
@@ -40,7 +40,7 @@
         }
       ],
       "metricas_titulo": "Publicaciones en las últimas 24 h",
-      "ultimo_trabajo": "Colchón Belmo Pocket 1 - 2 Plazas 190x140 28 Cm Altura Color Azul"
+      "ultimo_trabajo": "Pc Gamer Ryzen 9 9950x3d 32gb Ram 1tb M2 Rtx 5070 Ti 16gb 1 Tb 32 Gb Rtx 5070 Ti"
     },
     {
       "id": "investigacion",
@@ -202,7 +202,7 @@
       "automatico": true,
       "frecuencia": "Diario (08:00)",
       "badge": "Diario 08:00",
-      "ultima_actividad": "2026-12-23T17:43:57+00:00",
+      "ultima_actividad": "2026-12-24T17:32:48+00:00",
       "ventana_horas": 26,
       "agentes": [
         {

@@ -2,20 +2,12 @@
   "_nota": "Cupones del día que Mercado Libre manda al canal oficial de Afiliados (grupo «Ofertas MELI», para difundir). Solo códigos de ahí; nunca inventados. Se esconden solos al vencer. Campo `confirmado` (YYYY-MM-DD, día argentino): se carga SOLO si el cupón se vio funcionando en Mercado Libre ESE día; la página «Cupones de Mercado Libre hoy» muestra únicamente los vigentes con confirmado == hoy (sin `confirmado` no se muestran). `confirmadoHora` (HH:MM, hora argentina) es opcional. `link`, si hay, debe ser de mercadolibre.com.ar. La página baja este archivo desde GitHub al cargar, así que un commit `datos:` actualiza el sitio sin deploy.",
   "cupones": [
     {
-      "codigo": "NOCHEBUENA50K",
-      "descuento": 50000,
-      "minimo": 500000,
-      "hasta": "2026-12-22T23:59:00-03:00",
-      "condiciones": "Cupón de Navidad del 22/12. Puede agotarse.",
-      "campania": "Navidad"
-    },
-    {
-      "codigo": "REGALONAV80K",
-      "descuento": 80000,
-      "minimo": 800000,
-      "hasta": "2026-12-22T23:59:00-03:00",
-      "condiciones": "Cupón de Navidad del 22/12. Puede agotarse.",
-      "campania": "Navidad"
+      "codigo": "VERANOEXPLOTA",
+      "descuento": 15000,
+      "minimo": 150000,
+      "hasta": "2026-12-24T23:59:00-03:00",
+      "condiciones": "Solo por hoy (24/12). Puede agotarse.",
+      "campania": "Verano"
     }
   ]
 }

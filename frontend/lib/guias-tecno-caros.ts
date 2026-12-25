@@ -11,6 +11,7 @@ const FECHA_TVP = '2026-12-17'
 const FECHA_NBP = '2026-12-19'
 const FECHA_AIRE = '2026-12-20'
 const FECHA_LAV = '2026-12-21'
+const FECHA_6575 = '2026-12-25'
 
 export const GUIAS_TECNO_CAROS: Guia[] = [
   {
@@ -208,6 +209,7 @@ export const GUIAS_TECNO_CAROS: Guia[] = [
       { href: '/precio-hoy/smart-tv-65-pulgadas', texto: 'Precio de un smart TV de 65" hoy' },
       { href: '/mejores/mejores-tv-55-65-pulgadas', texto: 'TV de 55 y 65 pulgadas, comparados' },
       { href: '/guias/de-cuantas-pulgadas-comprar-el-smart-tv', texto: 'Pulgadas según la distancia' },
+      { href: '/guias/smart-tv-65-o-75-pulgadas', texto: '65 o 75 pulgadas: cuál conviene' },
       { href: '/guias/smart-tv-para-ps5', texto: 'Smart TV para PS5' },
       { href: '/comparador/smart-tv', texto: 'Comparador de smart TV' },
     ],
@@ -604,6 +606,52 @@ export const GUIAS_TECNO_CAROS: Guia[] = [
       { href: '/guias/regalos-tecnologicos-grandes-navidad', texto: 'Más regalos tecnológicos grandes' },
     ],
   },
+  {
+    slug: 'smart-tv-65-o-75-pulgadas',
+    titulo: 'Smart TV de 65 o 75 pulgadas: cuál conviene comprar',
+    seoTitulo: 'Smart TV de 65 o 75 pulgadas: cuál conviene comprar',
+    seoDescripcion: '65 o 75 pulgadas: distancia al sillón, medidas reales, qué pesa más entre tamaño y panel, y qué revisar antes de comprar.',
+    descripcion: 'Comparativa 65" vs 75": distancia recomendada, cuánto ocupa cada uno, tamaño contra calidad de panel y qué mirar antes de pagar.',
+    pregunta: '¿Conviene un smart TV de 65 o de 75 pulgadas?',
+    respuestaCorta:
+      'Si te sentás a menos de 3 metros o el mueble es justo, andá por 65". Si estás a 3 metros o más y tenés unos 170 cm libres de ancho, el 75" se disfruta más: tiene cerca de un tercio más de pantalla. Con un presupuesto parecido, a veces hay que elegir entre un 75" UHD y un 65" con mejor panel.',
+    secciones: [
+      {
+        h: 'Tamaño o panel: qué priorizar',
+        p: [
+          'Para fútbol y series en un living grande y de lejos, el tamaño suele pesar más que el tipo de panel.',
+          'Para cine de noche o juegos, y si te sentás a unos 2,5 metros, conviene un 65" con mejor panel (QLED o Neo QLED) antes que un 75" básico.',
+          'Antes de decidir por el precio, fijate en la publicación la frecuencia de actualización, los puertos HDMI y el sistema de cada modelo.',
+        ],
+      },
+      {
+        h: 'Cuánto ocupa cada uno',
+        p: [
+          'Un 65" tiene 165 cm de diagonal y cerca de 144 cm de ancho. Un 75" tiene 190 cm de diagonal y cerca de 166 cm de ancho, sin contar el marco.',
+          'Si va sobre un mueble, mirá dónde van las patas. Si va colgado, revisá la medida VESA y que la pared aguante el peso que figura en la ficha.',
+        ],
+        link: { href: '/guias/de-cuantas-pulgadas-comprar-el-smart-tv', texto: 'Pulgadas según la distancia' },
+      },
+      {
+        h: 'Antes de comprar un 75"',
+        p: [
+          'Medí la puerta, el pasillo y el ascensor: la caja es bastante más grande que la pantalla.',
+          'Revisá en la publicación quién vende, la garantía y el envío a tu código postal. Al recibirlo, comprobá que la pantalla no llegue golpeada.',
+        ],
+      },
+    ],
+    faq: [
+      { q: '¿A qué distancia conviene un TV de 75 pulgadas?', a: 'Con un TV 4K, desde unos 3 metros. Entre 2,5 y 3 metros suele ir mejor un 65".' },
+      { q: '¿Cuánto más grande es un 75 que un 65?', a: 'Cerca de un tercio más de superficie de pantalla y unos 22 cm más de ancho.' },
+      { q: '¿Conviene un 75 pulgadas UHD o un 65 con mejor panel?', a: 'Si mirás de lejos, el 75". Si mirás de noche cine o juegos y estás más cerca, el 65" con mejor panel.' },
+    ],
+    enlaces: [
+      { href: '/guias/smart-tv-65-pulgadas-cual-comprar', texto: 'Smart TV de 65 pulgadas: cuál comprar' },
+      { href: '/guias/de-cuantas-pulgadas-comprar-el-smart-tv', texto: 'Pulgadas según la distancia' },
+      { href: '/comparador/smart-tv', texto: 'Comparador de smart TV' },
+    ],
+    categoria: { slug: 'smart-tv', nombre: 'smart TV' },
+  },
 ]
 
-export const FECHAS_GUIAS_TECNO_CAROS = Object.fromEntries(GUIAS_TECNO_CAROS.map(g => [g.slug, { publicada: FECHA, modificada: g.slug === 'smart-tv-65-pulgadas-cual-comprar' ? FECHA_65 : g.slug === 'mejor-notebook-calidad-precio-para-estudiar-y-trabajar' ? FECHA_NB : g.slug === 'que-celular-comprar-segun-presupuesto-diciembre-2026' ? FECHA_CEL : g.slug === 'que-smart-tv-comprar-segun-presupuesto-diciembre-2026' ? FECHA_TVP : g.slug === 'que-notebook-comprar-segun-presupuesto-diciembre-2026' ? FECHA_NBP : g.slug === 'que-aire-acondicionado-comprar-segun-presupuesto-diciembre-2026' ? FECHA_AIRE : g.slug === 'que-lavarropas-comprar-segun-presupuesto-diciembre-2026' ? FECHA_LAV : g.slug === 'ps5-o-nintendo-switch-2-cual-regalar' ? '2026-12-18' : FECHA }]))
+export const FECHAS_GUIAS_TECNO_CAROS = Object.fromEntries(GUIAS_TECNO_CAROS.map(g => [g.slug, { publicada: g.slug === 'smart-tv-65-o-75-pulgadas' ? FECHA_6575 : FECHA, modificada: g.slug === 'smart-tv-65-o-75-pulgadas' ? FECHA_6575 : g.slug === 'smart-tv-65-pulgadas-cual-comprar' ? FECHA_65 : g.slug === 'mejor-notebook-calidad-precio-para-estudiar-y-trabajar' ? FECHA_NB : g.slug === 'que-celular-comprar-segun-presupuesto-diciembre-2026' ? FECHA_CEL : g.slug === 'que-smart-tv-comprar-segun-presupuesto-diciembre-2026' ? FECHA_TVP : g.slug === 'que-notebook-comprar-segun-presupuesto-diciembre-2026' ? FECHA_NBP : g.slug === 'que-aire-acondicionado-comprar-segun-presupuesto-diciembre-2026' ? FECHA_AIRE : g.slug === 'que-lavarropas-comprar-segun-presupuesto-diciembre-2026' ? FECHA_LAV : g.slug === 'ps5-o-nintendo-switch-2-cual-regalar' ? '2026-12-18' : FECHA }]))

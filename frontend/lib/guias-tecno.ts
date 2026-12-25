@@ -826,6 +826,7 @@ export const GUIAS_TECNO: Guia[] = [
         ],
       },
       {
+        link: { href: '/guias/smart-tv-65-o-75-pulgadas', texto: 'Comparar 65 contra 75 pulgadas' },
         h: 'Antes de comprar: medí el mueble y la pared',
         p: [
           'El ancho real de un TV es aproximadamente la diagonal × 0,87: un 55" mide unos 122 cm de ancho y un 65" unos 144 cm (sin contar el marco ni las patas). Confirmalo en la ficha de cada modelo.',

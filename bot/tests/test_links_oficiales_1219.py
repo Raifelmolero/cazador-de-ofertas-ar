@@ -24,8 +24,9 @@ class TestLinksOficiales(unittest.TestCase):
             vistos.add(l)
 
     def test_cada_id_existe_en_los_datos_del_sitio(self):
-        # los ids pueden vivir en los JSON de data/ o en lib/*.ts y app/**/*.tsx (lote 2, 20/12)
+        # los ids pueden vivir en los JSON de data/ o en lib/*.ts y app/**/*.tsx (lote 2, 20/12), y las ofertas cargadas viven en bot/state (26/12)
         archivos = list((FRONT / "data").glob("*.json")) + list((FRONT / "lib").glob("*.ts")) + list((FRONT / "app").rglob("*.tsx"))
+        archivos.append(FRONT.parent / "bot" / "state" / "ofertas_manuales.json")
         texto = "".join(f.read_text(encoding="utf-8") for f in archivos if f.name != "links-oficiales.json")
         for i in mapa():
             self.assertIn(i, texto, i)

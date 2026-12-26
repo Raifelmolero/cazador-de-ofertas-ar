@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-26T04:27:55+00:00",
+  "generado": "2026-12-26T19:33:10+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -10,17 +10,17 @@
       "frecuencia": "3 veces por día (12:00, 17:00 y 21:00)",
       "badge": "Automático · 3×/día",
       "ventana_horas": 18,
-      "ultima_actividad": "2026-12-26T04:27:55+00:00",
+      "ultima_actividad": "2026-12-26T19:22:25+00:00",
       "agentes": [
         {
           "nombre": "Cazador (bot)",
-          "tarea": "Revisó 3184 productos en la última corrida"
+          "tarea": "Revisó 3211 productos en la última corrida"
         }
       ],
       "metricas": [
         {
           "label": "Facebook",
-          "valor": 7
+          "valor": 8
         },
         {
           "label": "whatsapp_kit",
@@ -36,11 +36,11 @@
         },
         {
           "label": "Instagram",
-          "valor": 1
+          "valor": 2
         }
       ],
       "metricas_titulo": "Publicaciones en las últimas 24 h",
-      "ultimo_trabajo": "Apple iPhone Air (256 GB) - Azul cielo - Sólo eSIM - Distribuidor Autorizado"
+      "ultimo_trabajo": "Televisor Smart Tv Samsung The Frame 65 Ls03d Marco Noga..."
     },
     {
       "id": "investigacion",
@@ -202,7 +202,7 @@
       "automatico": true,
       "frecuencia": "Diario (08:00)",
       "badge": "Diario 08:00",
-      "ultima_actividad": "2026-12-25T17:29:22+00:00",
+      "ultima_actividad": "2026-12-26T16:46:09+00:00",
       "ventana_horas": 26,
       "agentes": [
         {
@@ -214,7 +214,7 @@
       "entregas": [
         {
           "fecha": "",
-          "titulo": "✖ Última publicación hace 13 h"
+          "titulo": "✖ Última publicación hace 12 h"
         },
         {
           "fecha": "",
@@ -222,7 +222,7 @@
         },
         {
           "fecha": "",
-          "titulo": "✖ Tests del bot FALLAN"
+          "titulo": "✔ Tests del bot OK"
         },
         {
           "fecha": "",

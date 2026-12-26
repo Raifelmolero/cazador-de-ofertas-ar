@@ -994,9 +994,9 @@ export const GUIAS_LONG_TAIL: Guia[] = [
   },
   {
     slug: 'aire-acondicionado-solo-frio-o-frio-calor',
-    seoTitulo: 'Aire acondicionado frío calor o solo frío: diferencia',
+    seoTitulo: '¿Aire frío calor o solo frío? Cuál conviene en 2026',
     seoDescripcion:
-      'El frío-calor también calefacciona en invierno; el solo frío suele costar menos. Mirá cuál te conviene y qué revisar antes de pagar el split.',
+      'El frío-calor enfría en verano y calefacciona en invierno; el solo frío suele costar menos. Mirá cuál te conviene antes de comprar el split.',
     titulo: 'Aire acondicionado solo frío o frío-calor: cuál conviene',
     descripcion:
       'Diferencia entre un split solo frío y uno frío-calor (bomba de calor): para qué sirve cada uno, qué clima te conviene y cuándo vale la pena pagar de más.',

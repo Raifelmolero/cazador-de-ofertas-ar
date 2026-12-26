@@ -202,12 +202,12 @@ export const SEO_CTA: Record<string, SeoCta> = {
   // 1.494 imp / 28 días, 0,40 por ciento de CTR. El automático armaba «…comprar (2026): desde $X» (doble dos puntos).
   '/guias/que-motorola-comprar-moto-g-o-edge': {
     titulo: desde => [
-      () => `Moto G o Edge: diferencia y cuál comprar${coma(desde)}`,
-      () => `Moto G o Edge en 2026${coma(desde)}`,
-      () => 'Moto G o Edge: diferencia y cuál comprar en 2026',
+      () => '¿Qué Motorola es mejor, el Edge o el G? (2026)',
+      () => '¿Qué Motorola es mejor: Edge o G? Guía 2026',
+      () => 'Moto G o Edge: qué Motorola es mejor en 2026',
     ],
     descripcion: desde =>
-      `Moto G es gama de entrada y media; Edge, media-alta. Compará RAM, memoria, 5G y batería y elegí.${hoyEnML(desde)}`,
+      `El Moto G es gama de entrada y media; el Edge, media-alta. Mirá las diferencias de RAM, memoria, 5G y batería y elegí el tuyo.`,
   },
   // 1.170 imp / 28 días, 0,43 por ciento de CTR.
   '/guias/que-xiaomi-redmi-comprar': {
@@ -243,12 +243,12 @@ export const SEO_CTA: Record<string, SeoCta> = {
   // Lote 2 (24/11): 1.198 imp / 28 días en posición 6,0.
   '/guias/google-tv-roku-tizen-o-webos-cual-conviene': {
     titulo: desde => [
-      () => 'Roku, webOS, Google TV o Tizen: cuál es mejor en 2026',
-      () => 'Roku, webOS, Google TV o Tizen: cuál es mejor',
+      () => '¿Qué es mejor: webOS, Roku o Google TV? (2026)',
+      () => '¿Qué es mejor, Roku o webOS? Guía 2026',
       () => 'Roku, webOS o Google TV: cuál es mejor en 2026',
     ],
     descripcion: desde =>
-      `¿Qué sistema de smart TV conviene? Apps, facilidad de uso y Chromecast de cada uno, para elegir bien.${hoyEnML(desde)}`,
+      `Qué smart TV conviene: Roku es el más simple, Google TV tiene más apps y webOS (LG) y Tizen (Samsung) son muy fluidos.`,
   },
 }
 

@@ -194,22 +194,33 @@ export default async function PresupuestoPage({ params }: { params: Promise<{ sl
             <span className="text-zinc-300">Hasta ${x.p.texto}</span>
           </nav>
           <h1 className="font-display text-3xl sm:text-5xl font-black leading-[1.05] tracking-tight mb-4 [text-wrap:balance]">{titulo(x)}</h1>
+          {/* La respuesta antes del texto: foto, nombre, precio y botón en la primera pantalla del celular
+              (Clarity 24-26/12: scroll promedio 26 % y el botón no decía qué equipo era). */}
+          <div data-seccion="mejor_arriba" className="mb-5">
+            <a
+              href={conOficial(x.recomendado.url)}
+              target="_blank"
+              rel="noopener noreferrer sponsored"
+              className="group block rounded-2xl border border-yellow-400/30 bg-yellow-400/5 p-3 sm:max-w-xl"
+            >
+              <span className="flex items-center gap-3">
+                {x.recomendado.img && <Image src={x.recomendado.img} alt="" width={72} height={72} className="h-[72px] w-[72px] shrink-0 rounded-lg bg-white object-contain" />}
+                <span className="min-w-0">
+                  <span className="block text-xs font-bold uppercase tracking-wide text-yellow-400">{fem ? 'La que más trae' : 'El que más trae'}</span>
+                  <span className="line-clamp-2 text-sm font-semibold text-zinc-100">{x.recomendado.titulo}</span>
+                </span>
+              </span>
+              <span className="mt-3 flex w-full items-center justify-center rounded-xl bg-yellow-400 group-hover:bg-yellow-300 px-5 py-3 text-center font-black text-black transition-colors">
+                Ver a {pesos(x.recomendado.precio)} en Mercado Libre 🛒
+              </span>
+            </a>
+          </div>
           <p className="max-w-3xl text-zinc-400 leading-relaxed [text-wrap:pretty]">
             {x.equipos.length} {plural(x)} que hoy cuestan hasta ${x.p.texto} en Mercado Libre Argentina, ordenados por lo que trae cada {fem ? 'una' : 'uno'} según su publicación, con su precio habitual.
           </p>
           <p className="mt-3 text-sm text-zinc-500">
             <LastUpdated scrapedAt={getScrapedAt().toISOString()} />.
           </p>
-          <div data-seccion="mejor_arriba" className="mt-5">
-            <a
-              href={conOficial(x.recomendado.url)}
-              target="_blank"
-              rel="noopener noreferrer sponsored"
-              className="inline-flex w-full items-center justify-center rounded-xl bg-yellow-400 hover:bg-yellow-300 px-5 py-3 font-black text-black transition-colors sm:w-auto"
-            >
-              Ver {fem ? 'la' : 'el'} que más trae a {pesos(x.recomendado.precio)} en Mercado Libre 🛒
-            </a>
-          </div>
         </div>
       </section>
 

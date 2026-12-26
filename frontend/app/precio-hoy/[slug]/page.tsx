@@ -26,6 +26,7 @@ import CtaOfertaDestacada from '@/components/CtaOfertaDestacada'
 import EnlacesBF from '@/components/EnlacesBF'
 import { ctaDestacado } from '@/lib/cta-destacados'
 import { complementariosDeCategoria, extrasDeCategoria, relacionadosDePrecioHoy } from '@/lib/relacionados'
+import { conOficial } from '@/lib/links-oficiales'
 
 const DEALS_URL = 'https://cazadordeofertas.com.ar'
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
@@ -332,7 +333,7 @@ export default async function PrecioHoyPage({ params }: { params: Promise<{ slug
             <>
               {respuesta.slice(0, respuesta.indexOf(precio(min)))}
               <a
-                href={ofertas[0].url_producto}
+                href={conOficial(ofertas[0].url_producto)}
                 data-seccion="preciohoy_respuesta"
                 target="_blank"
                 rel="sponsored nofollow noopener"
@@ -364,7 +365,7 @@ export default async function PrecioHoyPage({ params }: { params: Promise<{ slug
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 mb-6">
             {/* Clarity 21-23/10: este recuadro se tocaba como si fuera un botón */}
             <a
-              href={ofertas[0].url_producto}
+              href={conOficial(ofertas[0].url_producto)}
               data-seccion="preciohoy_minimo"
               target="_blank"
               rel="sponsored nofollow noopener"
@@ -419,7 +420,7 @@ export default async function PrecioHoyPage({ params }: { params: Promise<{ slug
             <ul className="grid gap-3 sm:grid-cols-2">
               {filasTabla.map(o => (
                 <li key={o.id_ml} className="min-w-0">
-                  <a href={o.url_producto} rel="sponsored nofollow noopener" target="_blank" className="group flex h-full flex-col gap-2.5 rounded-2xl border border-zinc-800 bg-zinc-900 p-2.5 hover:border-yellow-400">
+                  <a href={conOficial(o.url_producto)} rel="sponsored nofollow noopener" target="_blank" className="group flex h-full flex-col gap-2.5 rounded-2xl border border-zinc-800 bg-zinc-900 p-2.5 hover:border-yellow-400">
                     <span className="flex gap-3">
                       <span className="h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-white">
                         {o.url_imagen && (
@@ -539,7 +540,7 @@ export default async function PrecioHoyPage({ params }: { params: Promise<{ slug
             <p className="font-display text-lg font-black text-yellow-400 leading-tight">{precio(ofertas[0].precio_actual)}</p>
           </div>
           <a
-            href={ofertas[0].url_producto}
+            href={conOficial(ofertas[0].url_producto)}
             target="_blank"
             rel="sponsored nofollow noopener"
             className="flex min-h-12 w-[52%] shrink-0 items-center justify-center rounded-xl bg-[#FACC15] px-2 text-center text-base font-black leading-tight text-black active:scale-[0.97] transition-transform"

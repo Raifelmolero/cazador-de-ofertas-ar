@@ -8,6 +8,7 @@ import type { ProductWithMargins } from '@/lib/productos'
 import { esMarcaExcluida, porGanancia } from '@/lib/prioridades'
 import { diasDesde, tramoEdad } from '@/lib/frescura'
 import { CATEGORIAS_RALLY, TOPE_TECNOLOGIA, ULTIMO_MOMENTO, diasRally, enVentana, ventana } from '@/lib/rally-ml'
+import { conOficial } from '@/lib/links-oficiales'
 
 const POR_CATEGORIA = 4
 const pesos = (n: number) => `$${Math.round(n).toLocaleString('es-AR')}`
@@ -69,7 +70,7 @@ export default function RallyNavidad({ light }: { light: (p: ProductWithMargins)
                 const p = c.ofertas[i % c.ofertas.length]
                 return (
                   <li key={c.id}>
-                    <a href={p.url_producto} target="_blank" rel="sponsored nofollow noopener" className="block h-full rounded-xl border border-yellow-400/30 bg-zinc-900 px-4 py-3 text-sm hover:border-yellow-400">
+                    <a href={conOficial(p.url_producto)} target="_blank" rel="sponsored nofollow noopener" className="block h-full rounded-xl border border-yellow-400/30 bg-zinc-900 px-4 py-3 text-sm hover:border-yellow-400">
                       <span className="block text-xs font-bold text-zinc-500">{c.nombre}</span>
                       <span className="line-clamp-2 font-semibold text-zinc-100">{p.titulo}</span>
                       <strong className="text-yellow-400">{pesos(p.precio_actual)} ↗</strong>

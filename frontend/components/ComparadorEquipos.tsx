@@ -11,6 +11,7 @@ import type { Equipo, FiltroSpec, Rango } from '@/lib/comparador'
 // Misma regla que rangoOficial de lib/comparador (no se importa: ese módulo lee datos del servidor).
 const rangoOficial = (e: Pick<Equipo, 'tienda_oficial'>) => (e.tienda_oficial === true ? 0 : e.tienda_oficial === false ? 2 : 1)
 import { etiquetaEdad } from '@/lib/frescura'
+import { conOficial } from '@/lib/links-oficiales'
 
 const pesos = (n: number) => `$${n.toLocaleString('es-AR')}`
 const diaMes = (iso: string) => iso.slice(8, 10) + '/' + iso.slice(5, 7)
@@ -179,7 +180,7 @@ export default function ComparadorEquipos({
                 {elegidos.map(e => (
                   <th key={e.id} className="p-3 align-top font-semibold text-zinc-100 [text-wrap:pretty]">
                     {/* Clarity 21-23/10: nombres y precios de la tabla se tocaban sin respuesta */}
-                    <a href={e.url} data-seccion="comparador_tabla" target="_blank" rel="noopener noreferrer sponsored" className="hover:text-yellow-400">
+                    <a href={conOficial(e.url)} data-seccion="comparador_tabla" target="_blank" rel="noopener noreferrer sponsored" className="hover:text-yellow-400">
                       {e.titulo}
                     </a>
                   </th>
@@ -191,7 +192,7 @@ export default function ComparadorEquipos({
                 <td className="p-3 text-zinc-500">Precio hoy</td>
                 {elegidos.map(e => (
                   <td key={e.id} className="p-3 font-bold text-zinc-100">
-                    <a href={e.url} data-seccion="comparador_tabla" target="_blank" rel="noopener noreferrer sponsored" className="hover:text-yellow-400">
+                    <a href={conOficial(e.url)} data-seccion="comparador_tabla" target="_blank" rel="noopener noreferrer sponsored" className="hover:text-yellow-400">
                       {pesos(e.precio)} ↗
                     </a>
                   </td>
@@ -215,7 +216,7 @@ export default function ComparadorEquipos({
                 <td className="p-3" />
                 {elegidos.map(e => (
                   <td key={e.id} className="p-3">
-                    <a href={e.url} target="_blank" rel="noopener noreferrer sponsored" data-seccion="comparador_tabla" className="inline-block text-xs font-bold bg-yellow-400 hover:bg-yellow-300 text-black rounded-lg px-3 py-2">
+                    <a href={conOficial(e.url)} target="_blank" rel="noopener noreferrer sponsored" data-seccion="comparador_tabla" className="inline-block text-xs font-bold bg-yellow-400 hover:bg-yellow-300 text-black rounded-lg px-3 py-2">
                       Ver en Mercado Libre
                     </a>
                   </td>
@@ -233,12 +234,12 @@ export default function ComparadorEquipos({
             <li key={e.id} className={`flex gap-3 rounded-2xl border p-3 ${tildado ? 'border-cyan-400/60 bg-cyan-500/[0.05]' : 'border-zinc-800 bg-zinc-900/60'}`}>
               {e.img && (
                 /* Clarity 27-29/11: 15+ clics muertos sobre los nombres/fotos en /comparador/celulares → la foto ahora también lleva a ML */
-                <a href={e.url} target="_blank" rel="noopener noreferrer sponsored" data-seccion="comparador_foto" aria-label={`Ver ${e.titulo} en Mercado Libre`} className="shrink-0">
+                <a href={conOficial(e.url)} target="_blank" rel="noopener noreferrer sponsored" data-seccion="comparador_foto" aria-label={`Ver ${e.titulo} en Mercado Libre`} className="shrink-0">
                   <Image src={e.img} alt="" width={80} height={80} className="h-20 w-20 rounded-lg bg-white object-contain" />
                 </a>
               )}
               <div className="min-w-0 flex-1">
-                <a href={e.url} target="_blank" rel="noopener noreferrer sponsored" className="block text-sm font-semibold text-zinc-100 hover:text-yellow-400 line-clamp-2">
+                <a href={conOficial(e.url)} target="_blank" rel="noopener noreferrer sponsored" className="block text-sm font-semibold text-zinc-100 hover:text-yellow-400 line-clamp-2">
                   {e.titulo}
                 </a>
                 {Object.keys(e.specs).length > 0 && (
@@ -260,7 +261,7 @@ export default function ComparadorEquipos({
                     <input type="checkbox" checked={tildado} disabled={!tildado && comparar.length >= MAX_COMPARAR} onChange={() => toggleComparar(e.id)} className="accent-cyan-400" />
                     Comparar
                   </label>
-                  <a href={e.url} target="_blank" rel="noopener noreferrer sponsored" data-seccion="comparador_ver_ml" className="text-xs font-bold bg-yellow-400 hover:bg-yellow-300 text-black rounded-lg px-2.5 py-1">
+                  <a href={conOficial(e.url)} target="_blank" rel="noopener noreferrer sponsored" data-seccion="comparador_ver_ml" className="text-xs font-bold bg-yellow-400 hover:bg-yellow-300 text-black rounded-lg px-2.5 py-1">
                     Ver en Mercado Libre ↗
                   </a>
                   {e.historial && (

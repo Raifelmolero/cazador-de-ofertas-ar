@@ -64,6 +64,18 @@
       "leido_en": "2026-12-23T14:35:00-03:00",
       "orden": 5,
       "nota": "Ficha pública leída el 23/12 14:35: Tienda oficial Samsung, bloque «Mismo precio en 6 cuotas»."
+    },
+    {
+      "id": "MLA85546801",
+      "titulo": "PlayStation 5 con lectora 1 TB + GTA 6",
+      "categoria": "Consolas",
+      "precio": 2745000,
+      "full": true,
+      "url": "https://www.mercadolibre.com.ar/p/MLA85546801",
+      "imagen": "https://http2.mlstatic.com/D_NQ_NP_926674-MLA121150271142_122026-O.webp",
+      "leido_en": "2026-12-25T14:35:00-03:00",
+      "orden": 6,
+      "nota": "Ficha pública leída el 25/12 14:35: Tienda oficial Soy Gamer, bloque «Mismo precio en 3 cuotas de $915.000»."
     }
   ]
 }

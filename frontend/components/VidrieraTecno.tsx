@@ -4,6 +4,7 @@ import { miniaturaML } from '@/lib/imagenml'
 import { nombreCorto } from '@/lib/nombrecorto'
 import { BOTON_ML, UltVerificacion } from '@/components/PartesTarjeta'
 import type { ItemTecno } from '@/lib/vidrieratecno'
+import { conOficial } from '@/lib/links-oficiales'
 
 const precio = (n: number) => `$${Math.round(n).toLocaleString('es-AR')}`
 
@@ -52,7 +53,7 @@ export default function VidrieraTecno({
         {items.map(o => (
           <li key={o.id_ml} className="w-[72%] shrink-0 snap-start sm:w-auto">
             <a
-              href={o.url_producto}
+              href={conOficial(o.url_producto)}
               target="_blank"
               rel="noopener noreferrer sponsored"
               data-ticket-alto=""

@@ -3,6 +3,7 @@ import { miniaturaML } from '@/lib/imagenml'
 import { nombreCorto } from '@/lib/nombrecorto'
 import { BOTON_ML } from '@/components/PartesTarjeta'
 import type { OfertaLight } from '@/components/OfertaCard'
+import { conOficial } from '@/lib/links-oficiales'
 
 const pesos = (n: number) => `$${Math.round(n).toLocaleString('es-AR')}`
 
@@ -23,7 +24,7 @@ export default function CtaAncla({
     <div data-seccion={seccion} className="mt-4 rounded-2xl border border-[#FACC15]/50 bg-zinc-900 p-3">
       <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[#FACC15]">{titulo}</p>
       <a
-        href={producto.url_producto}
+        href={conOficial(producto.url_producto)}
         target="_blank"
         rel="sponsored nofollow noopener"
         className="flex items-center gap-3"
@@ -48,7 +49,7 @@ export default function CtaAncla({
         </span>
       </a>
       <a
-        href={producto.url_producto}
+        href={conOficial(producto.url_producto)}
         target="_blank"
         rel="sponsored nofollow noopener"
         className={`${BOTON_ML} mt-3`}

@@ -16,6 +16,7 @@ import { enlacesAfines } from '@/lib/afines'
 import SinOfertas from '@/components/SinOfertas'
 import TopOfertasHoy from '@/components/TopOfertasHoy'
 import { ofertasHoyLight } from '@/lib/ofertashoy'
+import { conOficial } from '@/lib/links-oficiales'
 
 const MAX = 24
 const MAX_HISTORIAL = 12
@@ -167,7 +168,7 @@ export default async function LandingPage({ params }: { params: Promise<{ slug: 
                   <tr key={b.s.id} className="border-t border-zinc-800 align-top">
                     <td className="px-3 py-2 text-zinc-300">
                       <a href={`/precio/${b.s.slug}`} className="hover:text-yellow-400">{b.s.titulo}</a>
-                      <a href={b.s.url} target="_blank" rel="sponsored nofollow noopener" className="block text-[11px] font-bold text-yellow-400/80 mt-1">Ver oferta en ML ↗</a>
+                      <a href={conOficial(b.s.url)} target="_blank" rel="sponsored nofollow noopener" className="block text-[11px] font-bold text-yellow-400/80 mt-1">Ver oferta en ML ↗</a>
                     </td>
                     <td className="px-3 py-2 whitespace-nowrap text-zinc-500">{precio(b.antes)}</td>
                     <td className="px-3 py-2 whitespace-nowrap text-zinc-100 font-semibold">{precio(b.hoy)}</td>

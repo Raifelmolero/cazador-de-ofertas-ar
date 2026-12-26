@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { conOficial } from '@/lib/links-oficiales'
 
 /**
  * Barra fija en celular: aparece al scrollear (el destacado de arriba ya es el
@@ -50,7 +51,7 @@ export default function CtaFijoML({
         <p className="font-display text-lg font-black text-yellow-400 leading-tight">{precio}</p>
       </div>
       <a
-        href={url}
+        href={conOficial(url)}
         target="_blank"
         rel="sponsored nofollow noopener"
         tabIndex={visible ? 0 : -1}

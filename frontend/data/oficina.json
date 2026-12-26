@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-25T04:30:03+00:00",
+  "generado": "2026-12-26T04:27:55+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -10,11 +10,11 @@
       "frecuencia": "3 veces por día (12:00, 17:00 y 21:00)",
       "badge": "Automático · 3×/día",
       "ventana_horas": 18,
-      "ultima_actividad": "2026-12-25T04:30:03+00:00",
+      "ultima_actividad": "2026-12-26T04:27:55+00:00",
       "agentes": [
         {
           "nombre": "Cazador (bot)",
-          "tarea": "Revisó 3364 productos en la última corrida"
+          "tarea": "Revisó 3184 productos en la última corrida"
         }
       ],
       "metricas": [
@@ -40,7 +40,7 @@
         }
       ],
       "metricas_titulo": "Publicaciones en las últimas 24 h",
-      "ultimo_trabajo": "Pc Gamer Ryzen 9 9950x3d 32gb Ram 1tb M2 Rtx 5070 Ti 16gb 1 Tb 32 Gb Rtx 5070 Ti"
+      "ultimo_trabajo": "Apple iPhone Air (256 GB) - Azul cielo - Sólo eSIM - Distribuidor Autorizado"
     },
     {
       "id": "investigacion",
@@ -202,7 +202,7 @@
       "automatico": true,
       "frecuencia": "Diario (08:00)",
       "badge": "Diario 08:00",
-      "ultima_actividad": "2026-12-24T17:32:48+00:00",
+      "ultima_actividad": "2026-12-25T17:29:22+00:00",
       "ventana_horas": 26,
       "agentes": [
         {
@@ -222,7 +222,7 @@
         },
         {
           "fecha": "",
-          "titulo": "✔ Tests del bot OK"
+          "titulo": "✖ Tests del bot FALLAN"
         },
         {
           "fecha": "",

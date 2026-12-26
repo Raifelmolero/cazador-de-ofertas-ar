@@ -16,6 +16,7 @@ import { etiquetaEdad } from '@/lib/frescura'
 import EnlaceNavidad from '@/components/EnlaceNavidad'
 import RegaloNavidadPresupuesto from '@/components/RegaloNavidadPresupuesto'
 import { enlaceNavidadVigente, FAQ_ENVIO_NAVIDAD } from '@/lib/navidad-post-bf'
+import { conOficial } from '@/lib/links-oficiales'
 
 const DEALS_URL = 'https://cazadordeofertas.com.ar'
 const TELEGRAM_URL = 'https://t.me/cazadordeofertasar'
@@ -61,7 +62,7 @@ function ResumenConLinks({ x, hoy }: { x: PresupuestoArmado; hoy: string }) {
   const fem = esFem(x)
   const s = specsDe(r)
   const link = (e: Equipo, seccion: string) => (
-    <a href={e.url} target="_blank" rel="noopener noreferrer sponsored" data-seccion={seccion} className="font-semibold text-yellow-300 underline decoration-yellow-400/50 underline-offset-2 hover:text-yellow-200">
+    <a href={conOficial(e.url)} target="_blank" rel="noopener noreferrer sponsored" data-seccion={seccion} className="font-semibold text-yellow-300 underline decoration-yellow-400/50 underline-offset-2 hover:text-yellow-200">
       {e.titulo}
     </a>
   )
@@ -100,7 +101,7 @@ function Tarjeta({ e, destacado }: { e: Equipo; destacado?: string }) {
     // Toda la tarjeta es el link (Clarity 16-18/11: se tocaba el precio y el
     // «bajó respecto de su precio habitual» y no pasaba nada; la tarjeta no tenía botón).
     <li>
-      <a href={e.url} target="_blank" rel="noopener noreferrer sponsored" className="group flex h-full gap-3 rounded-xl border border-zinc-800 bg-zinc-900/60 p-3 hover:border-yellow-400/50 transition-colors">
+      <a href={conOficial(e.url)} target="_blank" rel="noopener noreferrer sponsored" className="group flex h-full gap-3 rounded-xl border border-zinc-800 bg-zinc-900/60 p-3 hover:border-yellow-400/50 transition-colors">
       {e.img && <Image src={e.img} alt="" width={64} height={64} className="h-16 w-16 shrink-0 rounded-lg bg-white object-contain" />}
       <div className="min-w-0 flex-1 text-sm">
         {destacado && <p className="text-xs font-bold uppercase tracking-wide text-yellow-400">{destacado}</p>}
@@ -201,7 +202,7 @@ export default async function PresupuestoPage({ params }: { params: Promise<{ sl
           </p>
           <div data-seccion="mejor_arriba" className="mt-5">
             <a
-              href={x.recomendado.url}
+              href={conOficial(x.recomendado.url)}
               target="_blank"
               rel="noopener noreferrer sponsored"
               className="inline-flex w-full items-center justify-center rounded-xl bg-yellow-400 hover:bg-yellow-300 px-5 py-3 font-black text-black transition-colors sm:w-auto"
@@ -217,7 +218,7 @@ export default async function PresupuestoPage({ params }: { params: Promise<{ sl
           <h2 className="font-display text-xl sm:text-2xl font-black mb-2">Respuesta rápida</h2>
           <p className="text-zinc-200 leading-relaxed [text-wrap:pretty]"><ResumenConLinks x={x} hoy={hoy} /></p>
           <a
-            href={x.recomendado.url}
+            href={conOficial(x.recomendado.url)}
             target="_blank"
             rel="noopener noreferrer sponsored"
             className="mt-3 inline-flex items-center justify-center rounded-xl bg-yellow-400 hover:bg-yellow-300 px-5 py-3 font-black text-black transition-colors"
@@ -256,12 +257,12 @@ export default async function PresupuestoPage({ params }: { params: Promise<{ sl
             {x.equipos.slice(0, 30).map((e, i) => (
               <li key={e.id} className="flex items-baseline gap-3 py-2">
                 <span className="w-6 shrink-0 text-right text-zinc-500">{i + 1}.</span>
-                <a href={e.url} target="_blank" rel="noopener noreferrer sponsored" className="min-w-0 flex-1 text-zinc-200 hover:text-yellow-400">
+                <a href={conOficial(e.url)} target="_blank" rel="noopener noreferrer sponsored" className="min-w-0 flex-1 text-zinc-200 hover:text-yellow-400">
                   {e.titulo}
                   {specsDe(e) && <span className="block text-xs text-zinc-500">{specsDe(e)}</span>}
                 </a>
                 {/* El precio también lleva a ML (antes quedaba fuera del link: toque muerto). */}
-                <a href={e.url} target="_blank" rel="noopener noreferrer sponsored" data-seccion="mejor_lista_precio" className="whitespace-nowrap text-right">
+                <a href={conOficial(e.url)} target="_blank" rel="noopener noreferrer sponsored" data-seccion="mejor_lista_precio" className="whitespace-nowrap text-right">
                   <strong className="text-yellow-400">{pesos(e.precio)}</strong>
                   {e.dias != null && e.dias >= 2 && <span className="block text-[11px] text-amber-300/90">hace {e.dias} días</span>}
                 </a>

@@ -86,14 +86,14 @@ class TestBloquesLote2(unittest.TestCase):
         for s in ("Google TV", "webOS", "Tizen"):
             self.assertIn(s, b)
 
-    def test_edge_70_fusion_con_el_precio_mas_fresco(self):
+    def test_edge_fusion_con_el_precio_mas_fresco(self):
         b = _bloque(self.defs, "/guias/que-motorola-comprar-moto-g-o-edge")
         ids = re.findall(r"id: '(MLA\d+)'", b)
-        edge = [i for i in ids if "edge 70 fusion" in self.catalogo.get(i, {}).get("titulo", "").lower()]
+        edge = [i for i in ids if re.search(r"edge \d+ fusi[oó]n", self.catalogo.get(i, {}).get("titulo", "").lower())]
         self.assertEqual(len(edge), 1, edge)
-        # Entre las publicaciones nuevas del Edge 70 Fusion del catálogo, ninguna se vio más tarde.
+        # Entre las publicaciones nuevas de Edge Fusion del catálogo, ninguna se vio más tarde.
         candidatas = [p for p in self.catalogo.values()
-                      if re.search(r"edge 70 fusi[oó]n", p["titulo"].lower())
+                      if re.search(r"edge \d+ fusi[oó]n", p["titulo"].lower())
                       and "caja abierta" not in p["titulo"].lower()
                       and "matt_tool=37267219" in p["url_producto"]]
         mas_nueva = max(p.get("precio_visto") or "" for p in candidatas)

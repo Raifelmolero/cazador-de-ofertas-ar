@@ -28,7 +28,7 @@ export const REVISION_GUIAS: Record<string, string> = {
   'mejor-aire-acondicionado-2026': '2026-12-15',
   'mejor-celular-calidad-precio-2026': '2026-11-30',
   'mejor-celular-para-jugar': '2026-11-23',
-  'mejor-notebook-calidad-precio-para-estudiar-y-trabajar': '2026-12-14',
+  'mejor-notebook-calidad-precio-para-estudiar-y-trabajar': '2026-12-24',
   'mejor-pileta-estructural': '2026-11-30',
   'mejor-smartwatch-calidad-precio': '2026-12-01',
   'mejores-aires-acondicionados-black-friday-2026': '2026-12-08',

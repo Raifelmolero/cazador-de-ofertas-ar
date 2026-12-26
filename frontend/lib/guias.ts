@@ -2447,12 +2447,25 @@ export const GUIAS: Guia[] = [
   {
     slug: 'aire-acondicionado-portatil-o-split',
     titulo: '¿Aire acondicionado portátil o split? Eficiencia, ruido, instalación y cuál conviene',
+    seoTitulo: 'Aire portátil o split frío/calor: cuál conviene',
+    seoDescripcion: 'Aire portátil frío/calor o split: cuándo conviene cada uno, instalación, consumo, ruido y modelos para comparar antes de pagar.',
     descripcion:
       'Portátil vs split en Argentina: cuál enfría mejor, cuál gasta menos luz, ruido, manguera por la ventana, alquileres y departamentos. Además: inverter u on-off y frío solo o frío/calor.',
     pregunta: '¿Qué conviene, un aire acondicionado portátil o un split?',
     respuestaCorta:
       'Si podés instalarlo, el split conviene casi siempre: enfría mejor, gasta menos luz y hace menos ruido porque el compresor queda afuera. El portátil sirve cuando no se puede instalar un split (alquiler sin permiso, consorcio que no deja poner la unidad exterior, uso ocasional o para mover entre ambientes), pero hay que sacar la manguera de aire caliente por una ventana y rinde menos. En los dos casos, primero calculá las frigorías que necesitás y compará la etiqueta de eficiencia energética, obligatoria en Argentina.',
     secciones: [
+      {
+        h: 'Cuál conviene según tu caso',
+        p: [
+          'Alquilás y no te dejan perforar, o el consorcio no permite la unidad exterior: portátil, siempre que tengas una ventana para la manguera.',
+          'Lo vas a usar para dormir o muchas horas por día: split, en lo posible inverter, por ruido y consumo.',
+          'Ambiente chico y uso de pocos días al año: un portátil te ahorra la instalación.',
+          'También querés calefaccionar en invierno: elegí un modelo que diga frío/calor, sea portátil o split.',
+          'Para comparar precio de verdad, al split sumale el presupuesto de instalación de un técnico.',
+        ],
+        link: { href: '/mejor/aires-acondicionados', texto: 'Ver más aires con precio' },
+      },
       {
         h: 'Cómo funciona cada uno',
         p: [
@@ -2488,6 +2501,10 @@ export const GUIAS: Guia[] = [
     comparativa: 'mejores-aires-acondicionados',
     faq: [
       {
+        q: '¿Cuándo conviene un aire portátil frío/calor en vez de un split?',
+        a: 'Cuando no podés instalar un split (alquiler sin permiso o consorcio que no deja poner la unidad exterior), cuando lo vas a mover entre ambientes o cuando el uso es ocasional. Si va a estar muchas horas prendido en el mismo ambiente, conviene el split.',
+      },
+      {
         q: '¿El aire portátil enfría igual que un split?',
         a: 'En general no: a igual capacidad, el split rinde más porque el compresor y el calor quedan afuera. El portátil enfría, pero conviene elegirlo con algo de margen sobre las frigorías que necesitás y sellar bien la salida de la manguera.',
       },
@@ -2512,11 +2529,87 @@ export const GUIAS: Guia[] = [
     enlaces: [
       { href: '/guias/cuantas-frigorias-necesito-aire-acondicionado', texto: '¿Cuántas frigorías necesito? ❄️' },
       { href: '/mejores/mejores-aires-acondicionados', texto: 'Comparativa de aires' },
+      { href: '/mejor/aires-acondicionados', texto: 'Mejores aires hoy' },
+      { href: '/guias/aire-acondicionado-para-ambientes-grandes', texto: 'Aire para ambientes grandes' },
+      { href: '/guias/ventilador-o-aire-portatil', texto: 'Ventilador o aire portátil' },
       { href: '/calculadora-consumo-electrico', texto: 'Calculadora de consumo ⚡' },
       { href: '/hoy', texto: 'Ofertas de hoy' },
     ],
     fuentes: [
       { texto: 'Secretaría de Energía de la Nación: eficiencia energética y etiquetado', url: 'https://www.argentina.gob.ar/economia/energia/eficiencia-energetica' },
+    ],
+  },
+  {
+    slug: 'aire-acondicionado-para-ambientes-grandes',
+    titulo: 'Aire acondicionado para ambientes grandes: cuántas frigorías y qué inverter mirar',
+    seoTitulo: 'Aire para ambientes grandes: 4500 o 5500 frigorías',
+    seoDescripcion: 'Qué aire comprar para 30, 35 o 40 m²: cuántas frigorías hacen falta y modelos inverter de 4500 y 5500 para comparar antes de pagar.',
+    descripcion:
+      'Cómo elegir un aire acondicionado para un living o comedor grande: frigorías según los metros, cuándo pasar de 4500 a 5500, inverter, instalación eléctrica y modelos para comparar.',
+    pregunta: '¿Qué aire acondicionado conviene para un ambiente grande?',
+    respuestaCorta:
+      'Con techo de 2,6 m y sol normal, para unos 30 m² conviene un split de 4500 frigorías, para unos 35 m² uno de 5500 y para unos 40 m² uno de 6000. En un ambiente grande que se usa muchas horas, elegí inverter frío/calor y sumá al precio la instalación y la revisión de la instalación eléctrica.',
+    secciones: [
+      {
+        h: 'Frigorías según los metros',
+        p: [
+          'La cuenta orientativa es superficie por altura del techo por 50, más un 10 % con sol normal o un 20 % con mucho sol. Después se elige el tamaño comercial que cubre ese número.',
+          '30 m² con techo de 2,6 m y sol normal: unas 4290 frigorías, o sea un equipo de 4500.',
+          '35 m²: unas 5005 frigorías, un equipo de 5500.',
+          '40 m²: unas 5720 frigorías, un equipo de 6000. Con poco sol pueden alcanzar 5500.',
+          'Si el living está unido a la cocina, tiene ventanales al norte u oeste o es el último piso, calculá con mucho sol.',
+        ],
+        link: { href: '/calculadora-frigorias', texto: 'Calcular las frigorías de tu ambiente' },
+      },
+      {
+        h: '4500 o 5500: cuál elegir',
+        p: [
+          '4500 alcanza para un living comedor de alrededor de 30 m² con sol normal. 5500 da margen para 35 m², techos altos o mucho sol.',
+          'No compres de más por las dudas: un equipo sobrado corta seguido y saca peor la humedad. Uno corto trabaja siempre al máximo y no llega a enfriar.',
+          'En un ambiente muy largo o en forma de L, dos equipos chicos pueden repartir mejor el aire que uno grande.',
+        ],
+      },
+      {
+        h: 'Antes de comprar',
+        p: [
+          'Inverter regula la potencia del compresor: en un equipo grande que va a estar muchas horas prendido, conviene para el consumo y el ruido.',
+          'Un equipo de este tamaño pide más corriente: que un electricista o el instalador revise cable, térmica y disyuntor.',
+          'Medí la pared de la unidad interior y el lugar de la exterior, que en estos tamaños es más grande y pesada. En departamentos, revisá el reglamento del consorcio.',
+          'La instalación casi nunca viene incluida: pedí el presupuesto antes, porque en verano los instaladores dan turnos con demora.',
+        ],
+        link: { href: '/guias/aire-acondicionado-portatil-o-split', texto: 'Portátil o split: cuál conviene' },
+      },
+    ],
+    categoria: { slug: 'aire-acondicionado', nombre: 'aires acondicionados' },
+    faq: [
+      {
+        q: '¿Cuántas frigorías necesito para 30 m²?',
+        a: 'Unas 4500, con techo de 2,6 m y sol normal. Con techo más alto o mucho sol conviene pasar a 5500.',
+      },
+      {
+        q: '¿Un aire de 3000 frigorías sirve para un living grande?',
+        a: 'No para 30 m² o más: va a trabajar siempre al máximo y en los días de más calor no va a llegar. Sirve para ambientes de unos 20 m².',
+      },
+      {
+        q: '¿Qué conviene para 40 m², un equipo de 6000 o dos chicos?',
+        a: 'Si es un solo ambiente cuadrado, uno de 6000 frigorías (o 5500 con poco sol). Si es en L o está dividido, dos equipos reparten mejor el aire y podés prender uno solo.',
+      },
+      {
+        q: '¿Hay aires portátiles para ambientes grandes?',
+        a: 'Los portátiles que solemos ver llegan a unas 3000 frigorías, así que para 30 m² o más conviene un split.',
+      },
+    ],
+    cta: {
+      href: '/mejor/aires-acondicionados',
+      titulo: 'Más aires acondicionados con precio',
+      boton: 'Ver los aires ❄️',
+    },
+    enlaces: [
+      { href: '/calculadora-frigorias', texto: 'Calculadora de frigorías' },
+      { href: '/mejor/aires-acondicionados', texto: 'Mejores aires hoy' },
+      { href: '/guias/cuantas-frigorias-necesito-aire-acondicionado', texto: '¿Cuántas frigorías necesito? ❄️' },
+      { href: '/guias/aire-acondicionado-portatil-o-split', texto: 'Portátil o split' },
+      { href: '/calculadora-consumo-electrico', texto: 'Calculadora de consumo ⚡' },
     ],
   },
   {
@@ -3124,7 +3217,8 @@ export const FECHAS_GUIAS: Record<string, { publicada: string; modificada: strin
   'que-bicicleta-comprar': { publicada: '2026-10-03', modificada: '2026-10-03' },
   'que-parrilla-comprar': { publicada: '2026-10-03', modificada: '2026-10-03' },
   'que-mesa-plegable-comprar': { publicada: '2026-11-22', modificada: '2026-12-03' },
-  'aire-acondicionado-portatil-o-split': { publicada: '2026-10-02', modificada: '2026-10-02' },
+  'aire-acondicionado-portatil-o-split': { publicada: '2026-10-02', modificada: '2026-12-26' },
+  'aire-acondicionado-para-ambientes-grandes': { publicada: '2026-12-26', modificada: '2026-12-26' },
   'que-ventilador-comprar': { publicada: '2026-10-02', modificada: '2026-10-02' },
   'que-pileta-comprar': { publicada: '2026-10-02', modificada: '2026-12-22' },
   'que-freezer-comprar': { publicada: '2026-10-02', modificada: '2026-10-02' },

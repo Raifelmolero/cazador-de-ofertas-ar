@@ -250,6 +250,7 @@ export const GUIAS_TECNO: Guia[] = [
           'Conviene si mirás video o jugás en línea en la calle, si compartís internet a la notebook o si cambiás de celular cada 3 o 4 años: lo que compres hoy va a estar en uso cuando el 5G llegue a más lugares.',
           'Alcanza con 4G si usás el celular para WhatsApp, redes y música, o si vivís donde no hay 5G. Con la diferencia de precio podés subir de memoria, que se nota todos los días.',
         ],
+        link: { href: '#equipos', texto: 'Ver los celulares 5G con precio de hoy' },
       },
       {
         h: 'Qué mirar en un celular 5G',
@@ -825,6 +826,7 @@ export const GUIAS_TECNO: Guia[] = [
         ],
       },
       {
+        link: { href: '/guias/smart-tv-65-o-75-pulgadas', texto: 'Comparar 65 contra 75 pulgadas' },
         h: 'Antes de comprar: medí el mueble y la pared',
         p: [
           'El ancho real de un TV es aproximadamente la diagonal × 0,87: un 55" mide unos 122 cm de ancho y un 65" unos 144 cm (sin contar el marco ni las patas). Confirmalo en la ficha de cada modelo.',

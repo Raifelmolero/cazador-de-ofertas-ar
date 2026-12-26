@@ -5,21 +5,22 @@ import { MARCAS_EXCLUIDAS_CTA } from './cta-destacados'
 
 const FECHA = '2026-12-11'
 const FECHA_65 = '2026-12-13'
-const FECHA_NB = '2026-12-14'
+const FECHA_NB = '2026-12-24'
 const FECHA_CEL = '2026-12-16'
 const FECHA_TVP = '2026-12-17'
 const FECHA_NBP = '2026-12-19'
 const FECHA_AIRE = '2026-12-20'
 const FECHA_LAV = '2026-12-21'
+const FECHA_6575 = '2026-12-25'
 
 export const GUIAS_TECNO_CAROS: Guia[] = [
   {
     slug: 'mejor-notebook-calidad-precio-para-estudiar-y-trabajar',
-    titulo: 'Mejor notebook calidad-precio para estudiar y trabajar (diciembre 2026)',
-    seoTitulo: 'Mejor notebook calidad-precio para estudiar (12/2026)',
+    titulo: 'Mejor notebook calidad-precio para estudiar y trabajar en 2027',
+    seoTitulo: 'Mejor notebook para estudiar en 2027: calidad-precio',
     seoDescripcion:
-      'Notebook para estudiar o trabajar: qué procesador, RAM y SSD pedir, con modelos de Lenovo, Asus y Acer para comparar.',
-    descripcion: 'Qué notebook comprar para estudiar o trabajar en diciembre de 2026: modelos, RAM y SSD, y qué mirar antes de pagar.',
+      'Qué notebook comprar para estudiar en 2027: procesador, RAM y SSD que pedir, y modelos de HP y Lenovo para comparar.',
+    descripcion: 'Qué notebook comprar para estudiar o trabajar en 2027: modelos, RAM y SSD, y qué mirar antes de pagar.',
     pregunta: '¿Cuál es la mejor notebook calidad-precio para estudiar y trabajar?',
     respuestaCorta:
       'Una con Ryzen 5 o Core i5, 16 GB de RAM (8 GB como mínimo) y SSD de 512 GB. Para empezar, mirá la Lenovo IdeaPad Slim 3 con Ryzen 5; con 16 GB, la Acer Aspire Go 15 con Ryzen 7 7730U o la Lenovo V15 Gen 5 con Core i5. El precio cambia todos los días: miralo en la lista de abajo y confirmalo en la publicación antes de pagar.',
@@ -72,12 +73,13 @@ export const GUIAS_TECNO_CAROS: Guia[] = [
       { q: '¿Alcanzan 8 GB de RAM para estudiar?', a: 'Sí para documentos, navegador y videollamadas. Si programás o dejás muchas pestañas abiertas, conviene 16 GB.' },
       { q: '¿Qué conviene para trabajar desde casa?', a: 'Ryzen 5 o Core i5, 16 GB de RAM y SSD de 512 GB, con cámara y Wi-Fi que figuren en la publicación.' },
       { q: '¿Cuánto sale una buena notebook para estudiar en Argentina?', a: 'Cambia todos los días según modelo, RAM y vendedor. Compará las de Ryzen 5 o Core i5 con SSD de 512 GB en la lista y confirmá el precio en la publicación.' },
-      { q: '¿Conviene comprarla antes de Navidad?', a: 'Si el modelo está igual o por debajo de su precio habitual (figura en la lista de arriba), sí: comprando antes asegurás la entrega. Si hoy está caro frente a su historial y no te urge, esperá.' },
+      { q: '¿Conviene comprarla en vacaciones o esperar a que empiecen las clases?', a: 'Si el modelo está igual o por debajo de su precio habitual, compralo ahora y llegás a las clases con la notebook probada. Si hoy está caro frente a su historial, esperá y volvé a mirar. Nadie puede asegurar cuánto va a costar en marzo.' },
+      { q: '¿14 o 15,6 pulgadas para la facultad?', a: 'De 14 si la llevás todos los días en la mochila; de 15,6 si queda casi siempre en el escritorio y querés ver planillas más cómodo.' },
       { q: '¿Sirve una notebook con Celeron o 4 GB?', a: 'Solo para navegar y tareas livianas. Para estudiar toda una carrera queda corta enseguida.' },
     ],
     enlaces: [
       { href: '/guias/notebook-para-la-facultad', texto: 'Notebook para la facultad según la carrera' },
-      { href: '/guias/que-notebook-regalar-en-navidad', texto: 'Qué notebook regalar en Navidad' },
+      { href: '/guias/que-notebook-comprar-segun-presupuesto-diciembre-2026', texto: 'Qué notebook comprar según tu presupuesto' },
       { href: '/guias/notebook-14-o-15-pulgadas', texto: 'Notebook de 14 o 15 pulgadas' },
       { href: '/precio-hoy/notebook', texto: 'Precio de las notebooks hoy' },
       { href: '/comparador/notebooks', texto: 'Comparador de notebooks' },
@@ -207,6 +209,7 @@ export const GUIAS_TECNO_CAROS: Guia[] = [
       { href: '/precio-hoy/smart-tv-65-pulgadas', texto: 'Precio de un smart TV de 65" hoy' },
       { href: '/mejores/mejores-tv-55-65-pulgadas', texto: 'TV de 55 y 65 pulgadas, comparados' },
       { href: '/guias/de-cuantas-pulgadas-comprar-el-smart-tv', texto: 'Pulgadas según la distancia' },
+      { href: '/guias/smart-tv-65-o-75-pulgadas', texto: '65 o 75 pulgadas: cuál conviene' },
       { href: '/guias/smart-tv-para-ps5', texto: 'Smart TV para PS5' },
       { href: '/comparador/smart-tv', texto: 'Comparador de smart TV' },
     ],
@@ -603,6 +606,52 @@ export const GUIAS_TECNO_CAROS: Guia[] = [
       { href: '/guias/regalos-tecnologicos-grandes-navidad', texto: 'Más regalos tecnológicos grandes' },
     ],
   },
+  {
+    slug: 'smart-tv-65-o-75-pulgadas',
+    titulo: 'Smart TV de 65 o 75 pulgadas: cuál conviene comprar',
+    seoTitulo: 'Smart TV de 65 o 75 pulgadas: cuál conviene comprar',
+    seoDescripcion: '65 o 75 pulgadas: distancia al sillón, medidas reales, qué pesa más entre tamaño y panel, y qué revisar antes de comprar.',
+    descripcion: 'Comparativa 65" vs 75": distancia recomendada, cuánto ocupa cada uno, tamaño contra calidad de panel y qué mirar antes de pagar.',
+    pregunta: '¿Conviene un smart TV de 65 o de 75 pulgadas?',
+    respuestaCorta:
+      'Si te sentás a menos de 3 metros o el mueble es justo, andá por 65". Si estás a 3 metros o más y tenés unos 170 cm libres de ancho, el 75" se disfruta más: tiene cerca de un tercio más de pantalla. Con un presupuesto parecido, a veces hay que elegir entre un 75" UHD y un 65" con mejor panel.',
+    secciones: [
+      {
+        h: 'Tamaño o panel: qué priorizar',
+        p: [
+          'Para fútbol y series en un living grande y de lejos, el tamaño suele pesar más que el tipo de panel.',
+          'Para cine de noche o juegos, y si te sentás a unos 2,5 metros, conviene un 65" con mejor panel (QLED o Neo QLED) antes que un 75" básico.',
+          'Antes de decidir por el precio, fijate en la publicación la frecuencia de actualización, los puertos HDMI y el sistema de cada modelo.',
+        ],
+      },
+      {
+        h: 'Cuánto ocupa cada uno',
+        p: [
+          'Un 65" tiene 165 cm de diagonal y cerca de 144 cm de ancho. Un 75" tiene 190 cm de diagonal y cerca de 166 cm de ancho, sin contar el marco.',
+          'Si va sobre un mueble, mirá dónde van las patas. Si va colgado, revisá la medida VESA y que la pared aguante el peso que figura en la ficha.',
+        ],
+        link: { href: '/guias/de-cuantas-pulgadas-comprar-el-smart-tv', texto: 'Pulgadas según la distancia' },
+      },
+      {
+        h: 'Antes de comprar un 75"',
+        p: [
+          'Medí la puerta, el pasillo y el ascensor: la caja es bastante más grande que la pantalla.',
+          'Revisá en la publicación quién vende, la garantía y el envío a tu código postal. Al recibirlo, comprobá que la pantalla no llegue golpeada.',
+        ],
+      },
+    ],
+    faq: [
+      { q: '¿A qué distancia conviene un TV de 75 pulgadas?', a: 'Con un TV 4K, desde unos 3 metros. Entre 2,5 y 3 metros suele ir mejor un 65".' },
+      { q: '¿Cuánto más grande es un 75 que un 65?', a: 'Cerca de un tercio más de superficie de pantalla y unos 22 cm más de ancho.' },
+      { q: '¿Conviene un 75 pulgadas UHD o un 65 con mejor panel?', a: 'Si mirás de lejos, el 75". Si mirás de noche cine o juegos y estás más cerca, el 65" con mejor panel.' },
+    ],
+    enlaces: [
+      { href: '/guias/smart-tv-65-pulgadas-cual-comprar', texto: 'Smart TV de 65 pulgadas: cuál comprar' },
+      { href: '/guias/de-cuantas-pulgadas-comprar-el-smart-tv', texto: 'Pulgadas según la distancia' },
+      { href: '/comparador/smart-tv', texto: 'Comparador de smart TV' },
+    ],
+    categoria: { slug: 'smart-tv', nombre: 'smart TV' },
+  },
 ]
 
-export const FECHAS_GUIAS_TECNO_CAROS = Object.fromEntries(GUIAS_TECNO_CAROS.map(g => [g.slug, { publicada: FECHA, modificada: g.slug === 'smart-tv-65-pulgadas-cual-comprar' ? FECHA_65 : g.slug === 'mejor-notebook-calidad-precio-para-estudiar-y-trabajar' ? FECHA_NB : g.slug === 'que-celular-comprar-segun-presupuesto-diciembre-2026' ? FECHA_CEL : g.slug === 'que-smart-tv-comprar-segun-presupuesto-diciembre-2026' ? FECHA_TVP : g.slug === 'que-notebook-comprar-segun-presupuesto-diciembre-2026' ? FECHA_NBP : g.slug === 'que-aire-acondicionado-comprar-segun-presupuesto-diciembre-2026' ? FECHA_AIRE : g.slug === 'que-lavarropas-comprar-segun-presupuesto-diciembre-2026' ? FECHA_LAV : g.slug === 'ps5-o-nintendo-switch-2-cual-regalar' ? '2026-12-18' : FECHA }]))
+export const FECHAS_GUIAS_TECNO_CAROS = Object.fromEntries(GUIAS_TECNO_CAROS.map(g => [g.slug, { publicada: g.slug === 'smart-tv-65-o-75-pulgadas' ? FECHA_6575 : FECHA, modificada: g.slug === 'smart-tv-65-o-75-pulgadas' ? FECHA_6575 : g.slug === 'smart-tv-65-pulgadas-cual-comprar' ? FECHA_65 : g.slug === 'mejor-notebook-calidad-precio-para-estudiar-y-trabajar' ? FECHA_NB : g.slug === 'que-celular-comprar-segun-presupuesto-diciembre-2026' ? FECHA_CEL : g.slug === 'que-smart-tv-comprar-segun-presupuesto-diciembre-2026' ? FECHA_TVP : g.slug === 'que-notebook-comprar-segun-presupuesto-diciembre-2026' ? FECHA_NBP : g.slug === 'que-aire-acondicionado-comprar-segun-presupuesto-diciembre-2026' ? FECHA_AIRE : g.slug === 'que-lavarropas-comprar-segun-presupuesto-diciembre-2026' ? FECHA_LAV : g.slug === 'ps5-o-nintendo-switch-2-cual-regalar' ? '2026-12-18' : FECHA }]))

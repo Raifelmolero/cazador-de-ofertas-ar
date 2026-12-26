@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import CalcHeader from '@/components/CalcHeader'
 import Footer from '@/components/Footer'
 import { CALC_URL, GUIAS_VENDER, getGuiaVendedor } from '@/lib/vender'
+import { conOficial } from '@/lib/links-oficiales'
 
 export function generateStaticParams() {
   return GUIAS_VENDER.map(g => ({ slug: g.slug }))
@@ -81,7 +82,7 @@ export default async function GuiaVendedorPage({ params }: { params: Promise<{ s
             <ul className="list-disc pl-5 space-y-1">
               {g.fuentes.map(f => (
                 <li key={f.url}>
-                  <a href={f.url} target="_blank" rel="noopener" className="hover:text-yellow-400 underline">
+                  <a href={conOficial(f.url)} target="_blank" rel="noopener" className="hover:text-yellow-400 underline">
                     {f.texto}
                   </a>
                 </li>

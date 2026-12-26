@@ -2,6 +2,7 @@ import Image from 'next/image'
 import { miniaturaML } from '@/lib/imagenml'
 import { TICKET_ALTO_DESDE } from '@/lib/ticketalto'
 import { topConcurso } from '@/lib/topconcurso'
+import { conOficial } from '@/lib/links-oficiales'
 
 const precio = (n: number) => `$${Math.round(n).toLocaleString('es-AR')}`
 const diaMes = (iso: string) => iso.slice(5).split('-').reverse().join('/')
@@ -19,7 +20,7 @@ export default function TopConcurso({ seccion, id }: { seccion: string; id: stri
         {top.map((o, i) => (
           <li key={o.id_ml}>
             <a
-              href={o.url_producto}
+              href={conOficial(o.url_producto)}
               target="_blank"
               rel="noopener noreferrer sponsored"
               data-ticket-alto={o.precio_actual >= TICKET_ALTO_DESDE ? '' : undefined}

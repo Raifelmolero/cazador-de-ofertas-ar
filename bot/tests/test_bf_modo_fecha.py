@@ -311,7 +311,7 @@ class TestModoBFEnLasPaginas(unittest.TestCase):
         self.assertIn("BOTON_ML", self.cta)
         otros = self.landing.split("export function OtrosDestacados(")[1].split("\nexport ")[0]
         self.assertIn("className={BOTON_HERO}", otros)
-        self.assertIn("href={p.url}", otros)
+        self.assertIn("href={conOficial(p.url)}", otros)
         for src in (self.cta, otros, self.termino):
             sin_comentarios = re.sub(r"//.*", "", src).lower()
             self.assertNotRegex(sin_comentarios, r"\d+\s*%|descuento_pct|precio_anterior|line-through|m[ií]nimo hist|cup[oó]n")

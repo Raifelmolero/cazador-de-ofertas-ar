@@ -1,4 +1,5 @@
 import { getOfertas } from '@/lib/productos'
+import { conOficial } from '@/lib/links-oficiales'
 
 /**
  * Fila de ofertas del día por debajo de su precio habitual, con link de
@@ -23,7 +24,7 @@ export default function OfertasMinimoHoy({
       <ul className="flex gap-3 overflow-x-auto pb-1 snap-x">
         {ofertas.map(p => (
           <li key={p.id_ml} className="snap-start shrink-0 w-40 rounded-2xl border border-zinc-800 bg-zinc-900 p-2">
-            <a href={p.url_producto} rel="sponsored nofollow noopener" target="_blank" className="block">
+            <a href={conOficial(p.url_producto)} rel="sponsored nofollow noopener" target="_blank" className="block">
               <div className="h-28 rounded-xl bg-white overflow-hidden">
                 {p.url_imagen && (
                   // eslint-disable-next-line @next/next/no-img-element

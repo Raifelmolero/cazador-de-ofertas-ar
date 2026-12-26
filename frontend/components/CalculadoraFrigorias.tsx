@@ -11,6 +11,7 @@ import {
 } from '@/lib/frigorias'
 import { busquedaML } from '@/lib/afiliado'
 import CtaCalculadora, { type EnlaceCta } from '@/components/CtaCalculadora'
+import { conOficial } from '@/lib/links-oficiales'
 
 export interface AireOferta {
   id: string
@@ -156,7 +157,7 @@ export default function CalculadoraFrigorias({
           <ul className="divide-y divide-zinc-800 rounded-xl border border-zinc-800">
             {aptos.map(a => (
               <li key={a.id} className="flex items-baseline justify-between gap-3 px-3 py-2.5 text-sm">
-                <a href={a.url} target="_blank" rel="sponsored nofollow noopener" className="text-zinc-300 hover:text-yellow-400">
+                <a href={conOficial(a.url)} target="_blank" rel="sponsored nofollow noopener" className="text-zinc-300 hover:text-yellow-400">
                   {a.titulo} <span className="text-zinc-500">({miles(a.frig)} frig.)</span>
                 </a>
                 <span className="whitespace-nowrap font-semibold text-zinc-100">

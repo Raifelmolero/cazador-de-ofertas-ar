@@ -109,7 +109,7 @@ class TestLandingsBlackFriday(unittest.TestCase):
     def test_boton_principal_con_link_de_afiliado(self):
         # El botón grande de arriba abre el link del recomendado (no la búsqueda) y
         # productosBF descarta los productos sin link de afiliado.
-        self.assertRegex(self.comp, r"href=\{principal\.url\}[\s\S]{0,800}Ver en Mercado Libre")
+        self.assertRegex(self.comp, r"href=\{conOficial\(principal\.url\)\}[\s\S]{0,800}Ver en Mercado Libre")
         self.assertIn("esLinkAfiliado(p ? p.url_producto : a?.url)", self.src)
         self.assertIn("'37267219'", self.src)
 

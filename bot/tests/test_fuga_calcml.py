@@ -96,7 +96,7 @@ class TestSinListados(unittest.TestCase):
 
     def test_ficha_sin_boton_grande_a_la_publicacion_analizada(self):
         src = _leer("app/calculadora/[id]/page.tsx")
-        i = src.index("href={producto.url_producto}")
+        i = src.index("href={conOficial(producto.url_producto)}")
         self.assertNotIn("bg-yellow-400", src[i:i + 600])
 
 
@@ -152,7 +152,7 @@ class TestReglasDelCuadro(unittest.TestCase):
         self.assertNotIn("destinoCalculadora", ctaconsumo)
         self.assertIn("cta.destinoInterno ? (", self.comp)
         # Rama por defecto (sitio): sigue yendo a la publicación con link de afiliado.
-        self.assertIn("href={p.url}", self.comp)
+        self.assertIn("href={conOficial(p.url)}", self.comp)
         self.assertIn('rel="sponsored nofollow noopener"', self.comp)
         self.assertIn("data-evento={cta.evento}", self.comp)
 
@@ -161,7 +161,7 @@ class TestReglasDelCuadro(unittest.TestCase):
         # url_producto con matt_word=web (en la calculadora el clic lo pasa a calcml).
         for f in ("components/ProductCard.tsx", "app/calculadora/[id]/page.tsx"):
             src = _leer(f)
-            self.assertIn("href={producto.url_producto}", src, f)
+            self.assertIn("href={conOficial(producto.url_producto)}", src, f)
             self.assertNotIn("sinAfiliado(", _sin_comentarios(src), f)
             self.assertIn("sponsored", _sin_comentarios(src), f)
 

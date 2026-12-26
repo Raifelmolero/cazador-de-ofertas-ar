@@ -58,9 +58,9 @@ class TestLinksMLConEtiqueta(unittest.TestCase):
         ficha = (FRONT / "app" / "calculadora" / "[id]" / "page.tsx").read_text(encoding="utf-8")
         card = (FRONT / "components" / "ProductCard.tsx").read_text(encoding="utf-8")
         inflados = (FRONT / "app" / "descuentos-inflados" / "page.tsx").read_text(encoding="utf-8")
-        self.assertIn("href={producto.url_producto}", ficha)
-        self.assertIn("href={producto.url_producto}", card)
-        self.assertIn("href={paginaML(c.url)}", inflados)
+        self.assertIn("href={conOficial(producto.url_producto)}", ficha)
+        self.assertIn("href={conOficial(producto.url_producto)}", card)
+        self.assertIn("href={conOficial(paginaML(c.url))}", inflados)
 
 
 if __name__ == "__main__":

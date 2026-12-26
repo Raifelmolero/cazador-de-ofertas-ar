@@ -5,6 +5,7 @@ import type { OfertaLight } from '@/components/OfertaCard'
 import { BOTON_ML, UltVerificacion } from '@/components/PartesTarjeta'
 import { TICKET_ALTO_DESDE } from '@/lib/ticketalto'
 import { elegirTop } from '@/lib/top3'
+import { conOficial } from '@/lib/links-oficiales'
 
 const precio = (n: number) => `$${Math.round(n).toLocaleString('es-AR')}`
 
@@ -40,7 +41,7 @@ export default function TopOfertasHoy({
         {top.map(o => (
           <li key={o.id_ml} className="min-w-0">
             <a
-              href={o.url_producto}
+              href={conOficial(o.url_producto)}
               target="_blank"
               rel="noopener noreferrer sponsored"
               data-ticket-alto={o.precio_actual >= TICKET_ALTO_DESDE ? '' : undefined}

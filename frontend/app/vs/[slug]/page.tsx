@@ -12,6 +12,7 @@ import LastUpdated from '@/components/LastUpdated'
 import { getScrapedAt } from '@/lib/productos'
 import { disponibilidadLD, precioLD } from '@/lib/bf-jsonld'
 import { DUELOS, armarDuelo, diferencia, duelosConPrecio, getDuelo, type DueloArmado, type Lado } from '@/lib/vs'
+import { conOficial } from '@/lib/links-oficiales'
 
 const DEALS_URL = 'https://cazadordeofertas.com.ar'
 const TELEGRAM_URL = 'https://t.me/cazadordeofertasar'
@@ -89,7 +90,7 @@ function Columna({ l }: { l: Lado }) {
           <li key={e.id} className="flex gap-3">
             {e.img && <Image src={e.img} alt="" width={56} height={56} className="h-14 w-14 shrink-0 rounded-lg bg-white object-contain" />}
             <div className="min-w-0 text-sm">
-              <a href={e.url} target="_blank" rel="noopener noreferrer sponsored" className="font-semibold text-zinc-100 hover:text-yellow-400 line-clamp-2">
+              <a href={conOficial(e.url)} target="_blank" rel="noopener noreferrer sponsored" className="font-semibold text-zinc-100 hover:text-yellow-400 line-clamp-2">
                 {e.titulo}
               </a>
               <p>
@@ -251,7 +252,7 @@ export default async function DueloPage({ params }: { params: Promise<{ slug: st
           <p className="text-zinc-200 leading-relaxed [text-wrap:pretty]">{resumen(x, hoy)}</p>
           <div className="mt-4 flex flex-wrap gap-2">
             {[x.a, x.b].map(l => (
-              <a key={l.modelo.nombre} href={l.equipos[0].url} target="_blank" rel="noopener noreferrer sponsored" className="rounded-full bg-yellow-400 px-4 py-2 text-sm font-bold text-black hover:bg-yellow-300">
+              <a key={l.modelo.nombre} href={conOficial(l.equipos[0].url)} target="_blank" rel="noopener noreferrer sponsored" className="rounded-full bg-yellow-400 px-4 py-2 text-sm font-bold text-black hover:bg-yellow-300">
                 Ver {l.modelo.nombre} desde {pesos(l.desde)} ↗
               </a>
             ))}
@@ -291,7 +292,7 @@ export default async function DueloPage({ params }: { params: Promise<{ slug: st
                 <td className="py-3 pr-3 text-zinc-400">Comprar</td>
                 {[x.a, x.b].map(l => (
                   <td key={l.modelo.nombre} className="py-3 pr-3">
-                    <a href={l.equipos[0].url} target="_blank" rel="noopener noreferrer sponsored" className="inline-block rounded-full bg-yellow-400 px-3 py-1.5 text-xs font-bold text-black hover:bg-yellow-300">
+                    <a href={conOficial(l.equipos[0].url)} target="_blank" rel="noopener noreferrer sponsored" className="inline-block rounded-full bg-yellow-400 px-3 py-1.5 text-xs font-bold text-black hover:bg-yellow-300">
                       Ver en Mercado Libre ↗
                     </a>
                   </td>

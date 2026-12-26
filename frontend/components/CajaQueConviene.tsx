@@ -3,6 +3,7 @@ import { nombreCorto } from '@/lib/nombrecorto'
 import type { ItemConviene } from '@/lib/queconviene'
 import { BOTON_ML, UltVerificacion } from '@/components/PartesTarjeta'
 import { TICKET_ALTO_DESDE } from '@/lib/ticketalto'
+import { conOficial } from '@/lib/links-oficiales'
 
 // Caja chica de 1-3 productos con precio y botón a ML para la primera
 // pantalla (home y guías que entran de Google). Componente de servidor: sin JS,
@@ -31,7 +32,7 @@ export default function CajaQueConviene({
       <ul className={`grid gap-2.5 ${items.length > 1 ? 'sm:grid-cols-3' : ''}`}>
         {items.map((it, i) => (
           <li key={it.id} data-ticket-alto={it.precio >= TICKET_ALTO_DESDE ? '' : undefined} className="flex min-w-0 flex-col gap-2.5 rounded-xl border border-zinc-800 bg-zinc-950/60 p-2">
-            <a href={it.url} target="_blank" rel="sponsored nofollow noopener" className="presionable flex gap-3 sm:flex-col">
+            <a href={conOficial(it.url)} target="_blank" rel="sponsored nofollow noopener" className="presionable flex gap-3 sm:flex-col">
               <span className="h-24 w-24 shrink-0 overflow-hidden rounded-lg bg-white sm:w-full">
                 {it.img && (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -54,7 +55,7 @@ export default function CajaQueConviene({
                 <UltVerificacion fecha={it.visto} />
               </span>
             </a>
-            <a href={it.url} target="_blank" rel="sponsored nofollow noopener" className={`${BOTON_ML} mt-auto`}>
+            <a href={conOficial(it.url)} target="_blank" rel="sponsored nofollow noopener" className={`${BOTON_ML} mt-auto`}>
               Ver en Mercado Libre
             </a>
           </li>

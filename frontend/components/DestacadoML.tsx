@@ -3,6 +3,7 @@ import { nombreCorto } from '@/lib/nombrecorto'
 import { BOTON_ML, UltVerificacion } from '@/components/PartesTarjeta'
 import { TICKET_ALTO_DESDE } from '@/lib/ticketalto'
 import { esMarcaExcluida } from '@/lib/prioridades'
+import { conOficial } from '@/lib/links-oficiales'
 
 /** Subconjunto mínimo del producto que necesitan el destacado y el CTA fijo. */
 export interface ProductoCTA {
@@ -69,7 +70,7 @@ export default function DestacadoML({
     >
       <p className="mb-2 text-base font-extrabold leading-tight text-yellow-400">{rotulo}</p>
       {/* Clarity 8-9/12: 9 clics muertos en /precio-hoy/notebook-16gb-ram (celular): foto, nombre y precio no llevaban a ML. */}
-      <a href={p.url_producto} target="_blank" rel="sponsored nofollow noopener" className="flex gap-3 sm:gap-4">
+      <a href={conOficial(p.url_producto)} target="_blank" rel="sponsored nofollow noopener" className="flex gap-3 sm:gap-4">
         <div className="h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-white sm:h-36 sm:w-36">
           {p.url_imagen && (
             // eslint-disable-next-line @next/next/no-img-element
@@ -82,7 +83,7 @@ export default function DestacadoML({
           <UltVerificacion fecha={p.precio_visto} />
         </div>
       </a>
-      <a href={p.url_producto} target="_blank" rel="sponsored nofollow noopener" className={`${BOTON_ML} mt-3`}>
+      <a href={conOficial(p.url_producto)} target="_blank" rel="sponsored nofollow noopener" className={`${BOTON_ML} mt-3`}>
         Ver en Mercado Libre
       </a>
       <p className="mt-2 text-center text-sm text-zinc-400">Podemos cobrar comisión; pagás lo mismo. No probamos los productos.</p>

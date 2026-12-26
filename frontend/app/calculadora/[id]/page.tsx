@@ -17,6 +17,7 @@ import CtaOfertaDestacada from '@/components/CtaOfertaDestacada'
 import { ctaCalculadora } from '@/lib/calc-ofertas'
 import { desdeCalculadora } from '@/lib/afiliado'
 import Footer from '@/components/Footer'
+import { conOficial } from '@/lib/links-oficiales'
 
 // Solo existen las 200 de más margen (getProductosCalc); cualquier otro id da
 // 404 estático sin armar la página ni escribir caché ISR (ver lib/productos).
@@ -157,7 +158,7 @@ export default async function CalculadoraPage({ params }: { params: Promise<{ id
                 </a>
               )}
               <a
-                href={producto.url_producto}
+                href={conOficial(producto.url_producto)}
                 target="_blank"
                 rel="sponsored nofollow noopener noreferrer"
                 // Link chico siempre: es el producto que el vendedor analiza (ticket de más de

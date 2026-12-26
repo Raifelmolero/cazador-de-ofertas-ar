@@ -16,6 +16,7 @@ import { cargarCelularesRegalo, cargarLoMasVendido, cargarNotebooksRegalo } from
 import { diaCompleto, diaHora, pesos, type ProductoTop } from '@/lib/lo-mas-vendido-lista'
 import { nombreCorto } from '@/lib/nombrecorto'
 import { descripcionSeo, tituloSeo } from '@/lib/seo'
+import { conOficial } from '@/lib/links-oficiales'
 
 export const revalidate = 3600 // = REVALIDAR_SEGUNDOS (Next exige literal)
 
@@ -172,7 +173,7 @@ export default async function RegalosPapaNoelPage() {
               {leyendas.map(l => (
                 <li key={l.url} className="rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-2">
                   <span className="font-bold text-zinc-100">{nombreCorto(l.producto, 60)}</span>: «{l.leyenda}»{' '}
-                  <a href={l.url} target="_blank" rel="sponsored nofollow noopener" className={a}>Ver publicación</a>
+                  <a href={conOficial(l.url)} target="_blank" rel="sponsored nofollow noopener" className={a}>Ver publicación</a>
                 </li>
               ))}
             </ul>

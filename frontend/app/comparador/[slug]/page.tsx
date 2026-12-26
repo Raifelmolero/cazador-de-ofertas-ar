@@ -14,6 +14,7 @@ import { GUIAS } from '@/lib/guias'
 import { art, getPrecioHoy } from '@/lib/preciohoy'
 import { duelosConPrecio } from '@/lib/vs'
 import { presupuestosConEquipos } from '@/lib/presupuesto'
+import { conOficial } from '@/lib/links-oficiales'
 
 const DEALS_URL = 'https://cazadordeofertas.com.ar'
 const TELEGRAM_URL = 'https://t.me/cazadordeofertasar'
@@ -162,7 +163,7 @@ export default async function ComparadorPage({ params }: { params: Promise<{ slu
               {rapidas.map(({ q, e }) => (
                 <li key={q}>
                   {/* Toda la caja es el link: Clarity 18/11, se tocaba «La notebook más barata con…» sin respuesta */}
-                  <a href={e.url} target="_blank" rel="noopener noreferrer sponsored" className="group block h-full rounded-xl border border-zinc-800 bg-zinc-900/60 px-4 py-3 text-sm hover:border-yellow-400/50 transition-colors">
+                  <a href={conOficial(e.url)} target="_blank" rel="noopener noreferrer sponsored" className="group block h-full rounded-xl border border-zinc-800 bg-zinc-900/60 px-4 py-3 text-sm hover:border-yellow-400/50 transition-colors">
                     <span className="text-zinc-400">{q[0].toUpperCase() + q.slice(1)}:</span>{' '}
                     <span className="font-semibold text-zinc-100 group-hover:text-yellow-400">{e.titulo}</span>{' '}
                     <strong className="text-yellow-400 whitespace-nowrap">{pesos(e.precio)}</strong>
@@ -187,10 +188,10 @@ export default async function ComparadorPage({ params }: { params: Promise<{ slu
                     <>
                       {xs.length} {xs.length === 1 ? c.nombre : c.plural}. Desde{' '}
                       <strong className="text-yellow-400 whitespace-nowrap">{pesos(xs[0].precio)}</strong>:{' '}
-                      <a href={xs[0].url} target="_blank" rel="noopener noreferrer sponsored" data-seccion="comparador_presupuesto" className="font-semibold text-zinc-100 underline decoration-zinc-600 underline-offset-2 hover:text-yellow-400">
+                      <a href={conOficial(xs[0].url)} target="_blank" rel="noopener noreferrer sponsored" data-seccion="comparador_presupuesto" className="font-semibold text-zinc-100 underline decoration-zinc-600 underline-offset-2 hover:text-yellow-400">
                         {xs[0].titulo}
                       </a>{' '}
-                      <a href={xs[0].url} target="_blank" rel="noopener noreferrer sponsored" data-seccion="comparador_presupuesto" className="whitespace-nowrap font-bold text-yellow-400 hover:underline">
+                      <a href={conOficial(xs[0].url)} target="_blank" rel="noopener noreferrer sponsored" data-seccion="comparador_presupuesto" className="whitespace-nowrap font-bold text-yellow-400 hover:underline">
                         Ver en Mercado Libre →
                       </a>
                     </>

@@ -10,6 +10,7 @@ import { guiaCarosViva, SLUG_GUIA_CAROS } from '@/lib/guia-caros-viva'
 import { airesPortatilSplit, SLUG_PORTATIL_SPLIT } from '@/lib/aires-portatil-split-vivo'
 import { notebooksEstudio, SLUG_NOTEBOOK_ESTUDIO } from '@/lib/notebooks-estudio-vivo'
 import { SLUG_TV_65_75, tv65o75 } from '@/lib/tv-65-75-vivo'
+import { airesGrandes, SLUG_AIRES_GRANDES } from '@/lib/aires-grandes-vivo'
 import { notFound } from 'next/navigation'
 import Footer from '@/components/Footer'
 import AvisoBFRubro from '@/components/AvisoBFRubro'
@@ -180,11 +181,13 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
   const estudio = base.slug === SLUG_NOTEBOOK_ESTUDIO ? notebooksEstudio(getProductos()) : null
   // 65 o 75 pulgadas: mismo criterio.
   const teles = base.slug === SLUG_TV_65_75 ? tv65o75(getProductos()) : null
-  const conPrecio = aires ?? estudio ?? teles
+  // Aire para ambientes grandes: la tabla sale siempre; los montos, solo si se leyeron hoy o ayer.
+  const grandes = base.slug === SLUG_AIRES_GRANDES ? airesGrandes(getProductos()) : null
+  const conPrecio = aires ?? estudio ?? teles ?? grandes
   const g = viva
     ? { ...base, respuestaCorta: viva.respuestaCorta, faq: [...viva.faq, ...(base.faq ?? []).filter(f => !/llegue antes del 24|aseguro de que llegue/i.test(f.q))] }
     : conPrecio
-    ? { ...base, respuestaCorta: `${base.respuestaCorta} ${conPrecio.frase}`, tabla: conPrecio.tabla }
+    ? { ...base, respuestaCorta: `${base.respuestaCorta} ${conPrecio.frase}`.trim(), tabla: conPrecio.tabla }
     : base
   // Guías de Black Friday 2026 (lib/guias-bf-2026.ts): recomendado y botón de afiliado arriba, sin descuentos.
   if (g.bf) return <GuiaBFPage g={g} />

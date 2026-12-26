@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-26T15:45:40+00:00",
+  "generado": "2026-12-26T16:46:10+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -202,7 +202,7 @@
       "automatico": true,
       "frecuencia": "Diario (08:00)",
       "badge": "Diario 08:00",
-      "ultima_actividad": "2026-12-25T17:29:22+00:00",
+      "ultima_actividad": "2026-12-26T16:46:09+00:00",
       "ventana_horas": 26,
       "agentes": [
         {
@@ -214,7 +214,7 @@
       "entregas": [
         {
           "fecha": "",
-          "titulo": "✖ Última publicación hace 13 h"
+          "titulo": "✖ Última publicación hace 12 h"
         },
         {
           "fecha": "",
@@ -222,7 +222,7 @@
         },
         {
           "fecha": "",
-          "titulo": "✖ Tests del bot FALLAN"
+          "titulo": "✔ Tests del bot OK"
         },
         {
           "fecha": "",

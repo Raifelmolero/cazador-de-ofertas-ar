@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-26T04:27:55+00:00",
+  "generado": "2026-12-26T15:45:40+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -14,25 +14,25 @@
       "agentes": [
         {
           "nombre": "Cazador (bot)",
-          "tarea": "Revisó 3184 productos en la última corrida"
+          "tarea": "Revisó 3168 productos en la última corrida"
         }
       ],
       "metricas": [
         {
           "label": "Facebook",
-          "valor": 7
+          "valor": 5
         },
         {
           "label": "whatsapp_kit",
-          "valor": 6
+          "valor": 3
         },
         {
           "label": "Telegram",
-          "valor": 3
+          "valor": 2
         },
         {
           "label": "Threads",
-          "valor": 3
+          "valor": 2
         },
         {
           "label": "Instagram",

@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-26T23:31:42+00:00",
+  "generado": "2026-12-27T04:07:07+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -10,29 +10,29 @@
       "frecuencia": "3 veces por día (12:00, 17:00 y 21:00)",
       "badge": "Automático · 3×/día",
       "ventana_horas": 18,
-      "ultima_actividad": "2026-12-26T23:31:42+00:00",
+      "ultima_actividad": "2026-12-27T04:07:07+00:00",
       "agentes": [
         {
           "nombre": "Cazador (bot)",
-          "tarea": "Revisó 3211 productos en la última corrida"
+          "tarea": "Revisó 3087 productos en la última corrida"
         }
       ],
       "metricas": [
         {
           "label": "Facebook",
-          "valor": 8
+          "valor": 10
         },
         {
           "label": "whatsapp_kit",
-          "valor": 6
+          "valor": 9
         },
         {
           "label": "Telegram",
-          "valor": 3
+          "valor": 4
         },
         {
           "label": "Threads",
-          "valor": 3
+          "valor": 4
         },
         {
           "label": "Instagram",
@@ -40,7 +40,7 @@
         }
       ],
       "metricas_titulo": "Publicaciones en las últimas 24 h",
-      "ultimo_trabajo": "Notebook MSI Cyborg 15 para Gamer con Intel Core i5, 16GB RAM y RTX 5050"
+      "ultimo_trabajo": "Minitelevisor QD 4K QLED 65C6K avanzado de 65 pulgadas con procesador HDR AIPQ P"
     },
     {
       "id": "investigacion",

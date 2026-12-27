@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import type { ProductoLight } from '@/lib/productos'
-import { sinAfiliado } from '@/lib/afiliado'
 
 export default function ProductCard({ producto }: { producto: ProductoLight }) {
   // "Top" = oferta destacada del día (relámpago o mínimo histórico): con los
@@ -65,11 +64,12 @@ export default function ProductCard({ producto }: { producto: ProductoLight }) {
         >
           Ver análisis y ganancia →
         </Link>
-        {/* 27/12: sin afiliado. Desde el 26/12 este link pasaba a meli.la (etiqueta `web`) y los clics de
-            vendedores que miran la competencia ensuciaban `web`, la etiqueta que más vende. calcml: 0 ventas
-            en oct-dic (≈4.000 clics). Quien quiere comprar va al sitio de ofertas (CtaOfertaDestacada). */}
+        {/* 27/12: url_producto (matt_word=web, el clic lo pasa a calcml en clics-ml), NO conOficial: desde el
+            26/12 era meli.la con etiqueta `web` fija y los clics de vendedores que miran la competencia
+            ensuciaban `web`, la etiqueta que más vende (calcml: ≈4.000 clics y 0 ventas oct-dic). Sigue con
+            afiliado (pedido 11/12). Quien quiere comprar va al sitio de ofertas (CtaOfertaDestacada). */}
         <a
-          href={sinAfiliado(producto.url_producto)}
+          href={producto.url_producto}
           target="_blank"
           rel="sponsored nofollow noopener noreferrer"
           className="block text-center text-xs text-zinc-600 hover:text-yellow-400 transition-colors py-1"

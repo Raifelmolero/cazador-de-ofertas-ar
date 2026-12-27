@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-27T19:30:24+00:00",
+  "generado": "2026-12-27T19:36:07+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -10,7 +10,7 @@
       "frecuencia": "3 veces por día (12:00, 17:00 y 21:00)",
       "badge": "Automático · 3×/día",
       "ventana_horas": 18,
-      "ultima_actividad": "2026-12-27T04:07:07+00:00",
+      "ultima_actividad": "2026-12-27T19:36:07+00:00",
       "agentes": [
         {
           "nombre": "Cazador (bot)",
@@ -20,10 +20,14 @@
       "metricas": [
         {
           "label": "Facebook",
-          "valor": 5
+          "valor": 8
         },
         {
           "label": "whatsapp_kit",
+          "valor": 6
+        },
+        {
+          "label": "Threads",
           "valor": 3
         },
         {
@@ -31,16 +35,12 @@
           "valor": 2
         },
         {
-          "label": "Threads",
-          "valor": 2
-        },
-        {
           "label": "Instagram",
-          "valor": 1
+          "valor": 2
         }
       ],
       "metricas_titulo": "Publicaciones en las últimas 24 h",
-      "ultimo_trabajo": "Minitelevisor QD 4K QLED 65C6K avanzado de 65 pulgadas con procesador HDR AIPQ P"
+      "ultimo_trabajo": "Pc Gamer Ryzen 9 9950x3d 32gb Ram 1tb M2 Rtx 5070 Ti 16gb 1 Tb 32 Gb Rtx 5070 Ti"
     },
     {
       "id": "investigacion",

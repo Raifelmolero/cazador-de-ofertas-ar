@@ -14,6 +14,8 @@ import CtaOfertaDestacada from '@/components/CtaOfertaDestacada'
 import { ctaCalculadora } from '@/lib/calc-ofertas'
 import { noDestacarNuevo } from '@/lib/ancla-oferta'
 import { desdeCalculadora } from '@/lib/afiliado'
+import { DEALS_URL } from '@/lib/marca'
+import { slugPorId } from '@/lib/seguimiento'
 
 // Home de calculadoraml.com.ar (en cazadordeofertas.com.ar la raíz se reescribe
 // a /hoy en next.config.mjs, así que esta página solo la ve el público vendedor).
@@ -136,6 +138,12 @@ export default function HomePage() {
             titulo="🔎 Lo más buscado en tecnología"
             seccion="calc_lo_mas_buscado"
             id="lo-mas-buscado"
+            // 27/12: al sitio de ofertas (vende con `sitio`), no directo a ML: desde el 26/12 iba a meli.la con
+            // etiqueta `web` y los clics de vendedores se mezclaban con los que sí venden. Sin ficha, a /hoy.
+            hrefDe={id => {
+              const slug = slugPorId()[id]
+              return desdeCalculadora(slug ? `${DEALS_URL}/precio/${slug}` : `${DEALS_URL}/hoy`)
+            }}
             atajos={ATAJOS_BUSCADO}
             columnas="sm:grid-cols-3 lg:grid-cols-4"
             className="mt-4 mb-4"

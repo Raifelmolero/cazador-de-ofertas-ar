@@ -15,9 +15,8 @@ import CostBreakdownChart from '@/components/CostBreakdownChart'
 import ProfitCalculator from '@/components/ProfitCalculator'
 import CtaOfertaDestacada from '@/components/CtaOfertaDestacada'
 import { ctaCalculadora } from '@/lib/calc-ofertas'
-import { desdeCalculadora } from '@/lib/afiliado'
+import { desdeCalculadora, sinAfiliado } from '@/lib/afiliado'
 import Footer from '@/components/Footer'
-import { conOficial } from '@/lib/links-oficiales'
 
 // Solo existen las 200 de más margen (getProductosCalc); cualquier otro id da
 // 404 estático sin armar la página ni escribir caché ISR (ver lib/productos).
@@ -158,12 +157,13 @@ export default async function CalculadoraPage({ params }: { params: Promise<{ id
                 </a>
               )}
               <a
-                href={conOficial(producto.url_producto)}
+                href={sinAfiliado(producto.url_producto)}
                 target="_blank"
                 rel="sponsored nofollow noopener noreferrer"
                 // Link chico siempre: es el producto que el vendedor analiza (ticket de más de
                 // $2 M, 1 de cada 3 sin precio de la última semana), no una compra. El botón
                 // grande de compra es el cuadro de oferta destacada de abajo (fuga calcml 25/11).
+                // 27/12: sin afiliado (ni meli.la ni matt_word): el clic del vendedor no suma en el panel.
                 className="text-sm font-semibold text-zinc-400 hover:text-yellow-400"
               >
                 Ver publicación en ML ↗

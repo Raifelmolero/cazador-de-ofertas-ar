@@ -17,6 +17,7 @@ import { COMPARATIVAS, indexable } from '@/lib/comparativas'
 import { LANDINGS, indexableLanding } from '@/lib/landings'
 import { enlacesAfines } from '@/lib/afines'
 import SinOfertas from '@/components/SinOfertas'
+import TarjetaCurso, { cursosDeCategoria } from '@/components/TarjetaCurso'
 import { RUBROS_REGALO } from '@/lib/puentes-navidad'
 import { seguidosDeCategoria, slugPorId } from '@/lib/seguimiento'
 import { busquedaML, conEtiqueta, ETIQUETA_JSONLD } from '@/lib/afiliado'
@@ -512,6 +513,23 @@ export default async function CategoriaPage({ params }: { params: Promise<{ slug
             </div>
           </section>
         ))}
+
+        {cursosDeCategoria(c.slug).length > 0 && (
+          <section className="mb-10" aria-labelledby="cursos-categoria">
+            <h2 id="cursos-categoria" className="font-display text-xl sm:text-2xl font-black mb-2">
+              Para sacarle más provecho
+            </h2>
+            <p className="text-sm text-zinc-400 mb-4">
+              Cursos online en Hotmart. Son links de afiliado: si comprás, nos pagan una comisión y a vos no te cuesta más.{' '}
+              <Link href="/cursos" className="underline text-yellow-400/90 hover:text-yellow-400">Ver todos los cursos</Link>
+            </p>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {cursosDeCategoria(c.slug).map(curso => (
+                <TarjetaCurso key={curso.url} curso={curso} seccion={`cat_${c.slug}_cursos`} />
+              ))}
+            </div>
+          </section>
+        )}
 
         <section className="mb-8">
           <h2 className="font-display text-xl sm:text-2xl font-black mb-4">Preguntas frecuentes</h2>

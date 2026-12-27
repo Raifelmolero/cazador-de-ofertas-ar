@@ -11,6 +11,7 @@ import { airesPortatilSplit, SLUG_PORTATIL_SPLIT } from '@/lib/aires-portatil-sp
 import { notebooksEstudio, SLUG_NOTEBOOK_ESTUDIO } from '@/lib/notebooks-estudio-vivo'
 import { SLUG_TV_65_75, tv65o75 } from '@/lib/tv-65-75-vivo'
 import { airesGrandes, SLUG_AIRES_GRANDES } from '@/lib/aires-grandes-vivo'
+import { nitroVsTuf, SLUG_NITRO_TUF } from '@/lib/notebooks-gamer-vivo'
 import { notFound } from 'next/navigation'
 import Footer from '@/components/Footer'
 import AvisoBFRubro from '@/components/AvisoBFRubro'
@@ -183,7 +184,9 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
   const teles = base.slug === SLUG_TV_65_75 ? tv65o75(getProductos()) : null
   // Aire para ambientes grandes: la tabla sale siempre; los montos, solo si se leyeron hoy o ayer.
   const grandes = base.slug === SLUG_AIRES_GRANDES ? airesGrandes(getProductos()) : null
-  const conPrecio = aires ?? estudio ?? teles ?? grandes
+  // Nitro V 15 vs TUF A15: tabla y precios solo si se leyeron hoy o ayer.
+  const gamer = base.slug === SLUG_NITRO_TUF ? nitroVsTuf(getProductos()) : null
+  const conPrecio = aires ?? estudio ?? teles ?? grandes ?? gamer
   const g = viva
     ? { ...base, respuestaCorta: viva.respuestaCorta, faq: [...viva.faq, ...(base.faq ?? []).filter(f => !/llegue antes del 24|aseguro de que llegue/i.test(f.q))] }
     : conPrecio

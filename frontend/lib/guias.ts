@@ -2613,6 +2613,65 @@ export const GUIAS: Guia[] = [
     ],
   },
   {
+    slug: 'acer-nitro-v15-vs-asus-tuf-a15',
+    titulo: 'Acer Nitro V 15 vs Asus TUF A15: qué notebook gamer conviene',
+    seoTitulo: 'Acer Nitro V 15 o Asus TUF A15: cuál conviene',
+    seoDescripcion: 'Acer Nitro V 15 con RTX 4050 o Asus TUF A15 con RTX 3050: diferencias, a quién le conviene cada una y precios vistos en Mercado Libre.',
+    descripcion:
+      'Comparativa de dos notebooks gamer muy buscadas: Acer Nitro V 15 (RTX 4050) y Asus TUF Gaming A15 (RTX 3050 de 4 GB). Placa, procesador, memoria, disco y cuándo vale pagar la diferencia.',
+    pregunta: '¿Acer Nitro V 15 o Asus TUF A15: cuál conviene comprar?',
+    respuestaCorta:
+      'Si vas a jugar títulos nuevos, conviene la Acer Nitro V 15 con RTX 4050: la placa es una generación más nueva, tiene 6 GB de video contra 4 GB y suma generación de cuadros con DLSS 3. La Asus TUF A15 con RTX 3050 conviene si jugás títulos competitivos o de hace algunos años y preferís pagar menos.',
+    secciones: [
+      {
+        h: 'La diferencia que más pesa: la placa de video',
+        p: [
+          'RTX 4050 de notebook: 6 GB de memoria de video y DLSS 3 con generación de cuadros en los juegos compatibles.',
+          'RTX 3050 de estas TUF: 4 GB de memoria de video y DLSS sin generación de cuadros. En juegos nuevos vas a tener que bajar texturas antes.',
+          'El mismo nombre de placa puede rendir distinto según la potencia que le da cada fabricante: si el vendedor informa los watts (TGP), comparalos.',
+        ],
+      },
+      {
+        h: 'Procesador, memoria y disco',
+        p: [
+          'Las TUF A15 de esta comparación traen Ryzen 7 7435HS (8 núcleos). Varias Nitro V 15 traen Ryzen 5 7535HS (6 núcleos). Para jugar pesa más la placa; para editar video o compilar, los núcleos ayudan.',
+          '16 GB de RAM alcanzan para jugar. 32 GB sirven si además editás, usás máquinas virtuales o tenés muchas cosas abiertas.',
+          'Con 512 GB entran pocos juegos grandes. Si instalás varios, conviene 1 TB.',
+        ],
+        link: { href: '/guias/que-notebook-gamer-comprar', texto: 'Qué mirar en una notebook gamer' },
+      },
+      {
+        h: 'Cuándo conviene cada una',
+        p: [
+          'Elegí la Nitro V 15 si querés jugar lanzamientos en 1080p y que la compra te dure más años.',
+          'Elegí la TUF A15 si jugás shooters competitivos, estrategia o juegos anteriores y la diferencia de precio te sirve para un monitor o periféricos.',
+          'En las dos, mirá que la publicación diga la placa exacta, el sistema operativo incluido, el teclado y quién da la garantía.',
+        ],
+      },
+    ],
+    categoria: { slug: 'gamer', nombre: 'gamer' },
+    faq: [
+      {
+        q: '¿Qué diferencia hay entre la RTX 4050 y la RTX 3050 en una notebook?',
+        a: 'La RTX 4050 es una generación más nueva, trae 6 GB de memoria de video y genera cuadros con DLSS 3. La RTX 3050 de estos modelos trae 4 GB.',
+      },
+      {
+        q: '¿Alcanza una RTX 3050 de 4 GB para jugar?',
+        a: 'Sí para juegos competitivos y títulos de hace algunos años en 1080p. En lanzamientos exigentes hay que bajar la calidad gráfica.',
+      },
+      {
+        q: '¿Conviene pagar por 32 GB de RAM?',
+        a: 'Solo para jugar, 16 GB alcanzan. 32 GB convienen si además editás video, programás con máquinas virtuales o hacés varias cosas a la vez.',
+      },
+    ],
+    cta: { href: '/comparador/notebooks', titulo: 'Filtrá notebooks por RAM, disco y uso gamer', boton: 'Abrir el comparador de notebooks' },
+    enlaces: [
+      { href: '/guias/que-notebook-gamer-comprar', texto: 'Qué notebook gamer comprar' },
+      { href: '/guias/que-notebook-comprar-segun-presupuesto-diciembre-2026', texto: 'Notebooks por presupuesto' },
+      { href: '/comparador/notebooks', texto: 'Comparador de notebooks' },
+    ],
+  },
+  {
     slug: 'que-muebles-de-jardin-comprar',
     titulo: '¿Qué muebles de jardín comprar? Materiales, sol, lluvia y espacio',
     descripcion:
@@ -3219,6 +3278,7 @@ export const FECHAS_GUIAS: Record<string, { publicada: string; modificada: strin
   'que-mesa-plegable-comprar': { publicada: '2026-11-22', modificada: '2026-12-03' },
   'aire-acondicionado-portatil-o-split': { publicada: '2026-10-02', modificada: '2026-12-26' },
   'aire-acondicionado-para-ambientes-grandes': { publicada: '2026-12-26', modificada: '2026-12-26' },
+  'acer-nitro-v15-vs-asus-tuf-a15': { publicada: '2026-12-27', modificada: '2026-12-27' },
   'que-ventilador-comprar': { publicada: '2026-10-02', modificada: '2026-10-02' },
   'que-pileta-comprar': { publicada: '2026-10-02', modificada: '2026-12-22' },
   'que-freezer-comprar': { publicada: '2026-10-02', modificada: '2026-10-02' },

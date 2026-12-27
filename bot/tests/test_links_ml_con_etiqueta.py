@@ -58,8 +58,10 @@ class TestLinksMLConEtiqueta(unittest.TestCase):
         ficha = (FRONT / "app" / "calculadora" / "[id]" / "page.tsx").read_text(encoding="utf-8")
         card = (FRONT / "components" / "ProductCard.tsx").read_text(encoding="utf-8")
         inflados = (FRONT / "app" / "descuentos-inflados" / "page.tsx").read_text(encoding="utf-8")
-        self.assertIn("href={conOficial(producto.url_producto)}", ficha)
-        self.assertIn("href={conOficial(producto.url_producto)}", card)
+        # 27/12: en la calculadora va url_producto (trae matt_word=web y el clic lo pasa a calcml), no el meli.la
+        # oficial: ese lleva `web` fija y los clics de vendedores ensuciaban la etiqueta que más vende.
+        self.assertIn("href={producto.url_producto}", ficha)
+        self.assertIn("href={producto.url_producto}", card)
         self.assertIn("href={conOficial(paginaML(c.url))}", inflados)
 
 

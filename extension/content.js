@@ -1,6 +1,5 @@
 // Panel del Cazador en la página de producto de Mercado Libre.
-// Regla de oro: NUNCA agrega ni reemplaza el link de afiliado solo. Solo si la
-// persona toca "Comprar con Cazador" se abre el producto con nuestra etiqueta.
+// No pone links de afiliado: esos solo salen del generador de Mercado Libre Afiliados.
 ;(function () {
   const ids = [...location.href.matchAll(/MLA-?(\d{6,13})/gi)].map(m => 'MLA' + m[1])
   if (!ids.length || document.getElementById('cazador-panel')) return
@@ -28,13 +27,6 @@
     return { sello: 'NORMAL', color: '#facc15', titulo: 'Precio normal: ni inflado ni mínimo', hist }
   }
 
-  function comprarConCazador() {
-    const u = new URL(location.href)
-    u.searchParams.set('matt_word', 'extension')
-    u.searchParams.set('matt_tool', '37267219')
-    location.href = u.toString()
-  }
-
   function pintar(v, slug) {
     const host = document.createElement('div')
     host.id = 'cazador-panel'
@@ -60,11 +52,9 @@
         ${v.sello ? `<span class="s" style="color:${v.color};border-color:${v.color}">${v.sello}</span>` : ''}
         <h3>${v.titulo}</h3>
         <p>${v.hist}${slug ? ` <a href="https://cazadordeofertas.com.ar/precio/${slug}?utm_source=extension&utm_medium=extension" target="_blank" rel="noopener">Ver historial</a>` : ''}</p>
-        <button class="b">Comprar con Cazador</button>
         <small>Opcional: nos apoya con una comisión de afiliado y a vos te cuesta lo mismo.</small>
       </div>`
     root.querySelector('.x').onclick = () => host.remove()
-    root.querySelector('.b').onclick = comprarConCazador
     document.body.appendChild(host)
   }
 

@@ -8,6 +8,7 @@ import incluidoCelulares from '@/data/celulares-regalo.json'
 import incluidoColchones from '@/data/colchones-en-caja.json'
 import incluidoCalcNotebooks from '@/data/calculadora-notebooks-ofertas.json'
 import { validarFichas, validarLista, type FichaCelular, type ListaTop } from '@/lib/lo-mas-vendido-lista'
+import { oficializar } from '@/lib/links-oficiales'
 
 const RAW = 'https://raw.githubusercontent.com/Raifelmolero/cazador-de-ofertas-ar/main/frontend/data/'
 export const FUENTE_LO_MAS_VENDIDO = `${RAW}lo-mas-vendido.json`
@@ -24,12 +25,12 @@ async function cargarConRaw(fuente: string, respaldo: unknown, ahora: Date): Pro
     if (r.ok) {
       const raw: unknown = await r.json()
       const lista = validarLista(raw, ahora)
-      if (lista) return { lista, raw }
+      if (lista) return { lista: oficializar(lista), raw }
     }
   } catch {
     /* sin red o JSON roto: queda el del build */
   }
-  return { lista: validarLista(respaldo, ahora) ?? { actualizado: '', productos: [] }, raw: respaldo }
+  return { lista: oficializar(validarLista(respaldo, ahora) ?? { actualizado: '', productos: [] }), raw: respaldo }
 }
 
 async function cargarLista(fuente: string, respaldo: unknown, ahora: Date): Promise<ListaTop> {

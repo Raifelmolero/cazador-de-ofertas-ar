@@ -43,6 +43,7 @@ BASE_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(BASE_DIR))
 import ml_api  # noqa: E402
 from marcas import chequear_publicable, marca_excluida, sin_marcas_excluidas  # noqa: E402,F401
+from links_ml import link_ml
 
 MIN_API_CON_DESCUENTO = 20  # ofertas con descuento real para aceptar la fuente API
 CONFIG_PATH = BASE_DIR / "config.json"
@@ -635,17 +636,6 @@ def costo_fijo(precio: float) -> float:
 
 SITE_DATA_PATH = BASE_DIR.parent / "frontend" / "data" / "productos_rentables.json"
 
-# Los JSON de frontend/data son públicos (repo de GitHub): sus links salen con
-# `matt_word=repo` para que el panel de ML separe los clics que vengan de ahí.
-# El sitio los vuelve a `web` al leerlos (frontend/lib/productos.ts y
-# seguimiento.ts), así que lo que ve el visitante no cambia.
-ETIQUETA_REPO = "repo"
-
-
-def etiquetar_repo(texto: str) -> str:
-    return texto.replace("matt_word=web&", f"matt_word={ETIQUETA_REPO}&").replace(
-        "matt_word=web\"", f"matt_word={ETIQUETA_REPO}\"")
-
 # El bot lee las 20 páginas de /ofertas (~700 productos) para encontrar los de
 # ticket alto (aires, colchones, herramientas), que en las 3 primeras casi no
 # aparecen. A la web van TODOS los de categoría con peso (alimentan las
@@ -770,7 +760,7 @@ def update_seguimiento(deals: list[dict], history: dict, affiliate_id: str,
     data["actualizado"] = today
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
-        f.write(etiquetar_repo(json.dumps(data, ensure_ascii=False, separators=(",", ":"))))
+        f.write(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
     return data
 
 
@@ -877,20 +867,17 @@ def write_site_data(deals: list[dict], affiliate_id: str,
     }
     SITE_DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
     with open(SITE_DATA_PATH, "w", encoding="utf-8") as f:
-        f.write(etiquetar_repo(json.dumps(payload, ensure_ascii=False, indent=1)))
+        f.write(json.dumps(payload, ensure_ascii=False, indent=1))
     print(f"[info] sitio: {len(items)} productos escritos en {SITE_DATA_PATH.name}")
 
 
 # ---------------------------------------------------------------- afiliados
 
 def affiliate_url(url: str, affiliate_id: str, word: str | None = None) -> str:
-    """Link con tracking. En ML la etiqueta de atribución va en matt_word
-    (verificado en el linkbuilder: matt_word=telegram/instagram/threads);
-    matt_tool es fijo. Sin etiqueta específica usa la general (affiliate_id)."""
-    if not affiliate_id:
-        return url
-    sep = "&" if "?" in url else "?"
-    return f"{url}{sep}matt_word={word or affiliate_id}&matt_tool=37267219"
+    """URL del producto para los datos del sitio, SIN parámetros de afiliado: no se arman links a
+    mano (Afiliados ML, 18/12/2026). El sitio la cambia por el link del generador, y lo que sale a
+    la gente usa links_ml.link_ml(). `affiliate_id` y `word` quedan por los llamadores."""
+    return url
 
 
 def cuantos_facebook(slot: str) -> int:
@@ -1004,8 +991,8 @@ def telegram_links(deal: dict, affiliate_id: str, word: str,
     100% de la ganancia 22-28/09) y el de ML (matt_word=telegram) queda como
     secundario. Sin ficha, desde el 29/11 también va a la web (comparativa o
     /hoy). Solo la exclusiva del canal (no sale en la web) sigue a ML directo."""
-    ml = affiliate_url(deal["url"], affiliate_id, word)
-    if deal.get("canal_exclusiva"):
+    ml = link_ml(deal["url"])
+    if deal.get("canal_exclusiva") and ml:
         return ml, None
     return web_deal_url(deal, "telegram", paginas), ml
 
@@ -1218,7 +1205,8 @@ def story_kit(deal: dict, affiliate_id: str, word: str,
     a pegar: la ficha de la web (convierte más y se mide con UTM) y el link
     de afiliado de ML directo, con la etiqueta de Instagram."""
     web = web_deal_url(deal, "instagram", paginas)
-    ml = affiliate_url(deal["url"], affiliate_id, word)
+    ml = link_ml(deal["url"])
+    paso_ml = ["3️⃣ Segundo sticker → Mercado Libre directo (afiliado):", f"<code>{esc(ml)}</code>", ""] if ml else []
     return "\n".join([
         "📲 <b>KIT STORY CON LINK</b>",
         f"{esc(deal['title'][:70])} · {fmt_price(deal['price_cur'])}",
@@ -1229,9 +1217,7 @@ def story_kit(deal: dict, affiliate_id: str, word: str,
         "2️⃣ Sticker \"Enlace\" → web (recomendado):",
         f"<code>{esc(web)}</code>",
         "",
-        "3️⃣ Segundo sticker → Mercado Libre directo (afiliado):",
-        f"<code>{esc(ml)}</code>",
-        "",
+        *paso_ml,
         f"🔎 Todas las de hoy: <code>{esc(site_url('instagram'))}</code>",
     ])
 

@@ -171,7 +171,7 @@ export default async function RegalosPapaNoelPage() {
             </p>
             <ul className="space-y-2 text-sm text-zinc-300">
               {leyendas.map(l => (
-                <li key={l.url} className="rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-2">
+                <li key={l.url.match(/MLA\d+/)?.[0]} className="rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-2">
                   <span className="font-bold text-zinc-100">{nombreCorto(l.producto, 60)}</span>: «{l.leyenda}»{' '}
                   <a href={conOficial(l.url)} target="_blank" rel="sponsored nofollow noopener" className={a}>Ver publicación</a>
                 </li>

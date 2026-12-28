@@ -50,6 +50,7 @@ const stubs = {
   '@/lib/categorias': { normalizar: s => s },
   '@/lib/costosml': { CARGO_REFERENCIA: 15, costoFijo: () => 0, netoML: p => p },
   '@/lib/frescura': { precioVencido: () => false },
+  '@/lib/links-oficiales': { conOficial: u => u },
 };
 const m = { exports: {} };
 new Function('require', 'module', 'exports', js)(n => stubs[n] ?? require(n), m, m.exports);

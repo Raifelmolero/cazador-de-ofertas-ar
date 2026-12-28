@@ -18,6 +18,7 @@ import { AIRES_HOY, AIRES_VERIFICADO } from '@/lib/mejor-aires'
 import { DIAS_PRECIO_VIEJO, diasDesde } from '@/lib/frescura'
 import { busquedaML } from '@/lib/afiliado'
 import { FECHA_REVISION_BF } from '@/lib/bf-guias'
+import { esLinkGenerado } from '@/lib/afiliado'
 
 /** Marcas que no se muestran en estas landings. */
 // 17/12/2026 (pedido del dueño): HP, Omen, Victus, Omnibook y Vivobook permitidas; solo BGH y Likon excluidas.
@@ -829,15 +830,9 @@ export function precioMostrable(precio: number | null | undefined, visto: string
   return d !== null && d <= DIAS_PRECIO_VIEJO ? precio : null
 }
 
-/** Link de afiliado nuestro: publicación de ML con `matt_tool` fijo y etiqueta `matt_word`. */
+/** Link de afiliado nuestro: solo el que sale del generador de Afiliados. */
 export function esLinkAfiliado(url: string | null | undefined): boolean {
-  if (!url) return false
-  try {
-    const u = new URL(url)
-    return /(^|\.)mercadolibre\.com\.ar$/.test(u.hostname) && u.searchParams.get('matt_tool') === '37267219' && !!u.searchParams.get('matt_word')
-  } catch {
-    return false
-  }
+  return !!url && esLinkGenerado(url)
 }
 
 /** Arma los productos de la landing con los datos del repo (catálogo y, para aires, lib/mejor-aires).

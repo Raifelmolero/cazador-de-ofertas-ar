@@ -26,6 +26,7 @@ from cazador_bot import (
 )
 
 DIR = Path(__file__).resolve().parent / "posts_texto"
+_RE_LINK_ML = re.compile(r"(?:https?://)?(?:[\w-]+\.)*(?:mercadolibre\.com(?:\.ar)?|meli\.la)/[^\s\"']*")
 
 
 def publicar_facebook_texto(texto: str, link: str | None, page_id: str, page_token: str, dry: bool) -> str | None:
@@ -58,6 +59,11 @@ def cargar(nombre: str) -> dict:
         if re.search(r"\[[^\]]*\]", data.get(canal) or ""):
             raise ValueError(f"El texto de {canal} tiene [corchetes] sin completar")
         chequear_publicable("", data.get(canal) or "")  # marca excluida / «mínimo histórico»
+    # Afiliados ML (28/12): solo links del generador (meli.la); ninguno armado a mano
+    for campo in ("threads", "facebook", "facebook_link", "telegram"):
+        for url in _RE_LINK_ML.findall(str(data.get(campo) or "")):
+            if not url.startswith("https://meli.la/"):
+                raise ValueError(f"{campo} trae un link de ML que no salió del generador: {url}")
     return data
 
 

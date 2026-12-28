@@ -43,10 +43,11 @@ Factura de USD 60 con USD 51 de Build CPU. Objetivo: ~USD 20/mes (Pro fijo; tope
 
 ## Decisiones clave (no re-litigar)
 
-- **Atribución por canal**: los links llevan `matt_word=telegram/instagram/
-  threads/web` + `matt_tool=37267219` fijo (formato verificado del linkbuilder
-  de ML; la etiqueta va en matt_word). Etiquetas creadas en el Administrador
-  de etiquetas del panel de afiliados.
+- **Links de Mercado Libre (28/12/2026)**: SOLO los del generador de Afiliados
+  (`meli.la`). Nada de armarlos, acortarlos ni redirigirlos por cuenta propia
+  (ni `matt_word`/`matt_tool` a mano, ni Bitly, ni `/go/`, ni scripts que los
+  generen). Se guardan en `frontend/data/links-oficiales.json` (productos) y
+  `links-busqueda.json` (búsquedas y genérico). Se perdió la atribución por canal.
 - **Historial de precios** (`price_history.json`): badge «📉 El precio más
   bajo que registramos» con ≥3 días de historia; descarta ofertas infladas
   (vistas ≥5% más baratas antes); mínimos históricos primeros en el ranking.

@@ -2,14 +2,15 @@ import type { OfertaLight } from '@/components/OfertaCard'
 import datos from '@/data/top-concurso.json'
 import { MARCAS_EXCLUIDAS_CTA } from '@/lib/cta-destacados'
 import { getOfertas } from '@/lib/productos'
+import { conOficial } from '@/lib/links-oficiales'
 import { claveModelo, esExcluidaDeDestacados } from '@/lib/prioridades'
 import { DIAS_PRECIO_RECIENTE, diasDesde } from '@/lib/frescura'
 
 // El JSON (concurso 21-23/11) ya no es fuente del bloque: solo corrige el tachado de esos ids.
-// El sitio usa `matt_word=web` (igual que lib/productos).
+// Links: solo los del generador de Afiliados (igual que lib/productos).
 const TOP: OfertaLight[] = (datos.items as OfertaLight[]).map(o => ({
   ...o,
-  url_producto: o.url_producto.replace('matt_word=repo', 'matt_word=web'),
+  url_producto: conOficial(o.url_producto),
 }))
 const POR_ID = new Map(TOP.map(o => [o.id_ml, o]))
 const RETIRADOS = new Set<string>(datos.retirados)

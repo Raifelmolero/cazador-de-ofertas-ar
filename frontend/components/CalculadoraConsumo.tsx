@@ -3,7 +3,8 @@
 import { useState } from 'react'
 import { EQUIPOS, calcularConsumo, wattsDesdeKwhAnio } from '@/lib/consumo'
 import CtaCalculadora, { type EnlaceCta } from '@/components/CtaCalculadora'
-import { conOficial } from '@/lib/links-oficiales'
+// Cliente: los datos llegan ya convertidos del servidor; así el mapa de links no viaja al navegador.
+import { paginaML as conOficial } from '@/lib/afiliado'
 
 export interface OfertaEquipo {
   id: string

@@ -115,7 +115,8 @@ const ts = require(process.argv[1]);
 const src = require('fs').readFileSync(process.argv[2], 'utf8');
 const out = ts.transpileModule(src, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } }).outputText;
 const m = { exports: {} };
-new Function('module', 'exports', 'require', 'process', out)(m, m.exports, require, { env: {} });
+const stubs = { '@/data/links-busqueda.json': { default: { generico: 'https://meli.la/abc123', busquedas: {} } }, '@/lib/categorias': { normalizar: s => s } };
+new Function('module', 'exports', 'require', 'process', out)(m, m.exports, n => stubs[n] ?? require(n), { env: {} });
 const f = m.exports.desdeCalculadora;
 process.stdout.write(JSON.stringify([
   f('https://cazadordeofertas.com.ar/black-friday'),

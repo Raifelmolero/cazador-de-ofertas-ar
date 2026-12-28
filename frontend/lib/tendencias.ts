@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import { oficializar } from '@/lib/links-oficiales'
 
 export interface Tendencias {
   actualizado: string
@@ -13,7 +14,7 @@ export function getTendencias(): Tendencias | null {
     const raw = fs.readFileSync(path.join(process.cwd(), 'data', 'tendencias.json'), 'utf-8')
     const d = JSON.parse(raw) as Tendencias
     if (!d?.actualizado || !Array.isArray(d.items) || d.items.length === 0) return null
-    return d
+    return oficializar(d)
   } catch {
     return null
   }

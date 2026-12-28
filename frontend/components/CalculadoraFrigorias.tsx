@@ -11,7 +11,8 @@ import {
 } from '@/lib/frigorias'
 import { busquedaML } from '@/lib/afiliado'
 import CtaCalculadora, { type EnlaceCta } from '@/components/CtaCalculadora'
-import { conOficial } from '@/lib/links-oficiales'
+// Cliente: los datos llegan ya convertidos del servidor; así el mapa de links no viaja al navegador.
+import { paginaML as conOficial } from '@/lib/afiliado'
 
 export interface AireOferta {
   id: string

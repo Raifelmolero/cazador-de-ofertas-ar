@@ -5,9 +5,9 @@ import { getSeguidosPrincipales, precioActual } from '@/lib/seguimiento'
 import { getProductos } from '@/lib/productos'
 import { diasDesde, DIAS_PRECIO_VIEJO } from '@/lib/frescura'
 import { MARCAS_EXCLUIDAS_CTA } from '@/lib/cta-destacados'
+import { conOficial } from '@/lib/links-oficiales'
 
 export const AIRES_VERIFICADO = '2026-12-23'
-const TAG = 'matt_word=web&matt_tool=37267219'
 
 export interface AireHoy {
   id: string
@@ -21,7 +21,7 @@ export interface AireHoy {
   nota?: string
 }
 
-const link = (id: string) => `https://www.mercadolibre.com.ar/p/${id}?${TAG}`
+const link = (id: string) => conOficial(`https://www.mercadolibre.com.ar/p/${id}`)
 
 export const AIRES_HOY: AireHoy[] = [
   { id: 'MLA45670320', titulo: 'Aire Hyundai split inverter con wifi 3200W', capacidad: '3200 W', precio: 829999, url: link('MLA45670320'), verificado: '2026-12-23' },

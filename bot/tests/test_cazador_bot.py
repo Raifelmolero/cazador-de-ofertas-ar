@@ -26,33 +26,14 @@ def hace(dias: int) -> str:
 
 
 class TestAffiliateUrl(unittest.TestCase):
-    """El link de afiliado: si esto se rompe, no se cobra comisión."""
+    """Los datos del sitio van sin parámetros de afiliado: no se arman links a mano (18/12/2026)."""
 
-    URL = "https://www.mercadolibre.com.ar/algo/p/MLA123456"
-
-    def test_agrega_word_y_tool_con_signo_de_pregunta(self):
-        r = bot.affiliate_url(self.URL, "general")
-        self.assertEqual(r, f"{self.URL}?matt_word=general&matt_tool=37267219")
-
-    def test_usa_ampersand_si_la_url_ya_tiene_query(self):
-        r = bot.affiliate_url(f"{self.URL}?a=1", "general")
-        self.assertEqual(r, f"{self.URL}?a=1&matt_word=general&matt_tool=37267219")
-
-    def test_la_etiqueta_de_canal_pisa_al_id_general(self):
-        for canal in ("telegram", "instagram", "threads", "web"):
-            with self.subTest(canal=canal):
-                r = bot.affiliate_url(self.URL, "general", canal)
-                self.assertIn(f"matt_word={canal}", r)
-                self.assertNotIn("matt_word=general", r)
-
-    def test_matt_tool_es_siempre_el_mismo(self):
-        # Valor verificado en el linkbuilder de ML; no debe variar por canal.
-        for canal in (None, "telegram", "web"):
-            with self.subTest(canal=canal):
-                self.assertIn("matt_tool=37267219", bot.affiliate_url(self.URL, "x", canal))
-
-    def test_sin_affiliate_id_devuelve_la_url_intacta(self):
-        self.assertEqual(bot.affiliate_url(self.URL, ""), self.URL)
+    def test_no_agrega_parametros(self):
+        for url in ("https://www.mercadolibre.com.ar/algo/p/MLA123456",
+                    "https://www.mercadolibre.com.ar/algo/p/MLA123456?a=1"):
+            for canal in (None, "telegram", "web"):
+                with self.subTest(url=url, canal=canal):
+                    self.assertEqual(bot.affiliate_url(url, "general", canal), url)
 
 
 class TestPrecios(unittest.TestCase):
@@ -343,10 +324,9 @@ class TestWriteSiteData(unittest.TestCase):
         ids = [i["id_ml"] for i in data["items"]]
         self.assertEqual(ids, ["MLA2"])
 
-    def test_los_links_del_json_publico_llevan_la_etiqueta_repo(self):
-        # El sitio los vuelve a `web` al leerlos (frontend/lib/productos.ts).
+    def test_los_links_del_json_publico_van_sin_parametros_de_afiliado(self):
         data = self.escribir([self.deal("MLA1", 50000)])
-        self.assertIn("matt_word=repo", data["items"][0]["url_producto"])
+        self.assertNotIn("matt_", data["items"][0]["url_producto"])
 
     def test_la_metadata_cuenta_los_items_escritos(self):
         data = self.escribir([self.deal("MLA1", 50000), self.deal("MLA2", 40000)])
@@ -1002,11 +982,23 @@ class TestTelegramAWeb(unittest.TestCase):
     DEAL = {"id": "MLA1", "url": "https://www.mercadolibre.com.ar/p/MLA1",
             "title": "Aire acondicionado split 3000 frigorías"}
 
+    ML = "https://meli.la/abc123"
+
+    def setUp(self):
+        real = bot.link_ml
+        bot.link_ml = lambda url: self.ML
+        self.addCleanup(setattr, bot, "link_ml", real)
+
+    def test_sin_link_generado_no_hay_boton_de_ml(self):
+        bot.link_ml = lambda url: None
+        _, ml = bot.telegram_links(self.DEAL, "aff", "telegram", {"MLA1": "aire-split"})
+        self.assertIsNone(ml)
+
     def test_con_ficha_va_a_la_web_y_ml_queda_secundario(self):
         link, ml = bot.telegram_links(self.DEAL, "aff", "telegram", {"MLA1": "aire-split"})
         self.assertEqual(
             link, f"https://{bot.SITE_DOMAIN}/precio/aire-split?utm_source=telegram&utm_medium=social&utm_content=MLA1")
-        self.assertIn("matt_word=telegram", ml)
+        self.assertEqual(ml, self.ML)
         kb = bot.tg_keyboard(self.DEAL, link, ml)["inline_keyboard"]
         self.assertEqual(kb[0][0]["url"], link)
         self.assertEqual(kb[1][0]["url"], ml)
@@ -1017,7 +1009,7 @@ class TestTelegramAWeb(unittest.TestCase):
         self.assertEqual(
             link, f"https://{bot.SITE_DOMAIN}/mejores/mejores-aires-acondicionados"
                   "?utm_source=telegram&utm_medium=social&utm_content=MLA1")
-        self.assertIn("matt_word=telegram", ml)
+        self.assertEqual(ml, self.ML)
 
     def test_exclusiva_del_canal_no_manda_a_la_web(self):
         deal = dict(self.DEAL, canal_exclusiva=True)
@@ -1061,14 +1053,6 @@ def test_ig_caption_landing_con_direccion_corta(monkeypatch):
     monkeypatch.setattr(bot, "landing_temporada", lambda t, s: ("🎁 Más regalos", "https://cazadordeofertas.com.ar/dia-de-la-madre?utm_source=instagram"))
     cap = bot.ig_caption({"title": "Perfume", "discount": 30, "price_prev": 100000, "price_cur": 70000})
     assert "cazadordeofertas.com.ar/madre\n" in cap
-
-
-def test_etiquetar_repo_cambia_solo_la_etiqueta_web():
-    from cazador_bot import etiquetar_repo
-    txt = '{"u":"https://x.com/p?matt_word=web&matt_tool=1","v":"https://x.com/q?matt_word=web"}'
-    out = etiquetar_repo(txt)
-    assert out.count("matt_word=repo") == 2 and "matt_word=web" not in out
-    assert etiquetar_repo("matt_word=telegram&matt_tool=1") == "matt_word=telegram&matt_tool=1"
 
 
 def test_celulares_y_notebooks_pesan_como_7_por_ciento_y_los_accesorios_no(monkeypatch):

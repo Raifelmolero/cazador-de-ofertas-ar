@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-28T04:36:48+00:00",
+  "generado": "2026-12-28T09:15:22+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -162,7 +162,7 @@
       "automatico": true,
       "frecuencia": "Semanal (domingo)",
       "badge": "Semanal",
-      "ultima_actividad": "2026-12-21T08:19:07+00:00",
+      "ultima_actividad": "2026-12-28T09:15:18+00:00",
       "ventana_horas": 192,
       "agentes": [
         {
@@ -174,17 +174,17 @@
         {
           "label": "Seguidores IG",
           "valor": 1482,
-          "delta": 2
-        },
-        {
-          "label": "Seguidores Threads",
-          "valor": 111,
           "delta": 0
         },
         {
-          "label": "Suscriptores TG",
-          "valor": 19,
+          "label": "Seguidores Threads",
+          "valor": 112,
           "delta": 1
+        },
+        {
+          "label": "Suscriptores TG",
+          "valor": 18,
+          "delta": -1
         },
         {
           "label": "Seguidores FB",

@@ -12,6 +12,7 @@ import { notebooksEstudio, SLUG_NOTEBOOK_ESTUDIO } from '@/lib/notebooks-estudio
 import { SLUG_TV_65_75, tv65o75 } from '@/lib/tv-65-75-vivo'
 import { airesGrandes, SLUG_AIRES_GRANDES } from '@/lib/aires-grandes-vivo'
 import { nitroVsTuf, SLUG_NITRO_TUF } from '@/lib/notebooks-gamer-vivo'
+import { celularesPresupuesto, SLUG_CELULARES_PRESUPUESTO } from '@/lib/celulares-presupuesto-vivo'
 import { notFound } from 'next/navigation'
 import Footer from '@/components/Footer'
 import AvisoBFRubro from '@/components/AvisoBFRubro'
@@ -186,11 +187,18 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
   const grandes = base.slug === SLUG_AIRES_GRANDES ? airesGrandes(getProductos()) : null
   // Nitro V 15 vs TUF A15: tabla y precios solo si se leyeron hoy o ayer.
   const gamer = base.slug === SLUG_NITRO_TUF ? nitroVsTuf(getProductos()) : null
-  const conPrecio = aires ?? estudio ?? teles ?? grandes ?? gamer
+  // Celulares por presupuesto: igual, y además suma preguntas «hasta $X» con el precio leído.
+  const celus = base.slug === SLUG_CELULARES_PRESUPUESTO ? celularesPresupuesto(getProductos()) : null
+  const conPrecio = aires ?? estudio ?? teles ?? grandes ?? gamer ?? celus
   const g = viva
     ? { ...base, respuestaCorta: viva.respuestaCorta, faq: [...viva.faq, ...(base.faq ?? []).filter(f => !/llegue antes del 24|aseguro de que llegue/i.test(f.q))] }
     : conPrecio
-    ? { ...base, respuestaCorta: `${base.respuestaCorta} ${conPrecio.frase}`.trim(), tabla: conPrecio.tabla }
+    ? {
+        ...base,
+        respuestaCorta: `${base.respuestaCorta} ${conPrecio.frase}`.trim(),
+        tabla: conPrecio.tabla,
+        faq: celus ? [...celus.faq, ...(base.faq ?? []).filter(f => !celus.faq.some(v => v.q === f.q))] : base.faq,
+      }
     : base
   // Guías de Black Friday 2026 (lib/guias-bf-2026.ts): recomendado y botón de afiliado arriba, sin descuentos.
   if (g.bf) return <GuiaBFPage g={g} />

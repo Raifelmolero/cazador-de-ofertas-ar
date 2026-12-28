@@ -108,7 +108,7 @@ export const REVISION_GUIAS: Record<string, string> = {
   'regalos-tecnologicos-para-hombre': '2026-12-01',
   'regalos-tecnologicos-para-mujer': '2026-12-01',
   'samsung-galaxy-s26-ultra-vale-la-pena': '2026-12-07',
-  'que-celular-comprar-segun-presupuesto-diciembre-2026': '2026-12-16',
+  'que-celular-comprar-segun-presupuesto-diciembre-2026': '2026-12-28',
   'que-smart-tv-comprar-segun-presupuesto-diciembre-2026': '2026-12-17',
   'que-notebook-comprar-segun-presupuesto-diciembre-2026': '2026-12-19',
   'que-aire-acondicionado-comprar-segun-presupuesto-diciembre-2026': '2026-12-20',

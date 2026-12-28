@@ -6,7 +6,7 @@ import { MARCAS_EXCLUIDAS_CTA } from './cta-destacados'
 const FECHA = '2026-12-11'
 const FECHA_65 = '2026-12-13'
 const FECHA_NB = '2026-12-24'
-const FECHA_CEL = '2026-12-16'
+const FECHA_CEL = '2026-12-28'
 const FECHA_TVP = '2026-12-17'
 const FECHA_NBP = '2026-12-19'
 const FECHA_AIRE = '2026-12-20'
@@ -219,11 +219,11 @@ export const GUIAS_TECNO_CAROS: Guia[] = [
     titulo: '¿Qué celular comprar en diciembre 2026 según lo que necesitás?',
     seoTitulo: 'Qué celular comprar en diciembre 2026: guía por gama',
     seoDescripcion:
-      'Qué celular comprar según tu uso: Galaxy A16, Moto G17, Galaxy A37 5G o iPhone, con qué mirar en cada gama.',
+      'Qué celular comprar según tu presupuesto: Galaxy A16, Moto G77, Galaxy A37 5G, S25 FE o iPhone 16, con precios fechados.',
     descripcion: 'Qué celular comprar en diciembre de 2026: modelos de entrada, gama media y gama alta.',
     pregunta: '¿Qué celular conviene comprar según el presupuesto?',
     respuestaCorta:
-      'De entrada: Samsung Galaxy A16 de 128 GB, Motorola Moto G17 o Galaxy A17. Con 5G y 256 GB: Galaxy A37 5G o Motorola Edge 70 Fusion. En gama alta: iPhone 16 o iPhone 17. El precio cambia todos los días: miralo en la lista de abajo y confirmalo en la publicación antes de pagar.',
+      'De entrada: Samsung Galaxy A16 o Motorola Moto G67. Con 5G y 256 GB: Moto G77 o Galaxy A37 5G. Más arriba: Galaxy S25 FE, Motorola Edge 70 Pro o iPhone 16.',
     categoria: { slug: 'celulares', nombre: 'celulares' },
     equipos: {
       comparador: 'celulares',
@@ -236,14 +236,14 @@ export const GUIAS_TECNO_CAROS: Guia[] = [
       titulo: 'Qué celular conviene: modelos para comparar',
       columnas: ['Modelo', 'Conviene si…'],
       filas: [
-        ['Samsung Galaxy A16, 128 GB, 4 GB de RAM', 'querés una marca conocida para WhatsApp, redes y fotos'],
-        ['Motorola Moto G06, 128 GB, 4 GB de RAM', 'lo más barato con 128 GB y uso básico'],
-        ['Motorola Moto G17, 128 GB', 'buscás equilibrio entre precio y marca con service'],
-        ['Samsung Galaxy A17, 128 GB', 'preferís Samsung y actualizaciones de la marca'],
-        ['Samsung Galaxy A37 5G, 256 GB, 8 GB de RAM', 'querés 5G y espacio para fotos y videos'],
-        ['Motorola Edge 70 Fusion 5G, 256 GB', 'priorizás pantalla y cámara en la gama media alta'],
-        ['Apple iPhone 16, 128 GB', 'querés iPhone con distribuidor autorizado'],
-        ['Apple iPhone 17, 256 GB', 'querés el iPhone más nuevo de la lista y 256 GB'],
+        ['Samsung Galaxy A16', 'querés una marca conocida para WhatsApp, redes y fotos'],
+        ['Motorola Moto G67', 'buscás un Motorola sin estirar tanto el presupuesto'],
+        ['Motorola Moto G77 5G', 'querés 5G, 256 GB y 8 GB de RAM'],
+        ['Samsung Galaxy A37 5G', 'preferís Samsung con 5G y 256 GB'],
+        ['Samsung Galaxy S25 FE', 'querés la línea S sin pagar el tope de gama'],
+        ['Motorola Edge 70 Pro', 'querés subir de gama dentro de Motorola'],
+        ['Samsung Galaxy S26 FE', 'querés el FE más nuevo de la lista'],
+        ['Apple iPhone 16', 'querés iPhone con distribuidor autorizado'],
       ],
       nota: 'Sin precios fijos: el precio vigente de cada equipo está en la publicación de Mercado Libre. Confirmalo antes de pagar y compará con el historial, no con el precio tachado.',
     },
@@ -266,16 +266,16 @@ export const GUIAS_TECNO_CAROS: Guia[] = [
       },
     ],
     faq: [
-      { q: '¿Qué celular conviene si querés gastar poco?', a: 'Uno de entrada con 128 GB de una marca conocida, como el Samsung Galaxy A16 o el Motorola Moto G06. Confirmá el precio en la publicación.' },
-      { q: '¿Cuánto sale un celular de gama media en Argentina?', a: 'Cambia todos los días. Para comparar en gama media con 5G y 256 GB mirá el Samsung Galaxy A37 5G y el Motorola Edge 70 Fusion.' },
-      { q: '¿Cuánto cuesta un iPhone hoy en Argentina?', a: 'Depende del modelo y del vendedor, y cambia seguido. Mirá el iPhone 16 y el iPhone 17 con distribuidor autorizado y confirmá el precio en la publicación.' },
-      { q: '¿Conviene comprar el celular antes de Navidad?', a: 'Si está igual o por debajo de su precio habitual, sí: así asegurás la entrega. Si hoy está caro frente a su historial y no te urge, esperá.' },
+      { q: '¿Qué celular conviene si querés gastar poco?', a: 'Uno de entrada con 128 GB de una marca conocida, como el Samsung Galaxy A16. Confirmá el precio en la publicación.' },
+      { q: '¿Cuánto sale un celular de gama media en Argentina?', a: 'Cambia todos los días. Para comparar en gama media con 5G y 256 GB mirá el Motorola Moto G77 5G y el Samsung Galaxy A37 5G.' },
+      { q: '¿Cuánto cuesta un iPhone hoy en Argentina?', a: 'Depende del modelo y del vendedor, y cambia seguido. Mirá el iPhone 16 con distribuidor autorizado y confirmá el precio en la publicación.' },
+      { q: '¿Conviene comprar el celular para Reyes?', a: 'Si está igual o por debajo de su precio habitual y la publicación promete entrega antes del 6 de enero, sí. Si hoy está caro frente a su historial y no te urge, esperá.' },
       { q: '¿Alcanza con 128 GB?', a: 'Para la mayoría, sí. Si sacás muchas fotos o grabás video, conviene 256 GB.' },
     ],
     enlaces: [
       { href: '/guias/que-celular-comprar-segun-presupuesto', texto: 'Qué celular comprar: RAM, memoria y 5G' },
       { href: '/guias/que-celular-gama-alta-comprar', texto: 'Qué celular de gama alta comprar' },
-      { href: '/guias/celular-para-regalar-en-navidad-2026', texto: 'Celular para regalar en Navidad' },
+      { href: '/celulares-para-regalar-segun-presupuesto', texto: 'Celulares para regalar según presupuesto' },
       { href: '/mejores/mejores-celulares', texto: 'Celulares en oferta, comparados' },
       { href: '/comparador/celulares', texto: 'Comparador de celulares' },
       { href: '/guias/cuantos-gb-necesito-celular', texto: 'Cuántos GB necesito' },

@@ -33,6 +33,8 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
+      - name: Guardia de links (solo links del generador)
+        run: python3 tools/guardia_links.py
       - name: Disparar deploy si hay cambios
         env:
           EVENT_NAME: ${{ github.event_name }}

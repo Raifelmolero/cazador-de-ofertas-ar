@@ -10,7 +10,7 @@ from pathlib import Path
 
 SALIDA = Path(__file__).resolve().parents[1] / "frontend" / "data" / "links-manuales.json"
 RE_BLOQUE = re.compile(
-    r"^(\d+)\) (.+?)[ \t]*\r?\n(https://\S+/MLA-(\d+)\S*)[ \t]*\r?\nLINK:[ \t]*(.*?)[ \t]*\r?$", re.M)
+    r"^(\d+)\) (.+?)[ \t]*\r?\n(https://\S+/MLA-(\d+)\S*)[ \t]*\r?\nLINK:[ \t]*(?:\r?\n[ \t]*(?=https?://))?(.*?)[ \t]*\r?$", re.M)
 RE_LINK = re.compile(r"https://meli\.la/[A-Za-z0-9]{4,20}")
 
 

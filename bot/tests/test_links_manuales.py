@@ -35,3 +35,9 @@ def test_rechaza_lo_que_no_es_meli_la(malo):
 def test_rechaza_el_mismo_link_en_dos_productos():
     productos, errores = leer(texto("https://meli.la/2abcDEF", "https://meli.la/2abcDEF"))
     assert len(productos) == 1 and len(errores) == 1
+
+
+def test_acepta_el_link_pegado_en_el_renglon_de_abajo():
+    """Desde el celular suele quedar en la línea siguiente a LINK:; no hay que perderlo en silencio."""
+    productos, errores = leer(texto("\nhttps://meli.la/2abcDEF", ""))
+    assert errores == [] and [p["link"] for p in productos] == ["https://meli.la/2abcDEF"]

@@ -4,6 +4,7 @@ import { miniaturaML } from '@/lib/imagenml'
 import { nombreCorto } from '@/lib/nombrecorto'
 import { BOTON_ML, UltVerificacion } from '@/components/PartesTarjeta'
 import type { ItemTecno } from '@/lib/vidrieratecno'
+import { conOficial } from '@/lib/links-oficiales'
 
 const precio = (n: number) => `$${Math.round(n).toLocaleString('es-AR')}`
 
@@ -22,6 +23,7 @@ export default function VidrieraTecno({
   atajos,
   columnas = 'sm:grid-cols-3',
   className = 'max-w-7xl mx-auto px-4 sm:px-6 pt-4',
+  hrefDe,
 }: {
   items: (Pick<ItemTecno, 'id_ml' | 'titulo' | 'precio_actual' | 'url_producto' | 'url_imagen' | 'precio_visto'> & { tipo: string })[]
   titulo: string
@@ -36,6 +38,8 @@ export default function VidrieraTecno({
   /** columnas de la grilla desde sm (en el celular siempre es fila con scroll) */
   columnas?: string
   className?: string
+  /** Destino propio por producto (ej. calculadoraml.com.ar → ficha del sitio de ofertas). Sin esto, link de afiliado a ML. */
+  hrefDe?: (id_ml: string) => string
 }) {
   if (items.length < 2) return null
   const links = atajos ?? (comparadores ? [
@@ -49,12 +53,13 @@ export default function VidrieraTecno({
       </h2>
       {bajada && <p className="mt-0.5 text-base text-zinc-400">{bajada}</p>}
       <ul className={`mt-2 -mx-4 flex snap-x gap-2.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:px-0 ${columnas}`}>
-        {items.map(o => (
+        {items.map(o => {
+          const propio = hrefDe?.(o.id_ml)
+          return (
           <li key={o.id_ml} className="w-[72%] shrink-0 snap-start sm:w-auto">
             <a
-              href={o.url_producto}
-              target="_blank"
-              rel="noopener noreferrer sponsored"
+              href={propio ?? conOficial(o.url_producto)}
+              {...(propio ? {} : { target: '_blank', rel: 'noopener noreferrer sponsored' })}
               data-ticket-alto=""
               className="group flex h-full flex-col rounded-2xl border border-yellow-400/30 bg-zinc-900 p-2.5 transition-colors hover:border-yellow-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400"
             >
@@ -74,11 +79,12 @@ export default function VidrieraTecno({
               )}
               <UltVerificacion fecha={o.precio_visto} />
               <span className="mt-auto pt-2">
-                <span className={BOTON_ML}>Ver en Mercado Libre</span>
+                <span className={BOTON_ML}>{propio ? 'Ver precio y oferta' : 'Ver en Mercado Libre'}</span>
               </span>
             </a>
           </li>
-        ))}
+          )
+        })}
       </ul>
       {links.length > 0 && (
         <p className="mt-1 flex flex-wrap gap-x-4 text-base font-bold">

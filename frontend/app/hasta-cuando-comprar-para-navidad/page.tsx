@@ -8,6 +8,7 @@ import { LEYENDAS, LECTURA } from '@/lib/hasta-cuando-navidad'
 import { jsonLdColeccion, jsonLdFaq, jsonLdMigas } from '@/lib/jsonld-top'
 import { DEALS_URL } from '@/lib/marca'
 import { descripcionSeo, tituloSeo } from '@/lib/seo'
+import { conOficial } from '@/lib/links-oficiales'
 
 const URL = `${DEALS_URL}/hasta-cuando-comprar-para-navidad`
 const TITULO = 'Hasta cuándo comprar para que llegue antes de Navidad'
@@ -104,7 +105,7 @@ export default function HastaCuandoPage() {
                     <td className="px-3 py-2">{l.producto}</td>
                     <td className="px-3 py-2">«{l.leyenda}»</td>
                     <td className="px-3 py-2">
-                      <a href={l.url} target="_blank" rel="sponsored nofollow noopener" className={a}>
+                      <a href={conOficial(l.url)} target="_blank" rel="sponsored nofollow noopener" className={a}>
                         Ver publicación
                       </a>
                     </td>

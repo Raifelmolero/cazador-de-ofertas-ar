@@ -4,6 +4,7 @@ import { miniaturaML } from '@/lib/imagenml'
 import { nombreCorto } from '@/lib/nombrecorto'
 import { BOTON_ML, UltVerificacion } from '@/components/PartesTarjeta'
 import { slotPublicable, type SlotBF } from '@/lib/black-friday-previa'
+import { conOficial } from '@/lib/links-oficiales'
 
 const sinSuscripcion = () => () => {}
 
@@ -49,7 +50,7 @@ export default function TarjetaBF({ s, publicableEnBuild, prioridad }: { s: Slot
       <UltVerificacion fecha={s.reconfirmado} />
       <div className="mt-auto pt-3">
         <a
-          href={s.link_afiliado}
+          href={conOficial(s.link_afiliado)}
           target="_blank"
           rel="sponsored noopener noreferrer"
           data-bf-evento="click_ml"

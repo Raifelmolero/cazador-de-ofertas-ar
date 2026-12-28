@@ -18,6 +18,7 @@ import { breadcrumbLD, faqLD, itemListLD } from '@/lib/bf-jsonld'
 import { getLandingBF, productosDeItems } from '@/lib/black-friday-landings'
 import { fechasGuia, type Guia } from '@/lib/guias'
 import { DEALS_URL, MARCA, ORG_ID, WEBSITE_ID } from '@/lib/marca'
+import { conOficial } from '@/lib/links-oficiales'
 
 export default function GuiaBFPage({ g }: { g: Guia }) {
   if (!g.bf) return null
@@ -37,7 +38,7 @@ export default function GuiaBFPage({ g }: { g: Guia }) {
       t.url ? (
         <a
           key={i}
-          href={t.url}
+          href={conOficial(t.url)}
           target="_blank"
           rel="sponsored nofollow noopener"
           aria-label={`Ver ${t.nombre} en Mercado Libre`}
@@ -104,7 +105,7 @@ export default function GuiaBFPage({ g }: { g: Guia }) {
           {principal ? (
             <>
               <div className="mt-3 rounded-2xl bg-black p-3">
-                <a href={principal.url} target="_blank" rel="sponsored nofollow noopener" className="flex gap-3">
+                <a href={conOficial(principal.url)} target="_blank" rel="sponsored nofollow noopener" className="flex gap-3">
                   <Foto p={principal} tam={84} prioridad />
                   <div className="min-w-0 flex-1">
                     <p className="text-[11px] font-black uppercase tracking-wide text-yellow-400">🏆 La que recomendamos</p>
@@ -116,7 +117,7 @@ export default function GuiaBFPage({ g }: { g: Guia }) {
                   </div>
                 </a>
                 <a
-                  href={principal.url}
+                  href={conOficial(principal.url)}
                   target="_blank"
                   rel="sponsored nofollow noopener"
                   aria-label={`Ver ${principal.nombre} en Mercado Libre`}

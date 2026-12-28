@@ -17,6 +17,7 @@ import { COMPARATIVAS, indexable } from '@/lib/comparativas'
 import { LANDINGS, indexableLanding } from '@/lib/landings'
 import { enlacesAfines } from '@/lib/afines'
 import SinOfertas from '@/components/SinOfertas'
+import TarjetaCurso, { cursosDeCategoria } from '@/components/TarjetaCurso'
 import { RUBROS_REGALO } from '@/lib/puentes-navidad'
 import { seguidosDeCategoria, slugPorId } from '@/lib/seguimiento'
 import { busquedaML, conEtiqueta, ETIQUETA_JSONLD } from '@/lib/afiliado'
@@ -32,6 +33,7 @@ import {
   resumenDatos,
   type Enlace,
 } from '@/lib/datoscategoria'
+import { conOficial } from '@/lib/links-oficiales'
 
 const DEALS_URL = 'https://cazadordeofertas.com.ar'
 const TELEGRAM_URL = 'https://t.me/cazadordeofertasar'
@@ -295,7 +297,7 @@ export default async function CategoriaPage({ params }: { params: Promise<{ slug
                 {ofertasLight.slice(GRILLA_MAX).map(o => (
                   <li key={o.id_ml} className="py-2 flex items-baseline justify-between gap-3">
                     <a
-                      href={o.url_producto}
+                      href={conOficial(o.url_producto)}
                       target="_blank"
                       rel="noopener noreferrer sponsored"
                       className="text-zinc-300 hover:text-yellow-400"
@@ -423,7 +425,7 @@ export default async function CategoriaPage({ params }: { params: Promise<{ slug
                   {conHistoria.map(o => (
                     <tr key={o.id_ml} className="border-t border-zinc-800">
                       <td className="px-3 py-2 text-zinc-300">
-                        <a href={o.url_producto} rel="sponsored nofollow" target="_blank" className="hover:text-yellow-400">
+                        <a href={conOficial(o.url_producto)} rel="sponsored nofollow" target="_blank" className="hover:text-yellow-400">
                           {o.titulo}
                         </a>
                       </td>
@@ -511,6 +513,23 @@ export default async function CategoriaPage({ params }: { params: Promise<{ slug
             </div>
           </section>
         ))}
+
+        {cursosDeCategoria(c.slug).length > 0 && (
+          <section className="mb-10" aria-labelledby="cursos-categoria">
+            <h2 id="cursos-categoria" className="font-display text-xl sm:text-2xl font-black mb-2">
+              Para sacarle más provecho
+            </h2>
+            <p className="text-sm text-zinc-400 mb-4">
+              Cursos online en Hotmart. Son links de afiliado: si comprás, nos pagan una comisión y a vos no te cuesta más.{' '}
+              <Link href="/cursos" className="underline text-yellow-400/90 hover:text-yellow-400">Ver todos los cursos</Link>
+            </p>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {cursosDeCategoria(c.slug).map(curso => (
+                <TarjetaCurso key={curso.url} curso={curso} seccion={`cat_${c.slug}_cursos`} />
+              ))}
+            </div>
+          </section>
+        )}
 
         <section className="mb-8">
           <h2 className="font-display text-xl sm:text-2xl font-black mb-4">Preguntas frecuentes</h2>

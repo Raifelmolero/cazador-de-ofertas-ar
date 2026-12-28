@@ -7,6 +7,7 @@ import Link from 'next/link'
 import { TICKET_ALTO_DESDE } from '@/lib/ticketalto'
 import { alertaUrl } from '@/components/AlertaCTA'
 import { BadgeVeracidad, BOTON_ML, MiniGrafico, UltVerificacion, VsPromedio } from '@/components/PartesTarjeta'
+import { conOficial } from '@/lib/links-oficiales'
 
 /** Subconjunto serializable de ProductWithMargins: es lo único que la tarjeta
  *  necesita, y mantiene liviano el payload que viaja al cliente. */
@@ -116,7 +117,7 @@ function Tarjeta({
 }) {
   return (
     <a
-      href={producto.url_producto}
+      href={conOficial(producto.url_producto)}
       target="_blank"
       rel="noopener noreferrer sponsored"
       data-destacada={featured ? true : undefined}

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Footer from '@/components/Footer'
-import TarjetaCurso, { CURSOS } from '@/components/TarjetaCurso'
+import TarjetaCurso, { cursoPorTitulo } from '@/components/TarjetaCurso'
 import { busquedaML } from '@/lib/afiliado'
 import { DEALS_URL, MARCA, ORG_ID, WEBSITE_ID } from '@/lib/marca'
 
@@ -177,7 +177,7 @@ export default function GuiaReposteriaPage() {
           Las herramientas solas no alcanzan: también hay que saber combinarlas. Un curso online te deja aprender en casa y a
           tu ritmo. Si te interesa la repostería sin huevo ni lácteos, mirá este:
         </p>
-        <TarjetaCurso curso={CURSOS[0]} />
+        {cursoPorTitulo('Repostería Vegana') && <TarjetaCurso curso={cursoPorTitulo('Repostería Vegana')!} seccion="guia_reposteria" />}
         <p className="mt-3 mb-10 text-sm">
           <Link href="/cursos" className="underline text-yellow-400">
             Ver todos los cursos online

@@ -6,6 +6,7 @@ import type { Metadata } from 'next'
 import { tituloSeo, descripcionSeo } from '@/lib/seo'
 import Footer from '@/components/Footer'
 import { getLavarropas } from '@/lib/mejor-lavarropas'
+import { conOficial } from '@/lib/links-oficiales'
 
 const DEALS_URL = 'https://cazadordeofertas.com.ar'
 const TELEGRAM_URL = 'https://t.me/cazadordeofertasar'
@@ -168,7 +169,7 @@ export default function MejorLavarropasPage() {
                   {visibles.map(h => (
                     <tr key={h.id}>
                       <td className="py-2 pr-4">
-                        <a href={h.url} target="_blank" rel="noopener noreferrer sponsored" className="hover:text-yellow-400 line-clamp-2">{h.titulo}</a>
+                        <a href={conOficial(h.url)} target="_blank" rel="noopener noreferrer sponsored" className="hover:text-yellow-400 line-clamp-2">{h.titulo}</a>
                       </td>
                       <td className="pr-4 whitespace-nowrap">{h.carga}{h.inverter ? ' · inverter' : ''}{h.secado ? ' · seca' : ''}</td>
                       <td className="pr-4 whitespace-nowrap">{h.kilos ? `${h.kilos} kg` : '—'}</td>
@@ -181,14 +182,14 @@ export default function MejorLavarropasPage() {
             <ul className="grid gap-3 sm:grid-cols-2">
               {visibles.slice(0, 6).map(h => (
                 <li key={h.id} className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-3 text-sm">
-                  <a href={h.url} target="_blank" rel="noopener noreferrer sponsored" className="font-semibold text-zinc-100 hover:text-yellow-400 line-clamp-2">{h.titulo}</a>
+                  <a href={conOficial(h.url)} target="_blank" rel="noopener noreferrer sponsored" className="font-semibold text-zinc-100 hover:text-yellow-400 line-clamp-2">{h.titulo}</a>
                   <p className="text-xs text-zinc-400">{h.carga}{h.kilos ? ` · ${h.kilos} kg` : ''}{h.inverter ? ' · inverter' : ''}{h.secado ? ' · lava y seca' : ''}</p>
                   <p>
                     <strong className="text-yellow-400">{pesos(h.precio)}</strong>
                     {h.visto && <span className="ml-1 text-xs text-zinc-500">(visto el {fechaAR(h.visto)})</span>}
                   </p>
                   {h.minimoRegistrado && <p className="text-xs text-zinc-500">Bajó respecto de su precio habitual.</p>}
-                  <a href={h.url} target="_blank" rel="noopener noreferrer sponsored" className="mt-2 inline-block text-xs font-bold text-black bg-yellow-400 hover:bg-yellow-300 px-3 py-1.5 rounded-full">Ver en Mercado Libre</a>
+                  <a href={conOficial(h.url)} target="_blank" rel="noopener noreferrer sponsored" className="mt-2 inline-block text-xs font-bold text-black bg-yellow-400 hover:bg-yellow-300 px-3 py-1.5 rounded-full">Ver en Mercado Libre</a>
                 </li>
               ))}
             </ul>

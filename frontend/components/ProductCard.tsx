@@ -64,6 +64,10 @@ export default function ProductCard({ producto }: { producto: ProductoLight }) {
         >
           Ver análisis y ganancia →
         </Link>
+        {/* 27/12: url_producto (matt_word=web, el clic lo pasa a calcml en clics-ml), NO conOficial: desde el
+            26/12 era meli.la con etiqueta `web` fija y los clics de vendedores que miran la competencia
+            ensuciaban `web`, la etiqueta que más vende (calcml: ≈4.000 clics y 0 ventas oct-dic). Sigue con
+            afiliado (pedido 11/12). Quien quiere comprar va al sitio de ofertas (CtaOfertaDestacada). */}
         <a
           href={producto.url_producto}
           target="_blank"

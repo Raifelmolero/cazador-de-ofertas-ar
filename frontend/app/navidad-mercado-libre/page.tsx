@@ -13,6 +13,7 @@ import { esMarcaExcluida, porGanancia } from '@/lib/prioridades'
 import { miniaturaML } from '@/lib/imagenml'
 import { disponibilidadLD, precioLD, validoDesdeLD } from '@/lib/bf-jsonld'
 import { nombreCorto } from '@/lib/nombrecorto'
+import { conOficial } from '@/lib/links-oficiales'
 
 const DEALS_URL = 'https://cazadordeofertas.com.ar'
 const URL = `${DEALS_URL}/navidad-mercado-libre`
@@ -176,7 +177,7 @@ export default function NavidadMercadoLibrePage() {
                   <h3 className="line-clamp-2 text-base font-bold leading-snug">{nombreCorto(p.titulo)}</h3>
                   <p className="mt-1 font-display text-3xl font-black tabular-nums text-[#C8102E]">{pesos(p.precio_actual)}</p>
                   <a
-                    href={p.url_producto}
+                    href={conOficial(p.url_producto)}
                     target="_blank"
                     rel={REL}
                     data-seccion={`navidad-ml-${r.id}-${i + 1}`}

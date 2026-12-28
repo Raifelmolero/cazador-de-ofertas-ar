@@ -17,6 +17,7 @@ import TerminoBF from '@/components/black-friday/TerminoBF'
 import EnlaceNavidad from '@/components/EnlaceNavidad'
 import RegaloNavidadPresupuesto, { rubroDeLanding } from '@/components/RegaloNavidadPresupuesto'
 import { enlaceNavidadVigente, FAQ_ENVIO_NAVIDAD } from '@/lib/navidad-post-bf'
+import { conOficial } from '@/lib/links-oficiales'
 
 const DEALS_URL = 'https://cazadordeofertas.com.ar'
 
@@ -82,7 +83,7 @@ export function RespuestaCorta({ texto, actualizado }: { texto: string; actualiz
 export function Tarjeta({ p, slug, pos }: { p: ProductoBF; slug: string; pos: number }) {
   return (
     <li className="rounded-2xl border border-zinc-800 bg-zinc-900 p-3" data-seccion={`bf_${slug}_item_${pos}`}>
-      <a href={p.url} target="_blank" rel="sponsored nofollow noopener" className="flex gap-3">
+      <a href={conOficial(p.url)} target="_blank" rel="sponsored nofollow noopener" className="flex gap-3">
         <Foto p={p} tam={96} />
         <div className="min-w-0 flex-1">
           <p className="font-bold text-zinc-50 leading-snug">{p.nombre}</p>
@@ -95,7 +96,7 @@ export function Tarjeta({ p, slug, pos }: { p: ProductoBF; slug: string; pos: nu
       </a>
       {/* Botón de afiliado: ancho completo y 48 px de alto como mínimo (dedo en el celular). */}
       <a
-        href={p.url}
+        href={conOficial(p.url)}
         target="_blank"
         rel="sponsored nofollow noopener"
         aria-label={`Ver ${p.nombre} en Mercado Libre`}
@@ -134,7 +135,7 @@ export function OtrosDestacados({ productos, seccion, desde }: { productos: Prod
     <ul className="mt-2 grid gap-2 sm:grid-cols-2">
       {productos.map((p, i) => (
         <li key={p.id} className="rounded-2xl bg-black p-3">
-          <a href={p.url} target="_blank" rel="sponsored nofollow noopener" className="flex gap-3">
+          <a href={conOficial(p.url)} target="_blank" rel="sponsored nofollow noopener" className="flex gap-3">
             <Foto p={p} tam={64} />
             <div className="min-w-0 flex-1">
               <p className="font-bold text-white leading-snug">{p.nombre}</p>
@@ -145,7 +146,7 @@ export function OtrosDestacados({ productos, seccion, desde }: { productos: Prod
             </div>
           </a>
           <a
-            href={p.url}
+            href={conOficial(p.url)}
             target="_blank"
             rel="sponsored nofollow noopener"
             aria-label={`Ver ${p.nombre} en Mercado Libre`}
@@ -236,7 +237,7 @@ export default function LandingBFPage({ l }: { l: LandingBF }) {
             <section aria-label={DESTACADOS_MODO_BF[modo]} data-seccion={`bf_${l.slug}_destacados`} className="mt-3">
               <h2 className="mb-1.5 text-sm font-black uppercase tracking-wide">
                 <a
-                  href={principal.url}
+                  href={conOficial(principal.url)}
                   target="_blank"
                   rel="sponsored nofollow noopener"
                   data-seccion={`bf_${l.slug}_titulo`}
@@ -246,7 +247,7 @@ export default function LandingBFPage({ l }: { l: LandingBF }) {
                 </a>
               </h2>
               <div className="rounded-2xl bg-black p-3">
-                <a href={principal.url} target="_blank" rel="sponsored nofollow noopener" className="flex gap-3">
+                <a href={conOficial(principal.url)} target="_blank" rel="sponsored nofollow noopener" className="flex gap-3">
                   <Foto p={principal} tam={84} prioridad />
                   <div className="min-w-0 flex-1">
                     <p className="text-[11px] font-black uppercase tracking-wide text-yellow-400">🏆 La que recomendamos</p>
@@ -261,7 +262,7 @@ export default function LandingBFPage({ l }: { l: LandingBF }) {
                     link de afiliado del recomendado (productosBF descarta los que no lo tienen).
                     En 390 px: texto grande en una sola línea y debajo, chico, qué producto abre. */}
                 <a
-                  href={principal.url}
+                  href={conOficial(principal.url)}
                   target="_blank"
                   rel="sponsored nofollow noopener"
                   aria-label={`Ver ${principal.nombre} en Mercado Libre`}
@@ -366,7 +367,7 @@ export default function LandingBFPage({ l }: { l: LandingBF }) {
                 <p className="mt-2 text-sm text-zinc-400 leading-relaxed">{f.a}</p>
                 {/* Clics muertos en el texto de la respuesta (28/11): se ofrece el link al recomendado. */}
                 <a
-                  href={principal?.url ?? l.busqueda}
+                  href={principal ? conOficial(principal.url) : l.busqueda}
                   target="_blank"
                   rel="sponsored nofollow noopener"
                   data-seccion={`bf_${l.slug}_faq`}

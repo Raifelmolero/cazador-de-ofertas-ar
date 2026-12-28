@@ -7,6 +7,7 @@ import { tituloSeo, descripcionSeo } from '@/lib/seo'
 import Footer from '@/components/Footer'
 import AvisoBFRubro from '@/components/AvisoBFRubro'
 import { AIRES_HOY, getAiresSinInstalar, desdeSinInstalar } from '@/lib/mejor-aires'
+import { conOficial } from '@/lib/links-oficiales'
 
 const DEALS_URL = 'https://cazadordeofertas.com.ar'
 const TELEGRAM_URL = 'https://t.me/cazadordeofertasar'
@@ -125,7 +126,7 @@ export default function MejorAiresPage() {
       <div className="max-w-5xl mx-auto px-4 py-8">
         <section className="mb-8 rounded-2xl border border-yellow-400/30 bg-yellow-400/5 px-5 py-4">
           <h2 className="font-display text-xl sm:text-2xl font-black mb-2">Respuesta rápida</h2>
-          <a href={masBarato.url} target="_blank" rel="noopener noreferrer sponsored" data-seccion="mejor_aires_arriba" className="mb-3 flex min-h-12 items-center justify-center rounded-xl bg-yellow-400 px-4 py-3 text-center font-black text-black hover:bg-yellow-300">
+          <a href={conOficial(masBarato.url)} target="_blank" rel="noopener noreferrer sponsored" data-seccion="mejor_aires_arriba" className="mb-3 flex min-h-12 items-center justify-center rounded-xl bg-yellow-400 px-4 py-3 text-center font-black text-black hover:bg-yellow-300">
             Ver en Mercado Libre · {pesos(masBarato.precio)}
           </a>
           <p className="text-zinc-200 leading-relaxed [text-wrap:pretty]">{RESUMEN}</p>
@@ -186,7 +187,7 @@ export default function MejorAiresPage() {
           <ul className="grid gap-3 sm:grid-cols-2">
             {ordenados.map(a => (
               <li key={a.id} className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-3 text-sm">
-                <a href={a.url} target="_blank" rel="noopener noreferrer sponsored" className="font-semibold text-zinc-100 hover:text-yellow-400 line-clamp-2">
+                <a href={conOficial(a.url)} target="_blank" rel="noopener noreferrer sponsored" className="font-semibold text-zinc-100 hover:text-yellow-400 line-clamp-2">
                   {a.titulo}
                 </a>
                 <p className="text-xs text-zinc-400">{a.capacidad}</p>
@@ -228,7 +229,7 @@ export default function MejorAiresPage() {
               {SIN_INSTALAR.map(a => (
                 <li key={a.id} className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-3 text-sm">
                   <p className="text-xs font-semibold uppercase tracking-wide text-zinc-500">{a.tipo}</p>
-                  <a href={a.url} target="_blank" rel="noopener noreferrer sponsored" data-seccion="mejor_aires_sin_instalar" className="font-semibold text-zinc-100 hover:text-yellow-400 line-clamp-2">
+                  <a href={conOficial(a.url)} target="_blank" rel="noopener noreferrer sponsored" data-seccion="mejor_aires_sin_instalar" className="font-semibold text-zinc-100 hover:text-yellow-400 line-clamp-2">
                     {a.titulo}
                   </a>
                   <p>
@@ -236,7 +237,7 @@ export default function MejorAiresPage() {
                     <span className="ml-1 text-xs text-zinc-500">(visto el {fechaAR(a.visto)})</span>
                   </p>
                   <p className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs">
-                    <a href={a.url} target="_blank" rel="noopener noreferrer sponsored" data-seccion="mejor_aires_sin_instalar_boton" className="font-bold text-black bg-yellow-400 hover:bg-yellow-300 px-2.5 py-1 rounded-full">
+                    <a href={conOficial(a.url)} target="_blank" rel="noopener noreferrer sponsored" data-seccion="mejor_aires_sin_instalar_boton" className="font-bold text-black bg-yellow-400 hover:bg-yellow-300 px-2.5 py-1 rounded-full">
                       Ver en Mercado Libre
                     </a>
                     {a.slug && (

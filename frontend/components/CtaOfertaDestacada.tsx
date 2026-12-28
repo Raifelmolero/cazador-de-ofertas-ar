@@ -10,6 +10,7 @@ import { miniaturaML } from '@/lib/imagenml'
 import type { CtaDestacado } from '@/lib/cta-destacados'
 import { BOTON_ML, UltVerificacion } from '@/components/PartesTarjeta'
 import { textoCtaPostBF } from '@/lib/navidad-post-bf'
+import { conOficial } from '@/lib/links-oficiales'
 
 const pesos = (n: number) => `$${Math.round(n).toLocaleString('es-AR')}`
 
@@ -82,7 +83,7 @@ export default function CtaOfertaDestacada({
               </a>
             ) : (
               <a
-                href={p.url}
+                href={conOficial(p.url)}
                 target="_blank"
                 rel="sponsored nofollow noopener"
                 data-evento={cta.evento}

@@ -47,6 +47,7 @@ import MasElegidosParaRegalar from '@/components/MasElegidosParaRegalar'
 import MasDelRally from '@/components/MasDelRally'
 import { mostrarMasElegidosEnFicha } from '@/lib/mas-elegidos-regalar'
 import { accesoriosNotebook } from '@/lib/bundles-notebook'
+import { conOficial } from '@/lib/links-oficiales'
 
 const DEALS_URL = 'https://cazadordeofertas.com.ar'
 const TELEGRAM_URL = 'https://t.me/cazadordeofertasar'
@@ -353,7 +354,7 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
         <div className="flex flex-row gap-3 sm:gap-5 mb-3">
           {s.img && (
             <a
-              href={s.url}
+              href={conOficial(s.url)}
               data-seccion="precio_foto"
               target="_blank"
               rel="sponsored nofollow noopener"
@@ -376,13 +377,13 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
             {/* Celular: 2 líneas a la vista; el título completo sigue en el HTML */}
             <h1 className="line-clamp-2 sm:line-clamp-none font-display text-base sm:text-4xl font-black leading-tight tracking-tight mb-1.5 [text-wrap:balance]">
               {/* Clarity 21-23/10: el título se tocaba sin respuesta (clic muerto) */}
-              <a href={s.url} data-seccion="precio_titulo" target="_blank" rel="sponsored nofollow noopener" className="hover:text-yellow-300">
+              <a href={conOficial(s.url)} data-seccion="precio_titulo" target="_blank" rel="sponsored nofollow noopener" className="hover:text-yellow-300">
                 {s.titulo}
               </a>
               : historial de precios
             </h1>
             <a
-              href={s.url}
+              href={conOficial(s.url)}
               data-seccion="precio_cabecera"
               target="_blank"
               rel="sponsored nofollow noopener"
@@ -391,7 +392,7 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
               {precio(hoy)}
             </a>
             {verificadoSerie && (
-              <a href={s.url} data-seccion="precio_sello" target="_blank" rel="sponsored nofollow noopener" className="presionable mt-1 inline-flex rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-xs font-semibold text-emerald-300">
+              <a href={conOficial(s.url)} data-seccion="precio_sello" target="_blank" rel="sponsored nofollow noopener" className="presionable mt-1 inline-flex rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-xs font-semibold text-emerald-300">
                 Precio verificado el {verificadoSerie} →
               </a>
             )}
@@ -404,7 +405,7 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
           <p className="mb-2 text-sm font-semibold text-amber-300">Confirmá el precio en Mercado Libre: puede haber cambiado.</p>
         )}
         <a
-          href={s.url}
+          href={conOficial(s.url)}
           data-seccion="precio_cta"
           target="_blank"
           rel="sponsored nofollow noopener"
@@ -415,7 +416,7 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
         {/* Sin reseñas ni estrellas propias (ni en schema): remitimos a las opiniones reales de la publicación. */}
         <p className="mb-4 text-sm text-zinc-400">
           ¿Qué dicen quienes ya lo compraron?{' '}
-          <a href={s.url} target="_blank" rel="sponsored nofollow noopener" data-seccion="precio_opiniones" className="font-semibold text-yellow-400 hover:underline">
+          <a href={conOficial(s.url)} target="_blank" rel="sponsored nofollow noopener" data-seccion="precio_opiniones" className="font-semibold text-yellow-400 hover:underline">
             Leé las opiniones en Mercado Libre
           </a>
           . No escribimos reseñas propias.
@@ -429,7 +430,7 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
           </p>
         )}
         <GuiasNavidad ruta={`/precio/${s.slug}`} className="mb-4" />
-        <MomentoDeCompra lectura={lectura} enOferta={enOferta} min={piso.min} url={s.url} />
+        <MomentoDeCompra lectura={lectura} enOferta={enOferta} min={piso.min} url={conOficial(s.url)} />
 
         <section
           className={`rounded-2xl border p-5 mb-6 ${
@@ -452,7 +453,7 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
           <p className="text-zinc-300 leading-relaxed">{veredicto}</p>
           {!enOferta && (
             <a
-              href={s.url}
+              href={conOficial(s.url)}
               data-seccion="precio_veredicto_ml"
               target="_blank"
               rel="sponsored nofollow noopener"
@@ -474,7 +475,7 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
             <ul className="grid grid-cols-2 gap-3">
               {alternativas.map(p => (
                 <li key={p.id_ml} className="min-w-0 rounded-2xl border border-zinc-800 bg-zinc-900 p-2">
-                  <a href={p.url_producto} rel="sponsored nofollow noopener" target="_blank" className="group flex h-full flex-col">
+                  <a href={conOficial(p.url_producto)} rel="sponsored nofollow noopener" target="_blank" className="group flex h-full flex-col">
                     <div className="h-28 shrink-0 rounded-xl bg-white overflow-hidden">
                       {p.url_imagen && (
                         // eslint-disable-next-line @next/next/no-img-element
@@ -504,7 +505,7 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
         <section className="mb-10">
           <h2 className="font-display text-xl sm:text-2xl font-black mb-3">Evolución del precio</h2>
           {s.serie.length >= 2 ? (
-            <Grafico serie={s.serie} min={piso.min} promedio={lectura?.promedio} url={s.url} />
+            <Grafico serie={s.serie} min={piso.min} promedio={lectura?.promedio} url={conOficial(s.url)} />
           ) : s.serie.length === 1 ? (
             <p className="text-sm text-zinc-500">
               Empezamos a guardar la serie diaria el {fecha(s.serie[0][0])}; el gráfico aparece a partir del segundo día.
@@ -600,8 +601,8 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
         pagina="precio"
         cta={
           enOferta
-            ? { url: s.url, texto: 'Ver precio y cuotas en Mercado Libre', seccion: 'precio_sticky_mobile' }
-            : { url: s.url, precio: precio(hoy), texto: 'Ver precio en Mercado Libre', seccion: 'precio_barra_fija' }
+            ? { url: conOficial(s.url), texto: 'Ver precio y cuotas en Mercado Libre', seccion: 'precio_sticky_mobile' }
+            : { url: conOficial(s.url), precio: precio(hoy), texto: 'Ver precio en Mercado Libre', seccion: 'precio_barra_fija' }
         }
       />
       <AvisoSeguir />
@@ -641,7 +642,7 @@ function FichaSinPrecio({ s }: { s: Seguido }) {
           Todavía no tenemos un precio registrado de este producto. El precio vigente está en la publicación de Mercado Libre.
         </p>
         <a
-          href={s.url}
+          href={conOficial(s.url)}
           data-seccion="precio_cta"
           target="_blank"
           rel="sponsored nofollow noopener"
@@ -660,7 +661,7 @@ function FichaSinPrecio({ s }: { s: Seguido }) {
         )}
       </article>
       <Footer brand="ofertas" />
-      <NavInferior pagina="precio" cta={{ url: s.url, texto: 'Ver precio en Mercado Libre', seccion: 'precio_barra_fija' }} />
+      <NavInferior pagina="precio" cta={{ url: conOficial(s.url), texto: 'Ver precio en Mercado Libre', seccion: 'precio_barra_fija' }} />
     </main>
   )
 }

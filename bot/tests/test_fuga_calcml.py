@@ -152,16 +152,18 @@ class TestReglasDelCuadro(unittest.TestCase):
         self.assertNotIn("destinoCalculadora", ctaconsumo)
         self.assertIn("cta.destinoInterno ? (", self.comp)
         # Rama por defecto (sitio): sigue yendo a la publicación con link de afiliado.
-        self.assertIn("href={p.url}", self.comp)
+        self.assertIn("href={conOficial(p.url)}", self.comp)
         self.assertIn('rel="sponsored nofollow noopener"', self.comp)
         self.assertIn("data-evento={cta.evento}", self.comp)
 
     def test_links_chicos_de_analisis_con_afiliado(self):
         # 11/12: Raifel pidió etiqueta en todos los links a ML. El link chico lleva el
         # url_producto con matt_word=web (en la calculadora el clic lo pasa a calcml).
+        # 27/12: sin conOficial: el meli.la lleva `web` fija y mezclaba los clics de vendedores con `web`.
         for f in ("components/ProductCard.tsx", "app/calculadora/[id]/page.tsx"):
             src = _leer(f)
             self.assertIn("href={producto.url_producto}", src, f)
+            self.assertNotIn("conOficial(", _sin_comentarios(src), f)
             self.assertNotIn("sinAfiliado(", _sin_comentarios(src), f)
             self.assertIn("sponsored", _sin_comentarios(src), f)
 

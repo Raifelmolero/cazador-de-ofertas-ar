@@ -31,3 +31,8 @@ export function paginaProducto(url: string, etiqueta = 'web'): string {
   }
   return paginaMLArmada(url, etiqueta)
 }
+
+/** Para tarjetas que ya traen la URL armada: el link del generador si existe, y si no la URL tal cual. */
+export function conOficial(url: string): string {
+  return linkOficial(url) ?? url
+}

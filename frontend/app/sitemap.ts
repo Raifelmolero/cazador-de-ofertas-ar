@@ -115,7 +115,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     { url: `${DEALS_URL}/guias`, lastModified, changeFrequency: 'weekly' as const, priority: 0.8 },
     { url: `${DEALS_URL}/mejores`, lastModified, changeFrequency: 'daily' as const, priority: 0.8 },
-    { url: `${DEALS_URL}/cursos`, lastModified: new Date('2026-12-08T00:00:00Z'), changeFrequency: 'monthly' as const, priority: 0.6 },
+    { url: `${DEALS_URL}/cursos`, lastModified: new Date('2026-12-27T00:00:00Z'), changeFrequency: 'monthly' as const, priority: 0.6 },
     { url: `${DEALS_URL}/guias/kit-de-reposteria-para-empezar`, lastModified: new Date('2026-12-08T00:00:00Z'), changeFrequency: 'monthly' as const, priority: 0.7 },
     // Las guías con equipos que hoy no llegan al mínimo quedan noindex: tampoco se anuncian.
     // Las guías de selección por tiempo limitado no se anuncian (van con 301).

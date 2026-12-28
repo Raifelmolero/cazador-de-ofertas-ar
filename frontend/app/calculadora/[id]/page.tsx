@@ -163,6 +163,8 @@ export default async function CalculadoraPage({ params }: { params: Promise<{ id
                 // Link chico siempre: es el producto que el vendedor analiza (ticket de más de
                 // $2 M, 1 de cada 3 sin precio de la última semana), no una compra. El botón
                 // grande de compra es el cuadro de oferta destacada de abajo (fuga calcml 25/11).
+                // 27/12: url_producto (matt_word=web → calcml al hacer clic), no meli.la: el link oficial lleva `web`
+                // fija y los clics de vendedores ensuciaban la etiqueta que más vende. Sigue con afiliado (pedido 11/12).
                 className="text-sm font-semibold text-zinc-400 hover:text-yellow-400"
               >
                 Ver publicación en ML ↗

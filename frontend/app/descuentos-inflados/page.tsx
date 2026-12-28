@@ -5,6 +5,7 @@
 // Tono de dato, nunca acusatorio: no sabemos por qué cambió un precio. Desde el
 // 11/12 el link a ML lleva la etiqueta de afiliado (pedido de Raifel: un link sin
 // etiqueta no paga si alguien compra) y rel="sponsored"; antes iba plano.
+import { conOficial } from '@/lib/links-oficiales'
 import Image from 'next/image'
 import Link from 'next/link'
 import type { Metadata } from 'next'
@@ -263,7 +264,7 @@ function Caso({ caso: c, fecha, historial }: { caso: CasoInflado; fecha: string 
               </a>
             )}
             {c.url && (
-              <a href={paginaML(c.url)} target="_blank" rel="sponsored nofollow noopener noreferrer" className="text-zinc-500 hover:text-zinc-300">
+              <a href={conOficial(paginaML(c.url))} target="_blank" rel="sponsored nofollow noopener noreferrer" className="text-zinc-500 hover:text-zinc-300">
                 Ver la publicación en ML ↗
               </a>
             )}

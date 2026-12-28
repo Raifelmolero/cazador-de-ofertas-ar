@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { TICKET_ALTO_DESDE } from '@/lib/ticketalto'
 import type { OfertaLight } from '@/components/OfertaCard'
+import { conOficial } from '@/lib/links-oficiales'
 
 // Primer pantallazo de /ig (mobile 375x667): las 3 ofertas más fuertes del día
 // con botón directo a Mercado Libre + accesos a los rubros que más venden.
@@ -27,7 +28,7 @@ export default function IgTop({ top }: { top: OfertaLight[] }) {
             {top.map((o, i) => (
               <li key={o.id_ml}>
                 <a
-                  href={o.url_producto}
+                  href={conOficial(o.url_producto)}
                   target="_blank"
                   rel="noopener noreferrer sponsored"
                   data-ticket-alto={o.precio_actual >= TICKET_ALTO_DESDE ? '' : undefined}

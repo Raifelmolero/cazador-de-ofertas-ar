@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { EQUIPOS, calcularConsumo, wattsDesdeKwhAnio } from '@/lib/consumo'
 import CtaCalculadora, { type EnlaceCta } from '@/components/CtaCalculadora'
+import { conOficial } from '@/lib/links-oficiales'
 
 export interface OfertaEquipo {
   id: string
@@ -159,7 +160,7 @@ export default function CalculadoraConsumo({
             <ul className="divide-y divide-zinc-800 rounded-xl border border-zinc-800">
               {lista.map(a => (
                 <li key={a.id} className="flex items-baseline justify-between gap-3 px-3 py-2.5 text-sm">
-                  <a href={a.url} target="_blank" rel="sponsored nofollow noopener" className="text-zinc-300 hover:text-yellow-400">
+                  <a href={conOficial(a.url)} target="_blank" rel="sponsored nofollow noopener" className="text-zinc-300 hover:text-yellow-400">
                     {a.titulo}
                   </a>
                   <span className="whitespace-nowrap font-semibold text-zinc-100">

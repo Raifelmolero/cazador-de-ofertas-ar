@@ -14,3 +14,8 @@ No volver a tocar una página dentro de los 14 días. Datos: últimos 28 días.
 | 2026-12-24 | /guias/aire-acondicionado-solo-frio-o-frio-calor | 0,8 % | 746 | ¿Aire frío calor o solo frío? Cuál conviene en 2026 |
 | 2026-12-24 | /vs/moto-g17-vs-moto-g47 | 0,8 % | 706 | Moto G17 vs Moto G47: diferencias y cuál conviene 2026 |
 | 2026-12-24 | /guias/google-tv-roku-tizen-o-webos-cual-conviene | 0,3 % | 587 | ¿Qué es mejor: webOS, Roku o Google TV? (2026) |
+| 2026-12-28 | /guias/mejor-celular-para-jugar | 0,3 % | 7.333 | Mejores celulares para jugar Free Fire (2026): media y alta |
+| 2026-12-28 | /calculadora-consumo-electrico | 0,1 % | 3.725 | Consumo eléctrico 2026: cuánto gasta cada aparato (kWh) |
+| 2026-12-28 | /guias/samsung-galaxy-a-o-s-cual-conviene | 0,7 % | 1.727 | ¿Qué Samsung conviene, Galaxy A o S? Diferencias 2026 |
+| 2026-12-28 | /guias/cuanto-consume-un-aire-acondicionado | 0,6 % | 1.426 | Aire de 3000 frigorías: consumo en watts y amperes (2026) |
+| 2026-12-28 | /guias/ventilador-de-pie-de-techo-o-turbo | 0,3 % | 1.234 | Diferencia entre ventilador y turbo: cuál conviene (2026) |

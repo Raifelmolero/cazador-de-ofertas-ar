@@ -22,6 +22,7 @@ import Verificador from '@/components/Verificador'
 import { getEstudio, ultimaPasada } from '@/lib/estudio'
 import { getHistorial } from '@/lib/historial'
 import Footer from '@/components/Footer'
+import MasComprados from '@/components/MasComprados'
 import EnlacesVerano from '@/components/EnlacesVerano'
 import BannerTemporada from '@/components/BannerTemporada'
 import EnlaceNavidad from '@/components/EnlaceNavidad'
@@ -588,6 +589,7 @@ export default async function HoyPage() {
         seccion="portada-ticket-alto"
         id="tecno-hoy"
       />
+      <MasComprados />
       {/* 29/11: guías /mejores de ticket alto (tecno + Navidad + verano) a la vista, justo después de las
           vidrieras. Antes el bloque de verano estaba al fondo de la página. Solo links internos. */}
       <section aria-label="Guías de compra de ticket alto" data-seccion="guias_ticket_alto_home" className="max-w-7xl mx-auto px-4 sm:px-6 pt-4">

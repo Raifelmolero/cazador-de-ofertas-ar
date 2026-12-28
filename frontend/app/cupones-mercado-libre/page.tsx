@@ -53,7 +53,6 @@ const FUENTES = [
   { href: 'https://www.mercadolibre.com.ar/cupones', txt: 'mercadolibre.com.ar/cupones (pide iniciar sesión)' },
   { href: 'https://www.mercadolibre.com.ar/l/promociones', txt: 'mercadolibre.com.ar/l/promociones (legales de promociones vigentes)' },
   { href: 'https://www.mercadolibre.com.ar/ofertas/cuponera', txt: 'mercadolibre.com.ar/ofertas/cuponera (legales de una campaña de cupones)' },
-  { href: 'https://developers.mercadolibre.com.ar/cupones-del-vendedor', txt: 'developers.mercadolibre.com.ar: campañas de cupones del vendedor' },
 ]
 
 const FAQS = [
@@ -259,7 +258,7 @@ export default function CuponesPage() {
             <h2 className="font-display text-xl sm:text-2xl font-black mb-3 text-zinc-100">3. Cupones de vendedor</h2>
             <p>
               Según la{' '}
-              <a href="https://developers.mercadolibre.com.ar/cupones-del-vendedor" rel="nofollow noopener" target="_blank" className={a}>documentación oficial para desarrolladores</a>,
+              documentación oficial para desarrolladores (developers.mercadolibre.com.ar),
               los vendedores pueden crear campañas de cupones, con o sin código; el descuento se suma a la promoción
               activa de la publicación y se permite un cupón por venta. Esa misma página aclara que, por ahora, esa
               campaña está disponible solo para Brasil, así que en Argentina no cuentes con encontrar cupones de este tipo.
@@ -380,8 +379,8 @@ export default function CuponesPage() {
         <h2 className="font-display text-lg font-black mt-10 mb-2">Fuentes</h2>
         <ul className="text-sm space-y-1 list-disc pl-5 text-zinc-400">
           {FUENTES.map(f => (
-            <li key={f.href}>
-              <a href={f.href.startsWith('https://www.') ? paginaML(f.href) : f.href} rel="sponsored nofollow noopener" target="_blank" className={a}>{f.txt}</a>
+            <li key={f.txt}>
+              <a href={paginaML(f.href)} rel="sponsored nofollow noopener" target="_blank" className={a}>{f.txt}</a>
             </li>
           ))}
         </ul>

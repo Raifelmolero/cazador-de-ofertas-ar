@@ -4,7 +4,8 @@ import { miniaturaML } from '@/lib/imagenml'
 import { nombreCorto } from '@/lib/nombrecorto'
 import { BOTON_ML, UltVerificacion } from '@/components/PartesTarjeta'
 import { slotPublicable, type SlotBF } from '@/lib/black-friday-previa'
-import { conOficial } from '@/lib/links-oficiales'
+// Cliente: los datos llegan ya convertidos del servidor; así el mapa de links no viaja al navegador.
+import { paginaML as conOficial } from '@/lib/afiliado'
 
 const sinSuscripcion = () => () => {}
 

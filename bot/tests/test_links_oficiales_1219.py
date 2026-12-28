@@ -15,13 +15,15 @@ class TestLinksOficiales(unittest.TestCase):
     def test_formato_de_cada_link(self):
         m = mapa()
         self.assertGreaterEqual(len(m), 14)
-        vistos = set()
+        vistos = {}
         for i, l in m.items():
             self.assertRegex(i, r"^MLA[U]?\d{5,14}$")
             self.assertRegex(l, r"^https://meli\.la/[A-Za-z0-9]{4,20}$", i)
             self.assertNotIn("?", l)
-            self.assertNotIn(l, vistos, "link repetido para dos productos")
-            vistos.add(l)
+            # El generador da el mismo link a la publicación (MLA) y a su ficha de vendedor (MLAU).
+            if l in vistos:
+                self.assertNotEqual(i.startswith("MLAU"), vistos[l].startswith("MLAU"), "link repetido para dos productos")
+            vistos[l] = i
 
     def test_cada_id_existe_en_los_datos_del_sitio(self):
         # los ids pueden vivir en los JSON de data/ o en lib/*.ts y app/**/*.tsx (lote 2, 20/12), y las ofertas cargadas viven en bot/state (26/12)
@@ -31,12 +33,11 @@ class TestLinksOficiales(unittest.TestCase):
         for i in mapa():
             self.assertIn(i, texto, i)
 
-    def test_paginaProducto_usa_el_oficial_solo_con_etiqueta_web(self):
+    def test_paginaProducto_usa_solo_links_generados(self):
         s = (FRONT / "lib" / "links-oficiales.ts").read_text(encoding="utf-8")
         cuerpo = s[s.index("export function paginaProducto"):]
-        self.assertIn("linkOficial(url)", cuerpo)
-        self.assertRegex(cuerpo, r"if \(etiqueta === 'web'\)")
-        self.assertIn("paginaMLArmada(url, etiqueta)", cuerpo)  # sin link oficial sigue el armado de siempre
+        self.assertIn("conOficial(url)", cuerpo)
+        self.assertNotIn("matt_tool=", s)
 
     def test_tarjetas_de_producto_usan_paginaProducto(self):
         for f in ("components/EnTendencia.tsx", "components/LleganAntes.tsx", "components/TarjetaTop.tsx", "components/GuiaCarosBloque.tsx"):

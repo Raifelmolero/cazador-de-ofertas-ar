@@ -74,7 +74,7 @@ class TestAvisar(unittest.TestCase):
     def test_aviso_lleva_afiliado_y_aclaracion(self):
         a = {"url": URL, "nombre": "auriculares", "objetivo": 100000}
         t = al.texto_aviso(a, HIST["MLA123456789"], "cazador")
-        self.assertIn("matt_word=alertas", t)
+        self.assertNotIn("matt_", t)
         self.assertIn("link de afiliado", t)
 
 

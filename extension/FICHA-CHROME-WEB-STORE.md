@@ -27,7 +27,7 @@ El historial sale de Cazador de Ofertas AR (cazadordeofertas.com.ar): revisamos 
 
 Privacidad: la extensión no recopila datos personales, no guarda tu navegación y no manda a ningún servidor qué productos mirás. Solo descarga nuestro archivo público de historial y lo compara en tu navegador.
 
-Aviso de afiliado: el panel tiene un botón opcional "Comprar con Cazador". Si lo tocás, abre ese mismo producto con nuestro identificador de afiliado de Mercado Libre; si comprás, recibimos una comisión y a vos te cuesta lo mismo. La extensión nunca agrega ni cambia links de afiliado por su cuenta: solo cuando tocás ese botón.
+Sin links de afiliado: la extensión no agrega ni cambia ningún link de Mercado Libre.
 
 ## Pestaña "Prácticas de privacidad"
 

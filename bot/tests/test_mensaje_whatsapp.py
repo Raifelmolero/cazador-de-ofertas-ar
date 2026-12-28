@@ -27,21 +27,6 @@ def _item(i, titulo, precio, comision=0.1):
             "url_producto": f"https://www.mercadolibre.com.ar/x/p/{_id(i)}?matt_word=web&matt_tool=37267219"}
 
 
-# ------------------------------------------------------------ links
-
-def test_reemplaza_matt_word_existente():
-    url = "https://www.mercadolibre.com.ar/x/p/MLA1?matt_word=web&matt_tool=37267219"
-    out = mw.link_whatsapp(url)
-    assert out == "https://www.mercadolibre.com.ar/x/p/MLA1?matt_word=whatsapp&matt_tool=37267219"
-    assert out.count("matt_word") == 1
-
-
-def test_agrega_matt_si_no_hay_y_conserva_otros_params():
-    out = mw.link_whatsapp("https://articulo.mercadolibre.com.ar/MLA-1-x?pdp_filters=a#frag")
-    assert out.endswith("?pdp_filters=a&matt_word=whatsapp&matt_tool=37267219")
-    assert "#" not in out
-
-
 def test_precio_y_nombre_corto():
     assert mw.fmt_precio(2299999.0) == "$2.299.999"
     assert mw.nombre_corto("Apple iPhone 17 (256 GB) - Blanco - Distribuidor Autorizado") == "Apple iPhone 17 256 GB"

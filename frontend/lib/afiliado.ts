@@ -1,14 +1,24 @@
-// Links de afiliado armados en el sitio (los de producto vienen del bot).
+// Regla (28/12/2026, Rai): ningún link a Mercado Libre se arma a mano. Todos salen del generador de Afiliados.
+// Productos: lib/links-oficiales.ts. Búsquedas y genérico: data/links-busqueda.json.
+import generados from '@/data/links-busqueda.json'
+
+const BUSQUEDAS: Record<string, string> = generados.busquedas
+/** Link oficial para lo que no tiene uno propio (cupones, promos y búsquedas nuevas). */
+export const LINK_GENERICO: string = generados.generico
+/** ¿Es un link corto del generador de Afiliados? */
+export const esLinkGenerado = (url: string) => /^https:\/\/meli\.la\/[A-Za-z0-9]{4,20}$/.test(url)
+
+/** Clave de una búsqueda: la misma ruta que usa listado.mercadolibre.com.ar. */
+export const claveBusqueda = (q: string) => normalizar(q.trim()).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
 function normalizar(s: string) {
   return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
 }
 
-/** Búsqueda de ML con el link de afiliado (etiqueta `web`): si lo que buscás
- *  hoy no está en oferta, igual comprás por nuestro link (venta indirecta). */
-export function busquedaML(q: string, etiqueta = 'web') {
-  const slug = normalizar(q.trim()).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
-  return `https://listado.mercadolibre.com.ar/${slug}?matt_word=${etiqueta}&matt_tool=37267219`
+/** Búsqueda de ML con link del generador: si esa búsqueda todavía no tiene el suyo, va el genérico.
+ *  (La etiqueta por nicho se perdió: el link corto ya trae `web`.) */
+export function busquedaML(q: string, _etiqueta = 'web') {
+  return BUSQUEDAS[claveBusqueda(q)] ?? LINK_GENERICO
 }
 
 /** Experimento de atribución: los links salen del sitio (HTML, /ofertas-hoy.json,
@@ -107,7 +117,7 @@ export function conEtiqueta(href: string, etiqueta: string): string {
   return reetiquetar(href, etiqueta, SOLO_WEB) ?? href
 }
 
-/** Página de compra de ML (cupones, promociones) con el link de afiliado visible. */
-export function paginaML(url: string, etiqueta = 'web') {
-  return `${url}${url.includes('?') ? '&' : '?'}matt_word=${etiqueta}&matt_tool=37267219`
+/** Página de ML que no es un producto (cupones, promociones): el generador no las acepta, va el link genérico. */
+export function paginaML(url: string, _etiqueta = 'web') {
+  return esLinkGenerado(url) ? url : LINK_GENERICO
 }

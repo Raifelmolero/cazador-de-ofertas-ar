@@ -3,6 +3,7 @@ import fs from 'fs'
 import path from 'path'
 import { CARGO_REFERENCIA, costoFijo, netoML } from '@/lib/costosml'
 import { precioVencido } from '@/lib/frescura'
+import { conOficial } from '@/lib/links-oficiales'
 
 export interface ProductWithMargins {
   id_ml: string
@@ -40,7 +41,7 @@ function leerData(nombre: string) {
 /** Lote de catálogo cargado aparte (verano/Navidad, 1/12): se mezcla con el del bot sin reescribirlo. */
 const LOTES_EXTRA = ['verano-navidad-0112.json', 'precios-1112.json']
 
-function readJson() {
+function leerCatalogo() {
   const base = leerData('productos_rentables.json')
   const lotes = LOTES_EXTRA.filter(n => fs.existsSync(path.join(process.cwd(), 'data', n)))
   if (!lotes.length) return base
@@ -55,6 +56,12 @@ function readJson() {
     }
   }
   return { ...base, items }
+}
+
+/** El catálogo con cada link de compra ya pasado al del generador de Afiliados. */
+function readJson() {
+  const c = leerCatalogo()
+  return { ...c, items: (c.items as ProductWithMargins[]).map(p => ({ ...p, url_producto: conOficial(p.url_producto) })) }
 }
 
 // Los márgenes se recalculan acá con los costos oficiales de ML (lib/costosml)

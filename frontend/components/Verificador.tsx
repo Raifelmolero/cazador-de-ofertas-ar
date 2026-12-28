@@ -4,7 +4,8 @@
 // historial de precios (/historial.json), si el descuento es real o inflado.
 // El link a ML con nuestra etiqueta aparece solo como botón explícito.
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { LINK_GENERICO } from '@/lib/afiliado'
 
 type Fila = [number, string, string, number, string, string]
 type Estado =
@@ -51,17 +52,6 @@ function clasificar(fila: Fila, precio: number): Tipo {
 
 export function idsDeLink(link: string) {
   return [...link.matchAll(/MLA-?(\d{6,13})/gi)].map(m => `MLA${m[1]}`)
-}
-
-function conEtiqueta(url: string) {
-  try {
-    const u = new URL(url)
-    u.searchParams.set('matt_word', 'web')
-    u.searchParams.set('matt_tool', '37267219')
-    return u.toString()
-  } catch {
-    return url
-  }
 }
 
 export default function Verificador({ idPrefijo = 'v' }: { idPrefijo?: string }) {
@@ -228,10 +218,17 @@ function Resultado({ sello, tono, titulo, children }: { sello: string; tono: key
 }
 
 function Comprar({ url, tipo }: { url: string; tipo: Tipo }) {
+  // Solo links del generador de Afiliados. El mapa pesa: se baja recién cuando hay veredicto.
+  const [href, setHref] = useState(LINK_GENERICO)
+  useEffect(() => {
+    let vigente = true
+    import('@/lib/links-oficiales').then(m => vigente && setHref(m.conOficial(url)))
+    return () => { vigente = false }
+  }, [url])
   return (
     <p className="mt-4">
       <a
-        href={conEtiqueta(url)}
+        href={href}
         onClick={() => medir('verificador_click_ml', tipo)}
         target="_blank"
         rel="noopener noreferrer sponsored"

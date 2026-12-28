@@ -27,8 +27,9 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+from links_ml import link_ml
 from cazador_bot import (
-    affiliate_url,
+    SITE_DOMAIN,
     alert_admin,
     esc,
     fmt_price,
@@ -207,7 +208,7 @@ def para_avisar(data: dict, historia: dict) -> list[tuple[dict, dict]]:
 
 
 def texto_aviso(a: dict, h: dict, affiliate_id: str) -> str:
-    link = affiliate_url(a["url"], affiliate_id, MATT_WORD)
+    link = link_ml(a["url"]) or f"https://{SITE_DOMAIN}/?utm_source=telegram&utm_medium=social&utm_campaign=alerta"
     nombre = esc(a["nombre"] or "El producto que seguías")
     minimo = " Es el precio más bajo que registramos. 🔥" if h["last"] <= h["min"] else ""
     return (

@@ -8,6 +8,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { CATEGORIAS, normalizar, type Categoria } from '@/lib/categorias'
+import { conOficial } from '@/lib/links-oficiales'
 
 export interface CasoInflado {
   id: string
@@ -66,7 +67,7 @@ function aCaso(x: Record<string, unknown>): CasoInflado | null {
   return {
     id: x.id,
     titulo: x.titulo,
-    url: urlPlana(x.url),
+    url: ((u: string | null) => u && conOficial(u))(urlPlana(x.url)),
     img: esTexto(x.img) && x.img.startsWith('https://http2.mlstatic.com/') ? x.img : null,
     precio_hoy,
     precio_tachado,

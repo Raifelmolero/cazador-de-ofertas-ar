@@ -103,15 +103,6 @@ def es_usado(titulo: str) -> bool:
     return bool(USADO_RE.search(normalizar(titulo)))
 
 
-def link_whatsapp(url: str) -> str:
-    """Link de afiliado con matt_word=whatsapp (reemplaza el que tenga)."""
-    partes = urlsplit(url)
-    params = [(k, v) for k, v in parse_qsl(partes.query, keep_blank_values=True)
-              if k not in ("matt_word", "matt_tool")]
-    params += [("matt_word", MATT_WORD), ("matt_tool", MATT_TOOL)]
-    return urlunsplit((partes.scheme, partes.netloc, partes.path, urlencode(params), ""))
-
-
 def link_sitio(id_ml: str, slug: str | None) -> str:
     """Link de la oferta al sitio con UTM (29/11: WhatsApp directo a ML, 0 ventas en 22-28/11;
     el sitio convierte 6,9 %). La ficha /precio/<slug> si la hay; si no, /hoy."""

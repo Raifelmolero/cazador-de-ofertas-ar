@@ -7,7 +7,8 @@ import Link from 'next/link'
 import { TICKET_ALTO_DESDE } from '@/lib/ticketalto'
 import { alertaUrl } from '@/components/AlertaCTA'
 import { BadgeVeracidad, BOTON_ML, MiniGrafico, UltVerificacion, VsPromedio } from '@/components/PartesTarjeta'
-import { conOficial } from '@/lib/links-oficiales'
+// Cliente: los datos llegan ya convertidos del servidor; así el mapa de links no viaja al navegador.
+import { paginaML as conOficial } from '@/lib/afiliado'
 
 /** Subconjunto serializable de ProductWithMargins: es lo único que la tarjeta
  *  necesita, y mantiene liviano el payload que viaja al cliente. */

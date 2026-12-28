@@ -10,11 +10,12 @@ DEAL = {"id": "MLA1", "title": "Aire acondicionado inverter 3000 frigorías",
         "url": "https://www.mercadolibre.com.ar/p/MLA1", "img": "https://x/y.jpg"}
 
 
-def test_story_kit_trae_web_y_ml():
+def test_story_kit_trae_web_y_ml(monkeypatch):
+    monkeypatch.setattr(cb, "link_ml", lambda url: "https://meli.la/abc123")
     msg = cb.story_kit(DEAL, "AFF", "instagram", {"MLA1": "aire-inverter"},
                        "https://raw/story.jpg")
     assert "/precio/aire-inverter?utm_source=instagram" in msg
-    assert "matt_word=instagram" in msg
+    assert "https://meli.la/abc123" in msg
     assert "https://raw/story.jpg" in msg
 
 

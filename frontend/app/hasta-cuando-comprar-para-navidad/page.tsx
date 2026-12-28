@@ -101,7 +101,7 @@ export default function HastaCuandoPage() {
               </thead>
               <tbody className="divide-y divide-zinc-800 text-zinc-300">
                 {LEYENDAS.map(l => (
-                  <tr key={l.url}>
+                  <tr key={conOficial(l.url) + l.url.match(/MLA\d+/)?.[0]}>
                     <td className="px-3 py-2">{l.producto}</td>
                     <td className="px-3 py-2">«{l.leyenda}»</td>
                     <td className="px-3 py-2">

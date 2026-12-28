@@ -11,7 +11,8 @@ import type { Equipo, FiltroSpec, Rango } from '@/lib/comparador'
 // Misma regla que rangoOficial de lib/comparador (no se importa: ese módulo lee datos del servidor).
 const rangoOficial = (e: Pick<Equipo, 'tienda_oficial'>) => (e.tienda_oficial === true ? 0 : e.tienda_oficial === false ? 2 : 1)
 import { etiquetaEdad } from '@/lib/frescura'
-import { conOficial } from '@/lib/links-oficiales'
+// Cliente: los datos llegan ya convertidos del servidor; así el mapa de links no viaja al navegador.
+import { paginaML as conOficial } from '@/lib/afiliado'
 
 const pesos = (n: number) => `$${n.toLocaleString('es-AR')}`
 const diaMes = (iso: string) => iso.slice(8, 10) + '/' + iso.slice(5, 7)

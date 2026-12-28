@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-28T09:15:22+00:00",
+  "generado": "2026-12-28T21:21:32+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -20,23 +20,23 @@
       "metricas": [
         {
           "label": "Facebook",
-          "valor": 8
+          "valor": 5
         },
         {
           "label": "whatsapp_kit",
-          "valor": 6
-        },
-        {
-          "label": "Threads",
           "valor": 3
-        },
-        {
-          "label": "Instagram",
-          "valor": 2
         },
         {
           "label": "Telegram",
           "valor": 2
+        },
+        {
+          "label": "Threads",
+          "valor": 2
+        },
+        {
+          "label": "Instagram",
+          "valor": 1
         }
       ],
       "metricas_titulo": "Publicaciones en las últimas 24 h",
@@ -202,7 +202,7 @@
       "automatico": true,
       "frecuencia": "Diario (08:00)",
       "badge": "Diario 08:00",
-      "ultima_actividad": "2026-12-27T17:16:11+00:00",
+      "ultima_actividad": "2026-12-28T21:21:31+00:00",
       "ventana_horas": 26,
       "agentes": [
         {
@@ -214,7 +214,7 @@
       "entregas": [
         {
           "fecha": "",
-          "titulo": "✖ Última publicación hace 13 h"
+          "titulo": "✖ Última publicación hace 17 h"
         },
         {
           "fecha": "",
@@ -222,7 +222,7 @@
         },
         {
           "fecha": "",
-          "titulo": "✖ Tests del bot FALLAN"
+          "titulo": "✔ Tests del bot OK"
         },
         {
           "fecha": "",

@@ -10,23 +10,23 @@ from pathlib import Path
 
 SALIDA = Path(__file__).resolve().parents[1] / "frontend" / "data" / "links-manuales.json"
 RE_BLOQUE = re.compile(
-    r"^(\d+)\) (.+?)[ \t]*\r?\n(https://\S+/MLA-(\d+)\S*)[ \t]*\r?\nLINK:[ \t]*(?:\r?\n[ \t]*(?=https?://))?(.*?)[ \t]*\r?$", re.M)
+    r"^(\d+)\) (.+?)[ \t]*\r?\n(https://\S+/(MLAU?)-(\d+)\S*)[ \t]*\r?\nLINK(\*?):[ \t]*(?:\r?\n[ \t]*(?=https?://))?(.*?)[ \t]*\r?$", re.M)
 RE_LINK = re.compile(r"https://meli\.la/[A-Za-z0-9]{4,20}")
 
 
 def leer(texto):
     """(productos con link válido, errores). Los que están sin completar se saltean."""
     productos, errores, vistos = [], [], {}
-    for n, nombre, url, numero, link in RE_BLOQUE.findall(texto):
+    for n, nombre, url, prefijo, numero, mismo, link in RE_BLOQUE.findall(texto):
         if not link:
             continue
         if not RE_LINK.fullmatch(link):
             errores.append(f"{n}) no es un link https://meli.la/…: {link}")
-        elif link in vistos:
+        elif link in vistos and not mismo:
             errores.append(f"{n}) repite el link del {vistos[link]})")
         else:
             vistos[link] = n
-            productos.append({"id": f"MLA{numero}", "nombre": nombre, "url": url, "link": link})
+            productos.append({"id": f"{prefijo}{numero}", "nombre": nombre, "url": url, "link": link})
     return productos, errores
 
 

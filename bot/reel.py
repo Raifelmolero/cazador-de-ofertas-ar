@@ -8,14 +8,16 @@ texto negro, tarjeta blanca con el producto y Don Ofertín. Ya no hay v2 ni
 A/B por día: `render_reel` es la única función de render.
 
 Cuatro escenas:
-  1. Gancho (1,6 s): "LA CAZA DEL DÍA"
+  1. Gancho (2,6 s): producto + precio tachado y de hoy (sin tachado:
+     "LA CAZA DEL DÍA")
   2. Producto (3,4 s): tarjeta blanca con zoom lento (Ken Burns) + título
   3. Precio (2,5 s): precio de hoy con pop, en una píldora negra
   4. Cierre (>= 3 s entero): la web cazadordeofertas.com.ar/ig
 
 Regla 24/11/2026 (dos reels salieron mal): sin badges de %, sin "OFF", sin
-precio anterior tachado/"Antes"/"Estaba", sin "Te ahorrás" ni "mínimo
-histórico". Solo título, precio actual y la web. El cierre se ve entero al
+"Te ahorrás" ni "mínimo histórico". Desde el 29/12/2026 (pedido de Raifel) el
+gancho SÍ muestra el precio tachado de la publicación contra el de hoy desde
+el primer cuadro. El cierre se ve entero al
 menos CIERRE_MIN_S segundos y ffmpeg no recorta el final (sin -shortest: el
 audio se corta exacto a la duración del video con -t).
 
@@ -43,7 +45,7 @@ from story import (
 W, H = 1080, 1920
 FPS = 30
 # gancho corto (el que no enganchó en 2 s ya se fue) y más aire para el precio
-DUR_HOOK, DUR_PROD, DUR_PRICE = 1.6, 3.4, 2.5
+DUR_HOOK, DUR_PROD, DUR_PRICE = 2.6, 3.4, 2.5  # total 12 s
 FADE = 0.18  # segundos de fundido en los cortes
 # La tarjeta de la web tiene que verse ENTERA (sin el fundido de entrada)
 # al menos CIERRE_MIN_S segundos, y es lo último del video.
@@ -163,8 +165,22 @@ def _acortar_titulo(draw: ImageDraw.ImageDraw, title: str, font, max_w: int, max
     return lines
 
 
-def _scene_hook(deal: dict, t: float) -> Image.Image:
+def _scene_hook(deal: dict, t: float, thumb: Image.Image | None = None) -> Image.Image:
     img, d = _base()
+    antes, hoy = deal.get("price_prev") or 0, deal["price_cur"]
+    if thumb is not None and antes > hoy:
+        # desde el segundo 0: producto + precio tachado contra el de hoy (29/12)
+        img.paste(thumb, ((W - thumb.width) // 2, CONTENT_TOP + 30), _mascara_redonda(thumb, 36))
+        y = CONTENT_TOP + 30 + thumb.height + 70
+        texto = f"ANTES {_fmt(antes)}"
+        f = _font(64)
+        d.text((W // 2, y), texto, font=f, fill=NEGRO, anchor="mm")
+        ancho = d.textlength(texto, font=f)
+        d.line([W / 2 - ancho / 2, y + 12, W / 2 + ancho / 2, y - 12], fill=(220, 38, 38), width=10)
+        d.text((W // 2, y + 70), "según la publicación", font=_font(32), fill=NEGRO, anchor="mm")
+        d.rounded_rectangle([90, y + 115, W - 90, y + 315], radius=40, fill=NEGRO)
+        d.text((W // 2, y + 215), _fmt(hoy), font=_font(130), fill=AMARILLO, anchor="mm")
+        return img
     k = _ease_out(min(t / 0.35, 1.0))
     scale = 1.25 - 0.25 * k
     d.text((W // 2, 640), "LA CAZA", font=_font(int(150 * scale)), fill=NEGRO, anchor="mm")
@@ -302,7 +318,7 @@ def render_reel(deal: dict, image_bytes: bytes, out_path: str | Path) -> Path:
     for i in range(n_frames):
         ts = i / FPS
         if ts < bounds[0]:
-            frame = _scene_hook(deal, ts)
+            frame = _scene_hook(deal, ts, thumb)
         elif ts < bounds[1]:
             frame = _scene_producto(deal, card, ts - bounds[0])
         elif ts < bounds[2]:

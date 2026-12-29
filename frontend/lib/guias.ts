@@ -2672,6 +2672,66 @@ export const GUIAS: Guia[] = [
     ],
   },
   {
+    slug: 'heladera-side-by-side-o-con-freezer-arriba',
+    titulo: 'Heladera side by side o con freezer arriba: cuál conviene',
+    seoTitulo: 'Heladera side by side o freezer arriba: cuál conviene',
+    seoDescripcion: 'Side by side o freezer arriba: ancho que ocupa, espacio de freezer, consumo y a quién le conviene cada una. Modelos para comparar.',
+    descripcion:
+      'Comparativa entre la heladera side by side y la heladera con freezer arriba: hueco que necesitan, cuánto freezer dan, puertas, dispenser, consumo y modelos side by side para mirar antes de comprar.',
+    pregunta: '¿Conviene una heladera side by side o una con freezer arriba?',
+    respuestaCorta:
+      'Conviene la side by side si tenés un hueco ancho (alrededor de 90 cm o más), son cuatro o más en casa y congelás mucho. Si la cocina es chica, son una a tres personas o querés gastar menos, conviene la de freezer arriba no frost: ocupa menos ancho y sus estantes son más anchos para fuentes y cajas de pizza.',
+    secciones: [
+      {
+        h: 'Las diferencias que más pesan',
+        p: [
+          'Ancho: la side by side suele pedir cerca de 90 cm; la de freezer arriba, en general entre 55 y 75 cm.',
+          'Freezer: la side by side le da una columna entera, con estantes a distintas alturas; la de arriba tiene un compartimento más chico.',
+          'Espacios: en la side by side cada lado es angosto, así que una fuente grande o una pizza pueden no entrar. En la de arriba los estantes usan todo el ancho.',
+          'Precio y consumo: la side by side es más grande y en general más cara. Para comparar el gasto, mirá los kWh de la etiqueta de cada modelo, no solo el tipo.',
+        ],
+      },
+      {
+        h: 'Cuándo vale la pena la side by side',
+        p: [
+          'Familia de cuatro o más, compras grandes o quincenales y mucha carne o comida congelada.',
+          'Cocina con lugar para el ancho y para que abran las dos puertas: pegada a una pared, la puerta de ese lado puede no abrir lo suficiente para sacar los cajones.',
+          'Querés dispenser de agua o hielo: algunos se conectan a la red de agua y otros usan un tanque. Confirmalo en la ficha, porque cambia la instalación.',
+        ],
+      },
+      {
+        h: 'Antes de comprar: medí todo el recorrido',
+        p: [
+          'Medí ancho, alto y profundidad del hueco, y sumá el espacio de ventilación que pide el manual.',
+          'Medí también puertas, pasillos, ascensor y escalera: con un equipo de este tamaño es fácil que no pase.',
+          'Mirá si dice inverter y no frost, los litros netos de cada lado, quién da la garantía y si hay servicio técnico en tu zona.',
+        ],
+        link: { href: '/guias/heladera-cuantos-litros-necesito', texto: 'Cuántos litros necesitás según tu casa' },
+      },
+    ],
+    categoria: { slug: 'heladeras', nombre: 'heladeras' },
+    faq: [
+      {
+        q: '¿Cuánto espacio necesita una heladera side by side?',
+        a: 'Muchas piden un hueco de alrededor de 90 cm de ancho más el margen de ventilación. Cambia según el modelo, así que verificá las medidas en la ficha antes de pagar.',
+      },
+      {
+        q: '¿La side by side consume más que una con freezer arriba?',
+        a: 'Suele consumir más porque es más grande, pero depende del modelo y de si es inverter. Compará los kWh de la etiqueta de eficiencia.',
+      },
+      {
+        q: '¿Entra una pizza en el freezer de una side by side?',
+        a: 'En muchas no, porque la columna del freezer es angosta. Si te importa, buscá el ancho interior en la ficha.',
+      },
+    ],
+    cta: { href: '/mejor/heladeras-no-frost-inverter', titulo: 'Heladeras no frost inverter', boton: 'Ver heladeras inverter' },
+    enlaces: [
+      { href: '/guias/heladera-no-frost-o-con-freezer', texto: 'No frost o con freezer' },
+      { href: '/guias/heladera-cuantos-litros-necesito', texto: 'Cuántos litros necesito' },
+      { href: '/guias/que-heladera-comprar', texto: 'Qué heladera comprar' },
+    ],
+  },
+  {
     slug: 'que-muebles-de-jardin-comprar',
     titulo: '¿Qué muebles de jardín comprar? Materiales, sol, lluvia y espacio',
     descripcion:
@@ -3279,6 +3339,7 @@ export const FECHAS_GUIAS: Record<string, { publicada: string; modificada: strin
   'aire-acondicionado-portatil-o-split': { publicada: '2026-10-02', modificada: '2026-12-26' },
   'aire-acondicionado-para-ambientes-grandes': { publicada: '2026-12-26', modificada: '2026-12-26' },
   'acer-nitro-v15-vs-asus-tuf-a15': { publicada: '2026-12-27', modificada: '2026-12-27' },
+  'heladera-side-by-side-o-con-freezer-arriba': { publicada: '2026-12-29', modificada: '2026-12-29' },
   'que-ventilador-comprar': { publicada: '2026-10-02', modificada: '2026-10-02' },
   'que-pileta-comprar': { publicada: '2026-10-02', modificada: '2026-12-22' },
   'que-freezer-comprar': { publicada: '2026-10-02', modificada: '2026-10-02' },

@@ -12,6 +12,7 @@ import { notebooksEstudio, SLUG_NOTEBOOK_ESTUDIO } from '@/lib/notebooks-estudio
 import { SLUG_TV_65_75, tv65o75 } from '@/lib/tv-65-75-vivo'
 import { airesGrandes, SLUG_AIRES_GRANDES } from '@/lib/aires-grandes-vivo'
 import { nitroVsTuf, SLUG_NITRO_TUF } from '@/lib/notebooks-gamer-vivo'
+import { heladerasSideBySide, SLUG_HELADERA_SBS } from '@/lib/heladeras-sbs-vivo'
 import { celularesPresupuesto, SLUG_CELULARES_PRESUPUESTO } from '@/lib/celulares-presupuesto-vivo'
 import { notFound } from 'next/navigation'
 import Footer from '@/components/Footer'
@@ -187,9 +188,11 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
   const grandes = base.slug === SLUG_AIRES_GRANDES ? airesGrandes(getProductos()) : null
   // Nitro V 15 vs TUF A15: tabla y precios solo si se leyeron hoy o ayer.
   const gamer = base.slug === SLUG_NITRO_TUF ? nitroVsTuf(getProductos()) : null
+  // Side by side o freezer arriba: la tabla sale siempre; los montos, solo si se leyeron hoy o ayer.
+  const sbs = base.slug === SLUG_HELADERA_SBS ? heladerasSideBySide(getProductos()) : null
   // Celulares por presupuesto: igual, y además suma preguntas «hasta $X» con el precio leído.
   const celus = base.slug === SLUG_CELULARES_PRESUPUESTO ? celularesPresupuesto(getProductos()) : null
-  const conPrecio = aires ?? estudio ?? teles ?? grandes ?? gamer ?? celus
+  const conPrecio = aires ?? estudio ?? teles ?? grandes ?? gamer ?? sbs ?? celus
   const g = viva
     ? { ...base, respuestaCorta: viva.respuestaCorta, faq: [...viva.faq, ...(base.faq ?? []).filter(f => !/llegue antes del 24|aseguro de que llegue/i.test(f.q))] }
     : conPrecio

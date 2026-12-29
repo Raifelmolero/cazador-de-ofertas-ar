@@ -562,6 +562,7 @@ export const GUIAS_TICKET_ALTO: Guia[] = [
       },
     ],
     enlaces: [
+      { href: '/guias/heladera-side-by-side-o-con-freezer-arriba', texto: 'Side by side o freezer arriba' },
       { href: '/guias/que-heladera-comprar', texto: 'Qué heladera comprar' },
       { href: '/guias/que-freezer-comprar', texto: 'Qué freezer comprar' },
       { href: '/calculadora-consumo-electrico', texto: 'Calculadora de consumo eléctrico' },

@@ -150,3 +150,15 @@ body::before {
 
 /* En el verificador el sello responde a una acción: sin demora */
 .verdict .stamp { animation-delay: 0s; }
+
+/* 28/12: sin link generado a mano no hay botón (lib/afiliado.ts, SIN_LINK). */
+/* El nombre, la foto y el precio quedan a la vista (sin clic); solo se ocultan los botones de ir a comprar. */
+a[href$='#sin-link'] { pointer-events: none !important; cursor: default; text-decoration: none !important; }
+/* En las tarjetas enteras, el botón dibujado adentro tampoco se muestra. */
+a[href$='#sin-link'] :is([class~='bg-yellow-400'], [class~='bg-[#FACC15]'], [class~='bg-[#F2B705]']) { display: none !important; }
+a[href$='#sin-link']:is(
+  [class~='bg-yellow-400'], [class~='bg-[#FACC15]'], [class~='bg-[#F2B705]'],
+  [class~='justify-center'], [class~='hover:underline'], [class~='text-zinc-400'], [class~='text-zinc-500'], [class~='text-zinc-600'],
+  [class~='text-[11px]'], [class~='inline-block'][class~='text-yellow-400'], [class~='inline-block'][class~='border'],
+  [class~='rounded-full'][class~='border-zinc-800']
+) { display: none !important; }

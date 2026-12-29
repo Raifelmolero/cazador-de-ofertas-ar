@@ -22,6 +22,7 @@ import Verificador from '@/components/Verificador'
 import { getEstudio, ultimaPasada } from '@/lib/estudio'
 import { getHistorial } from '@/lib/historial'
 import Footer from '@/components/Footer'
+import PortadaAMano, { DESTACADOS } from '@/components/PortadaAMano'
 import EnlacesVerano from '@/components/EnlacesVerano'
 import BannerTemporada from '@/components/BannerTemporada'
 import EnlaceNavidad from '@/components/EnlaceNavidad'
@@ -86,7 +87,7 @@ export const revalidate = 3600
 export const metadata: Metadata = {
   title: 'Ofertas de Mercado Libre hoy: precios y cuál conviene comprar',
   description:
-    'Ofertas de Mercado Libre Argentina hoy, con el precio de cada producto y regalos de Navidad 2026 por presupuesto. Colchones, heladeras, aires, celulares y más.',
+    'Ofertas de Mercado Libre Argentina hoy, con el precio de cada producto. Colchones, heladeras, aires, celulares y más.',
   keywords: [
     'ofertas mercado libre argentina',
     'descuentos mercadolibre hoy',
@@ -117,6 +118,8 @@ const COMPARATIVAS_PRIMERO = [
   'mejores-notebooks', 'mejores-celulares', 'mejores-celulares-gama-alta', 'mejores-smart-tv', 'mejores-tv-55-65-pulgadas',
 ]
 const esBF = (slug: string) => slug === 'ofertas-black-friday' || slug.startsWith('black-friday-')
+
+const VIDRIERAS_DEL_BOT = false as boolean
 
 export default async function HoyPage() {
   const ofertas = conDestacada(corregirConcurso(getOfertas()))
@@ -277,31 +280,10 @@ export default async function HoyPage() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'Ofertas de hoy — Cazador de Ofertas AR',
+    name: 'Lo que más compran en tecnología y electro — Cazador de Ofertas AR',
     url: DEALS_URL,
-    numberOfItems: ofertas.length,
-    itemListElement: sinOmen(ofertas).slice(0, 20).map((o, i) => (edadVieja(diasDesde(o.precio_visto)) || precioLD(o.precio_actual) === null)
-    ? { '@type': 'ListItem', position: i + 1, name: o.titulo, url: conEtiqueta(o.url_producto, ETIQUETA_JSONLD) }
-    : {
-      '@type': 'ListItem',
-      position: i + 1,
-      item: {
-        '@type': 'Product',
-        name: o.titulo,
-        description: `${o.titulo} en oferta en Mercado Libre Argentina${o.minimo_historico ? ', por debajo de su precio habitual' : ''}.`,
-        ...(o.url_imagen ? { image: o.url_imagen } : {}),
-        offers: {
-          '@type': 'Offer',
-          price: precioLD(o.precio_actual),
-          priceCurrency: 'ARS',
-          availability: disponibilidadLD(o.precio_actual),
-          itemCondition: 'https://schema.org/NewCondition',
-          priceValidUntil,
-          validFrom: scrapedAt,
-          url: conEtiqueta(o.url_producto, ETIQUETA_JSONLD),
-        },
-      },
-    }),
+    numberOfItems: DESTACADOS.length,
+    itemListElement: DESTACADOS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.nombre, url: p.link })),
   }
 
   // Organization + WebSite van en components/LdSitio.tsx (las pone el Footer en todo el sitio).
@@ -338,12 +320,12 @@ export default async function HoyPage() {
       q: '¿Cuáles son las mejores ofertas de Mercado Libre Argentina hoy?',
       a: 'Las de hoy están arriba en esta página, ordenadas por relevancia, con la fecha en que vimos cada precio. Se actualizan a medida que cargamos ofertas nuevas, así que conviene volver a mirar a la mañana, a la tarde y a la noche.',
     },
-    {
+    ...(enlaceNavidadVigente() ? [{
       // 27/11: la home se rebuildea cada ~3 días; el texto vale antes y después del fin de semana del BF.
       q: '¿Cuándo fue el Black Friday y qué conviene ahora para Navidad?',
       a: 'El Black Friday 2026 cayó el viernes 27 de noviembre y muchas tiendas lo estiraron el fin de semana. Ahora vienen las compras de Navidad: como en cualquier evento, muchos descuentos se calculan sobre un precio de lista inflado, así que lo más seguro es comparar contra el historial de precios. Si el regalo ya está por debajo de su precio habitual, esperar no aporta; para que llegue antes del 24/12, revisá la fecha de entrega en la publicación.',
       link: { href: '/regalos-navidad', texto: 'Ver los regalos de Navidad por presupuesto →' },
-    },
+    }] : []),
     {
       q: '¿Cómo encuentro cupones y descuentos extra en Mercado Libre?',
       a: 'Además del precio en oferta, Mercado Libre suele tener cupones, cuotas sin interés y beneficios de Mercado Puntos o Meli+ que se aplican al pagar. Las ofertas de esta página muestran el precio publicado; el descuento extra de un cupón se ve recién en el carrito, así que revisá la sección Cupones de Mercado Libre antes de pagar.',
@@ -404,9 +386,12 @@ export default async function HoyPage() {
             Alertas
           </a>
         </div>
-        <AtajosCelular />
+        {VIDRIERAS_DEL_BOT && <AtajosCelular />}
       </header>
 
+      {/* 28/12: la portada muestra los productos con link a mano; las vidrieras del bot quedan apagadas. */}
+      <PortadaAMano />
+      {VIDRIERAS_DEL_BOT && (<>
       {/* Hero (rediseño 27/11): la idea central en 3 segundos + filtros a un pulgar.
           Contador honesto: sale del registro de la última pasada del bot (bot/state/scan_log.jsonl)
           y del catálogo del día; si la pasada tiene más de 3 días, no se muestra. */}
@@ -597,7 +582,7 @@ export default async function HoyPage() {
             ['mejores-notebooks', '💻 Notebooks'],
             ['mejores-celulares', '📱 Celulares'],
             ['mejores-smart-tv', '📺 Smart TV'],
-            ['regalos-de-navidad', '🎄 Regalos de Navidad'],
+            ...(enlaceNavidadVigente() ? [['regalos-de-navidad', '🎄 Regalos de Navidad']] : []),
           ].map(([slug, texto]) => (
             <li key={slug}>
               <Link href={`/mejores/${slug}`} className="inline-flex min-h-11 items-center rounded-xl border border-[#FACC15]/50 px-4 text-sm font-bold text-[#FACC15] hover:bg-[#FACC15]/10">
@@ -821,11 +806,6 @@ export default async function HoyPage() {
         )}
       </section>
 
-      <section id="verificador-movil" className="sm:hidden max-w-3xl mx-auto px-4 pb-10 scroll-mt-20">
-        <h2 className="font-display text-xl font-black mb-1">¿Viste una oferta en otro lado?</h2>
-        <p className="text-sm text-zinc-400 mb-4">Pegá el link de Mercado Libre y te decimos si el descuento es real, con el historial de precios.</p>
-        <Verificador idPrefijo="vm" />
-      </section>
 
       {/* Descuentos inflados de hoy: después de la grilla (el verificador y los
           contadores van primero). Sin link de afiliado: lleva a la página propia. */}
@@ -871,6 +851,13 @@ export default async function HoyPage() {
           </div>
         </section>
       )}
+      </>)}
+
+      <section id="verificador-movil" className="max-w-3xl mx-auto px-4 pb-10 scroll-mt-20">
+        <h2 className="font-display text-xl font-black mb-1">¿Viste una oferta en otro lado?</h2>
+        <p className="text-sm text-zinc-400 mb-4">Pegá el link de Mercado Libre y te decimos si el descuento es real, con el historial de precios.</p>
+        <Verificador idPrefijo="vm" />
+      </section>
 
       {/* Seguir en redes (rediseño 27/11): mismo lugar que el viejo CTA del canal */}
       <BloqueSeguir className="pb-4" />
@@ -944,9 +931,9 @@ export default async function HoyPage() {
           <ul className="flex flex-wrap justify-center gap-2">
             {/* 1/12: arriba Navidad y Verano; el Black Friday (27/11) queda al final, como algo que ya pasó. */}
             {[
-              ['/regalos-navidad', '🎄 Regalos de Navidad'],
+              ...(enlaceNavidadVigente() ? [['/regalos-navidad', '🎄 Regalos de Navidad']] : []),
               ['/lo-mas-vendido', '🛒 Lo más vendido'],
-              ['/hasta-cuando-comprar-para-navidad', '📦 Hasta cuándo comprar'],
+              ...(enlaceNavidadVigente() ? [['/hasta-cuando-comprar-para-navidad', '📦 Hasta cuándo comprar']] : []),
               ['/verano', '☀️ Ofertas de verano'],
             ].map(([href, texto]) => (
               <li key={href}>
@@ -1024,7 +1011,7 @@ export default async function HoyPage() {
       </section>
 
       <Footer brand="ofertas" />
-      {anclaHome && (
+      {VIDRIERAS_DEL_BOT && anclaHome && (
         <CtaFijoML
           titulo={anclaHome.titulo}
           precio={precioBarraFija(destacado, anclaHome.id_ml) ?? '$' + Math.round(anclaHome.precio_actual).toLocaleString('es-AR')}

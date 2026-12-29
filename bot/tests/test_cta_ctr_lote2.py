@@ -193,7 +193,6 @@ ARCHIVOS_LD = (
     "app/vs/[slug]/page.tsx",
     "app/mejores/[slug]/page.tsx",
     "app/categoria/[slug]/page.tsx",
-    "app/hoy/page.tsx",
 )
 
 _NODE = r"""

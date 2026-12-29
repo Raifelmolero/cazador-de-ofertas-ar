@@ -13,6 +13,9 @@
 //   InStock solo cuando hay precio vigente (visto hace 7 días o menos); sin precio no se
 //   emite Offer. Lo usan también /precio, /precio-hoy, /vs, /mejores, /categoria y /hoy.
 
+// 28/12: ningún link armado (matt_tool) sale en los datos estructurados. Sin imports: los tests cargan este archivo solo.
+const soloAMano = (u: string) => (u.includes('matt_tool=') ? '#sin-link' : u)
+
 /** schema.org/availability de un Offer: InStock con precio vigente, OutOfStock sin precio. */
 export const EN_STOCK = 'https://schema.org/InStock'
 export const SIN_STOCK = 'https://schema.org/OutOfStock'
@@ -86,7 +89,7 @@ export function itemListLD(nombre: string, url: string, productos: ProductoLD[])
     itemListElement: productos.map((p, i) => {
       const precio = precioLD(p.precio)
       if (precio === null) {
-        return { '@type': 'ListItem', position: i + 1, name: p.nombre, url: p.url }
+        return { '@type': 'ListItem', position: i + 1, name: p.nombre, url: soloAMano(p.url) }
       }
       return {
         '@type': 'ListItem',
@@ -96,14 +99,14 @@ export function itemListLD(nombre: string, url: string, productos: ProductoLD[])
           name: p.nombre,
           ...(p.detalle ? { description: p.detalle } : {}),
           ...(p.img ? { image: p.img } : {}),
-          url: p.url,
+          url: soloAMano(p.url),
           offers: {
             '@type': 'Offer',
             price: precio,
             priceCurrency: 'ARS',
             availability: disponibilidadLD(precio),
             ...validoDesdeLD(p.visto),
-            url: p.url,
+            url: soloAMano(p.url),
           },
         },
       }

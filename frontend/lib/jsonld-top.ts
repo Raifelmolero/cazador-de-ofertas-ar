@@ -1,6 +1,7 @@
 // JSON-LD compartido por las páginas de productos con precio leído (/lo-mas-vendido, notebooks por presupuesto):
 // BreadcrumbList, CollectionPage e ItemList de Product/Offer. Solo usa campos públicos de ProductoTop.
-import { conEtiqueta, ETIQUETA_JSONLD, paginaML } from '@/lib/afiliado'
+import { conOficial } from '@/lib/links-oficiales'
+import { conEtiqueta, ETIQUETA_JSONLD } from '@/lib/afiliado'
 import { precioLD, validoDesdeLD } from '@/lib/bf-jsonld'
 import { DEALS_URL, ORG_ID, WEBSITE_ID } from '@/lib/marca'
 import { diaISO, validoHasta, type ProductoTop } from '@/lib/lo-mas-vendido-lista'
@@ -49,7 +50,7 @@ export function jsonLdLista(o: { url: string; nombre: string; productos: Product
         url: `${o.url}#${p.id}`,
         offers: {
           '@type': 'Offer',
-          url: conEtiqueta(paginaML(p.url), ETIQUETA_JSONLD),
+          url: conEtiqueta(conOficial(p.url), ETIQUETA_JSONLD),
           priceCurrency: 'ARS',
           price: precioLD(p.precio),
           ...validoDesdeLD(p.leido_en),

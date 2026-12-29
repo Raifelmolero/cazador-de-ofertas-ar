@@ -1,6 +1,7 @@
 // Datos de /mejor/aires-acondicionados (T-010). Precios verificados a mano el 5 y 6/12/2026
 // (informes de tendencias; cada aire lleva su fecha). Se actualizan editando este archivo; no se scrapea nada.
 // No se muestra el % de descuento anunciado: en varios aires el "antes" estaba inflado.
+import { conOficial } from '@/lib/links-oficiales'
 import { getSeguidosPrincipales, precioActual } from '@/lib/seguimiento'
 import { getProductos } from '@/lib/productos'
 import { diasDesde, DIAS_PRECIO_VIEJO } from '@/lib/frescura'
@@ -21,7 +22,7 @@ export interface AireHoy {
   nota?: string
 }
 
-const link = (id: string) => `https://www.mercadolibre.com.ar/p/${id}?${TAG}`
+const link = (id: string) => conOficial(`https://www.mercadolibre.com.ar/p/${id}?${TAG}`)
 
 export const AIRES_HOY: AireHoy[] = [
   { id: 'MLA45670320', titulo: 'Aire Hyundai split inverter con wifi 3200W', capacidad: '3200 W', precio: 829999, url: link('MLA45670320'), verificado: '2026-12-23' },
@@ -63,7 +64,7 @@ export function getAiresSinInstalar(): AireSinInstalar[] {
       titulo: s.titulo,
       precio: precioActual(s),
       visto: s.ultimo_visto,
-      url: s.url,
+      url: conOficial(s.url),
       slug: s.slug,
     }))
   const vistos = new Set<string>()
@@ -79,7 +80,7 @@ export function getAiresSinInstalar(): AireSinInstalar[] {
       titulo: p.titulo,
       precio: p.precio_actual,
       visto: p.precio_visto as string,
-      url: p.url_producto,
+      url: conOficial(p.url_producto),
     }))
   return [...seguidos, ...climatizadores].sort((a, b) => a.precio - b.precio)
 }

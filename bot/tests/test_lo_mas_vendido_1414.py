@@ -132,8 +132,8 @@ class TestPaginaSinInternosNiPalabrasProhibidas(unittest.TestCase):
         self.assertIn("textoVisto(p.leido_en)", src)
         self.assertIn("puede cambiar", src)
         self.assertIn('rel="sponsored nofollow noopener"', src)
-        self.assertIn("paginaProducto(", src)  # matt_tool=37267219 sale de lib/links-oficiales.paginaProducto (que cae en afiliado.paginaML)
-        self.assertIn("matt_tool=37267219", leer("lib/afiliado.ts"))
+        self.assertIn("paginaProducto(", src)  # solo links a mano (lib/links-oficiales)
+        self.assertIn("SIN_LINK", leer("lib/links-oficiales.ts"))
         self.assertIn("visto el ${diaHora(iso)} en Mercado Libre", sin_comentarios(LISTA_TS.read_text(encoding="utf-8")))
 
     def test_hasta_cuando_solo_cita_leyendas_leidas(self):

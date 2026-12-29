@@ -55,10 +55,11 @@ export function categoriaEquivalente(landing?: string): DestinoRubro | undefined
 const ms = (fecha: string, hora = '00:00:00') => new Date(`${fecha}T${hora}-03:00`).getTime()
 
 /** ¿Se muestra el link «Regalos de Navidad» en home, /mejores, /black-friday y guías?
- *  Desde el día del Black Friday hasta Reyes inclusive (hora argentina). */
+ *  Desde el día del Black Friday hasta Navidad inclusive (hora argentina). Antes llegaba a Reyes y
+ *  el 29/12 la web seguía ofreciendo regalos de Navidad; lo de Reyes va en components/RegalosReyes. */
 export function enlaceNavidadVigente(ahora = new Date()): boolean {
   const t = ahora.getTime()
-  return t >= ms(BLACK_FRIDAY.fecha) && t <= ms(REYES, '23:59:59.999')
+  return t >= ms(BLACK_FRIDAY.fecha) && t <= ms(NAVIDAD, '23:59:59.999')
 }
 
 /** ¿Ya terminó el Black Friday? (atajo de modoBF para quien solo necesita sí/no). */

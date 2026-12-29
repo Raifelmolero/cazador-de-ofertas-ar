@@ -855,7 +855,6 @@ export const GUIAS_TECNO: Guia[] = [
       },
     ],
     enlaces: [
-      { href: '/precio-hoy/smart-tv-43-pulgadas', texto: 'Precio de un smart TV de 43" hoy' },
       { href: '/precio-hoy/smart-tv-50-pulgadas', texto: 'Precio de un smart TV de 50" hoy' },
       { href: '/guias/smart-tv-50-pulgadas-cual-comprar', texto: 'Smart TV de 50 pulgadas: cuál comprar' },
       { href: '/precio-hoy/smart-tv-55-pulgadas', texto: 'Precio de un smart TV de 55" hoy' },
@@ -992,7 +991,7 @@ export const GUIAS_TECNO: Guia[] = [
       },
     ],
     enlaces: [
-      { href: '/comparador/smart-tv', texto: 'Comparador de smart TV' },
+      { href: '/precio-hoy/smart-tv-43-pulgadas', texto: 'Precio de un smart TV de 43" hoy' },
       { href: '/guias/de-cuantas-pulgadas-comprar-el-smart-tv', texto: 'De cuántas pulgadas comprar el TV' },
       { href: '/guias/google-tv-roku-tizen-o-webos-cual-conviene', texto: 'Google TV, Roku, Tizen o webOS' },
       { href: '/precio-hoy/smart-tv-50-pulgadas', texto: 'Precio de un smart TV de 50" hoy' },

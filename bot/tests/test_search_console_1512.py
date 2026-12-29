@@ -24,7 +24,6 @@ PAGINAS_OFFER = [
     "lib/bf-jsonld.ts",
     "app/mejores/[slug]/page.tsx",
     "app/navidad-mercado-libre/page.tsx",
-    "app/hoy/page.tsx",
     "app/categoria/[slug]/page.tsx",
 ]
 
@@ -48,7 +47,7 @@ class TestFuentes(unittest.TestCase):
     def test_offers_de_productos_llevan_valid_from(self):
         for rel in ["lib/jsonld-top.ts", "app/mejores/[slug]/page.tsx", "app/navidad-mercado-libre/page.tsx"]:
             self.assertIn("validoDesdeLD(", (FRONT / rel).read_text(encoding="utf-8"), rel)
-        for rel in ["app/hoy/page.tsx", "app/categoria/[slug]/page.tsx", "app/precio/[slug]/page.tsx"]:
+        for rel in ["app/categoria/[slug]/page.tsx", "app/precio/[slug]/page.tsx"]:
             self.assertIn("validFrom", (FRONT / rel).read_text(encoding="utf-8"), rel)
 
     def test_sitemap_sin_urls_con_301(self):

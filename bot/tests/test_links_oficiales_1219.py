@@ -31,12 +31,11 @@ class TestLinksOficiales(unittest.TestCase):
         for i in mapa():
             self.assertIn(i, texto, i)
 
-    def test_paginaProducto_usa_el_oficial_solo_con_etiqueta_web(self):
+    def test_solo_links_a_mano(self):
         s = (FRONT / "lib" / "links-oficiales.ts").read_text(encoding="utf-8")
-        cuerpo = s[s.index("export function paginaProducto"):]
-        self.assertIn("linkOficial(url)", cuerpo)
-        self.assertRegex(cuerpo, r"if \(etiqueta === 'web'\)")
-        self.assertIn("paginaMLArmada(url, etiqueta)", cuerpo)  # sin link oficial sigue el armado de siempre
+        self.assertIn("@/data/links-manuales.json", s)
+        self.assertNotIn("@/data/links-oficiales.json", s)  # los hechos por script no van a la web (28/12)
+        self.assertIn("return linkOficial(url) ?? SIN_LINK", s)
 
     def test_tarjetas_de_producto_usan_paginaProducto(self):
         for f in ("components/EnTendencia.tsx", "components/LleganAntes.tsx", "components/TarjetaTop.tsx", "components/GuiaCarosBloque.tsx"):

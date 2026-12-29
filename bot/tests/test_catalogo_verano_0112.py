@@ -49,6 +49,7 @@ const js = ts.transpileModule(src, { compilerOptions: { module: ts.ModuleKind.Co
 const stubs = {
   '@/lib/categorias': { normalizar: s => s },
   '@/lib/costosml': { CARGO_REFERENCIA: 15, costoFijo: () => 0, netoML: p => p },
+  '@/lib/links-oficiales': { conOficial: u => u },
   '@/lib/frescura': { precioVencido: () => false },
 };
 const m = { exports: {} };

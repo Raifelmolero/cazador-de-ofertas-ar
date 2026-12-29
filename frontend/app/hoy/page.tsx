@@ -87,7 +87,7 @@ export const revalidate = 3600
 export const metadata: Metadata = {
   title: 'Ofertas de Mercado Libre hoy: precios y cuál conviene comprar',
   description:
-    'Ofertas de Mercado Libre Argentina hoy, con el precio de cada producto y regalos de Navidad 2026 por presupuesto. Colchones, heladeras, aires, celulares y más.',
+    'Ofertas de Mercado Libre Argentina hoy, con el precio de cada producto. Colchones, heladeras, aires, celulares y más.',
   keywords: [
     'ofertas mercado libre argentina',
     'descuentos mercadolibre hoy',
@@ -320,12 +320,12 @@ export default async function HoyPage() {
       q: '¿Cuáles son las mejores ofertas de Mercado Libre Argentina hoy?',
       a: 'Las de hoy están arriba en esta página, ordenadas por relevancia, con la fecha en que vimos cada precio. Se actualizan a medida que cargamos ofertas nuevas, así que conviene volver a mirar a la mañana, a la tarde y a la noche.',
     },
-    {
+    ...(enlaceNavidadVigente() ? [{
       // 27/11: la home se rebuildea cada ~3 días; el texto vale antes y después del fin de semana del BF.
       q: '¿Cuándo fue el Black Friday y qué conviene ahora para Navidad?',
       a: 'El Black Friday 2026 cayó el viernes 27 de noviembre y muchas tiendas lo estiraron el fin de semana. Ahora vienen las compras de Navidad: como en cualquier evento, muchos descuentos se calculan sobre un precio de lista inflado, así que lo más seguro es comparar contra el historial de precios. Si el regalo ya está por debajo de su precio habitual, esperar no aporta; para que llegue antes del 24/12, revisá la fecha de entrega en la publicación.',
       link: { href: '/regalos-navidad', texto: 'Ver los regalos de Navidad por presupuesto →' },
-    },
+    }] : []),
     {
       q: '¿Cómo encuentro cupones y descuentos extra en Mercado Libre?',
       a: 'Además del precio en oferta, Mercado Libre suele tener cupones, cuotas sin interés y beneficios de Mercado Puntos o Meli+ que se aplican al pagar. Las ofertas de esta página muestran el precio publicado; el descuento extra de un cupón se ve recién en el carrito, así que revisá la sección Cupones de Mercado Libre antes de pagar.',
@@ -582,7 +582,7 @@ export default async function HoyPage() {
             ['mejores-notebooks', '💻 Notebooks'],
             ['mejores-celulares', '📱 Celulares'],
             ['mejores-smart-tv', '📺 Smart TV'],
-            ['regalos-de-navidad', '🎄 Regalos de Navidad'],
+            ...(enlaceNavidadVigente() ? [['regalos-de-navidad', '🎄 Regalos de Navidad']] : []),
           ].map(([slug, texto]) => (
             <li key={slug}>
               <Link href={`/mejores/${slug}`} className="inline-flex min-h-11 items-center rounded-xl border border-[#FACC15]/50 px-4 text-sm font-bold text-[#FACC15] hover:bg-[#FACC15]/10">
@@ -931,9 +931,9 @@ export default async function HoyPage() {
           <ul className="flex flex-wrap justify-center gap-2">
             {/* 1/12: arriba Navidad y Verano; el Black Friday (27/11) queda al final, como algo que ya pasó. */}
             {[
-              ['/regalos-navidad', '🎄 Regalos de Navidad'],
+              ...(enlaceNavidadVigente() ? [['/regalos-navidad', '🎄 Regalos de Navidad']] : []),
               ['/lo-mas-vendido', '🛒 Lo más vendido'],
-              ['/hasta-cuando-comprar-para-navidad', '📦 Hasta cuándo comprar'],
+              ...(enlaceNavidadVigente() ? [['/hasta-cuando-comprar-para-navidad', '📦 Hasta cuándo comprar']] : []),
               ['/verano', '☀️ Ofertas de verano'],
             ].map(([href, texto]) => (
               <li key={href}>

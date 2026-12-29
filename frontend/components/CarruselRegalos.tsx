@@ -44,7 +44,7 @@ export default function CarruselRegalos({ seccion = 'carrusel_regalos_home' }: {
       <p className="mt-1 flex flex-wrap gap-x-4 text-sm font-bold">
         <Link href="/guias/iphone-17-pro-max-vs-17-pro-vs-17-cual-regalar" className="inline-flex min-h-11 items-center text-yellow-400 hover:text-yellow-300">Qué iPhone 17 regalar →</Link>
         <Link href="/guias/mejores-notebooks-para-regalar-navidad" className="inline-flex min-h-11 items-center text-yellow-400 hover:text-yellow-300">Qué notebook regalar →</Link>
-        <Link href="/regalos-navidad" className="inline-flex min-h-11 items-center text-yellow-400 hover:text-yellow-300">Más regalos de Navidad →</Link>
+        <Link href="/regalos-navidad" className="inline-flex min-h-11 items-center text-yellow-400 hover:text-yellow-300">Más ideas para regalar →</Link>
       </p>
     </section>
   )

@@ -1,4 +1,7 @@
-// Links de afiliado armados en el sitio (los de producto vienen del bot).
+// 28/12 (Raifel): la web solo lleva los links que genera A MANO en el generador de Afiliados (data/links-manuales.json).
+// Lo demás devuelve SIN_LINK y globals.css esconde ese <a>: sin link a mano, no hay botón.
+export const SIN_LINK = '#sin-link'
+export const esLinkGenerado = (url: string) => /^https:\/\/meli\.la\/[A-Za-z0-9]{4,20}$/.test(url)
 
 function normalizar(s: string) {
   return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
@@ -6,9 +9,8 @@ function normalizar(s: string) {
 
 /** Búsqueda de ML con el link de afiliado (etiqueta `web`): si lo que buscás
  *  hoy no está en oferta, igual comprás por nuestro link (venta indirecta). */
-export function busquedaML(q: string, etiqueta = 'web') {
-  const slug = normalizar(q.trim()).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
-  return `https://listado.mercadolibre.com.ar/${slug}?matt_word=${etiqueta}&matt_tool=37267219`
+export function busquedaML(_q: string, _etiqueta = 'web') {
+  return SIN_LINK
 }
 
 /** Experimento de atribución: los links salen del sitio (HTML, /ofertas-hoy.json,
@@ -107,7 +109,7 @@ export function conEtiqueta(href: string, etiqueta: string): string {
   return reetiquetar(href, etiqueta, SOLO_WEB) ?? href
 }
 
-/** Página de compra de ML (cupones, promociones) con el link de afiliado visible. */
-export function paginaML(url: string, etiqueta = 'web') {
-  return `${url}${url.includes('?') ? '&' : '?'}matt_word=${etiqueta}&matt_tool=37267219`
+/** Cupones y promociones: solo si ya es un link del generador; si no, sin botón. */
+export function paginaML(url: string, _etiqueta = 'web') {
+  return esLinkGenerado(url) ? url : SIN_LINK
 }

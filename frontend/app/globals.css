@@ -150,3 +150,6 @@ body::before {
 
 /* En el verificador el sello responde a una acción: sin demora */
 .verdict .stamp { animation-delay: 0s; }
+
+/* 28/12: sin link generado a mano no hay botón (lib/afiliado.ts, SIN_LINK). */
+a[href$='#sin-link'] { display: none !important; }

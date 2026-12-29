@@ -22,7 +22,7 @@ import Verificador from '@/components/Verificador'
 import { getEstudio, ultimaPasada } from '@/lib/estudio'
 import { getHistorial } from '@/lib/historial'
 import Footer from '@/components/Footer'
-import MasComprados from '@/components/MasComprados'
+import PortadaAMano, { DESTACADOS } from '@/components/PortadaAMano'
 import EnlacesVerano from '@/components/EnlacesVerano'
 import BannerTemporada from '@/components/BannerTemporada'
 import EnlaceNavidad from '@/components/EnlaceNavidad'
@@ -118,6 +118,8 @@ const COMPARATIVAS_PRIMERO = [
   'mejores-notebooks', 'mejores-celulares', 'mejores-celulares-gama-alta', 'mejores-smart-tv', 'mejores-tv-55-65-pulgadas',
 ]
 const esBF = (slug: string) => slug === 'ofertas-black-friday' || slug.startsWith('black-friday-')
+
+const VIDRIERAS_DEL_BOT = false as boolean
 
 export default async function HoyPage() {
   const ofertas = conDestacada(corregirConcurso(getOfertas()))
@@ -278,31 +280,10 @@ export default async function HoyPage() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'Ofertas de hoy — Cazador de Ofertas AR',
+    name: 'Lo que más compran en tecnología y electro — Cazador de Ofertas AR',
     url: DEALS_URL,
-    numberOfItems: ofertas.length,
-    itemListElement: sinOmen(ofertas).slice(0, 20).map((o, i) => (edadVieja(diasDesde(o.precio_visto)) || precioLD(o.precio_actual) === null)
-    ? { '@type': 'ListItem', position: i + 1, name: o.titulo, url: conEtiqueta(o.url_producto, ETIQUETA_JSONLD) }
-    : {
-      '@type': 'ListItem',
-      position: i + 1,
-      item: {
-        '@type': 'Product',
-        name: o.titulo,
-        description: `${o.titulo} en oferta en Mercado Libre Argentina${o.minimo_historico ? ', por debajo de su precio habitual' : ''}.`,
-        ...(o.url_imagen ? { image: o.url_imagen } : {}),
-        offers: {
-          '@type': 'Offer',
-          price: precioLD(o.precio_actual),
-          priceCurrency: 'ARS',
-          availability: disponibilidadLD(o.precio_actual),
-          itemCondition: 'https://schema.org/NewCondition',
-          priceValidUntil,
-          validFrom: scrapedAt,
-          url: conEtiqueta(o.url_producto, ETIQUETA_JSONLD),
-        },
-      },
-    }),
+    numberOfItems: DESTACADOS.length,
+    itemListElement: DESTACADOS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.nombre, url: p.link })),
   }
 
   // Organization + WebSite van en components/LdSitio.tsx (las pone el Footer en todo el sitio).
@@ -405,9 +386,12 @@ export default async function HoyPage() {
             Alertas
           </a>
         </div>
-        <AtajosCelular />
+        {VIDRIERAS_DEL_BOT && <AtajosCelular />}
       </header>
 
+      {/* 28/12: la portada muestra los productos con link a mano; las vidrieras del bot quedan apagadas. */}
+      <PortadaAMano />
+      {VIDRIERAS_DEL_BOT && (<>
       {/* Hero (rediseño 27/11): la idea central en 3 segundos + filtros a un pulgar.
           Contador honesto: sale del registro de la última pasada del bot (bot/state/scan_log.jsonl)
           y del catálogo del día; si la pasada tiene más de 3 días, no se muestra. */}
@@ -589,7 +573,6 @@ export default async function HoyPage() {
         seccion="portada-ticket-alto"
         id="tecno-hoy"
       />
-      <MasComprados />
       {/* 29/11: guías /mejores de ticket alto (tecno + Navidad + verano) a la vista, justo después de las
           vidrieras. Antes el bloque de verano estaba al fondo de la página. Solo links internos. */}
       <section aria-label="Guías de compra de ticket alto" data-seccion="guias_ticket_alto_home" className="max-w-7xl mx-auto px-4 sm:px-6 pt-4">
@@ -823,11 +806,6 @@ export default async function HoyPage() {
         )}
       </section>
 
-      <section id="verificador-movil" className="sm:hidden max-w-3xl mx-auto px-4 pb-10 scroll-mt-20">
-        <h2 className="font-display text-xl font-black mb-1">¿Viste una oferta en otro lado?</h2>
-        <p className="text-sm text-zinc-400 mb-4">Pegá el link de Mercado Libre y te decimos si el descuento es real, con el historial de precios.</p>
-        <Verificador idPrefijo="vm" />
-      </section>
 
       {/* Descuentos inflados de hoy: después de la grilla (el verificador y los
           contadores van primero). Sin link de afiliado: lleva a la página propia. */}
@@ -873,6 +851,13 @@ export default async function HoyPage() {
           </div>
         </section>
       )}
+      </>)}
+
+      <section id="verificador-movil" className="max-w-3xl mx-auto px-4 pb-10 scroll-mt-20">
+        <h2 className="font-display text-xl font-black mb-1">¿Viste una oferta en otro lado?</h2>
+        <p className="text-sm text-zinc-400 mb-4">Pegá el link de Mercado Libre y te decimos si el descuento es real, con el historial de precios.</p>
+        <Verificador idPrefijo="vm" />
+      </section>
 
       {/* Seguir en redes (rediseño 27/11): mismo lugar que el viejo CTA del canal */}
       <BloqueSeguir className="pb-4" />
@@ -1026,7 +1011,7 @@ export default async function HoyPage() {
       </section>
 
       <Footer brand="ofertas" />
-      {anclaHome && (
+      {VIDRIERAS_DEL_BOT && anclaHome && (
         <CtaFijoML
           titulo={anclaHome.titulo}
           precio={precioBarraFija(destacado, anclaHome.id_ml) ?? '$' + Math.round(anclaHome.precio_actual).toLocaleString('es-AR')}

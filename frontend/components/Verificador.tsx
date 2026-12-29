@@ -4,6 +4,7 @@
 // historial de precios (/historial.json), si el descuento es real o inflado.
 // El link a ML con nuestra etiqueta aparece solo como botón explícito.
 
+import { conOficial } from '@/lib/links-oficiales'
 import { useRef, useState } from 'react'
 
 type Fila = [number, string, string, number, string, string]
@@ -51,17 +52,6 @@ function clasificar(fila: Fila, precio: number): Tipo {
 
 export function idsDeLink(link: string) {
   return [...link.matchAll(/MLA-?(\d{6,13})/gi)].map(m => `MLA${m[1]}`)
-}
-
-function conEtiqueta(url: string) {
-  try {
-    const u = new URL(url)
-    u.searchParams.set('matt_word', 'web')
-    u.searchParams.set('matt_tool', '37267219')
-    return u.toString()
-  } catch {
-    return url
-  }
 }
 
 export default function Verificador({ idPrefijo = 'v' }: { idPrefijo?: string }) {
@@ -231,7 +221,7 @@ function Comprar({ url, tipo }: { url: string; tipo: Tipo }) {
   return (
     <p className="mt-4">
       <a
-        href={conEtiqueta(url)}
+        href={conOficial(url)}
         onClick={() => medir('verificador_click_ml', tipo)}
         target="_blank"
         rel="noopener noreferrer sponsored"

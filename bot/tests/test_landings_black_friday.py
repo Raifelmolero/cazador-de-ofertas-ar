@@ -514,7 +514,7 @@ class TestJsonLdBF(unittest.TestCase):
         self.assertEqual(prod["offers"]["@type"], "Offer")
         self.assertEqual(prod["offers"]["priceCurrency"], "ARS")
         self.assertEqual(prod["offers"]["price"], 1573949)
-        self.assertIn("matt_tool=37267219", prod["offers"]["url"])
+        self.assertEqual(prod["offers"]["url"], "#sin-link")  # 28/12: links armados no salen
         # 24/11: Search Console pide availability en offers; InStock porque hay precio vigente.
         self.assertEqual(prod["offers"]["availability"], "https://schema.org/InStock")
         # Sin precio (visto hace más de 7 días): ListItem simple, nunca un Product sin offers (inválido).

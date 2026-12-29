@@ -6,6 +6,7 @@ import fs from 'fs'
 import path from 'path'
 import { CATEGORIAS, enCategoria, normalizar } from '@/lib/categorias'
 import { seguidosManualesVivos } from '@/lib/seguidos-manuales'
+import { conOficial } from '@/lib/links-oficiales'
 
 export interface Seguido {
   id: string
@@ -42,8 +43,9 @@ function leer() {
   // que entren en las listas recortadas (p. ej. las 30 de «Historial de precios» de /categoria).
   const manuales = seguidosManualesVivos(raw.actualizado ?? '', new Set(delBot.map(s => s.id)))
   // Las sin precio quedan fuera de `items`: listados, feed, comparadores y relacionados asumen serie con datos.
-  const items = [...manuales.filter(s => !s.sinPrecioRegistrado), ...delBot]
-  const sinPrecio = manuales.filter(s => s.sinPrecioRegistrado)
+  const oficial = (s: Seguido) => ({ ...s, url: conOficial(s.url) })
+  const items = [...manuales.filter(s => !s.sinPrecioRegistrado), ...delBot].map(oficial)
+  const sinPrecio = manuales.filter(s => s.sinPrecioRegistrado).map(oficial)
   cache = { items, sinPrecio, actualizado: raw.actualizado ?? '' }
   return cache
 }

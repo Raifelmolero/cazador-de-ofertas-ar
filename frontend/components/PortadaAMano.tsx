@@ -8,10 +8,12 @@ export interface Destacado { id: string; nombre: string; link: string; foto: str
 const FOTOS = (fotos as { fotos: Record<string, string> }).fotos
 export const DESTACADOS: Destacado[] = (manuales as { productos: { id: string; nombre: string; link: string }[] }).productos
   .filter(p => FOTOS[p.id])
+  // un mismo producto puede tener dos números de ML con el mismo link: una sola tarjeta
+  .filter((p, i, a) => a.findIndex(q => q.link === p.link) === i)
   .map(p => ({ ...p, foto: FOTOS[p.id] }))
 
 const GRUPOS: [string, string, RegExp][] = [
-  ['celulares', '📱 Celulares', /iphone|galaxy s\d|motorola|redmi|realme|infinix|poco/i],
+  ['celulares', '📱 Celulares', /iphone|galaxy s\d|motorola|redmi|realme|infinix|poco|celular|móvil/i],
   ['notebooks', '💻 Notebooks y PC', /notebook|macbook|mini pc|^pc /i],
   ['tv', '📺 Smart TV y monitores', /smart tv|monitor/i],
   ['aires', '❄️ Aires y electro', /aire|lavarropas|freezer|heladera/i],

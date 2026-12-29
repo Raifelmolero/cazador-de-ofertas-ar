@@ -15,7 +15,7 @@ const GRUPOS: [string, string, RegExp][] = [
   ['notebooks', '💻 Notebooks', /notebook/i],
   ['tv', '📺 Smart TV y monitores', /smart tv|monitor/i],
   ['aires', '❄️ Aires y electro', /aire|lavarropas|freezer|heladera/i],
-  ['tablets', '🎮 Consolas y tablets', /consola|switch|tablet/i],
+  ['tablets', '🎮 Consolas y tablets', /consola|switch|ps5|playstation|xbox|tablet/i],
 ]
 
 export default function PortadaAMano() {

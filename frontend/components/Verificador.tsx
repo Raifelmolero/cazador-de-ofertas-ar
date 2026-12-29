@@ -4,7 +4,8 @@
 // historial de precios (/historial.json), si el descuento es real o inflado.
 // El link a ML con nuestra etiqueta aparece solo como botón explícito.
 
-import { conOficial } from '@/lib/links-oficiales'
+import { SIN_LINK } from '@/lib/afiliado'
+import { linkOficial } from '@/lib/links-oficiales'
 import { useRef, useState } from 'react'
 
 type Fila = [number, string, string, number, string, string]
@@ -221,7 +222,7 @@ function Comprar({ url, tipo }: { url: string; tipo: Tipo }) {
   return (
     <p className="mt-4">
       <a
-        href={conOficial(url)}
+        href={linkOficial(url) ?? SIN_LINK}
         onClick={() => medir('verificador_click_ml', tipo)}
         target="_blank"
         rel="noopener noreferrer sponsored"

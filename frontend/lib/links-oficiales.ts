@@ -32,3 +32,9 @@ export function conOficial(url: string): string {
 export function paginaProducto(url: string, _etiqueta = 'web'): string {
   return conOficial(url)
 }
+
+/** Primero los que tienen link de compra (mismo orden entre sí); sin link la tarjeta no se puede tocar. */
+export function conLinkPrimero<T extends { url_producto: string }>(lista: T[]): T[] {
+  const con = lista.filter(o => linkOficial(o.url_producto))
+  return [...con, ...lista.filter(o => !linkOficial(o.url_producto))]
+}

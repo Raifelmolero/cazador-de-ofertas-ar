@@ -16,11 +16,13 @@ const GRUPOS: [string, string, RegExp][] = [
   ['tv', '📺 Smart TV y monitores', /smart tv|monitor/i],
   ['aires', '❄️ Aires y electro', /aire|lavarropas|freezer|heladera/i],
   ['tablets', '🎮 Consolas y tablets', /consola|switch|ps5|playstation|xbox|tablet/i],
-  ['hogar', '🛋️ Hogar, herramientas y más', /sommier|colch|placard|monopat|climatizador|torno|cortac|láser|generador|proteína|cubierta/i],
+  ['hogar', '🛋️ Hogar, deportes y más', /(?:)/], // el resto: lo que no entra en los rubros de arriba
 ]
 
 export default function PortadaAMano() {
-  const grupos = GRUPOS.map(([id, titulo, re]) => ({ id, titulo, items: DESTACADOS.filter(p => re.test(p.nombre)) })).filter(g => g.items.length)
+  const grupos = GRUPOS.map(([id, titulo, re]) => ({ id, titulo, items: DESTACADOS.filter(p => id === 'hogar'
+    ? !GRUPOS.some(([g, , r]) => g !== 'hogar' && r.test(p.nombre))
+    : re.test(p.nombre)) })).filter(g => g.items.length)
   return (
     <div id="ofertas" className="max-w-5xl mx-auto px-3 sm:px-6 pt-4 pb-8 scroll-mt-20">
       <h1 className="font-display text-2xl sm:text-4xl font-black leading-tight tracking-tight [text-wrap:balance]">

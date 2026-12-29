@@ -218,7 +218,7 @@ ${GUIAS_REGALOS_1219.map(g => `  [${g.titulo}](https://cazadordeofertas.com.ar/g
   [mejor celular hasta $400 mil](https://cazadordeofertas.com.ar/mejor/celular-hasta-400-mil),
   [hasta $1 millón](https://cazadordeofertas.com.ar/mejor/celular-hasta-1-millon),
   [mejor notebook hasta $1 millón](https://cazadordeofertas.com.ar/mejor/notebook-hasta-1-millon),
-  [mejor smart TV hasta $800 mil](https://cazadordeofertas.com.ar/mejor/smart-tv-hasta-800-mil)
+  [comparador de smart TV](https://cazadordeofertas.com.ar/comparador/smart-tv)
   (más montos en /mejor/<celular|notebook|smart-tv>-hasta-<monto>).
   Guía de compra de aires: [frigorías según m², inverter vs on/off y aires en oferta](https://cazadordeofertas.com.ar/mejor/aires-acondicionados).
   Guía de compra de heladeras: [litros según el hogar, no frost e inverter, y modelos con precio y fecha](https://cazadordeofertas.com.ar/mejor/heladeras-no-frost-inverter).

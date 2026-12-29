@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-28T21:21:32+00:00",
+  "generado": "2026-12-29T18:30:07+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -17,28 +17,7 @@
           "tarea": "Revisó 3358 productos en la última corrida"
         }
       ],
-      "metricas": [
-        {
-          "label": "Facebook",
-          "valor": 5
-        },
-        {
-          "label": "whatsapp_kit",
-          "valor": 3
-        },
-        {
-          "label": "Telegram",
-          "valor": 2
-        },
-        {
-          "label": "Threads",
-          "valor": 2
-        },
-        {
-          "label": "Instagram",
-          "valor": 1
-        }
-      ],
+      "metricas": [],
       "metricas_titulo": "Publicaciones en las últimas 24 h",
       "ultimo_trabajo": "Apple iPhone Air (256 GB) - Azul cielo - Sólo eSIM - Distribuidor Autorizado"
     },
@@ -202,7 +181,7 @@
       "automatico": true,
       "frecuencia": "Diario (08:00)",
       "badge": "Diario 08:00",
-      "ultima_actividad": "2026-12-28T21:21:31+00:00",
+      "ultima_actividad": "2026-12-29T18:30:06+00:00",
       "ventana_horas": 26,
       "agentes": [
         {
@@ -214,7 +193,7 @@
       "entregas": [
         {
           "fecha": "",
-          "titulo": "✖ Última publicación hace 17 h"
+          "titulo": "✖ Última publicación hace 38 h"
         },
         {
           "fecha": "",
@@ -226,7 +205,7 @@
         },
         {
           "fecha": "",
-          "titulo": "✖ npm audit encontró vulnerabilidades altas o críticas"
+          "titulo": "✔ Sin vulnerabilidades altas"
         }
       ]
     },

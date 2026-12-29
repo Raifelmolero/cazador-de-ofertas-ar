@@ -12,10 +12,11 @@ export const DESTACADOS: Destacado[] = (manuales as { productos: { id: string; n
 
 const GRUPOS: [string, string, RegExp][] = [
   ['celulares', '📱 Celulares', /iphone|galaxy s\d|motorola|redmi|realme|infinix|poco/i],
-  ['notebooks', '💻 Notebooks', /notebook/i],
+  ['notebooks', '💻 Notebooks y PC', /notebook|macbook|mini pc|^pc /i],
   ['tv', '📺 Smart TV y monitores', /smart tv|monitor/i],
   ['aires', '❄️ Aires y electro', /aire|lavarropas|freezer|heladera/i],
   ['tablets', '🎮 Consolas y tablets', /consola|switch|ps5|playstation|xbox|tablet/i],
+  ['hogar', '🛋️ Hogar, herramientas y más', /sommier|colch|placard|monopat|climatizador|torno|cortac|láser|generador|proteína|cubierta/i],
 ]
 
 export default function PortadaAMano() {
@@ -23,7 +24,7 @@ export default function PortadaAMano() {
   return (
     <div id="ofertas" className="max-w-5xl mx-auto px-3 sm:px-6 pt-4 pb-8 scroll-mt-20">
       <h1 className="font-display text-2xl sm:text-4xl font-black leading-tight tracking-tight [text-wrap:balance]">
-        Lo que más compran en <span className="text-yellow-400">tecnología y electro</span>
+        Lo que más compran en <span className="text-yellow-400">tecnología, electro y hogar</span>
       </h1>
       <p className="mt-1.5 text-sm text-zinc-400">Tocá un producto para ver el precio de hoy en Mercado Libre.</p>
       <nav aria-label="Rubros destacados" className="mt-3 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">

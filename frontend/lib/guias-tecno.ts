@@ -1309,24 +1309,12 @@ export const GUIAS_TECNO: Guia[] = [
   // ── Redactor SEO 8/11: TV de 55" para Black Friday (ticket alto) ─────────────
   {
     slug: 'smart-tv-55-pulgadas-cual-comprar',
-    titulo: 'Smart TV de 55 pulgadas: cuál comprar en diciembre 2026, con precios',
+    titulo: 'Smart TV de 55 pulgadas: cuál comprar en 2027',
     descripcion:
-      'Qué smart TV de 55 pulgadas comprar: QLED TCL desde $733.320 (precio visto el 10/12/2026), LG NanoCell, Samsung, Mini LED Hisense y OLED, con precios y fecha.',
+      'Qué smart TV de 55 pulgadas comprar en 2027: TCL QLED, Samsung QLED, LG QNED, Hisense Mini LED y Samsung OLED, comparados según el uso.',
     pregunta: '¿Qué smart TV de 55 pulgadas conviene comprar?',
     respuestaCorta:
-      'Por precio, el TCL QLED 55P7L (4K, Google TV): $733.320, visto en Mercado Libre el 10/12/2026. Si preferís LG, el NanoCell 55NANO80ASA estaba $845.999 el 11/12; si buscás más contraste para consola o HDR, el Hisense 55U6QV Mini LED, $1.248.750 el mismo día. Los precios cambian: confirmalos antes de pagar.',
-    tabla: {
-      titulo: 'Comparativa de smart TV de 55 pulgadas (diciembre 2026)',
-      columnas: ['Modelo', 'Panel', 'Precio visto', 'Conviene si…'],
-      filas: [
-        ['TCL 55P7L', 'QLED 4K, Google TV', '$733.320 (10/12)', 'querés color QLED gastando lo menos posible'],
-        ['LG 55NANO80ASA', 'NanoCell 4K, webOS', '$845.999 (11/12)', 'ya usás LG y querés webOS'],
-        ['Samsung 55" QLED', 'QLED 4K, Tizen', '$899.999 (7/12)', 'preferís Samsung y el living tiene luz'],
-        ['Hisense 55U6QV', 'Mini LED QLED 4K', '$1.248.750 (11/12)', 'jugás con consola o querés que el HDR se note'],
-        ['Samsung S90D', 'OLED 4K, Tizen', '$2.987.599 (11/12)', 'mirás películas con poca luz y buscás lo mejor'],
-      ],
-      nota: 'Precios de lista de Mercado Libre en la fecha de cada uno, sin sumar cuotas ni promos de tu banco. El de hoy está en el botón de cada equipo de la lista de arriba.',
-    },
+      'Para tener QLED sin irte a la gama alta, el TCL 55P7L. Si jugás o querés que el HDR se note, el Hisense 55U6QV Mini LED. Para el mejor contraste viendo películas con poca luz, el Samsung S90D OLED. Los precios cambian: confirmalos antes de pagar.',
     secciones: [
       {
         h: 'Por qué 55 pulgadas y para qué distancia',
@@ -1345,11 +1333,11 @@ export const GUIAS_TECNO: Guia[] = [
         ],
       },
       {
-        h: 'Cómo comprarlo bien antes de Navidad',
+        h: 'Cómo comprarlo bien',
         p: [
           'Mirá su precio habitual de cada modelo (está en la lista de arriba): si el de hoy está igual o por debajo, el descuento es real.',
           'Desconfiá de los porcentajes enormes sobre un precio "de antes" que nunca existió: compará siempre contra el historial, no contra el tachado.',
-          'Si es para regalar o para las fiestas, mirá en la publicación la fecha de entrega antes de pagar: un TV de 55" no siempre llega en el día.',
+          'Si es para regalo de Reyes o lo necesitás para una fecha, mirá en la publicación la fecha de entrega antes de pagar: un TV de 55" no siempre llega en el día.',
           'Calculá el costo final con cuotas y envío. En un televisor de ticket alto, unas cuotas sin interés pueden valer tanto como un descuento.',
         ],
       },
@@ -1357,7 +1345,7 @@ export const GUIAS_TECNO: Guia[] = [
     categoria: { slug: 'smart-tv', nombre: 'smart TV' },
     equipos: {
       comparador: 'smart-tv',
-      titulo: 'Smart TV 4K de 55 pulgadas, con el precio de hoy',
+      titulo: 'Smart TV 4K de 55 pulgadas, para comparar',
       incluye: /\b55\b/,
       minimos: { pulgadas: 55, resolucion: 3 },
     },
@@ -1377,11 +1365,11 @@ export const GUIAS_TECNO: Guia[] = [
       },
       {
         q: '¿Cuánto sale un smart TV de 55 pulgadas en Argentina?',
-        a: 'En Mercado Libre, un 55" 4K de marca conocida arrancaba en $733.320 (TCL QLED 55P7L, visto el 10/12/2026); los Mini LED rondaban $1.250.000 y un OLED Samsung, casi $3.000.000 (11/12/2026).',
+        a: 'Depende sobre todo del panel: QLED es el escalón de entrada, después vienen QNED y Mini LED, y OLED es el más caro. El precio cambia seguido: miralo en la publicación de cada modelo antes de pagar.',
       },
       {
-        q: '¿Conviene comprar el TV de 55" antes de Navidad?',
-        a: 'Si el modelo que querés está igual o por debajo de su precio habitual, sí: comprando antes asegurás la entrega. Si hoy está caro frente a su historial y no te urge, esperá.',
+        q: '¿Qué mirar en un TV de 55" para usar con PS5 o Xbox?',
+        a: 'Buscá en la ficha HDMI 2.1 y 120 Hz, y confirmá cuántas entradas HDMI trae si además vas a conectar decodificador o barra de sonido.',
       },
     ],
     enlaces: [
@@ -2240,7 +2228,7 @@ export const GUIAS_TECNO: Guia[] = [
 
 const FECHA_GUIA_TECNO: Record<string, string> = { 'guia-compatibilidad-nintendo-switch-2': '2026-12-05', 'switch-1-oled-o-switch-2-cual-comprar': '2026-12-05', 'smart-tv-55-pulgadas-cual-comprar': '2026-11-08', 'que-aire-acondicionado-comprar': '2026-11-09', 'que-consola-comprar-black-friday': '2026-11-09', 'mejores-aires-acondicionados-black-friday-2026': '2026-11-13', 'mejores-lavarropas-black-friday-2026': '2026-11-13', 'ps5-digital-standard-o-pro': '2026-11-23', 'que-joystick-comprar-para-ps5': '2026-11-21' }
 // Guías revisadas después de publicarse (dateModified del JSON-LD).
-const FECHA_MOD_GUIA_TECNO: Record<string, string> = { 'smart-tv-55-pulgadas-cual-comprar': '2026-12-11', 'que-consola-comprar-black-friday': '2026-11-19', 'google-tv-roku-tizen-o-webos-cual-conviene': '2026-11-24' }
+const FECHA_MOD_GUIA_TECNO: Record<string, string> = { 'smart-tv-55-pulgadas-cual-comprar': '2026-12-30', 'que-consola-comprar-black-friday': '2026-11-19', 'google-tv-roku-tizen-o-webos-cual-conviene': '2026-11-24' }
 
 export const FECHAS_GUIAS_TECNO: Record<string, { publicada: string; modificada: string }> = Object.fromEntries(
   GUIAS_TECNO.map(g => {

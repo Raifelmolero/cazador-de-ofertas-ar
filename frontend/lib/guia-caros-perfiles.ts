@@ -56,8 +56,8 @@ export const PERFILES: Perfil[] = [
   {
     id: 'jugar-o-editar',
     titulo: 'Para jugar o editar',
-    intro: 'Notebooks con placa de video dedicada (la Gigabyte es la de más memoria y almacenamiento de la lista) y consolas.',
-    ids: ['MLA78830231', 'MLA80705739', 'MLA52362391', 'MLA80242025', 'MLA49200061'],
+    intro: 'Notebooks con placa de video dedicada y consolas.',
+    ids: ['MLA78830231', 'MLA80705739', 'MLA80242025', 'MLA49200061'],
   },
   {
     id: 'para-sacar-fotos',

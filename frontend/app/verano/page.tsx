@@ -4,6 +4,7 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import Footer from '@/components/Footer'
+import { DESTACADOS, TarjetasDestacadas, rubroDe } from '@/components/PortadaAMano'
 import SeccionTemporada from '@/components/SeccionTemporada'
 import EnlacesVerano from '@/components/EnlacesVerano'
 import { seccionVerano } from '@/lib/secciones-temporada'
@@ -27,9 +28,9 @@ const FICHAS_VERANO = [
 )
 
 const URL = `${DEALS_URL}/verano`
-const TITULO = 'Ofertas de verano 2026: piletas, aires y ventiladores'
+const TITULO = 'Ofertas de verano: piletas, aires, parrillas y camping'
 const DESCRIPCION =
-  'Ofertas de verano 2026 en Mercado Libre: aire acondicionado o ventilador, cuál conviene, piletas, gazebos y reposeras, con el precio de hoy.'
+  'Ofertas de verano 2026 en Mercado Libre: aire acondicionado o ventilador, cuál conviene, piletas, parrillas, heladeras portátiles, paddle y camping.'
 
 export const metadata: Metadata = {
   title: tituloSeo(TITULO, [t => `${t} | Cazador`, t => t], 60),
@@ -51,6 +52,14 @@ const GUIAS = [
   ['/calculadora-frigorias', '🧮 Calculadora de frigorías'],
 ] as const
 
+const DE_VERANO = DESTACADOS.filter(p => ['verano', 'aires'].includes(rubroDe(p.nombre)))
+
+const PREGUNTAS: [string, string][] = [
+  ['¿Cómo sé si una oferta de verano es real?', 'Comparamos el precio de hoy con el historial que guardamos del mismo producto. Cuando todavía no tenemos historial, no la marcamos como verificada: mirá el precio en Mercado Libre y compará con otras publicaciones.'],
+  ['¿Qué conviene comprar antes de que suban las temperaturas?', 'Aires acondicionados, ventiladores y piletas: la demanda sube en los días de calor y conviene llegar con el equipo comprado e instalado.'],
+  ['¿Cazador de Ofertas vende los productos?', 'No. La compra se hace en Mercado Libre; podemos cobrar una comisión por el link y no cambia tu precio.'],
+]
+
 export default function VeranoPage() {
   const grupos = seccionVerano(undefined, 8)
   return (
@@ -68,6 +77,16 @@ export default function VeranoPage() {
           }),
         }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: PREGUNTAS.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+          }),
+        }}
+      />
       <header className="border-b border-zinc-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4">
           <a href={DEALS_URL} className="font-display text-lg font-extrabold tracking-tight">
@@ -79,7 +98,7 @@ export default function VeranoPage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-6">
         <h1 className="font-display text-2xl sm:text-4xl font-black">☀️ Ofertas de verano 2026</h1>
         <p className="mt-2 max-w-3xl text-base text-zinc-300">
-          Piletas, ventiladores, aires, gazebos, inflables, conservadoras y protector solar en oferta. Solo mostramos productos con el
+          Piletas, ventiladores, aires, gazebos, inflables, conservadoras y protector solar en oferta. En las ofertas con precio solo mostramos productos con el
           precio visto en Mercado Libre en los últimos 7 días; se actualiza varias veces por día.
         </p>
         <EnlacesVerano seccion="verano_hub_comparativas" titulo="Comparativas de verano" className="pt-4" />
@@ -113,6 +132,25 @@ export default function VeranoPage() {
           </ul>
         </section>
       )}
+
+      {DE_VERANO.length > 0 && (
+        <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-10" data-seccion="verano_hub_destacados">
+          <h2 className="font-display text-xl font-black">Piletas, parrillas, aires y heladeras destacados</h2>
+          <p className="mt-1 mb-3 text-sm text-zinc-400">Tocá un producto para ver el precio de hoy en Mercado Libre.</p>
+          <TarjetasDestacadas items={DE_VERANO} />
+          <p className="mt-3 text-xs text-zinc-500">Podemos cobrar comisión por estos links: no cambia tu precio.</p>
+        </section>
+      )}
+
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-10" data-seccion="verano_hub_preguntas">
+        <h2 className="font-display text-xl font-black mb-3">Preguntas frecuentes</h2>
+        {PREGUNTAS.map(([q, a]) => (
+          <details key={q} className="mb-2 rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3">
+            <summary className="cursor-pointer font-semibold text-zinc-100">{q}</summary>
+            <p className="mt-2 text-zinc-300">{a}</p>
+          </details>
+        ))}
+      </section>
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-12" data-seccion="verano_hub_guias">
         <h2 className="font-display text-xl font-black mb-3">Guías para elegir bien</h2>

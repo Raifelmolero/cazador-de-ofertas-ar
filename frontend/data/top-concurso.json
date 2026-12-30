@@ -1,6 +1,8 @@
 {
  "_leeme": "descuento_pct va SOLO con % real del Analista de Precios (nunca el tachado de ML). retirados = no se muestran en /hoy ni /black-friday.",
- "retirados": ["MLA61057517"],
+ "retirados": [
+  "MLA61057517"
+ ],
  "items": [
   {
    "id_ml": "MLA51001226",
@@ -40,14 +42,6 @@
    "precio_actual": 2496099,
    "url_producto": "https://www.mercadolibre.com.ar/notebook-lenovo-thinkpad-e16-gen3-ryzen-7-250-16gb-512gb-21su0008ac/p/MLA64652412?matt_word=repo&matt_tool=37267219",
    "url_imagen": "https://http2.mlstatic.com/D_NQ_NP_2X_847795-MLA104900152090_012026-F.webp",
-   "precio_visto": "2026-11-21"
-  },
-  {
-   "id_ml": "MLA77328354",
-   "titulo": "Notebook Asus TUF Gaming A15 RTX 3050 Ryzen 7 16gb 512gb",
-   "precio_actual": 3160999,
-   "url_producto": "https://www.mercadolibre.com.ar/notebook-asus-tuf-gaming-a15-rtx-3050-ryzen-7-16gb-512gb/p/MLA77328354?matt_word=repo&matt_tool=37267219",
-   "url_imagen": "https://http2.mlstatic.com/D_NQ_NP_2X_890404-MLA117821763902_102026-F.webp",
    "precio_visto": "2026-11-21"
   },
   {

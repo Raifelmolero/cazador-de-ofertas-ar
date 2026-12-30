@@ -426,7 +426,7 @@ export const GUIAS_TECNO: Guia[] = [
     titulo: 'Mejor celular para jugar: Free Fire, COD y Genshin',
     descripcion:
       'Qué celular comprar para jugar: procesador, RAM real, pantalla de 120 Hz, batería y temperatura. Con los modelos de hoy su precio habitual.',
-    seoTitulo: 'Mejor celular para jugar en 2026: Free Fire, COD y Genshin',
+    seoTitulo: 'Mejor celular para jugar en 2027: Free Fire, COD y Genshin',
     seoDescripcion:
       'Cuánta RAM, qué procesador y qué pantalla necesitás para Free Fire, COD o Genshin. Modelos baratos y de gama alta para comparar antes de comprar.',
     pregunta: '¿Qué celular conviene para jugar?',
@@ -934,10 +934,10 @@ export const GUIAS_TECNO: Guia[] = [
   // ── Tanda 23/10: auriculares, smart TV de 50" y Ryzen 5 o 7 ──────────────────
   {
     slug: 'smart-tv-50-pulgadas-cual-comprar',
-    seoTitulo: 'Smart TV de 50 pulgadas: cuál comprar en 2026 y qué mirar',
+    seoTitulo: 'Smart TV de 50 pulgadas: cuál comprar en 2027 y qué mirar',
     seoDescripcion:
       '4K, sistema, HDMI y distancia al sillón: qué revisar antes de comprar un smart TV de 50 pulgadas, con modelos y precios para comparar.',
-    titulo: 'Smart TV de 50 pulgadas: cuál comprar y qué mirar en 2026',
+    titulo: 'Smart TV de 50 pulgadas: cuál comprar y qué mirar en 2027',
     descripcion:
       'Qué smart TV de 50 pulgadas comprar: 4K, sistema operativo, HDMI, distancia al sillón y medidas. Con los 50" de hoy en Mercado Libre y su precio habitual.',
     pregunta: '¿Qué smart TV de 50 pulgadas conviene comprar?',

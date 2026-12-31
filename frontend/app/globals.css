@@ -162,3 +162,22 @@ a[href$='#sin-link']:is(
   [class~='text-[11px]'], [class~='inline-block'][class~='text-yellow-400'], [class~='inline-block'][class~='border'],
   [class~='rounded-full'][class~='border-zinc-800']
 ) { display: none !important; }
+
+/* 31/12 (pedido de Rai): los links meli.la abren el perfil de afiliado y hay que tocar «Ir a producto». */
+/* El aviso va dentro de cada botón amarillo: en el propio <a>, o en el botón dibujado dentro de una tarjeta. */
+a[href^='https://meli.la/']:is([class~='bg-yellow-400'], [class~='bg-[#FACC15]'], [class~='bg-[#F2B705]']),
+a[href^='https://meli.la/'] :is([class~='bg-yellow-400'], [class~='bg-[#FACC15]'], [class~='bg-[#F2B705]']):is([class~='justify-center'], [class~='rounded-full']) {
+  flex-wrap: wrap;
+  align-content: center;
+  text-align: center;
+}
+a[href^='https://meli.la/']:is([class~='bg-yellow-400'], [class~='bg-[#FACC15]'], [class~='bg-[#F2B705]'])::after,
+a[href^='https://meli.la/'] :is([class~='bg-yellow-400'], [class~='bg-[#FACC15]'], [class~='bg-[#F2B705]']):is([class~='justify-center'], [class~='rounded-full'])::after {
+  content: 'En Mercado Libre, tocá «Ir a producto»';
+  display: block;
+  flex-basis: 100%;
+  width: 100%;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.25;
+}

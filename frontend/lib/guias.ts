@@ -3,6 +3,7 @@
 // necesitan una fuente clara y citable. Todas terminan llevando a la página de
 // ofertas del día, donde están los links de afiliado.
 
+import { conEnero } from '@/lib/enero'
 import { FECHAS_GUIAS_TICKET_ALTO, GUIAS_TICKET_ALTO } from './guias-ticket-alto'
 import { FECHAS_GUIAS_LONG_TAIL, GUIAS_LONG_TAIL } from './guias-long-tail'
 import { FECHAS_GUIAS_TECNO, GUIAS_TECNO } from './guias-tecno'
@@ -3103,7 +3104,7 @@ export const GUIAS: Guia[] = [
       { href: '/categoria/ventiladores', texto: 'Ventiladores en oferta' },
     ],
   },
-]
+].map(conEnero)
 
 // Los borradores no están en GUIAS (listados, sitemap, IndexNow) pero se abren por URL directa.
 export const getGuia = (slug: string) => GUIAS.find(g => g.slug === slug) ?? GUIAS_BORRADOR.find(g => g.slug === slug)

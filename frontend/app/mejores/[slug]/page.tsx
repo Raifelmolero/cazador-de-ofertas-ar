@@ -1,4 +1,5 @@
 import { cyberExtendido } from '@/lib/cupones'
+import { aEnero } from '@/lib/enero'
 import Link from 'next/link'
 import { LANDINGS_CYBER } from '@/lib/cybertecno'
 import { etapaCyber, aBlackFridayTrasCyber as bf, modoBF, textoModoBF, tituloLandingModoBF } from '@/lib/cybermonday'
@@ -61,8 +62,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const url = `${DEALS_URL}/mejores/${bfl.slug}`
     // Modo del día (previa / hoy / últimas horas / terminó), resuelto en el render (ISR de 1 hora).
     const modo = modoBF()
-    const titulo = tituloLandingModoBF(bfl.h1, bfl.titulo, modo)
-    const descripcion = descripcionConNavidad(descripcionSeo(textoModoBF(bfl.descripcion, modo)), modo, bfl.rubro)
+    const titulo = aEnero(tituloLandingModoBF(bfl.h1, bfl.titulo, modo))
+    const descripcion = aEnero(descripcionConNavidad(descripcionSeo(textoModoBF(bfl.descripcion, modo)), modo, bfl.rubro))
     return {
       title: { absolute: titulo },
       description: descripcion,

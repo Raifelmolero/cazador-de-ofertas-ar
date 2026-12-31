@@ -7,6 +7,7 @@
 // No son reseñas: no probamos productos, comparamos precio, descuento y el
 // historial de precios que registramos. La página lo dice explícitamente.
 
+import { conEnero } from '@/lib/enero'
 import { CATEGORIAS, getCategoria, normalizar, ofertasDeCategoria, type Categoria } from '@/lib/categorias'
 import { diasDesde, tramoEdad } from '@/lib/frescura'
 import type { ProductWithMargins } from '@/lib/productos'
@@ -1563,7 +1564,7 @@ const TODAS: Comparativa[] = [
  *  ni se generan. Los datos quedan arriba por si se reactivan el año que viene. */
 export const esCyber = (slug: string) => slug.includes('cyber-monday')
 
-export const COMPARATIVAS: Comparativa[] = TODAS.filter(c => !esCyber(c.slug))
+export const COMPARATIVAS: Comparativa[] = TODAS.filter(c => !esCyber(c.slug)).map(conEnero)
 
 export function getComparativa(slug: string) {
   return COMPARATIVAS.find(c => c.slug === slug)

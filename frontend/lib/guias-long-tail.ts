@@ -994,7 +994,7 @@ export const GUIAS_LONG_TAIL: Guia[] = [
   },
   {
     slug: 'aire-acondicionado-solo-frio-o-frio-calor',
-    seoTitulo: '¿Aire frío calor o solo frío? Cuál conviene en 2026',
+    seoTitulo: '¿Aire frío calor o solo frío? Cuál conviene en 2027',
     seoDescripcion:
       'El frío-calor enfría en verano y calefacciona en invierno; el solo frío suele costar menos. Mirá cuál te conviene antes de comprar el split.',
     titulo: 'Aire acondicionado solo frío o frío-calor: cuál conviene',
@@ -2914,7 +2914,7 @@ export const GUIAS_LONG_TAIL: Guia[] = [
   },
   {
     slug: 'ventilador-de-pie-de-techo-o-turbo',
-    seoTitulo: 'Diferencia entre ventilador y turbo: cuál conviene (2026)',
+    seoTitulo: 'Diferencia entre ventilador y turbo: cuál conviene (2027)',
     seoDescripcion:
       'El turbo tira más aire y más concentrado, pero suele hacer más ruido que uno común. Mirá cuándo conviene turbo, de pie o de techo.',
     titulo: 'Ventilador de pie, de techo o turbo: cuál conviene',
@@ -3310,7 +3310,7 @@ export const GUIAS_LONG_TAIL: Guia[] = [
   },
   {
     slug: 'cuanto-consume-un-aire-acondicionado',
-    seoTitulo: 'Aire de 3000 frigorías: consumo en watts y amperes (2026)',
+    seoTitulo: 'Aire de 3000 frigorías: consumo en watts y amperes (2027)',
     seoDescripcion:
       'Un split de 3000 frigorías ronda 1 kW a pleno, unos 4,5 amperes a 220 V. Mirá cuántos kWh son por mes y qué cambia con un inverter.',
     titulo: 'Cuánto consume un aire acondicionado y cómo calcularlo',

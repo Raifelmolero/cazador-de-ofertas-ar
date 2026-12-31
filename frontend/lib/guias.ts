@@ -292,7 +292,7 @@ export const GUIAS: Guia[] = [
   },
   {
     slug: 'cuantas-frigorias-necesito-aire-acondicionado',
-    seoTitulo: 'Cuántas frigorías necesito por m²: cálculo fácil 2026',
+    seoTitulo: 'Cuántas frigorías necesito por m²: cálculo fácil 2027',
     seoDescripcion:
       'Multiplicá m² por la altura del techo y por 50. Un cuarto de 20 m² pide unas 2.600 frigorías. Tabla de 2.250 a 6.000 y cuándo sumar más.',
     titulo: '¿Qué aire acondicionado comprar? Cálculo de frigorías por m², inverter vs on-off y consumo',
@@ -1722,7 +1722,7 @@ export const GUIAS: Guia[] = [
   },
   {
     slug: 'que-tablet-comprar',
-    seoTitulo: '¿Cuánta RAM debe tener una tablet? Guía 2026',
+    seoTitulo: '¿Cuánta RAM debe tener una tablet? Guía 2027',
     seoDescripcion:
       'Como mínimo 4 GB de RAM y 64 GB; mejor 8 y 128 para estudiar o dibujar. Qué tamaño de pantalla elegir y qué tablet conviene según el uso.',
     titulo: '¿Qué tablet comprar? Pantalla, RAM, memoria y para qué la vas a usar',

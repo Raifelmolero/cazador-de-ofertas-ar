@@ -78,8 +78,9 @@ class TestCtaPrecio(unittest.TestCase):
     def test_barra_fija_mobile(self):
         n = leer("components/NavInferior.tsx")
         self.assertIn("sm:hidden fixed", n)
-        self.assertIn("text-[17px]", n)
-        self.assertIn("w-[40%]", n)
+        # 1/1: el botón va en su fila, a todo el ancho; al costado el aviso no entraba.
+        self.assertIn("w-full !flex-nowrap", n)
+        self.assertIn("cta.url !== SIN_LINK", n)
         self.assertNotIn("scroll", n)  # fija desde el primer paint, no se esconde
 
 

@@ -28,6 +28,9 @@ const GRUPOS: [string, string, RegExp][] = [
 // Orden en pantalla (31/12): primero los regalos caros, que fueron lo que más se vendió el 18/12.
 const ORDEN = ['celulares', 'notebooks', 'tablets', 'tv', 'verano', 'aires', 'deportes', 'camaras', 'hogar']
 
+// Tarjetas visibles por rubro (31/12): con los 831 abiertos la portada medía 190 pantallas de celular.
+const A_LA_VISTA = 8
+
 export const rubroDe = (nombre: string) => (GRUPOS.find(([, , re]) => re.test(nombre)) as [string, string, RegExp])[0]
 
 export function TarjetasDestacadas({ items }: { items: Destacado[] }) {
@@ -69,7 +72,15 @@ export default function PortadaAMano() {
       {grupos.map(g => (
         <section key={g.id} id={g.id} aria-labelledby={`${g.id}-titulo`} data-seccion={`hoy_mano_${g.id}`} className="mt-6 scroll-mt-16">
           <h2 id={`${g.id}-titulo`} className="font-display text-lg sm:text-2xl font-black mb-3">{g.titulo}</h2>
-          <TarjetasDestacadas items={g.items} />
+          <TarjetasDestacadas items={g.items.slice(0, A_LA_VISTA)} />
+          {g.items.length > A_LA_VISTA && (
+            <details className="mt-2.5">
+              <summary className="presionable mb-2.5 flex min-h-11 cursor-pointer items-center justify-center rounded-full border border-yellow-400/50 text-sm font-bold text-yellow-100">
+                Ver {g.items.length - A_LA_VISTA} más
+              </summary>
+              <TarjetasDestacadas items={g.items.slice(A_LA_VISTA)} />
+            </details>
+          )}
         </section>
       ))}
       <p className="mt-4 text-xs text-zinc-500">Podemos cobrar comisión por estos links: no cambia tu precio.</p>

@@ -85,6 +85,8 @@ import { GUIA_BF_A_LANDING, esGuiaBF, fechaAR } from '@/lib/bf-guias'
 import { breadcrumbLD, itemListLD } from '@/lib/bf-jsonld'
 import { Tarjeta } from '@/components/black-friday/LandingBF'
 import { conOficial } from '@/lib/links-oficiales'
+import { SIN_LINK } from '@/lib/afiliado'
+import RegalosConLink from '@/components/RegalosConLink'
 
 /** Guías BF sin componente propio (lib/bf-guias.ts): productos de su landing (los 3 primeros) o, en la
  *  guía general, el recomendado de cada landing. Sin landing del rubro: ninguno. */
@@ -208,7 +210,11 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
     ? ofertasDeProductoGuia(g, getOfertas())
     : ofertasDeCategoriaGuia(g, getOfertas())
   // Sin accesorios ni marcas excluidas. Si no queda ninguno, no hay tira ni barra fija.
-  const ofertas = crudas.filter(p => !esAccesorioNoDestacar(p.titulo) && !esMarcaExcluida(p.titulo)).slice(0, 4)
+  // Reyes: los regalos con link propio (RegalosConLink) reemplazan la tira y la barra fija.
+  const esReyes = g.slug.startsWith('regalos-de-reyes-2027')
+  const ofertas = (esReyes ? [] : crudas).filter(p => !esAccesorioNoDestacar(p.titulo) && !esMarcaExcluida(p.titulo))
+    // 31/12: sin link propio la tarjeta queda sin botón; no se muestra.
+    .filter(p => conOficial(p.url_producto) !== SIN_LINK).slice(0, 4)
   // Barra fija de compra en celular: solo si la guía muestra ofertas reales del día.
   const destacado = ofertas.length > 0 ? elegirDestacado(ofertas) : undefined
   const equipoFijo = equipos[0]
@@ -423,6 +429,8 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
             )}
           </section>
         )}
+
+        {esReyes && <RegalosConLink seccion={`guia_${g.slug}_regalos`} />}
 
         {ofertas.length > 0 && (
           <section className="mb-8 -mx-4 sm:mx-0" aria-label="En oferta hoy">

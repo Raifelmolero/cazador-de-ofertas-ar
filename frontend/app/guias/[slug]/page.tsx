@@ -86,6 +86,7 @@ import { breadcrumbLD, itemListLD } from '@/lib/bf-jsonld'
 import { Tarjeta } from '@/components/black-friday/LandingBF'
 import { conOficial } from '@/lib/links-oficiales'
 import { SIN_LINK } from '@/lib/afiliado'
+import ProductosConLink from '@/components/ProductosConLink'
 import RegalosConLink from '@/components/RegalosConLink'
 
 /** Guías BF sin componente propio (lib/bf-guias.ts): productos de su landing (los 3 primeros) o, en la
@@ -433,6 +434,7 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
         )}
 
         {esReyes && <RegalosConLink seccion={`guia_${g.slug}_regalos`} />}
+        {!esReyes && ofertas.length === 0 && equipos.filter(e => conOficial(e.url) !== SIN_LINK).length < 3 && <ProductosConLink slug={g.slug} />}
 
         {ofertas.length > 0 && (
           <section className="mb-8 -mx-4 sm:mx-0" aria-label="En oferta hoy">

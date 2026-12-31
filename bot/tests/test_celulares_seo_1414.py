@@ -248,7 +248,7 @@ if __name__ == "__main__":
 class TestSeoGoogle(unittest.TestCase):
     def test_titulos_y_descripciones_mejorados_sin_marcas_excluidas(self):
         cta = visible("lib/cta-destacados.ts")
-        for t in ("¿Qué Samsung conviene, Galaxy A o S?", "Cuál Redmi comprar en 2026", "Mejores celulares para jugar Free Fire (2026)"):
+        for t in ("¿Qué Samsung conviene, Galaxy A o S?", "Cuál Redmi comprar en 2026", "Mejores celulares para jugar Free Fire (2027)"):
             self.assertIn(t, cta)
         comp = visible("lib/comparador.ts")
         self.assertIn("Comparador de notebooks: precio, RAM y disco de hoy", comp)

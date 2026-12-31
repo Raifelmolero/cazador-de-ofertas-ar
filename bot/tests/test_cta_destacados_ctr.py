@@ -161,7 +161,7 @@ class TestTitlesYMetas(unittest.TestCase):
             self.assertGreaterEqual(len(titulos), 3, r)
             # El último formato (sin precio) siempre entra en 60.
             self.assertLessEqual(len(titulos[-1]), 60, titulos[-1])
-            self.assertIn("2026", titulos[-1], r)
+            self.assertRegex(titulos[-1], r"202[67]", r)
             # con precio: al menos un formato entra con un precio de 7 cifras
             con = [t.replace("${coma(desde)}", "," + precio_largo) for t in titulos[:-1]]
             self.assertTrue(any(len(t) <= 60 for t in con), (r, con))

@@ -898,7 +898,7 @@ const TODAS: Comparativa[] = [
   },
   {
     slug: 'mejores-freezers',
-    seoTitulo: '¿Cuál es el mejor freezer? Horizontal o vertical 2026',
+    seoTitulo: '¿Cuál es el mejor freezer? Horizontal o vertical 2027',
     seoDescripcion:
       'Compará freezers horizontales y verticales por litros, consumo y precio en Mercado Libre, y elegí el que conviene para tu casa.',
     nombre: 'freezers',

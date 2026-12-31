@@ -193,9 +193,9 @@ export const SEO_CTA: Record<string, SeoCta> = {
   // 1.514 imp / 28 días en posición 5,3 con 0,79 por ciento de CTR: el título no decía año ni precio.
   '/guias/samsung-galaxy-a-o-s-cual-conviene': {
     titulo: desde => [
-      () => '¿Qué Samsung conviene, Galaxy A o S? Diferencias 2026',
-      () => '¿Qué Samsung es mejor, Galaxy A o S? (2026)',
-      () => '¿Qué Samsung es mejor: Galaxy A o S? Guía 2026',
+      () => '¿Qué Samsung conviene, Galaxy A o S? Diferencias 2027',
+      () => '¿Qué Samsung es mejor, Galaxy A o S? (2027)',
+      () => '¿Qué Samsung es mejor: Galaxy A o S? Guía 2027',
     ],
     descripcion: desde =>
       `El S gana en cámara de noche y potencia; el A alcanza para el uso diario y cuesta mucho menos. Mirá cuál te conviene según tu uso.`,
@@ -203,9 +203,9 @@ export const SEO_CTA: Record<string, SeoCta> = {
   // 1.494 imp / 28 días, 0,40 por ciento de CTR. El automático armaba «…comprar (2026): desde $X» (doble dos puntos).
   '/guias/que-motorola-comprar-moto-g-o-edge': {
     titulo: desde => [
-      () => '¿Qué Motorola es mejor, el Edge o el G? (2026)',
-      () => '¿Qué Motorola es mejor: Edge o G? Guía 2026',
-      () => 'Moto G o Edge: qué Motorola es mejor en 2026',
+      () => '¿Qué Motorola es mejor, el Edge o el G? (2027)',
+      () => '¿Qué Motorola es mejor: Edge o G? Guía 2027',
+      () => 'Moto G o Edge: qué Motorola es mejor en 2027',
     ],
     descripcion: desde =>
       `El Moto G es gama de entrada y media; el Edge, media-alta. Mirá las diferencias de RAM, memoria, 5G y batería y elegí el tuyo.`,
@@ -223,7 +223,7 @@ export const SEO_CTA: Record<string, SeoCta> = {
   // 3.024 imp / 28 días, 0,13 por ciento de CTR. El title del PR #85 había perdido «mejor celular para jugar».
   '/guias/mejor-celular-para-jugar': {
     titulo: desde => [
-      () => 'Mejores celulares para jugar Free Fire (2026): media y alta',
+      () => 'Mejores celulares para jugar Free Fire (2027): media y alta',
       () => 'Mejores celulares para jugar Free Fire: gama media y alta',
       () => 'Mejores celulares para jugar Free Fire en 2026',
     ],
@@ -244,8 +244,8 @@ export const SEO_CTA: Record<string, SeoCta> = {
   // Lote 2 (24/11): 1.198 imp / 28 días en posición 6,0.
   '/guias/google-tv-roku-tizen-o-webos-cual-conviene': {
     titulo: desde => [
-      () => '¿Qué es mejor: webOS, Roku o Google TV? (2026)',
-      () => '¿Qué es mejor, Roku o webOS? Guía 2026',
+      () => '¿Qué es mejor: webOS, Roku o Google TV? (2027)',
+      () => '¿Qué es mejor, Roku o webOS? Guía 2027',
       () => 'Roku, webOS o Google TV: cuál es mejor en 2026',
     ],
     descripcion: desde =>

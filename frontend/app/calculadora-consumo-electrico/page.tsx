@@ -20,7 +20,7 @@ const URL = `${DEALS_URL}/calculadora-consumo-electrico`
 // 24/11 (ctr-cta): 1.510 impresiones y 0,33 % de CTR en 28 días. El título nombra lo que se busca
 // («cuánto gasta / consume cada aparato») además de kWh.
 // 28/12: 3.725 impresiones y 0,1 % de CTR. Nombra «consumo eléctrico» y «cuánto gasta».
-const TITULO = 'Consumo eléctrico 2026: cuánto gasta cada aparato (kWh)'
+const TITULO = 'Consumo eléctrico 2027: cuánto gasta cada aparato (kWh)'
 const DESCRIPCION =
   '¿Cuánto gasta tu aire, heladera o estufa? Poné watts y horas de uso y mirá los kWh por mes y cuánto suman en tu factura. Gratis.'
 

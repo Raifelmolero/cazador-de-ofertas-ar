@@ -1,5 +1,6 @@
 // Portada (28/12): solo productos con el link que Raifel generó a mano. Sin precios: el precio se ve en Mercado Libre.
 // Las fotos (data/fotos-manuales.json) se leyeron de cada ficha el 28/12; ahí no entran los que no tenían oferta.
+import Link from 'next/link'
 import manuales from '@/data/links-manuales.json'
 import fotos from '@/data/fotos-manuales.json'
 import BuscadorAMano from '@/components/BuscadorAMano'
@@ -66,9 +67,9 @@ export default function PortadaAMano() {
       <BuscadorAMano />
       <nav aria-label="Rubros destacados" className="mt-3 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
         {/* Reyes: hasta el 6/1. */}
-        <a href="/guias/regalos-de-reyes-2027-segun-presupuesto" data-seccion="hoy_chip_reyes" className="presionable flex min-h-11 shrink-0 items-center rounded-full bg-yellow-400 px-4 text-sm font-black text-black">
+        <Link href="/guias/regalos-de-reyes-2027-segun-presupuesto" data-seccion="hoy_chip_reyes" className="presionable flex min-h-11 shrink-0 items-center rounded-full bg-yellow-400 px-4 text-sm font-black text-black">
           🎁 Reyes
-        </a>
+        </Link>
         {grupos.map(g => (
           <a key={g.id} href={`#${g.id}`} className="chip presionable flex min-h-11 shrink-0 items-center rounded-full border border-yellow-400/50 bg-yellow-400/10 px-4 text-sm font-bold text-yellow-100">
             {g.titulo}

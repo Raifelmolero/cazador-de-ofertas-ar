@@ -43,7 +43,6 @@ export default function BuscadorAMano() {
     const q = new URLSearchParams(window.location.search).get('q')
     if (!q || !ref.current) return
     ref.current.value = q
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- leer la URL solo existe en el cliente
     buscar(q)
   }, [])
 

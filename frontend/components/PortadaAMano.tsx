@@ -2,6 +2,7 @@
 // Las fotos (data/fotos-manuales.json) se leyeron de cada ficha el 28/12; ahí no entran los que no tenían oferta.
 import manuales from '@/data/links-manuales.json'
 import fotos from '@/data/fotos-manuales.json'
+import BuscadorAMano from '@/components/BuscadorAMano'
 
 export interface Destacado { id: string; nombre: string; link: string; foto: string }
 
@@ -62,6 +63,7 @@ export default function PortadaAMano() {
         Ofertas en <span className="text-yellow-400">tecnología, verano y hogar</span>
       </h1>
       <p className="mt-1.5 text-sm text-zinc-400">Tocá un producto para ver el precio de hoy en Mercado Libre.</p>
+      <BuscadorAMano />
       <nav aria-label="Rubros destacados" className="mt-3 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
         {/* Reyes: hasta el 6/1. */}
         <a href="/guias/regalos-de-reyes-2027-segun-presupuesto" data-seccion="hoy_chip_reyes" className="presionable flex min-h-11 shrink-0 items-center rounded-full bg-yellow-400 px-4 text-sm font-black text-black">

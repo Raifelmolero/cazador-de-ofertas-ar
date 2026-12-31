@@ -1,0 +1,5 @@
+# Links generados a mano (botón Compartir). Uno por renglón: id del producto y el link, tal cual se pega.
+# Ejemplo:
+#   MLA1234567890 https://meli.la/abc1234
+# También sirve pegar la dirección de la publicación en vez del id.
+# Después: python tools/sumar_links_nuevos.py

@@ -17,6 +17,8 @@ import EnlaceNavidad from '@/components/EnlaceNavidad'
 import RegaloNavidadPresupuesto from '@/components/RegaloNavidadPresupuesto'
 import { enlaceNavidadVigente, FAQ_ENVIO_NAVIDAD } from '@/lib/navidad-post-bf'
 import { conOficial } from '@/lib/links-oficiales'
+import { SIN_LINK } from '@/lib/afiliado'
+import { MARCAS_EXCLUIDAS_CTA } from '@/lib/cta-destacados'
 
 const DEALS_URL = 'https://cazadordeofertas.com.ar'
 const TELEGRAM_URL = 'https://t.me/cazadordeofertasar'
@@ -46,6 +48,8 @@ const BUSCAN: Record<PresupuestoArmado['p']['comparador'], string> = {
 }
 const titulo = (x: PresupuestoArmado) => `Mejor ${nombre(x)} hasta $${x.p.texto} hoy en Mercado Libre`
 const specsDe = (e: Equipo) => Object.values(e.specs).join(' · ')
+/** 31/12: solo los equipos con link propio tienen botón. */
+const conBoton = (e: Equipo) => conOficial(e.url) !== SIN_LINK
 
 function resumen(x: PresupuestoArmado, hoy: string): string {
   const r = x.recomendado
@@ -137,7 +141,19 @@ export default async function PresupuestoPage({ params }: { params: Promise<{ sl
     .map(c => publicados.filter(o => o.p.comparador === c).sort((a, b) => Math.abs(a.p.hasta - x.p.hasta) - Math.abs(b.p.hasta - x.p.hasta))[0])
     .filter(o => o !== undefined)
   const duelos = duelosConPrecio().filter(d => d.duelo.comparador === x.p.comparador && Math.min(d.a.desde, d.b.desde) <= x.p.hasta).slice(0, 5)
-  const alta = x.franjaAlta.filter(e => e !== x.recomendado)
+  // 31/12 (Clarity: tarjetas sin botón en la primera pantalla): si el recomendado no tiene link propio,
+  // los botones van al que más trae entre los que sí lo tienen, con su nombre.
+  const paraComprar = conBoton(x.recomendado)
+    ? x.recomendado
+    : x.equipos.find(e => conBoton(e) && e.marca !== 'Otra' && !MARCAS_EXCLUIDAS_CTA.test(e.titulo))
+  const textoBoton = !paraComprar
+    ? ''
+    : paraComprar === x.recomendado
+    ? `Ver ${fem ? 'la' : 'el'} que más trae a ${pesos(paraComprar.precio)} en Mercado Libre 🛒`
+    : `Ver ${paraComprar.titulo.split(' ').slice(0, 4).join(' ')} a ${pesos(paraComprar.precio)} 🛒`
+  // Franja alta: primero los que se pueden comprar desde acá.
+  const altaConBoton = x.equipos.filter(e => conBoton(e) && e.precio >= x.p.hasta * 0.6 && e.marca !== 'Otra' && !MARCAS_EXCLUIDAS_CTA.test(e.titulo))
+  const alta = [...new Set([...altaConBoton, ...x.franjaAlta])].filter(e => e !== x.recomendado && e !== paraComprar).slice(0, 3)
 
   const faqs = [
     { q: `¿Cuál es ${fem ? 'la mejor' : 'el mejor'} ${nombre(x)} hasta $${x.p.texto}?`, a: resumen(x, hoy) },
@@ -200,16 +216,16 @@ export default async function PresupuestoPage({ params }: { params: Promise<{ sl
           <p className="mt-3 text-sm text-zinc-500">
             <LastUpdated scrapedAt={getScrapedAt().toISOString()} />.
           </p>
-          <div data-seccion="mejor_arriba" className="mt-5">
+          {paraComprar && <div data-seccion="mejor_arriba" className="mt-5">
             <a
-              href={conOficial(x.recomendado.url)}
+              href={conOficial(paraComprar.url)}
               target="_blank"
               rel="noopener noreferrer sponsored"
               className="inline-flex w-full items-center justify-center rounded-xl bg-yellow-400 hover:bg-yellow-300 px-5 py-3 font-black text-black transition-colors sm:w-auto"
             >
-              Ver {fem ? 'la' : 'el'} que más trae a {pesos(x.recomendado.precio)} en Mercado Libre 🛒
+              {textoBoton}
             </a>
-          </div>
+          </div>}
         </div>
       </section>
 
@@ -217,14 +233,14 @@ export default async function PresupuestoPage({ params }: { params: Promise<{ sl
         <section className="mb-8 rounded-2xl border border-yellow-400/30 bg-yellow-400/5 px-5 py-4">
           <h2 className="font-display text-xl sm:text-2xl font-black mb-2">Respuesta rápida</h2>
           <p className="text-zinc-200 leading-relaxed [text-wrap:pretty]"><ResumenConLinks x={x} hoy={hoy} /></p>
-          <a
-            href={conOficial(x.recomendado.url)}
+          {paraComprar && <a
+            href={conOficial(paraComprar.url)}
             target="_blank"
             rel="noopener noreferrer sponsored"
             className="mt-3 inline-flex items-center justify-center rounded-xl bg-yellow-400 hover:bg-yellow-300 px-5 py-3 font-black text-black transition-colors"
           >
-            Ver {fem ? 'la' : 'el'} que más trae a {pesos(x.recomendado.precio)} en Mercado Libre 🛒
-          </a>
+            {textoBoton}
+          </a>}
         </section>
 
         {/* Del Black Friday a Navidad: debajo del CTA principal, para no taparlo */}
@@ -234,7 +250,8 @@ export default async function PresupuestoPage({ params }: { params: Promise<{ sl
         <section className="mb-8">
           <ul className="grid gap-3 sm:grid-cols-2">
             <Tarjeta e={x.recomendado} destacado={fem ? 'La que más trae' : 'El que más trae'} />
-            {x.masBarato !== x.recomendado && <Tarjeta e={x.masBarato} destacado="Menor precio de la lista" />}
+            {paraComprar && paraComprar !== x.recomendado && <Tarjeta e={paraComprar} destacado="Con compra directa" />}
+            {x.masBarato !== x.recomendado && x.masBarato !== paraComprar && <Tarjeta e={x.masBarato} destacado="Menor precio de la lista" />}
           </ul>
         </section>
 

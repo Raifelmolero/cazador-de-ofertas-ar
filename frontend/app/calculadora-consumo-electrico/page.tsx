@@ -3,6 +3,7 @@ import GuiasNavidad from '@/components/GuiasNavidad'
 import Link from 'next/link'
 import CalculadoraConsumo, { type OfertaEquipo } from '@/components/CalculadoraConsumo'
 import Footer from '@/components/Footer'
+import ProductosConLink from '@/components/ProductosConLink'
 import TopOfertasHoy from '@/components/TopOfertasHoy'
 import CtaOfertaDestacada from '@/components/CtaOfertaDestacada'
 import { ctaConsumo } from '@/lib/calc-ofertas'
@@ -142,6 +143,12 @@ export default function CalculadoraConsumoPage() {
         )}
 
         <CalculadoraConsumo ofertas={ofertas} busquedas={busquedas} landings={landings} />
+
+        {/* 31/12: equipos con botón (link propio) justo debajo del cálculo. */}
+        <div className="mt-8">
+          <ProductosConLink slug="aire-acondicionado" seccion="consumo_con_link_aires" />
+          <ProductosConLink slug="heladera" seccion="consumo_con_link_heladeras" />
+        </div>
 
         {/* Mismo cuadro que la calculadora de comisiones, con equipos que gastan menos luz
             (lote ctr-cta 24/11: 1.510 impresiones y 0,33 % de CTR en 28 días). Desde el 25/11

@@ -9,7 +9,7 @@ import type { Metadata } from 'next'
 import { tituloSeo, descripcionSeo } from '@/lib/seo'
 import Footer from '@/components/Footer'
 import LastUpdated from '@/components/LastUpdated'
-import { paginaML } from '@/lib/afiliado'
+import { paginaML, SIN_LINK } from '@/lib/afiliado'
 import OfertaCard, { type OfertaLight } from '@/components/OfertaCard'
 import { getOfertas, getScrapedAt } from '@/lib/productos'
 import { slugPorId } from '@/lib/seguimiento'
@@ -87,6 +87,16 @@ const FAQS = [
 function esReciente(precioVisto: string | undefined, scrapedAt: string): boolean {
   const d = diasDesde(precioVisto ?? scrapedAt)
   return d !== null && d <= DIAS_PRECIO_RECIENTE
+}
+
+/** Enlace dentro de una frase: sin link propio queda el texto (antes el <a> se ocultaba y la frase quedaba cortada). */
+function LinkML({ href, children }: { href: string; children: React.ReactNode }) {
+  if (href === SIN_LINK) return <span>{children}</span>
+  return (
+    <a href={href} rel="sponsored nofollow noopener" target="_blank" className="text-yellow-400 hover:underline">
+      {children}
+    </a>
+  )
 }
 
 export default function CuponesPage() {
@@ -197,7 +207,7 @@ export default function CuponesPage() {
           </div>
           <p className="text-zinc-200 leading-relaxed">
             No hay un código mágico que sirva para todos. Los cupones de Mercado Libre se ven con tu cuenta en{' '}
-            <a href={paginaML('https://www.mercadolibre.com.ar/cupones')} target="_blank" rel="sponsored nofollow noopener" className={a}>mercadolibre.com.ar/cupones</a>, cada uno con sus condiciones, y en general se usa uno por compra. Acá no
+            <LinkML href={paginaML('https://www.mercadolibre.com.ar/cupones')}>mercadolibre.com.ar/cupones</LinkML>, cada uno con sus condiciones, y en general se usa uno por compra. Acá no
             vas a encontrar códigos inventados: te explicamos dónde están los reales y cómo comprobar que el precio
             con descuento sea de verdad bajo.
           </p>
@@ -223,7 +233,7 @@ export default function CuponesPage() {
             <h2 className="font-display text-xl sm:text-2xl font-black mb-3 text-zinc-100">1. La página oficial de cupones</h2>
             <p>
               Mercado Libre tiene una sección de cupones en{' '}
-              <a href={paginaML('https://www.mercadolibre.com.ar/cupones')} rel="sponsored nofollow noopener" target="_blank" className={a}>mercadolibre.com.ar/cupones</a>.
+              <LinkML href={paginaML('https://www.mercadolibre.com.ar/cupones')}>mercadolibre.com.ar/cupones</LinkML>.
               Sin sesión iniciada te redirige al login: los cupones son por usuario, así que dos personas pueden ver
               cupones distintos el mismo día. Revisala antes de pagar, no después.
             </p>
@@ -232,7 +242,7 @@ export default function CuponesPage() {
           <section>
             <h2 className="font-display text-xl sm:text-2xl font-black mb-3 text-zinc-100">Cómo usar un cupón de Mercado Libre, paso a paso</h2>
             <ol className="space-y-2 list-decimal pl-5">
-              <li>Iniciá sesión y entrá a <a href={paginaML('https://www.mercadolibre.com.ar/cupones')} rel="sponsored nofollow noopener" target="_blank" className={a}>mercadolibre.com.ar/cupones</a> para ver los cupones de tu cuenta.</li>
+              <li>Iniciá sesión y entrá a <LinkML href={paginaML('https://www.mercadolibre.com.ar/cupones')}>mercadolibre.com.ar/cupones</LinkML> para ver los cupones de tu cuenta.</li>
               <li>Leé las condiciones de cada uno: vigencia, productos alcanzados y tope máximo de descuento.</li>
               <li>Elegí un producto que entre en esas condiciones y chequeá que el precio base sea bueno (abajo te decimos cómo).</li>
               <li>Antes de confirmar el pago, mirá el resumen de la compra: el descuento del cupón tiene que figurar ahí. Si no figura, ese cupón no aplica.</li>
@@ -244,7 +254,7 @@ export default function CuponesPage() {
             <h2 className="font-display text-xl sm:text-2xl font-black mb-3 text-zinc-100">2. Cómo son las condiciones de un cupón</h2>
             <p>
               Tomamos como ejemplo los legales publicados en{' '}
-              <a href={paginaML('https://www.mercadolibre.com.ar/ofertas/cuponera')} rel="sponsored nofollow noopener" target="_blank" className={a}>la cuponera de Mercado Libre</a>{' '}
+              <LinkML href={paginaML('https://www.mercadolibre.com.ar/ofertas/cuponera')}>la cuponera de Mercado Libre</LinkML>{' '}
               (son de una campaña de 2022, ya vencida; no copiamos sus códigos porque no sirven). Ahí se ve la
               estructura típica: un plazo de vigencia, productos seleccionados, descuento sobre el total de la compra
               sin incluir el envío, un tope máximo de descuento por cupón y 1 cupón por transacción.
@@ -271,7 +281,7 @@ export default function CuponesPage() {
             <p>
               Muchos “descuentos” de Mercado Libre no son cupones sino beneficios por suscripción o por medio de pago.
               En la{' '}
-              <a href={paginaML('https://www.mercadolibre.com.ar/l/promociones')} rel="sponsored nofollow noopener" target="_blank" className={a}>página de promociones</a>{' '}
+              <LinkML href={paginaML('https://www.mercadolibre.com.ar/l/promociones')}>página de promociones</LinkML>{' '}
               de Mercado Libre figuran, según el día:
             </p>
             <ul className="mt-3 space-y-2 list-disc pl-5">
@@ -381,7 +391,7 @@ export default function CuponesPage() {
         <ul className="text-sm space-y-1 list-disc pl-5 text-zinc-400">
           {FUENTES.map(f => (
             <li key={f.href}>
-              <a href={f.href.startsWith('https://www.') ? paginaML(f.href) : f.href} rel="sponsored nofollow noopener" target="_blank" className={a}>{f.txt}</a>
+              <LinkML href={f.href.startsWith('https://www.') ? paginaML(f.href) : f.href}>{f.txt}</LinkML>
             </li>
           ))}
         </ul>

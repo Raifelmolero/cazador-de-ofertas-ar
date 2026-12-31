@@ -217,7 +217,9 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
     .filter(p => conOficial(p.url_producto) !== SIN_LINK).slice(0, 4)
   // Barra fija de compra en celular: solo si la guía muestra ofertas reales del día.
   const destacado = ofertas.length > 0 ? elegirDestacado(ofertas) : undefined
-  const equipoFijo = equipos[0]
+  // 31/12: primero los que tienen botón (link propio); la barra fija solo con uno de esos.
+  const equiposVista = [...equipos].sort((a, b) => Number(conOficial(b.url) !== SIN_LINK) - Number(conOficial(a.url) !== SIN_LINK))
+  const equipoFijo = equipos.find(e => conOficial(e.url) !== SIN_LINK)
   // Los /vs y /mejor solo existen mientras tienen precio: un link a uno que hoy no está sería un 404.
   const vivos = new Set([
     ...duelosConPrecio().map(x => `/vs/${x.duelo.slug}`),
@@ -476,7 +478,7 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
             <p className="text-xs font-bold tracking-widest text-yellow-400 mb-1">🔥 PRECIOS DE HOY EN MERCADO LIBRE</p>
             <h2 className="font-display text-lg sm:text-xl font-black mb-3">{g.equipos!.titulo}</h2>
             <ul className="space-y-2">
-              {equipos.map(e => (
+              {equiposVista.map(e => (
                 <li key={e.id}>
                   {/* Toda la fila es el link: Clarity 17/11, se tocaba «Precio de referencia» sin respuesta */}
                   <a href={conOficial(e.url)} target="_blank" rel="sponsored nofollow noopener" data-seccion={`guia_${g.slug}_equipo_fila`} className="group flex gap-3 rounded-xl border border-zinc-800 bg-zinc-900/60 p-3 hover:border-yellow-400/50 transition-colors">

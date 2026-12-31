@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-30T18:16:44+00:00",
+  "generado": "2026-12-31T18:23:45+00:00",
   "departamentos": [
     {
       "id": "publicacion",
@@ -181,7 +181,7 @@
       "automatico": true,
       "frecuencia": "Diario (08:00)",
       "badge": "Diario 08:00",
-      "ultima_actividad": "2026-12-30T18:16:43+00:00",
+      "ultima_actividad": "2026-12-31T18:23:45+00:00",
       "ventana_horas": 26,
       "agentes": [
         {
@@ -193,7 +193,7 @@
       "entregas": [
         {
           "fecha": "",
-          "titulo": "✖ Última publicación hace 62 h"
+          "titulo": "✖ Última publicación hace 86 h"
         },
         {
           "fecha": "",
@@ -205,7 +205,7 @@
         },
         {
           "fecha": "",
-          "titulo": "✔ Sin vulnerabilidades altas"
+          "titulo": "✖ npm audit encontró vulnerabilidades altas o críticas"
         }
       ]
     },

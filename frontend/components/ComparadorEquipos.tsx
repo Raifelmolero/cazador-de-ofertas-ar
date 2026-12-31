@@ -12,12 +12,13 @@ import type { Equipo, FiltroSpec, Rango } from '@/lib/comparador'
 const rangoOficial = (e: Pick<Equipo, 'tienda_oficial'>) => (e.tienda_oficial === true ? 0 : e.tienda_oficial === false ? 2 : 1)
 import { etiquetaEdad } from '@/lib/frescura'
 import { conOficial } from '@/lib/links-oficiales'
+import { SIN_LINK } from '@/lib/afiliado'
 
 const pesos = (n: number) => `$${n.toLocaleString('es-AR')}`
 const diaMes = (iso: string) => iso.slice(8, 10) + '/' + iso.slice(5, 7)
 const MAX_COMPARAR = 3
 
-type Orden = 'precio' | 'precio-desc' | 'descuento' | 'minimo'
+type Orden = 'comprar' | 'precio' | 'precio-desc' | 'descuento' | 'minimo'
 
 function Chip({ activo, onClick, children }: { activo: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
@@ -37,6 +38,8 @@ function Chip({ activo, onClick, children }: { activo: boolean; onClick: () => v
 /** Cuánto arriba de su precio habitual está hoy (null si no hay mínimo). */
 const sobreMinimo = (e: Equipo) => (e.minimo ? Math.round((e.precio / e.minimo - 1) * 100) : null)
 
+const conBoton = (e: Equipo) => Number(conOficial(e.url) !== SIN_LINK)
+
 export default function ComparadorEquipos({
   equipos,
   rangos,
@@ -54,7 +57,7 @@ export default function ComparadorEquipos({
   const [marca, setMarca] = useState<string | null>(null)
   const [minimos, setMinimos] = useState<Record<string, number>>({})
   const [soloOferta, setSoloOferta] = useState(false)
-  const [orden, setOrden] = useState<Orden>('precio')
+  const [orden, setOrden] = useState<Orden>('comprar')
   const [comparar, setComparar] = useState<string[]>([])
 
   const marcas = useMemo(() => {
@@ -75,7 +78,9 @@ export default function ComparadorEquipos({
     )
     const s = [...f]
     // rangoOficial: desempate de smart TV (oficial → sin dato → no oficial); en otros rubros es 1 para todos.
-    if (orden === 'precio-desc') s.sort((a, b) => b.precio - a.precio || rangoOficial(a) - rangoOficial(b))
+    // Los que tienen link generado a mano primero (el resto no muestra botón); adentro, por precio.
+    if (orden === 'comprar') s.sort((a, b) => conBoton(b) - conBoton(a))
+    else if (orden === 'precio-desc') s.sort((a, b) => b.precio - a.precio || rangoOficial(a) - rangoOficial(b))
     else if (orden === 'descuento') s.sort((a, b) => (b.descuento ?? -1) - (a.descuento ?? -1) || rangoOficial(a) - rangoOficial(b))
     else if (orden === 'minimo') s.sort((a, b) => (sobreMinimo(a) ?? 999) - (sobreMinimo(b) ?? 999) || rangoOficial(a) - rangoOficial(b) || a.precio - b.precio)
     return s
@@ -143,6 +148,7 @@ export default function ComparadorEquipos({
               onChange={e => setOrden(e.target.value as Orden)}
               className="ml-1 rounded-lg border border-zinc-700 bg-zinc-950 px-2 py-1 text-zinc-200"
             >
+              <option value="comprar">Con compra directa primero</option>
               <option value="precio">Menor precio primero</option>
               <option value="precio-desc">Más caro primero</option>
               <option value="descuento">Mayor descuento</option>

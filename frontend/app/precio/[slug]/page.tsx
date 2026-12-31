@@ -17,7 +17,7 @@ import { COMPARATIVAS } from '@/lib/comparativas'
 import { ofertasDeCategoria } from '@/lib/categorias'
 import { NICHOS } from '@/lib/nichos'
 import { preciosHoyVisibles, seguidosDe } from '@/lib/preciohoy'
-import { conEtiqueta, ETIQUETA_JSONLD } from '@/lib/afiliado'
+import { conEtiqueta, ETIQUETA_JSONLD, SIN_LINK } from '@/lib/afiliado'
 import { marcaDeTitulo } from '@/lib/marca-producto'
 import { miniaturaML } from '@/lib/imagenml'
 import { nombreCorto as nombreTarjeta } from '@/lib/nombrecorto'
@@ -200,7 +200,38 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
   const enMinimo = enOferta && !historialCorto && hoy <= piso.min
   const cat = categoriaDeSeguido(s)
   // Si hoy no está en oferta, mostramos las de su categoría que sí lo están
-  const alternativas = !enOferta && cat ? sinOmen(ofertasDeCategoria(cat)).filter(o => o.id_ml !== s.id).slice(0, 4) : []
+  const tieneLink = conOficial(s.url) !== SIN_LINK
+  // Solo las que tienen link generado a mano, entre la mitad y el doble de precio, las más parecidas primero.
+  const alternativas = (!enOferta || !tieneLink) && cat
+    ? sinOmen(ofertasDeCategoria(cat))
+        .filter(o => o.id_ml !== s.id && conOficial(o.url_producto) !== SIN_LINK && o.precio_actual >= hoy / 2 && o.precio_actual <= hoy * 2)
+        .sort((a, b) => Math.abs(a.precio_actual - hoy) - Math.abs(b.precio_actual - hoy))
+        .slice(0, 4)
+    : []
+  // Sin link propio la ficha no tiene botón: las parecidas que sí se pueden comprar van en ese lugar.
+  const bloqueAlternativas = alternativas.length > (tieneLink ? 0 : 1) && (
+          <section className="mb-8" aria-label="En oferta hoy">
+            <p className="text-xs font-bold tracking-widest text-yellow-400 mb-2">{tieneLink ? '🔥 OTROS DE ESTA CATEGORÍA' : '🛒 PARECIDOS CON COMPRA DIRECTA'}</p>
+            <ul className="grid grid-cols-2 gap-3">
+              {alternativas.map(p => (
+                <li key={p.id_ml} className="min-w-0 rounded-2xl border border-zinc-800 bg-zinc-900 p-2">
+                  <a href={conOficial(p.url_producto)} rel="sponsored nofollow noopener" target="_blank" className="group flex h-full flex-col">
+                    <div className="h-28 shrink-0 rounded-xl bg-white overflow-hidden">
+                      {p.url_imagen && (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={miniaturaML(p.url_imagen, 'chica')} alt="" width={160} height={112} sizes="(min-width: 768px) 360px, 50vw" loading="lazy" decoding="async" className="w-full h-full object-contain p-1" />
+                      )}
+                    </div>
+                    <p className="mt-2 text-base leading-snug text-zinc-300 line-clamp-2">{nombreTarjeta(p.titulo)}</p>
+                    <p className="mt-1 text-lg font-black tabular-nums text-yellow-400">{precio(p.precio_actual)}</p>
+                    <UltVerificacion fecha={p.precio_visto} />
+                    <span className="mt-auto pt-2"><span className={BOTON_ML}>Ver en Mercado Libre</span></span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
   const comparativas = cat ? COMPARATIVAS.filter(c => c.categoria === cat.slug).slice(0, 3) : []
   const nicho = cat ? NICHOS.find(n => n.categorias.includes(cat.slug)) : undefined
   const preciosHoy = preciosHoyVisibles().filter(
@@ -413,6 +444,7 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
         >
           Ver en Mercado Libre
         </a>
+        {!tieneLink && bloqueAlternativas}
         {/* Sin reseñas ni estrellas propias (ni en schema): remitimos a las opiniones reales de la publicación. */}
         <p className="mb-4 text-sm text-zinc-400">
           ¿Qué dicen quienes ya lo compraron?{' '}
@@ -469,29 +501,7 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
           <AlertaCTA id={s.id} className="mt-4" />
         </section>
 
-        {alternativas.length > 0 && (
-          <section className="mb-8" aria-label="En oferta hoy">
-            <p className="text-xs font-bold tracking-widest text-yellow-400 mb-2">🔥 OTROS DE ESTA CATEGORÍA</p>
-            <ul className="grid grid-cols-2 gap-3">
-              {alternativas.map(p => (
-                <li key={p.id_ml} className="min-w-0 rounded-2xl border border-zinc-800 bg-zinc-900 p-2">
-                  <a href={conOficial(p.url_producto)} rel="sponsored nofollow noopener" target="_blank" className="group flex h-full flex-col">
-                    <div className="h-28 shrink-0 rounded-xl bg-white overflow-hidden">
-                      {p.url_imagen && (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={miniaturaML(p.url_imagen, 'chica')} alt="" width={160} height={112} sizes="(min-width: 768px) 360px, 50vw" loading="lazy" decoding="async" className="w-full h-full object-contain p-1" />
-                      )}
-                    </div>
-                    <p className="mt-2 text-base leading-snug text-zinc-300 line-clamp-2">{nombreTarjeta(p.titulo)}</p>
-                    <p className="mt-1 text-lg font-black tabular-nums text-yellow-400">{precio(p.precio_actual)}</p>
-                    <UltVerificacion fecha={p.precio_visto} />
-                    <span className="mt-auto pt-2"><span className={BOTON_ML}>Ver en Mercado Libre</span></span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
+        {tieneLink && bloqueAlternativas}
 
         <TambienTeServira items={combinalo} titulo="Combinalo con" seccion="precio_combinalo" />
         <TambienTeServira items={tambien} extras={tambienExtras} seccion="precio_tambien" />

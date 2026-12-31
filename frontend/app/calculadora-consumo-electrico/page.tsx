@@ -19,9 +19,10 @@ const DEALS_URL = 'https://cazadordeofertas.com.ar'
 const URL = `${DEALS_URL}/calculadora-consumo-electrico`
 // 24/11 (ctr-cta): 1.510 impresiones y 0,33 % de CTR en 28 días. El título nombra lo que se busca
 // («cuánto gasta / consume cada aparato») además de kWh.
-const TITULO = 'Calculadora de luz 2026: cuánto gasta tu aire o heladera'
+// 28/12: 3.725 impresiones y 0,1 % de CTR. Nombra «consumo eléctrico» y «cuánto gasta».
+const TITULO = 'Consumo eléctrico 2026: cuánto gasta cada aparato (kWh)'
 const DESCRIPCION =
-  'Poné watts y horas de uso y mirá cuántos kWh gasta tu aire, heladera o estufa y cuánto pagás por mes. Gratis: calculalo en segundos.'
+  '¿Cuánto gasta tu aire, heladera o estufa? Poné watts y horas de uso y mirá los kWh por mes y cuánto suman en tu factura. Gratis.'
 
 export const metadata: Metadata = {
   title: tituloSeo(TITULO, [t => `${t} | Cazador de Ofertas`, t => t]),

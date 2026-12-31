@@ -994,9 +994,9 @@ export const GUIAS_LONG_TAIL: Guia[] = [
   },
   {
     slug: 'aire-acondicionado-solo-frio-o-frio-calor',
-    seoTitulo: 'Aire acondicionado frío calor o solo frío: diferencia',
+    seoTitulo: '¿Aire frío calor o solo frío? Cuál conviene en 2026',
     seoDescripcion:
-      'El frío-calor también calefacciona en invierno; el solo frío suele costar menos. Mirá cuál te conviene y qué revisar antes de pagar el split.',
+      'El frío-calor enfría en verano y calefacciona en invierno; el solo frío suele costar menos. Mirá cuál te conviene antes de comprar el split.',
     titulo: 'Aire acondicionado solo frío o frío-calor: cuál conviene',
     descripcion:
       'Diferencia entre un split solo frío y uno frío-calor (bomba de calor): para qué sirve cada uno, qué clima te conviene y cuándo vale la pena pagar de más.',
@@ -2914,9 +2914,9 @@ export const GUIAS_LONG_TAIL: Guia[] = [
   },
   {
     slug: 'ventilador-de-pie-de-techo-o-turbo',
-    seoTitulo: 'Ventilador o turbo: diferencias y cuál conviene en 2026',
+    seoTitulo: 'Diferencia entre ventilador y turbo: cuál conviene (2026)',
     seoDescripcion:
-      'Turbo, de pie o de techo: cuál mueve más aire, cuál hace menos ruido y cuál conviene para el dormitorio, el living o la oficina.',
+      'El turbo tira más aire y más concentrado, pero suele hacer más ruido que uno común. Mirá cuándo conviene turbo, de pie o de techo.',
     titulo: 'Ventilador de pie, de techo o turbo: cuál conviene',
     descripcion:
       'Diferencias entre ventilador de pie, de techo y turbo: cuánto aire mueven, ruido, instalación, consumo y cuál conviene para el dormitorio, el living o la oficina.',
@@ -3310,9 +3310,9 @@ export const GUIAS_LONG_TAIL: Guia[] = [
   },
   {
     slug: 'cuanto-consume-un-aire-acondicionado',
-    seoTitulo: '¿Cuánto consume un aire de 3000 frigorías? kWh por mes 2026',
+    seoTitulo: 'Aire de 3000 frigorías: consumo en watts y amperes (2026)',
     seoDescripcion:
-      'Un split de 3000 frigorías ronda 1 kW a pleno: mirá cuántos kWh son por mes según las horas de uso y qué cambia con un inverter.',
+      'Un split de 3000 frigorías ronda 1 kW a pleno, unos 4,5 amperes a 220 V. Mirá cuántos kWh son por mes y qué cambia con un inverter.',
     titulo: 'Cuánto consume un aire acondicionado y cómo calcularlo',
     descripcion:
       'Cómo calcular cuánta luz gasta un aire acondicionado: potencia en watts, horas de uso, diferencia entre inverter y convencional, etiqueta de eficiencia y trucos para gastar menos.',
@@ -3326,6 +3326,7 @@ export const GUIAS_LONG_TAIL: Guia[] = [
           'Buscá la potencia eléctrica (consumo) en watts en la ficha o en la etiqueta de eficiencia. No es lo mismo que las frigorías, que miden cuánto enfría.',
           'Multiplicá watts × horas por día × días de uso y dividí por 1000: eso son los kWh del mes.',
           'Multiplicá los kWh por el precio del kWh que figura en tu factura. Con la calculadora de consumo eléctrico del sitio lo hacés en un paso.',
+          'En amperes: dividí los watts por 220. Un equipo que toma 1.000 W usa cerca de 4,5 A (aproximado; el arranque de un equipo convencional pide bastante más). El dato exacto figura en la etiqueta o el manual.',
         ],
       },
       {

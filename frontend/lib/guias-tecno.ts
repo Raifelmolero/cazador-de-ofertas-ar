@@ -354,6 +354,9 @@ export const GUIAS_TECNO: Guia[] = [
   },
   {
     slug: 'iphone-o-samsung-cual-conviene-argentina',
+    seoTitulo: '¿Qué es mejor, iPhone o Samsung? Cuál conviene en 2026',
+    seoDescripcion:
+      'Por precio gana Samsung; por reventa y duración, iPhone. Compará actualizaciones, service y ecosistema antes de elegir en Argentina.',
     titulo: 'iPhone o Samsung: cuál conviene comprar en Argentina',
     descripcion:
       'iPhone o Samsung Galaxy en Argentina: precio, años de actualizaciones, reventa, service y ecosistema. Con los precios de hoy y duelos modelo a modelo.',

@@ -73,7 +73,7 @@ export const DUELOS: Duelo[] = [
   { slug: 'samsung-galaxy-a16-vs-galaxy-a17', comparador: 'celulares', a: GALAXY_A16, b: GALAXY_A17, contexto: 'Dos de los Samsung más vendidos: cuánto más sale el modelo nuevo frente al anterior.' },
   { slug: 'samsung-galaxy-a07-vs-galaxy-a16', comparador: 'celulares', a: GALAXY_A07, b: GALAXY_A16, contexto: 'Los Samsung de entrada: si te alcanza con lo básico o conviene subir un escalón.' },
   { slug: 'samsung-galaxy-a37-vs-galaxy-a57', comparador: 'celulares', a: GALAXY_A37, b: GALAXY_A57, contexto: 'La gama media alta de Samsung: cuánto separa al A37 del A57 hoy.' },
-  { slug: 'moto-g06-vs-moto-g15', comparador: 'celulares', a: MOTO_G06, b: MOTO_G15, contexto: 'Los Motorola de menor precio: qué ganás pagando el G15 en vez del G06.' },
+  { slug: 'moto-g06-vs-moto-g15', comparador: 'celulares', a: MOTO_G06, b: MOTO_G15, contexto: 'Los Motorola de menor precio: qué ganás pagando el G15 en vez del G06.', seoTitulo: 'Moto G06 vs Moto G15: cuál es mejor y diferencias (2027)', seoCierre: ' Mirá cuál es mejor.' },
   { slug: 'moto-g15-vs-moto-g17', comparador: 'celulares', a: MOTO_G15, b: MOTO_G17, contexto: 'El G15 y su sucesor, cara a cara con los precios de hoy.' },
   { slug: 'moto-g15-vs-samsung-galaxy-a16', comparador: 'celulares', a: MOTO_G15, b: GALAXY_A16, contexto: 'Los dos celulares de precio medio más buscados en Argentina, Motorola contra Samsung.' },
   { slug: 'moto-g17-vs-samsung-galaxy-a17', comparador: 'celulares', a: MOTO_G17, b: GALAXY_A17, contexto: 'Motorola contra Samsung en la camada nueva de gama media.', seoTitulo: 'Motorola G17 vs Samsung A17: cuál conviene (2027)', seoCierre: ' Mirá cuál conviene.' },

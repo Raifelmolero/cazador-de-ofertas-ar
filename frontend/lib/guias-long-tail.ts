@@ -2246,8 +2246,8 @@ export const GUIAS_LONG_TAIL: Guia[] = [
   },
   {
     "slug": "que-xiaomi-redmi-comprar",
-"seoTitulo": "Qué Xiaomi comprar en 2026: Redmi, Redmi Note o Poco",
-"seoDescripcion": "Diferencias entre Redmi, Redmi Note y Poco, cuánta memoria conviene y cuál elegir según el uso. Guía corta para no equivocarte de modelo.",
+"seoTitulo": "¿Qué Redmi es mejor? Redmi, Redmi Note o Poco (2027)",
+"seoDescripcion": "El Redmi Note conviene a la mayoría: mejor pantalla, cámara y batería que el Redmi. Poco rinde más en juegos. Cuánta memoria pedir antes de comprar.",
     "titulo": "¿Qué Xiaomi comprar? Redmi, Redmi Note o Poco",
     "descripcion": "Cómo elegir un celular Xiaomi en Argentina: diferencias entre Redmi, Redmi Note, Poco y la línea Xiaomi, cuánta memoria conviene y qué mirar antes de comprar.",
     "pregunta": "¿Qué celular Xiaomi conviene comprar?",
@@ -2571,9 +2571,9 @@ export const GUIAS_LONG_TAIL: Guia[] = [
   },
   {
     slug: 'heladera-cuantos-litros-necesito',
-    seoTitulo: 'Medidas de heladera 2026: cuántos litros según la familia',
+    seoTitulo: 'Litros y medidas de heladera: cuál te conviene (2027)',
     seoDescripcion:
-      'Cuántos litros necesitás según cuántos son en casa y qué medir antes de comprar: alto, ancho, profundidad y espacio para ventilar.',
+      '1 o 2 personas: 200 a 300 litros; 3 o 4: 300 a 400; familias grandes: más de 400. Cómo medir alto, ancho y fondo para que entre en tu cocina.',
     titulo: '¿De cuántos litros conviene la heladera? Según cuántos son en casa',
     descripcion:
       'Cuántos litros de heladera necesitás según la cantidad de personas, cómo se reparte la capacidad entre heladera y freezer, y qué medir antes de comprar para que entre.',
@@ -3126,9 +3126,9 @@ export const GUIAS_LONG_TAIL: Guia[] = [
   },
   {
     slug: 'freidora-de-aire-cuantos-litros-conviene',
-    seoTitulo: 'Freidora de aire 2026: cuántos litros para 2, 4 o 6 personas',
+    seoTitulo: 'Freidora de aire: cuántos litros para 2, 3, 4 o 5 personas',
     seoDescripcion:
-      'Para 1 o 2 personas, de 3 a 4 litros; para 3 o 4, de 5 a 6; para más, 7 o doble canasto. Mirá cuál te conviene según lo que cocinás.',
+      'Para 1 o 2 personas, 3 a 4 litros; para 3 o 4, 5 a 6; para 5 o más, 7 o doble canasto. Elegí la capacidad justa antes de comprar en 2027.',
     titulo: 'Freidora de aire: cuántos litros conviene según la familia',
     descripcion:
       'Qué capacidad de freidora de aire elegir según cuántas personas comen en casa, diferencias entre canasto simple y doble, y qué mirar en la ficha.',

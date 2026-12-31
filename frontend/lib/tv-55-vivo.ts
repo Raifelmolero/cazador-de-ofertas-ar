@@ -31,6 +31,9 @@ const TELES: Tele[] = [
   { id: 'MLA45533689', nombre: 'Samsung S90D', panel: 'OLED 4K', conviene: 'mirás películas con poca luz', url: 'https://www.mercadolibre.com.ar/p/MLA45533689?matt_word=web&matt_tool=37267219' },
 ]
 
+// Sin descuento en la ficha el 30/12: quedan en la comparación, sin link de compra.
+const SIN_OFERTA = new Set(['MLA54630072', 'MLA45533689'])
+
 const pesos = (n: number) => `$${Math.round(n).toLocaleString('es-AR')}`
 const diaMes = (f: string) => `${Number(f.slice(8, 10))}/${Number(f.slice(5, 7))}`
 
@@ -47,7 +50,7 @@ export function tv55(productos: ProductoLeido[], hoy?: string) {
       url: paginaProducto(t.url),
     }
   })
-  const conPrecio = filas.filter(f => f.precio !== null).sort((a, b) => a.precio! - b.precio!)
+  const conPrecio = filas.filter(f => f.precio !== null && !SIN_OFERTA.has(f.id)).sort((a, b) => a.precio! - b.precio!)
   const fecha = conPrecio.map(f => f.visto!).sort()[0]
   const frase = fecha
     ? `Precio visto en Mercado Libre el ${diaMes(fecha)}: ${conPrecio.map(f => `${f.nombre} (${f.panel}) a ${pesos(f.precio!)}`).join('; ')}.`
@@ -58,8 +61,8 @@ export function tv55(productos: ProductoLeido[], hoy?: string) {
     tabla: {
       titulo: fecha ? `Smart TV de 55": modelos y precios vistos el ${diaMes(fecha)}` : 'Smart TV de 55" para comparar',
       columnas: ['Modelo', 'Panel según el título', 'Precio', 'Conviene si…'],
-      filas: filas.map(f => [f.nombre, f.panel, f.precio === null ? 'Ver en Mercado Libre' : pesos(f.precio), f.conviene]),
-      enlacesFila: Object.fromEntries(filas.map(f => [f.nombre, f.url])),
+      filas: filas.map(f => [f.nombre, f.panel, SIN_OFERTA.has(f.id) ? 'Sin oferta hoy' : f.precio === null ? 'Ver en Mercado Libre' : pesos(f.precio), f.conviene]),
+      enlacesFila: Object.fromEntries(filas.filter(f => !SIN_OFERTA.has(f.id)).map(f => [f.nombre, f.url])),
       nota: 'Podemos cobrar comisión por estos links: no cambia tu precio. Confirmá precio, stock y envío en Mercado Libre antes de comprar.',
     },
   }

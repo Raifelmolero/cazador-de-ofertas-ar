@@ -25,6 +25,9 @@ const GRUPOS: [string, string, RegExp][] = [
   ['hogar', '🛋️ Hogar y más', /(?:)/], // el resto: lo que no entra en los rubros de arriba
 ]
 
+// Orden en pantalla (31/12): primero los regalos caros, que fueron lo que más se vendió el 18/12.
+const ORDEN = ['celulares', 'notebooks', 'tablets', 'tv', 'verano', 'aires', 'deportes', 'camaras', 'hogar']
+
 export const rubroDe = (nombre: string) => (GRUPOS.find(([, , re]) => re.test(nombre)) as [string, string, RegExp])[0]
 
 export function TarjetasDestacadas({ items }: { items: Destacado[] }) {
@@ -47,12 +50,13 @@ export function TarjetasDestacadas({ items }: { items: Destacado[] }) {
 }
 
 export default function PortadaAMano() {
-  const grupos = GRUPOS.map(([id, titulo]) => ({ id, titulo, items: DESTACADOS.filter(p => rubroDe(p.nombre) === id) }))
+  const grupos = ORDEN.map(o => GRUPOS.find(([id]) => id === o) as [string, string, RegExp])
+    .map(([id, titulo]) => ({ id, titulo, items: DESTACADOS.filter(p => rubroDe(p.nombre) === id) }))
     .filter(g => g.items.length)
   return (
     <div id="ofertas" className="max-w-5xl mx-auto px-3 sm:px-6 pt-4 pb-8 scroll-mt-20">
       <h1 className="font-display text-2xl sm:text-4xl font-black leading-tight tracking-tight [text-wrap:balance]">
-        Ofertas en <span className="text-yellow-400">verano, tecnología y hogar</span>
+        Ofertas en <span className="text-yellow-400">tecnología, verano y hogar</span>
       </h1>
       <p className="mt-1.5 text-sm text-zinc-400">Tocá un producto para ver el precio de hoy en Mercado Libre.</p>
       <nav aria-label="Rubros destacados" className="mt-3 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">

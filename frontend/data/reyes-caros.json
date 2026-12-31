@@ -1,6 +1,6 @@
 {
   "_nota": "Sección «Regalos caros para Reyes» (portada /hoy), borrador del 23/12 para entrar desde el 25/12 (hasta el 5/1). Solo ticket alto (desde $800.000), precio PÚBLICO de la ficha (nunca «Mejor precio», cupones ni precio de cuenta). El tachado se muestra solo si la ficha lo traía en la misma lectura; el aire no lo muestra (tachado dudoso). La sección se oculta sola si la lectura tiene más de 7 días o quedan menos de 3. Releer en la ficha el 25/12 y antes de cada deploy: precio, Full y tachado. Pendientes: consolas (Switch 2: el bloque de precio de la ficha es ambiguo) y notebook gamer (el tachado de la ASUS TUF es inflado, 50 % OFF).",
-  "actualizado": "2026-12-27T21:30:00-03:00",
+  "actualizado": "2026-12-31T09:08:00-03:00",
   "productos": [
     {
       "id": "MLA1055308917",
@@ -11,21 +11,9 @@
       "full": true,
       "url": "https://www.mercadolibre.com.ar/p/MLA1055308917",
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_908347-MLA104127137314_012026-O.webp",
-      "leido_en": "2026-12-23T14:35:00-03:00",
+      "leido_en": "2026-12-31T09:08:00-03:00",
       "orden": 1,
-      "nota": "Ficha pública leída el 23/12 14:15: Full, precio público y tachado de la misma lectura."
-    },
-    {
-      "id": "MLA81055912",
-      "titulo": "Celular Motorola Signature 27 512 GB Gris",
-      "categoria": "Celulares",
-      "precio": 3499999,
-      "full": true,
-      "url": "https://www.mercadolibre.com.ar/p/MLA81055912",
-      "imagen": "https://http2.mlstatic.com/D_NQ_NP_997869-MLA118593992652_102026-O.webp",
-      "leido_en": "2026-12-27T21:20:00-03:00",
-      "orden": 2,
-      "nota": "Ficha pública leída el 27/12: Full, 18 cuotas al mismo precio, sin tachado."
+      "nota": "Ficha pública leída el 31/12: Full, precio y tachado de la misma lectura."
     },
     {
       "id": "MLA1066172678",
@@ -36,45 +24,35 @@
       "full": true,
       "url": "https://www.mercadolibre.com.ar/p/MLA1066172678",
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_634656-MLA107398730850_032026-O.webp",
-      "leido_en": "2026-12-23T14:35:00-03:00",
-      "orden": 3,
-      "nota": "Ficha pública leída el 23/12 14:15: Full, precio público y tachado de la misma lectura."
+      "leido_en": "2026-12-31T09:08:00-03:00",
+      "orden": 2,
+      "nota": "Ficha pública leída el 31/12: Full, precio y tachado de la misma lectura."
     },
     {
       "id": "MLA1066159867",
       "titulo": "MacBook Air 13 M5 512GB Azul cielo",
       "categoria": "Notebooks",
       "precio": 3399999,
-      "precio_tachado": 3879999,
+      "precio_tachado": 3889999,
       "full": true,
       "url": "https://www.mercadolibre.com.ar/p/MLA1066159867",
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_856257-MLA108047646197_032026-O.webp",
-      "leido_en": "2026-12-23T14:35:00-03:00",
-      "orden": 4,
-      "nota": "Ficha pública leída el 23/12 14:15: Full, precio público y tachado de la misma lectura."
+      "leido_en": "2026-12-31T09:08:00-03:00",
+      "orden": 3,
+      "nota": "Ficha pública leída el 31/12: Full, precio y tachado de la misma lectura."
     },
     {
-      "id": "MLA60932288",
-      "titulo": "Aire Samsung split inverter frío/calor 2580F",
+      "id": "MLA4109947148",
+      "titulo": "Aire Philco split inverter frío/calor 10550 W",
       "categoria": "Aires",
-      "precio": 1049999,
+      "precio": 2499999,
+      "precio_tachado": 3229999,
       "full": false,
-      "url": "https://www.mercadolibre.com.ar/p/MLA60932288",
-      "leido_en": "2026-12-23T14:35:00-03:00",
-      "orden": 5,
-      "nota": "Ficha pública leída el 23/12 14:35: Tienda oficial Samsung, bloque «Mismo precio en 6 cuotas»."
-    },
-    {
-      "id": "MLA85546801",
-      "titulo": "PlayStation 5 con lectora 1 TB + GTA 6",
-      "categoria": "Consolas",
-      "precio": 2745000,
-      "full": true,
-      "url": "https://www.mercadolibre.com.ar/p/MLA85546801",
-      "imagen": "https://http2.mlstatic.com/D_NQ_NP_926674-MLA121150271142_122026-O.webp",
-      "leido_en": "2026-12-25T14:35:00-03:00",
-      "orden": 6,
-      "nota": "Ficha pública leída el 25/12 14:35: Tienda oficial Soy Gamer, bloque «Mismo precio en 3 cuotas de $915.000»."
+      "url": "https://www.mercadolibre.com.ar/MLA-4109947148-_JM",
+      "imagen": "https://http2.mlstatic.com/D_NQ_NP_813639-MLA120483555801_102026-O.webp",
+      "leido_en": "2026-12-31T09:08:00-03:00",
+      "orden": 4,
+      "nota": "Ficha pública leída el 31/12: tienda oficial Mercado Libre, 12 cuotas al mismo precio."
     }
   ]
 }

@@ -33,7 +33,8 @@ import {
   resumenDatos,
   type Enlace,
 } from '@/lib/datoscategoria'
-import { conLinkPrimero, conOficial, linkOficial } from '@/lib/links-oficiales'
+import { conOficial, linkOficial } from '@/lib/links-oficiales'
+import { SIN_LINK } from '@/lib/afiliado'
 
 const DEALS_URL = 'https://cazadordeofertas.com.ar'
 const TELEGRAM_URL = 'https://t.me/cazadordeofertasar'
@@ -99,7 +100,9 @@ export default async function CategoriaPage({ params }: { params: Promise<{ slug
     .slice(0, 15)
 
   const historial = slugPorId()
-  const ofertasLight: OfertaLight[] = conLinkPrimero(ticketAltoPrimero(ofertas)).map(o => ({
+  // Primero las que tienen link generado a mano: las demás no muestran botón de compra.
+  const conBoton = (o: { url_producto: string }) => Number(conOficial(o.url_producto) !== SIN_LINK)
+  const ofertasLight: OfertaLight[] = [...ticketAltoPrimero(ofertas)].sort((a, b) => conBoton(b) - conBoton(a)).map(o => ({
     id_ml: o.id_ml,
     titulo: o.titulo,
     precio_actual: o.precio_actual,

@@ -92,6 +92,9 @@ import { GUIA_BF_A_LANDING, esGuiaBF, fechaAR } from '@/lib/bf-guias'
 import { breadcrumbLD, itemListLD } from '@/lib/bf-jsonld'
 import { Tarjeta } from '@/components/black-friday/LandingBF'
 import { conOficial } from '@/lib/links-oficiales'
+import { SIN_LINK } from '@/lib/afiliado'
+import ProductosConLink from '@/components/ProductosConLink'
+import RegalosConLink from '@/components/RegalosConLink'
 
 /** Guías BF sin componente propio (lib/bf-guias.ts): productos de su landing (los 3 primeros) o, en la
  *  guía general, el recomendado de cada landing. Sin landing del rubro: ninguno. */
@@ -235,10 +238,16 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
     ? ofertasDeProductoGuia(g, getOfertas())
     : ofertasDeCategoriaGuia(g, getOfertas())
   // Sin accesorios ni marcas excluidas. Si no queda ninguno, no hay tira ni barra fija.
-  const ofertas = crudas.filter(p => !esAccesorioNoDestacar(p.titulo) && !esMarcaExcluida(p.titulo)).slice(0, 4)
+  // Reyes: los regalos con link propio (RegalosConLink) reemplazan la tira y la barra fija.
+  const esReyes = g.slug.startsWith('regalos-de-reyes-2027')
+  const ofertas = (esReyes ? [] : crudas).filter(p => !esAccesorioNoDestacar(p.titulo) && !esMarcaExcluida(p.titulo))
+    // 31/12: sin link propio la tarjeta queda sin botón; no se muestra.
+    .filter(p => conOficial(p.url_producto) !== SIN_LINK).slice(0, 4)
   // Barra fija de compra en celular: solo si la guía muestra ofertas reales del día.
   const destacado = ofertas.length > 0 ? elegirDestacado(ofertas) : undefined
-  const equipoFijo = equipos[0]
+  // 31/12: primero los que tienen botón (link propio); la barra fija solo con uno de esos.
+  const equiposVista = [...equipos].sort((a, b) => Number(conOficial(b.url) !== SIN_LINK) - Number(conOficial(a.url) !== SIN_LINK))
+  const equipoFijo = equipos.find(e => conOficial(e.url) !== SIN_LINK)
   // Los /vs y /mejor solo existen mientras tienen precio: un link a uno que hoy no está sería un 404.
   const vivos = new Set([
     ...duelosConPrecio().map(x => `/vs/${x.duelo.slug}`),
@@ -451,6 +460,9 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
           </section>
         )}
 
+        {esReyes && <RegalosConLink seccion={`guia_${g.slug}_regalos`} />}
+        {!esReyes && ofertas.length === 0 && equipos.filter(e => conOficial(e.url) !== SIN_LINK).length < 3 && <ProductosConLink slug={g.slug} />}
+
         {ofertas.length > 0 && (
           <section className="mb-8 -mx-4 sm:mx-0" aria-label="En oferta hoy">
             <p className="px-4 sm:px-0 text-xs font-bold tracking-widest text-yellow-400 mb-2">🔥 EN OFERTA HOY</p>
@@ -495,7 +507,7 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
             <p className="text-xs font-bold tracking-widest text-yellow-400 mb-1">🔥 PRECIOS DE HOY EN MERCADO LIBRE</p>
             <h2 className="font-display text-lg sm:text-xl font-black mb-3">{g.equipos!.titulo}</h2>
             <ul className="space-y-2">
-              {equipos.map(e => (
+              {equiposVista.map(e => (
                 <li key={e.id}>
                   {/* Toda la fila es el link: Clarity 17/11, se tocaba «Precio de referencia» sin respuesta */}
                   <a href={conOficial(e.url)} target="_blank" rel="sponsored nofollow noopener" data-seccion={`guia_${g.slug}_equipo_fila`} className="group flex gap-3 rounded-xl border border-zinc-800 bg-zinc-900/60 p-3 hover:border-yellow-400/50 transition-colors">

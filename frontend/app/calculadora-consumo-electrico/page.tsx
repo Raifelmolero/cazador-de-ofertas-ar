@@ -3,6 +3,7 @@ import GuiasNavidad from '@/components/GuiasNavidad'
 import Link from 'next/link'
 import CalculadoraConsumo, { type OfertaEquipo } from '@/components/CalculadoraConsumo'
 import Footer from '@/components/Footer'
+import ProductosConLink from '@/components/ProductosConLink'
 import TopOfertasHoy from '@/components/TopOfertasHoy'
 import CtaOfertaDestacada from '@/components/CtaOfertaDestacada'
 import { ctaConsumo } from '@/lib/calc-ofertas'
@@ -19,9 +20,10 @@ const DEALS_URL = 'https://cazadordeofertas.com.ar'
 const URL = `${DEALS_URL}/calculadora-consumo-electrico`
 // 24/11 (ctr-cta): 1.510 impresiones y 0,33 % de CTR en 28 días. El título nombra lo que se busca
 // («cuánto gasta / consume cada aparato») además de kWh.
-const TITULO = 'Calculadora de luz 2026: cuánto gasta tu aire o heladera'
+// 28/12: 3.725 impresiones y 0,1 % de CTR. Nombra «consumo eléctrico» y «cuánto gasta».
+const TITULO = 'Consumo eléctrico 2027: cuánto gasta cada aparato (kWh)'
 const DESCRIPCION =
-  'Poné watts y horas de uso y mirá cuántos kWh gasta tu aire, heladera o estufa y cuánto pagás por mes. Gratis: calculalo en segundos.'
+  '¿Cuánto gasta tu aire, heladera o estufa? Poné watts y horas de uso y mirá los kWh por mes y cuánto suman en tu factura. Gratis.'
 
 export const metadata: Metadata = {
   title: tituloSeo(TITULO, [t => `${t} | Cazador de Ofertas`, t => t]),
@@ -141,6 +143,12 @@ export default function CalculadoraConsumoPage() {
         )}
 
         <CalculadoraConsumo ofertas={ofertas} busquedas={busquedas} landings={landings} />
+
+        {/* 31/12: equipos con botón (link propio) justo debajo del cálculo. */}
+        <div className="mt-8">
+          <ProductosConLink slug="aire-acondicionado" seccion="consumo_con_link_aires" />
+          <ProductosConLink slug="heladera" seccion="consumo_con_link_heladeras" />
+        </div>
 
         {/* Mismo cuadro que la calculadora de comisiones, con equipos que gastan menos luz
             (lote ctr-cta 24/11: 1.510 impresiones y 0,33 % de CTR en 28 días). Desde el 25/11

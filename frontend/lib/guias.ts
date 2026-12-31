@@ -14,6 +14,7 @@ import { FECHAS_GUIAS_NAVIDAD_TICKET_ALTO, GUIAS_NAVIDAD_TICKET_ALTO } from './g
 import { FECHAS_GUIAS_DIC_0912, GUIAS_DIC_0912 } from './guias-dic-0912'
 import { GUIAS_BORRADOR } from './guias-borrador'
 import { FECHAS_GUIAS_REGALOS_0912, GUIAS_REGALOS_0912 } from './guias-regalos-0912'
+import { FECHAS_GUIAS_COLE_2912, GUIAS_COLE_2912 } from './guias-cole-2912'
 import { FECHAS_GUIAS_TECNO_CAROS, GUIAS_TECNO_CAROS } from './guias-tecno-caros'
 import { FECHAS_GUIAS_REGALOS_0712, GUIAS_REGALOS_0712 } from './guias-regalos-0712'
 import { FECHAS_GUIAS_BLOGS_0712, GUIAS_BLOGS_0712 } from './guias-blogs-0712'
@@ -73,6 +74,7 @@ export const GUIAS: Guia[] = [
   ...GUIAS_DICIEMBRE_2026,
   ...GUIAS_REGALOS_0712,
   ...GUIAS_REGALOS_0912,
+  ...GUIAS_COLE_2912,
   ...GUIAS_BLOGS_0712,
   ...GUIAS_VERANO_0912,
   ...GUIAS_DIC_1212,
@@ -290,6 +292,9 @@ export const GUIAS: Guia[] = [
   },
   {
     slug: 'cuantas-frigorias-necesito-aire-acondicionado',
+    seoTitulo: 'Cuántas frigorías necesito por m²: cálculo fácil 2027',
+    seoDescripcion:
+      'Multiplicá m² por la altura del techo y por 50. Un cuarto de 20 m² pide unas 2.600 frigorías. Tabla de 2.250 a 6.000 y cuándo sumar más.',
     titulo: '¿Qué aire acondicionado comprar? Cálculo de frigorías por m², inverter vs on-off y consumo',
     descripcion:
       'Cálculo simple de frigorías para elegir el aire acondicionado según los metros del ambiente, la altura del techo y el sol. Tabla orientativa de 2.250 a 6.000 frigorías.',
@@ -1717,6 +1722,9 @@ export const GUIAS: Guia[] = [
   },
   {
     slug: 'que-tablet-comprar',
+    seoTitulo: '¿Cuánta RAM debe tener una tablet? Guía 2027',
+    seoDescripcion:
+      'Como mínimo 4 GB de RAM y 64 GB; mejor 8 y 128 para estudiar o dibujar. Qué tamaño de pantalla elegir y qué tablet conviene según el uso.',
     titulo: '¿Qué tablet comprar? Pantalla, RAM, memoria y para qué la vas a usar',
     descripcion:
       'Cómo elegir una tablet en Argentina: tamaño de pantalla, RAM y almacenamiento, Android o iPad, chip LTE, lápiz y qué conviene para estudiar, leer, ver series o para chicos.',
@@ -3324,6 +3332,7 @@ export const FECHAS_GUIAS: Record<string, { publicada: string; modificada: strin
   ...FECHAS_GUIAS_DIC_0912,
   ...FECHAS_GUIAS_REGALOS_0712,
   ...FECHAS_GUIAS_REGALOS_0912,
+  ...FECHAS_GUIAS_COLE_2912,
   ...FECHAS_GUIAS_BLOGS_0712,
   ...FECHAS_GUIAS_VERANO_0912,
   ...FECHAS_GUIAS_DIC_1212,

@@ -572,6 +572,7 @@ export const GUIAS_DIC_0912: Guia[] = [
       { q: '¿Qué hay para regalar con poco presupuesto?', a: 'Juegos de mesa, libros, pelotas y juguetes de agua. Mirá el precio final con envío.' },
     ],
     enlaces: [
+      { href: '/guias/regalos-de-reyes-2027-segun-presupuesto', texto: 'Ideas de Reyes según tu presupuesto' },
       { href: '/guias/que-regalarle-a-un-chico-en-navidad', texto: 'Qué regalarle a un chico' },
       { href: '/mejores/mejores-bicicletas', texto: 'Bicicletas comparadas' },
       { href: '/bebes-y-jugueteria', texto: 'Juguetería y bebés' },

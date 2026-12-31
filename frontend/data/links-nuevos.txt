@@ -1,0 +1,26 @@
+# Links generados a mano (botón Compartir). Uno por renglón: id del producto y el link, tal cual se pega.
+# Ejemplo:
+#   MLA1234567890 https://meli.la/abc1234
+# También sirve pegar la dirección de la publicación en vez del id.
+# Después: python tools/sumar_links_nuevos.py
+MLA1077855502 https://meli.la/1ohgCU8
+MLA1077855486 https://meli.la/1peAzzb
+MLA1066159867 https://meli.la/2CpZpou
+MLA1054107093 https://meli.la/1xr3hB8
+MLA57258661 https://meli.la/2bUY8yZ
+MLA61671519 https://meli.la/2FrGEHk
+MLAU3926470100 https://meli.la/2fqAguj
+MLA1040287800 https://meli.la/1Qbfm66
+MLA1040287808 https://meli.la/1AjRn9R
+MLA70373135 https://meli.la/2bjUG3E
+MLA61813247 https://meli.la/2xDQ7Ye
+MLA45515203 https://meli.la/1NJoKUf
+MLA1066130044 https://meli.la/2ai3qTA
+MLA1027172667 https://meli.la/32oU3Pk
+MLA75482090 https://meli.la/1snjskQ
+MLA66178946 https://meli.la/1o8JEsQ
+MLAU5290644636 https://meli.la/2BTpFRT
+MLA85546801 https://meli.la/1JPWrLL
+MLA74743728 https://meli.la/1rigepP
+MLA17005892 https://meli.la/313xsBE
+MLA67450689 https://meli.la/2qnyRC5

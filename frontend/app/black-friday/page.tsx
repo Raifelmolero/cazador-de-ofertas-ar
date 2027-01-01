@@ -6,6 +6,7 @@
 //
 // Reglas: nada de precios sin reconfirmar el mismo día, nada de preventa ni
 // extensión inventadas, y sin JSON-LD de Event (no hay organizador oficial).
+import { aEnero } from '@/lib/enero'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import Footer from '@/components/Footer'
@@ -77,7 +78,8 @@ const VERIFICADOR_URL = `${DEALS_URL}/#verificador`
 export const revalidate = 43200
 
 export function generateMetadata(): Metadata {
-  const { titulo, descripcion } = PAGINA_BF[modoBF()]
+  const pagina = PAGINA_BF[modoBF()]
+  const titulo = aEnero(pagina.titulo), descripcion = aEnero(pagina.descripcion)
   return {
     // Textos por modo en PAGINA_BF (title ≤ 65, description ≤ 158; los fija bot/tests/test_bf_modo_fecha.py).
     title: { absolute: titulo },

@@ -3182,6 +3182,8 @@ export const GUIAS_LONG_TAIL: Guia[] = [
     titulo: 'Samsung Galaxy A o Galaxy S: cuál conviene comprar',
     descripcion:
       'Diferencias entre la línea Galaxy A y la Galaxy S de Samsung: cámara, pantalla, procesador, años de actualizaciones y cuándo vale la pena pagar más por un S.',
+    seoTitulo: '¿Samsung A o S? Cuál es mejor y cuándo pagar más (2027)',
+    seoDescripcion: 'Samsung Galaxy A o S: diferencias en cámara, procesador y actualizaciones, cuál conviene según tu uso y cuándo un S anterior rinde más que un A.',
     pregunta: '¿Conviene un Samsung Galaxy A o un Galaxy S?',
     respuestaCorta:
       'Si usás el celular para WhatsApp, redes, fotos de día y algún juego liviano, un Galaxy A de gama media alcanza y cuesta mucho menos. El Galaxy S conviene si te importan las fotos de noche y el zoom, querés el procesador más rápido o pensás usarlo muchos años. Un S del año anterior en oferta muchas veces rinde más que un A nuevo por un precio parecido.',

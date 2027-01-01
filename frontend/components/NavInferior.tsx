@@ -2,9 +2,11 @@
 // rutas que existen. Sin hooks ni estado: va en el HTML del servidor y no hidrata nada.
 //
 // Con `cta` (ficha /precio) la barra integra el botón de compra en vez de apilar otra barra
-// fija: el botón amarillo ocupa la mitad derecha y los atajos quedan como íconos.
+// fija: el botón amarillo va en su propia fila, arriba de los atajos (1/1: al costado no entraba
+// con el aviso «tocá Ir a producto» y quedaba pisado). Sin link propio no hay fila de compra.
 // En la home el CtaFijoML se apoya encima (prop `sobreNav`), así no se pisan.
 import { DEALS_URL } from '@/lib/marca'
+import { SIN_LINK } from '@/lib/afiliado'
 
 // Alto de la barra: h-14 (3.5rem) + safe-area. CtaFijoML, BackToTop, AvisoSeguir y el
 // padding de la home usan ese mismo 3.5rem: si cambia acá, cambiarlo allá.
@@ -62,8 +64,22 @@ export default function NavInferior({
       aria-label="Navegación rápida"
       className="sm:hidden fixed inset-x-0 bottom-0 z-30 border-t border-zinc-800 bg-zinc-950/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)]"
     >
-      <div className="flex h-14 items-stretch">
-        <ul className={`flex ${cta ? 'w-[40%]' : 'w-full'}`}>
+      {cta && cta.url !== SIN_LINK && (
+        <div className="flex px-3 pt-1.5">
+          <a
+            href={cta.url}
+            data-seccion={cta.seccion}
+            target="_blank"
+            rel="sponsored nofollow noopener noreferrer"
+            className="presionable flex min-h-12 w-full !flex-nowrap flex-col items-center justify-center rounded-xl bg-[#FACC15] px-2 py-1 text-center font-black leading-tight text-black shadow-md"
+          >
+            <span className="text-[15px]">{cta.texto ?? 'Ver en Mercado Libre'}</span>
+            {cta.precio && <span className="font-display text-[13px] tabular-nums text-black/75">{cta.precio}</span>}
+          </a>
+        </div>
+      )}
+      <div className={`flex items-stretch ${cta ? 'h-12' : 'h-14'}`}>
+        <ul className="flex w-full">
           {items.map(it => (
             <li key={it.texto} className="flex-1">
               <a
@@ -79,21 +95,6 @@ export default function NavInferior({
             </li>
           ))}
         </ul>
-        {cta && (
-          <div className="flex flex-1 items-center py-1.5 pr-3 pl-1">
-            <a
-              href={cta.url}
-              data-seccion={cta.seccion}
-              target="_blank"
-              rel="sponsored nofollow noopener noreferrer"
-              className="presionable flex h-full w-full flex-col items-center justify-center rounded-xl bg-[#FACC15] px-2 text-center font-black leading-tight text-black shadow-md"
-            >
-              {/* texto largo («Ver precio y cuotas…») en dos líneas: tiene que entrar en los 44 px del botón */}
-              <span className={(cta.texto?.length ?? 0) > 26 ? 'text-[15px]' : 'text-[17px]'}>{cta.texto ?? 'Ver en Mercado Libre'}</span>
-              {cta.precio && <span className="mt-0.5 font-display text-[13px] tabular-nums text-black/75">{cta.precio}</span>}
-            </a>
-          </div>
-        )}
       </div>
     </nav>
   )

@@ -615,7 +615,7 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
             : { url: conOficial(s.url), precio: precio(hoy), texto: 'Ver precio en Mercado Libre', seccion: 'precio_barra_fija' }
         }
       />
-      <AvisoSeguir />
+      <AvisoSeguir dosBarras />
     </main>
   )
 }
@@ -637,7 +637,7 @@ function FichaSinPrecio({ s }: { s: Seguido }) {
     // Sin precio confirmado no va Product: sin offers/review/aggregateRating, Google lo marca inválido.
   ]
   return (
-    <main className="lectura-movil min-h-screen pb-28 sm:pb-0">
+    <main className="lectura-movil min-h-screen pb-32 sm:pb-0">
       {jsonLd.map((j, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(j) }} />
       ))}

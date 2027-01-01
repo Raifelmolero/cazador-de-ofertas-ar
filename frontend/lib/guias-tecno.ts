@@ -1384,6 +1384,57 @@ export const GUIAS_TECNO: Guia[] = [
       { href: '/comparador/smart-tv', texto: 'Comparador de smart TV' },
     ],
   },
+  // ── 1/1: aire portátil por ambiente (Tendencias 31/12; precios solo desde lib/aires-portatiles-vivo.ts) ──
+  {
+    slug: 'que-aire-portatil-comprar',
+    titulo: 'Qué aire portátil comprar en 2027: 7 modelos comparados',
+    descripcion:
+      'Qué aire acondicionado portátil comprar según el ambiente: 7 modelos de Philco, BGH, Sansei, Ranser y Gadnic, frío solo o frío/calor, y cómo instalar la manguera.',
+    pregunta: '¿Qué aire acondicionado portátil conviene comprar?',
+    respuestaCorta:
+      'Elegí por el tamaño del ambiente. Hasta unos 15 m² alcanzan los de 2600-2650 W o 9000 BTU: Philco PHP26HC6AN (frío/calor) o Gadnic (solo frío). Hasta unos 25 m², los de 3500 W o 3000 frigorías: Philco PHP35HC3BN, Sansei SAP35HC3BN o Ranser (frío/calor) y BGH 3000F (solo frío). Todos necesitan sacar la manguera por una ventana.',
+    secciones: [
+      {
+        h: 'Cuánta capacidad necesitás',
+        p: [
+          'Como referencia: unas 2.250 frigorías para hasta 15 m² y 3.000 para hasta 25 m². Si da mucho el sol, hay varias personas o es un último piso, sumá un 10 a 20 %.',
+          'Los títulos usan unidades distintas. 2600 W o 9000 BTU equivalen a unas 2.250 frigorías, y 3500 W a unas 3.000.',
+          'Un portátil suele rendir menos que un split de la misma capacidad, porque el compresor queda adentro del ambiente. Si estás en el límite, andá al tamaño de arriba.',
+        ],
+        link: { href: '/guias/cuantas-frigorias-necesito-aire-acondicionado', texto: 'Calculá las frigorías que necesitás' },
+      },
+      {
+        h: 'Frío solo o frío/calor',
+        p: [
+          'Si el equipo también lo vas a usar en invierno, elegí frío/calor. Si es solo para el verano, un frío solo puede alcanzar.',
+          'No te guíes por la palabra «climatizador» del título: fijate en la ficha que tenga compresor y manguera. Un climatizador evaporativo no es un aire acondicionado.',
+        ],
+      },
+      {
+        h: 'Antes de pagar',
+        p: [
+          'Ventana: medí la abertura y revisá que el kit de la manguera sirva para tu tipo de ventana. Sin salida al exterior, no enfría el ambiente.',
+          'Enchufe: es un equipo de consumo alto. No lo conectes a zapatillas ni alargues finos.',
+          'Ruido y desagüe: mirá en la ficha los decibeles y si hay que vaciar el agua a mano.',
+          'Entrega y garantía: en pleno verano confirmá la fecha de llegada antes de pagar y quién hace el service.',
+        ],
+      },
+    ],
+    cta: { href: '/mejor/aires-acondicionados', titulo: 'Más aires con precio, split y portátiles', boton: 'Ver más aires ❄️' },
+    faq: [
+      { q: '¿Qué aire portátil conviene para un dormitorio?', a: 'Para un dormitorio de hasta 15 m², uno de 2600-2650 W o 9000 BTU. Si también querés calefacción, que diga frío/calor. Tené en cuenta que el compresor queda adentro y hace más ruido que un split.' },
+      { q: '¿Cuánto sale un aire acondicionado portátil en Argentina?', a: 'Depende de la capacidad y de si es frío/calor. El precio cambia seguido: la tabla muestra montos solo cuando fueron leídos hoy o ayer, y si no, hay que verlo en la publicación.' },
+      { q: '¿El aire portátil necesita instalación?', a: 'No necesita perforar ni un técnico: se enchufa y se saca la manguera de aire caliente por una ventana. Conviene sellar el hueco para que no entre calor.' },
+      { q: '¿Conviene un portátil o un split?', a: 'Si podés instalarlo, el split enfría mejor, gasta menos y hace menos ruido. El portátil conviene si alquilás sin permiso para perforar, el consorcio no deja poner la unidad exterior o lo querés mover de ambiente.' },
+      { q: '¿Cuántas frigorías tiene un portátil de 3500 W?', a: 'Unas 3.000 frigorías (3.500 dividido 1,163 da unas 3.010).' },
+    ],
+    enlaces: [
+      { href: '/guias/aire-acondicionado-portatil-o-split', texto: 'Aire portátil o split: cuál conviene' },
+      { href: '/guias/ventilador-o-aire-portatil', texto: 'Ventilador o aire portátil' },
+      { href: '/guias/cuanto-consume-un-aire-acondicionado', texto: 'Cuánto consume un aire acondicionado' },
+      { href: '/mejor/aires-acondicionados', texto: 'Aires acondicionados con precio' },
+    ],
+  },
   // ── 9/11: aire acondicionado (Analista de Tendencias: Climatización +194 % en ML) ──
   {
     slug: 'que-aire-acondicionado-comprar',
@@ -2229,7 +2280,7 @@ export const GUIAS_TECNO: Guia[] = [
   },
 ]
 
-const FECHA_GUIA_TECNO: Record<string, string> = { 'guia-compatibilidad-nintendo-switch-2': '2026-12-05', 'switch-1-oled-o-switch-2-cual-comprar': '2026-12-05', 'smart-tv-55-pulgadas-cual-comprar': '2026-11-08', 'que-aire-acondicionado-comprar': '2026-11-09', 'que-consola-comprar-black-friday': '2026-11-09', 'mejores-aires-acondicionados-black-friday-2026': '2026-11-13', 'mejores-lavarropas-black-friday-2026': '2026-11-13', 'ps5-digital-standard-o-pro': '2026-11-23', 'que-joystick-comprar-para-ps5': '2026-11-21' }
+const FECHA_GUIA_TECNO: Record<string, string> = { 'que-aire-portatil-comprar': '2027-01-01', 'guia-compatibilidad-nintendo-switch-2': '2026-12-05', 'switch-1-oled-o-switch-2-cual-comprar': '2026-12-05', 'smart-tv-55-pulgadas-cual-comprar': '2026-11-08', 'que-aire-acondicionado-comprar': '2026-11-09', 'que-consola-comprar-black-friday': '2026-11-09', 'mejores-aires-acondicionados-black-friday-2026': '2026-11-13', 'mejores-lavarropas-black-friday-2026': '2026-11-13', 'ps5-digital-standard-o-pro': '2026-11-23', 'que-joystick-comprar-para-ps5': '2026-11-21' }
 // Guías revisadas después de publicarse (dateModified del JSON-LD).
 const FECHA_MOD_GUIA_TECNO: Record<string, string> = { 'smart-tv-55-pulgadas-cual-comprar': '2026-12-30', 'que-consola-comprar-black-friday': '2026-11-19', 'google-tv-roku-tizen-o-webos-cual-conviene': '2026-11-24' }
 

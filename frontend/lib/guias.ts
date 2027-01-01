@@ -2472,7 +2472,7 @@ export const GUIAS: Guia[] = [
           'También querés calefaccionar en invierno: elegí un modelo que diga frío/calor, sea portátil o split.',
           'Para comparar precio de verdad, al split sumale el presupuesto de instalación de un técnico.',
         ],
-        link: { href: '/mejor/aires-acondicionados', texto: 'Ver más aires con precio' },
+        link: { href: '/guias/que-aire-portatil-comprar', texto: 'Qué aire portátil comprar según el ambiente' },
       },
       {
         h: 'Cómo funciona cada uno',

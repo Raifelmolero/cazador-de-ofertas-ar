@@ -11,6 +11,7 @@ import { airesPortatilSplit, SLUG_PORTATIL_SPLIT } from '@/lib/aires-portatil-sp
 import { notebooksEstudio, SLUG_NOTEBOOK_ESTUDIO } from '@/lib/notebooks-estudio-vivo'
 import { SLUG_TV_65_75, tv65o75 } from '@/lib/tv-65-75-vivo'
 import { SLUG_TV_55, tv55 } from '@/lib/tv-55-vivo'
+import { airesPortatiles, SLUG_AIRE_PORTATIL } from '@/lib/aires-portatiles-vivo'
 import { airesGrandes, SLUG_AIRES_GRANDES } from '@/lib/aires-grandes-vivo'
 import { nitroVsTuf, SLUG_NITRO_TUF } from '@/lib/notebooks-gamer-vivo'
 import { heladerasSideBySide, SLUG_HELADERA_SBS } from '@/lib/heladeras-sbs-vivo'
@@ -190,6 +191,8 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
   const teles = base.slug === SLUG_TV_65_75 ? tv65o75(getProductos()) : null
   // Smart TV de 55: la tabla sale siempre; los montos, solo si se leyeron hoy o ayer.
   const teles55 = base.slug === SLUG_TV_55 ? tv55(getProductos()) : null
+  // Qué aire portátil: la tabla sale siempre; los montos, solo si se leyeron hoy o ayer.
+  const portatiles = base.slug === SLUG_AIRE_PORTATIL ? airesPortatiles(getProductos()) : null
   // Aire para ambientes grandes: la tabla sale siempre; los montos, solo si se leyeron hoy o ayer.
   const grandes = base.slug === SLUG_AIRES_GRANDES ? airesGrandes(getProductos()) : null
   // Nitro V 15 vs TUF A15: tabla y precios solo si se leyeron hoy o ayer.
@@ -198,7 +201,7 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
   const sbs = base.slug === SLUG_HELADERA_SBS ? heladerasSideBySide(getProductos()) : null
   // Celulares por presupuesto: igual, y además suma preguntas «hasta $X» con el precio leído.
   const celus = base.slug === SLUG_CELULARES_PRESUPUESTO ? celularesPresupuesto(getProductos()) : null
-  const conPrecio = aires ?? estudio ?? teles ?? grandes ?? gamer ?? sbs ?? celus ?? teles55
+  const conPrecio = aires ?? estudio ?? teles ?? grandes ?? gamer ?? sbs ?? celus ?? teles55 ?? portatiles
   const g = viva
     ? { ...base, respuestaCorta: viva.respuestaCorta, faq: [...viva.faq, ...(base.faq ?? []).filter(f => !/llegue antes del 24|aseguro de que llegue/i.test(f.q))] }
     : conPrecio

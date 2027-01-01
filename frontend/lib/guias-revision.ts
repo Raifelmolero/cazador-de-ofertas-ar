@@ -97,6 +97,7 @@ export const REVISION_GUIAS: Record<string, string> = {
   'rally-nintendo-que-consola-y-juegos-regalar-2026': '2026-12-05',
   'regalos-de-navidad-hasta-100-mil': '2026-12-05',
   'regalos-de-navidad-hasta-100000-pesos': '2026-12-06',
+  'que-aire-portatil-comprar': '2027-01-01',
   'regalos-de-navidad-por-presupuesto': '2026-12-05',
   'regalos-de-verano-piletas-aires-ventiladores': '2026-12-08',
   'regalos-gamer-navidad-2026': '2026-12-08',

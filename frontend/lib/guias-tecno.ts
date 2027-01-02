@@ -2126,9 +2126,9 @@ export const GUIAS_TECNO: Guia[] = [
     titulo: 'Switch 1, OLED o Switch 2: cuál conviene comprar en 2026',
     descripcion:
       'Cuál de las tres Nintendo Switch conviene comprar o regalar según el caso: si arrancás de cero, si ya tenés una Switch, si el presupuesto es ajustado o si juegan en familia.',
-    seoTitulo: 'Switch 1, OLED o Switch 2: cuál conviene comprar en 2026',
+    seoTitulo: 'Switch 1, OLED o Switch 2: cuál es la mejor en 2027',
     seoDescripcion:
-      'Switch 1, OLED o Switch 2: diferencias clave, qué juegos corre cada una y cuál conviene comprar o regalar según el caso. Precio de hoy en cada ficha.',
+      '¿Vale la pena la Switch OLED? Sí para el catálogo de Switch; para los juegos nuevos, la Switch 2. Diferencias y cuál comprar según tu caso.',
     pregunta: '¿Qué Nintendo Switch conviene comprar: la Switch 1, la OLED o la Switch 2?',
     respuestaCorta:
       'Si arrancás de cero, la Switch 2: es la única que corre los juegos nuevos de Switch 2 y también los compatibles de Switch. Si el presupuesto no llega, la OLED juega todo el catálogo de Switch con mejor pantalla que la Switch 1. Si ya tenés una Switch 1 u OLED, pasar a la Switch 2 vale la pena solo si querés los juegos nuevos.',

@@ -2,12 +2,7 @@
 // Ningún precio va escrito a mano: un monto solo sale si se leyó hoy o ayer.
 import { diasDesde } from '@/lib/frescura'
 import { paginaProducto } from '@/lib/links-oficiales'
-
-interface ProductoLeido {
-  id_ml: string
-  precio_actual: number
-  precio_visto?: string | null
-}
+import type { ProductoLeido } from '@/lib/aires-portatil-split-vivo'
 
 export const SLUG_TV_55 = 'smart-tv-55-pulgadas-cual-comprar'
 /** Más viejo que esto (en días), el precio no se muestra. */

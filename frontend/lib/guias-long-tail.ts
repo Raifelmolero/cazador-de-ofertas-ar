@@ -1177,6 +1177,7 @@ export const GUIAS_LONG_TAIL: Guia[] = [
       },
     ],
     enlaces: [
+      { href: '/guias/acer-nitro-v15-vs-asus-tuf-a15', texto: 'Acer Nitro V 15 o Asus TUF A15' },
       { href: '/guias/que-notebook-comprar', texto: 'Qué notebook comprar' },
       { href: '/guias/que-monitor-gamer-comprar', texto: 'Qué monitor gamer comprar' },
       { href: '/mejores/mejores-notebooks', texto: 'Mejores notebooks en oferta' },

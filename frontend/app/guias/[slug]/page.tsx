@@ -7,7 +7,15 @@ import { cargarRegalos1219, esGuiaRegalos1219, MIN_REGALOS_VIGENTES } from '@/li
 import Link from 'next/link'
 import { descripcionSeo, tituloSeo } from '@/lib/seo'
 import { guiaCarosViva, SLUG_GUIA_CAROS } from '@/lib/guia-caros-viva'
+import { airesPortatilSplit, SLUG_PORTATIL_SPLIT } from '@/lib/aires-portatil-split-vivo'
+import { notebooksEstudio, SLUG_NOTEBOOK_ESTUDIO } from '@/lib/notebooks-estudio-vivo'
+import { SLUG_TV_65_75, tv65o75 } from '@/lib/tv-65-75-vivo'
 import { SLUG_TV_55, tv55 } from '@/lib/tv-55-vivo'
+import { airesPortatiles, SLUG_AIRE_PORTATIL } from '@/lib/aires-portatiles-vivo'
+import { airesGrandes, SLUG_AIRES_GRANDES } from '@/lib/aires-grandes-vivo'
+import { nitroVsTuf, SLUG_NITRO_TUF } from '@/lib/notebooks-gamer-vivo'
+import { heladerasSideBySide, SLUG_HELADERA_SBS } from '@/lib/heladeras-sbs-vivo'
+import { celularesPresupuesto, SLUG_CELULARES_PRESUPUESTO } from '@/lib/celulares-presupuesto-vivo'
 import { notFound } from 'next/navigation'
 import Footer from '@/components/Footer'
 import AvisoBFRubro from '@/components/AvisoBFRubro'
@@ -175,12 +183,34 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
   const viva = base.slug === SLUG_GUIA_CAROS ? await guiaCarosViva() : null
   // Regalos para él / para ella (19/12): productos con precio y entrega leídos, ocultos solos si el dato tiene más de 48 h.
   const regalos = esGuiaRegalos1219(base.slug) ? await cargarRegalos1219(base.slug) : null
+  // Aire portátil o split: tabla y precios del catálogo, solo si se leyeron hoy o ayer.
+  const aires = base.slug === SLUG_PORTATIL_SPLIT ? airesPortatilSplit(getProductos()) : null
+  // Notebook para estudiar: mismo criterio (tabla y frase solo con precios leídos hoy o ayer).
+  const estudio = base.slug === SLUG_NOTEBOOK_ESTUDIO ? notebooksEstudio(getProductos()) : null
+  // 65 o 75 pulgadas: mismo criterio.
+  const teles = base.slug === SLUG_TV_65_75 ? tv65o75(getProductos()) : null
   // Smart TV de 55: la tabla sale siempre; los montos, solo si se leyeron hoy o ayer.
   const teles55 = base.slug === SLUG_TV_55 ? tv55(getProductos()) : null
+  // Qué aire portátil: la tabla sale siempre; los montos, solo si se leyeron hoy o ayer.
+  const portatiles = base.slug === SLUG_AIRE_PORTATIL ? airesPortatiles(getProductos()) : null
+  // Aire para ambientes grandes: la tabla sale siempre; los montos, solo si se leyeron hoy o ayer.
+  const grandes = base.slug === SLUG_AIRES_GRANDES ? airesGrandes(getProductos()) : null
+  // Nitro V 15 vs TUF A15: tabla y precios solo si se leyeron hoy o ayer.
+  const gamer = base.slug === SLUG_NITRO_TUF ? nitroVsTuf(getProductos()) : null
+  // Side by side o freezer arriba: la tabla sale siempre; los montos, solo si se leyeron hoy o ayer.
+  const sbs = base.slug === SLUG_HELADERA_SBS ? heladerasSideBySide(getProductos()) : null
+  // Celulares por presupuesto: igual, y además suma preguntas «hasta $X» con el precio leído.
+  const celus = base.slug === SLUG_CELULARES_PRESUPUESTO ? celularesPresupuesto(getProductos()) : null
+  const conPrecio = aires ?? estudio ?? teles ?? grandes ?? gamer ?? sbs ?? celus ?? teles55 ?? portatiles
   const g = viva
     ? { ...base, respuestaCorta: viva.respuestaCorta, faq: [...viva.faq, ...(base.faq ?? []).filter(f => !/llegue antes del 24|aseguro de que llegue/i.test(f.q))] }
-    : teles55
-    ? { ...base, respuestaCorta: `${base.respuestaCorta} ${teles55.frase}`.trim(), tabla: teles55.tabla }
+    : conPrecio
+    ? {
+        ...base,
+        respuestaCorta: `${base.respuestaCorta} ${conPrecio.frase}`.trim(),
+        tabla: conPrecio.tabla,
+        faq: celus ? [...celus.faq, ...(base.faq ?? []).filter(f => !celus.faq.some(v => v.q === f.q))] : base.faq,
+      }
     : base
   // Guías de Black Friday 2026 (lib/guias-bf-2026.ts): recomendado y botón de afiliado arriba, sin descuentos.
   if (g.bf) return <GuiaBFPage g={g} />
@@ -476,7 +506,7 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
         )}
 
         {equipos.length > 0 && (
-          <section className="mb-8" aria-label={g.equipos!.titulo}>
+          <section id="equipos" className="mb-8 scroll-mt-16" aria-label={g.equipos!.titulo}>
             <p className="text-xs font-bold tracking-widest text-yellow-400 mb-1">🔥 PRECIOS DE HOY EN MERCADO LIBRE</p>
             <h2 className="font-display text-lg sm:text-xl font-black mb-3">{g.equipos!.titulo}</h2>
             <ul className="space-y-2">
@@ -574,7 +604,7 @@ export default async function GuiaPage({ params }: { params: Promise<{ slug: str
                   <p key={t}>{t}</p>
                 ))}
                 {s.link && (
-                  <Link href={s.link.href} className="inline-flex min-h-11 items-center font-bold text-yellow-400 hover:underline">
+                  <Link href={s.link.href} data-seccion="guia_seccion_link" className="inline-flex min-h-11 items-center font-bold text-yellow-400 hover:underline">
                     {s.link.texto} →
                   </Link>
                 )}

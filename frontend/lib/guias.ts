@@ -2456,12 +2456,25 @@ export const GUIAS: Guia[] = [
   {
     slug: 'aire-acondicionado-portatil-o-split',
     titulo: '¿Aire acondicionado portátil o split? Eficiencia, ruido, instalación y cuál conviene',
+    seoTitulo: 'Aire portátil o split frío/calor: cuál conviene',
+    seoDescripcion: 'Aire portátil frío/calor o split: cuándo conviene cada uno, instalación, consumo, ruido y modelos para comparar antes de pagar.',
     descripcion:
       'Portátil vs split en Argentina: cuál enfría mejor, cuál gasta menos luz, ruido, manguera por la ventana, alquileres y departamentos. Además: inverter u on-off y frío solo o frío/calor.',
     pregunta: '¿Qué conviene, un aire acondicionado portátil o un split?',
     respuestaCorta:
       'Si podés instalarlo, el split conviene casi siempre: enfría mejor, gasta menos luz y hace menos ruido porque el compresor queda afuera. El portátil sirve cuando no se puede instalar un split (alquiler sin permiso, consorcio que no deja poner la unidad exterior, uso ocasional o para mover entre ambientes), pero hay que sacar la manguera de aire caliente por una ventana y rinde menos. En los dos casos, primero calculá las frigorías que necesitás y compará la etiqueta de eficiencia energética, obligatoria en Argentina.',
     secciones: [
+      {
+        h: 'Cuál conviene según tu caso',
+        p: [
+          'Alquilás y no te dejan perforar, o el consorcio no permite la unidad exterior: portátil, siempre que tengas una ventana para la manguera.',
+          'Lo vas a usar para dormir o muchas horas por día: split, en lo posible inverter, por ruido y consumo.',
+          'Ambiente chico y uso de pocos días al año: un portátil te ahorra la instalación.',
+          'También querés calefaccionar en invierno: elegí un modelo que diga frío/calor, sea portátil o split.',
+          'Para comparar precio de verdad, al split sumale el presupuesto de instalación de un técnico.',
+        ],
+        link: { href: '/guias/que-aire-portatil-comprar', texto: 'Qué aire portátil comprar según el ambiente' },
+      },
       {
         h: 'Cómo funciona cada uno',
         p: [
@@ -2497,6 +2510,10 @@ export const GUIAS: Guia[] = [
     comparativa: 'mejores-aires-acondicionados',
     faq: [
       {
+        q: '¿Cuándo conviene un aire portátil frío/calor en vez de un split?',
+        a: 'Cuando no podés instalar un split (alquiler sin permiso o consorcio que no deja poner la unidad exterior), cuando lo vas a mover entre ambientes o cuando el uso es ocasional. Si va a estar muchas horas prendido en el mismo ambiente, conviene el split.',
+      },
+      {
         q: '¿El aire portátil enfría igual que un split?',
         a: 'En general no: a igual capacidad, el split rinde más porque el compresor y el calor quedan afuera. El portátil enfría, pero conviene elegirlo con algo de margen sobre las frigorías que necesitás y sellar bien la salida de la manguera.',
       },
@@ -2521,11 +2538,206 @@ export const GUIAS: Guia[] = [
     enlaces: [
       { href: '/guias/cuantas-frigorias-necesito-aire-acondicionado', texto: '¿Cuántas frigorías necesito? ❄️' },
       { href: '/mejores/mejores-aires-acondicionados', texto: 'Comparativa de aires' },
+      { href: '/mejor/aires-acondicionados', texto: 'Mejores aires hoy' },
+      { href: '/guias/aire-acondicionado-para-ambientes-grandes', texto: 'Aire para ambientes grandes' },
+      { href: '/guias/ventilador-o-aire-portatil', texto: 'Ventilador o aire portátil' },
       { href: '/calculadora-consumo-electrico', texto: 'Calculadora de consumo ⚡' },
       { href: '/hoy', texto: 'Ofertas de hoy' },
     ],
     fuentes: [
       { texto: 'Secretaría de Energía de la Nación: eficiencia energética y etiquetado', url: 'https://www.argentina.gob.ar/economia/energia/eficiencia-energetica' },
+    ],
+  },
+  {
+    slug: 'aire-acondicionado-para-ambientes-grandes',
+    titulo: 'Aire acondicionado para ambientes grandes: cuántas frigorías y qué inverter mirar',
+    seoTitulo: 'Aire para ambientes grandes: 4500 o 5500 frigorías',
+    seoDescripcion: 'Qué aire comprar para 30, 35 o 40 m²: cuántas frigorías hacen falta y modelos inverter de 4500 y 5500 para comparar antes de pagar.',
+    descripcion:
+      'Cómo elegir un aire acondicionado para un living o comedor grande: frigorías según los metros, cuándo pasar de 4500 a 5500, inverter, instalación eléctrica y modelos para comparar.',
+    pregunta: '¿Qué aire acondicionado conviene para un ambiente grande?',
+    respuestaCorta:
+      'Con techo de 2,6 m y sol normal, para unos 30 m² conviene un split de 4500 frigorías, para unos 35 m² uno de 5500 y para unos 40 m² uno de 6000. En un ambiente grande que se usa muchas horas, elegí inverter frío/calor y sumá al precio la instalación y la revisión de la instalación eléctrica.',
+    secciones: [
+      {
+        h: 'Frigorías según los metros',
+        p: [
+          'La cuenta orientativa es superficie por altura del techo por 50, más un 10 % con sol normal o un 20 % con mucho sol. Después se elige el tamaño comercial que cubre ese número.',
+          '30 m² con techo de 2,6 m y sol normal: unas 4290 frigorías, o sea un equipo de 4500.',
+          '35 m²: unas 5005 frigorías, un equipo de 5500.',
+          '40 m²: unas 5720 frigorías, un equipo de 6000. Con poco sol pueden alcanzar 5500.',
+          'Si el living está unido a la cocina, tiene ventanales al norte u oeste o es el último piso, calculá con mucho sol.',
+        ],
+        link: { href: '/calculadora-frigorias', texto: 'Calcular las frigorías de tu ambiente' },
+      },
+      {
+        h: '4500 o 5500: cuál elegir',
+        p: [
+          '4500 alcanza para un living comedor de alrededor de 30 m² con sol normal. 5500 da margen para 35 m², techos altos o mucho sol.',
+          'No compres de más por las dudas: un equipo sobrado corta seguido y saca peor la humedad. Uno corto trabaja siempre al máximo y no llega a enfriar.',
+          'En un ambiente muy largo o en forma de L, dos equipos chicos pueden repartir mejor el aire que uno grande.',
+        ],
+      },
+      {
+        h: 'Antes de comprar',
+        p: [
+          'Inverter regula la potencia del compresor: en un equipo grande que va a estar muchas horas prendido, conviene para el consumo y el ruido.',
+          'Un equipo de este tamaño pide más corriente: que un electricista o el instalador revise cable, térmica y disyuntor.',
+          'Medí la pared de la unidad interior y el lugar de la exterior, que en estos tamaños es más grande y pesada. En departamentos, revisá el reglamento del consorcio.',
+          'La instalación casi nunca viene incluida: pedí el presupuesto antes, porque en verano los instaladores dan turnos con demora.',
+        ],
+        link: { href: '/guias/aire-acondicionado-portatil-o-split', texto: 'Portátil o split: cuál conviene' },
+      },
+    ],
+    categoria: { slug: 'aire-acondicionado', nombre: 'aires acondicionados' },
+    faq: [
+      {
+        q: '¿Cuántas frigorías necesito para 30 m²?',
+        a: 'Unas 4500, con techo de 2,6 m y sol normal. Con techo más alto o mucho sol conviene pasar a 5500.',
+      },
+      {
+        q: '¿Un aire de 3000 frigorías sirve para un living grande?',
+        a: 'No para 30 m² o más: va a trabajar siempre al máximo y en los días de más calor no va a llegar. Sirve para ambientes de unos 20 m².',
+      },
+      {
+        q: '¿Qué conviene para 40 m², un equipo de 6000 o dos chicos?',
+        a: 'Si es un solo ambiente cuadrado, uno de 6000 frigorías (o 5500 con poco sol). Si es en L o está dividido, dos equipos reparten mejor el aire y podés prender uno solo.',
+      },
+      {
+        q: '¿Hay aires portátiles para ambientes grandes?',
+        a: 'Los portátiles que solemos ver llegan a unas 3000 frigorías, así que para 30 m² o más conviene un split.',
+      },
+    ],
+    cta: {
+      href: '/mejor/aires-acondicionados',
+      titulo: 'Más aires acondicionados con precio',
+      boton: 'Ver los aires ❄️',
+    },
+    enlaces: [
+      { href: '/calculadora-frigorias', texto: 'Calculadora de frigorías' },
+      { href: '/mejor/aires-acondicionados', texto: 'Mejores aires hoy' },
+      { href: '/guias/cuantas-frigorias-necesito-aire-acondicionado', texto: '¿Cuántas frigorías necesito? ❄️' },
+      { href: '/guias/aire-acondicionado-portatil-o-split', texto: 'Portátil o split' },
+      { href: '/calculadora-consumo-electrico', texto: 'Calculadora de consumo ⚡' },
+    ],
+  },
+  {
+    slug: 'acer-nitro-v15-vs-asus-tuf-a15',
+    titulo: 'Acer Nitro V 15 vs Asus TUF A15: qué notebook gamer conviene',
+    seoTitulo: 'Acer Nitro V 15 o Asus TUF A15: cuál conviene',
+    seoDescripcion: 'Acer Nitro V 15 con RTX 4050 o Asus TUF A15 con RTX 3050: diferencias, a quién le conviene cada una y precios vistos en Mercado Libre.',
+    descripcion:
+      'Comparativa de dos notebooks gamer muy buscadas: Acer Nitro V 15 (RTX 4050) y Asus TUF Gaming A15 (RTX 3050 de 4 GB). Placa, procesador, memoria, disco y cuándo vale pagar la diferencia.',
+    pregunta: '¿Acer Nitro V 15 o Asus TUF A15: cuál conviene comprar?',
+    respuestaCorta:
+      'Si vas a jugar títulos nuevos, conviene la Acer Nitro V 15 con RTX 4050: la placa es una generación más nueva, tiene 6 GB de video contra 4 GB y suma generación de cuadros con DLSS 3. La Asus TUF A15 con RTX 3050 conviene si jugás títulos competitivos o de hace algunos años y preferís pagar menos.',
+    secciones: [
+      {
+        h: 'La diferencia que más pesa: la placa de video',
+        p: [
+          'RTX 4050 de notebook: 6 GB de memoria de video y DLSS 3 con generación de cuadros en los juegos compatibles.',
+          'RTX 3050 de estas TUF: 4 GB de memoria de video y DLSS sin generación de cuadros. En juegos nuevos vas a tener que bajar texturas antes.',
+          'El mismo nombre de placa puede rendir distinto según la potencia que le da cada fabricante: si el vendedor informa los watts (TGP), comparalos.',
+        ],
+      },
+      {
+        h: 'Procesador, memoria y disco',
+        p: [
+          'Las TUF A15 de esta comparación traen Ryzen 7 7435HS (8 núcleos). Varias Nitro V 15 traen Ryzen 5 7535HS (6 núcleos). Para jugar pesa más la placa; para editar video o compilar, los núcleos ayudan.',
+          '16 GB de RAM alcanzan para jugar. 32 GB sirven si además editás, usás máquinas virtuales o tenés muchas cosas abiertas.',
+          'Con 512 GB entran pocos juegos grandes. Si instalás varios, conviene 1 TB.',
+        ],
+        link: { href: '/guias/que-notebook-gamer-comprar', texto: 'Qué mirar en una notebook gamer' },
+      },
+      {
+        h: 'Cuándo conviene cada una',
+        p: [
+          'Elegí la Nitro V 15 si querés jugar lanzamientos en 1080p y que la compra te dure más años.',
+          'Elegí la TUF A15 si jugás shooters competitivos, estrategia o juegos anteriores y la diferencia de precio te sirve para un monitor o periféricos.',
+          'En las dos, mirá que la publicación diga la placa exacta, el sistema operativo incluido, el teclado y quién da la garantía.',
+        ],
+      },
+    ],
+    categoria: { slug: 'gamer', nombre: 'gamer' },
+    faq: [
+      {
+        q: '¿Qué diferencia hay entre la RTX 4050 y la RTX 3050 en una notebook?',
+        a: 'La RTX 4050 es una generación más nueva, trae 6 GB de memoria de video y genera cuadros con DLSS 3. La RTX 3050 de estos modelos trae 4 GB.',
+      },
+      {
+        q: '¿Alcanza una RTX 3050 de 4 GB para jugar?',
+        a: 'Sí para juegos competitivos y títulos de hace algunos años en 1080p. En lanzamientos exigentes hay que bajar la calidad gráfica.',
+      },
+      {
+        q: '¿Conviene pagar por 32 GB de RAM?',
+        a: 'Solo para jugar, 16 GB alcanzan. 32 GB convienen si además editás video, programás con máquinas virtuales o hacés varias cosas a la vez.',
+      },
+    ],
+    cta: { href: '/comparador/notebooks', titulo: 'Filtrá notebooks por RAM, disco y uso gamer', boton: 'Abrir el comparador de notebooks' },
+    enlaces: [
+      { href: '/guias/que-notebook-gamer-comprar', texto: 'Qué notebook gamer comprar' },
+      { href: '/guias/que-notebook-comprar-segun-presupuesto-diciembre-2026', texto: 'Notebooks por presupuesto' },
+      { href: '/comparador/notebooks', texto: 'Comparador de notebooks' },
+    ],
+  },
+  {
+    slug: 'heladera-side-by-side-o-con-freezer-arriba',
+    titulo: 'Heladera side by side o con freezer arriba: cuál conviene',
+    seoTitulo: 'Heladera side by side o freezer arriba: cuál conviene',
+    seoDescripcion: 'Side by side o freezer arriba: ancho que ocupa, espacio de freezer, consumo y a quién le conviene cada una. Modelos para comparar.',
+    descripcion:
+      'Comparativa entre la heladera side by side y la heladera con freezer arriba: hueco que necesitan, cuánto freezer dan, puertas, dispenser, consumo y modelos side by side para mirar antes de comprar.',
+    pregunta: '¿Conviene una heladera side by side o una con freezer arriba?',
+    respuestaCorta:
+      'Conviene la side by side si tenés un hueco ancho (alrededor de 90 cm o más), son cuatro o más en casa y congelás mucho. Si la cocina es chica, son una a tres personas o querés gastar menos, conviene la de freezer arriba no frost: ocupa menos ancho y sus estantes son más anchos para fuentes y cajas de pizza.',
+    secciones: [
+      {
+        h: 'Las diferencias que más pesan',
+        p: [
+          'Ancho: la side by side suele pedir cerca de 90 cm; la de freezer arriba, en general entre 55 y 75 cm.',
+          'Freezer: la side by side le da una columna entera, con estantes a distintas alturas; la de arriba tiene un compartimento más chico.',
+          'Espacios: en la side by side cada lado es angosto, así que una fuente grande o una pizza pueden no entrar. En la de arriba los estantes usan todo el ancho.',
+          'Precio y consumo: la side by side es más grande y en general más cara. Para comparar el gasto, mirá los kWh de la etiqueta de cada modelo, no solo el tipo.',
+        ],
+      },
+      {
+        h: 'Cuándo vale la pena la side by side',
+        p: [
+          'Familia de cuatro o más, compras grandes o quincenales y mucha carne o comida congelada.',
+          'Cocina con lugar para el ancho y para que abran las dos puertas: pegada a una pared, la puerta de ese lado puede no abrir lo suficiente para sacar los cajones.',
+          'Querés dispenser de agua o hielo: algunos se conectan a la red de agua y otros usan un tanque. Confirmalo en la ficha, porque cambia la instalación.',
+        ],
+      },
+      {
+        h: 'Antes de comprar: medí todo el recorrido',
+        p: [
+          'Medí ancho, alto y profundidad del hueco, y sumá el espacio de ventilación que pide el manual.',
+          'Medí también puertas, pasillos, ascensor y escalera: con un equipo de este tamaño es fácil que no pase.',
+          'Mirá si dice inverter y no frost, los litros netos de cada lado, quién da la garantía y si hay servicio técnico en tu zona.',
+        ],
+        link: { href: '/guias/heladera-cuantos-litros-necesito', texto: 'Cuántos litros necesitás según tu casa' },
+      },
+    ],
+    categoria: { slug: 'heladeras', nombre: 'heladeras' },
+    faq: [
+      {
+        q: '¿Cuánto espacio necesita una heladera side by side?',
+        a: 'Muchas piden un hueco de alrededor de 90 cm de ancho más el margen de ventilación. Cambia según el modelo, así que verificá las medidas en la ficha antes de pagar.',
+      },
+      {
+        q: '¿La side by side consume más que una con freezer arriba?',
+        a: 'Suele consumir más porque es más grande, pero depende del modelo y de si es inverter. Compará los kWh de la etiqueta de eficiencia.',
+      },
+      {
+        q: '¿Entra una pizza en el freezer de una side by side?',
+        a: 'En muchas no, porque la columna del freezer es angosta. Si te importa, buscá el ancho interior en la ficha.',
+      },
+    ],
+    cta: { href: '/mejor/heladeras-no-frost-inverter', titulo: 'Heladeras no frost inverter', boton: 'Ver heladeras inverter' },
+    enlaces: [
+      { href: '/guias/heladera-no-frost-o-con-freezer', texto: 'No frost o con freezer' },
+      { href: '/guias/heladera-cuantos-litros-necesito', texto: 'Cuántos litros necesito' },
+      { href: '/guias/que-heladera-comprar', texto: 'Qué heladera comprar' },
     ],
   },
   {
@@ -3134,7 +3346,10 @@ export const FECHAS_GUIAS: Record<string, { publicada: string; modificada: strin
   'que-bicicleta-comprar': { publicada: '2026-10-03', modificada: '2026-10-03' },
   'que-parrilla-comprar': { publicada: '2026-10-03', modificada: '2026-10-03' },
   'que-mesa-plegable-comprar': { publicada: '2026-11-22', modificada: '2026-12-03' },
-  'aire-acondicionado-portatil-o-split': { publicada: '2026-10-02', modificada: '2026-10-02' },
+  'aire-acondicionado-portatil-o-split': { publicada: '2026-10-02', modificada: '2026-12-26' },
+  'aire-acondicionado-para-ambientes-grandes': { publicada: '2026-12-26', modificada: '2026-12-26' },
+  'acer-nitro-v15-vs-asus-tuf-a15': { publicada: '2026-12-27', modificada: '2026-12-27' },
+  'heladera-side-by-side-o-con-freezer-arriba': { publicada: '2026-12-29', modificada: '2026-12-29' },
   'que-ventilador-comprar': { publicada: '2026-10-02', modificada: '2026-10-02' },
   'que-pileta-comprar': { publicada: '2026-10-02', modificada: '2026-12-22' },
   'que-freezer-comprar': { publicada: '2026-10-02', modificada: '2026-10-02' },

@@ -33,7 +33,7 @@ import {
   resumenDatos,
   type Enlace,
 } from '@/lib/datoscategoria'
-import { conOficial } from '@/lib/links-oficiales'
+import { conOficial, linkOficial } from '@/lib/links-oficiales'
 import { SIN_LINK } from '@/lib/afiliado'
 
 const DEALS_URL = 'https://cazadordeofertas.com.ar'
@@ -115,8 +115,10 @@ export default async function CategoriaPage({ params }: { params: Promise<{ slug
     historial: historial[o.id_ml],
   }))
 
-  const destacado = elegirDestacado(ofertasLight)
-  const top3 = topDescuento(ofertasLight, 3)
+  // Clarity 27-29/12: en smart-tv se tocaban con bronca tarjetas sin link. Destacado y top 3, solo con link.
+  const comprables = ofertasLight.filter(o => linkOficial(o.url_producto))
+  const destacado = elegirDestacado(comprables)
+  const top3 = topDescuento(comprables, 3)
   // Categoría con 0-2 ofertas hoy (carga manual): se completa con las mejores
   // del día para que el que llega desde Google tenga algo para comprar.
   const idsCat = new Set(ofertasLight.map(o => o.id_ml))

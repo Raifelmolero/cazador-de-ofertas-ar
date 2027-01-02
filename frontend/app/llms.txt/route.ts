@@ -423,6 +423,7 @@ ${GUIAS_REGALOS_1219.map(g => `  [${g.titulo}](https://cazadordeofertas.com.ar/g
   [qué smart TV comprar](https://cazadordeofertas.com.ar/guias/que-smart-tv-comprar),
   [qué taladro comprar](https://cazadordeofertas.com.ar/guias/que-taladro-comprar-para-la-casa),
   [qué compresor de aire comprar: litros, HP y uso](https://cazadordeofertas.com.ar/guias/que-compresor-de-aire-comprar),
+  [qué aire portátil comprar según el ambiente](https://cazadordeofertas.com.ar/guias/que-aire-portatil-comprar),
   [aire acondicionado portátil o split](https://cazadordeofertas.com.ar/guias/aire-acondicionado-portatil-o-split),
   [climatizador, ventilador o aire](https://cazadordeofertas.com.ar/guias/climatizador-o-ventilador-o-aire),
   [qué ventilador comprar](https://cazadordeofertas.com.ar/guias/que-ventilador-comprar),

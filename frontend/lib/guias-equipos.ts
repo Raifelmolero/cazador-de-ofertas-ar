@@ -9,6 +9,7 @@
 // sitemap (regla del sitio: páginas flacas no se indexan).
 import { normalizar } from '@/lib/categorias'
 import { equiposDe, getComparador, USADOS, type Equipo } from '@/lib/comparador'
+import { esUsadoPorUrl } from '@/lib/usados'
 import { tramoEdad } from '@/lib/frescura'
 import type { Guia } from '@/lib/guias'
 
@@ -77,7 +78,7 @@ export function equiposDeGuia(g: Pick<Guia, 'equipos'>): Equipo[] {
     if (s.incluye && !s.incluye.test(t)) return false
     if (s.excluye && s.excluye.test(t)) return false
     // Una guía de compra recomienda equipos nuevos: nada de usados ni reacondicionados.
-    if (USADOS.test(t)) return false
+    if (USADOS.test(t) || esUsadoPorUrl(e.id)) return false
     if (conocidas && e.marca === 'Otra') return false
     if (s.desde != null && e.precio < s.desde) return false
     if (s.hasta != null && e.precio > s.hasta) return false

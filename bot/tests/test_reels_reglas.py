@@ -144,12 +144,27 @@ class TestOverlaysSinDescuento(unittest.TestCase):
     def test_sin_badges_ni_precio_anterior(self):
         card = reel._make_card(_img_bytes())
         thumb = card.resize((480, 480))
-        textos = (self._textos(reel._scene_hook, DEAL)
-                  + self._textos(reel._scene_producto, DEAL, card)
+        textos = (self._textos(reel._scene_producto, DEAL, card)
                   + self._textos(reel._scene_precio, DEAL, thumb))
         self._sin_prohibidos(textos)
         self.assertIn(reel._fmt(DEAL["price_cur"]), textos)        # precio de hoy
         self.assertNotIn(reel._fmt(DEAL["price_prev"]), " ".join(textos))
+
+    def test_gancho_muestra_tachado_y_precio_de_hoy_desde_el_cuadro_0(self):
+        # regla del 29/12/2026: reemplaza la del 24/11 solo para el gancho
+        thumb = reel._make_card(_img_bytes()).resize((480, 480))
+        dibujados = []
+        original = ImageDraw.ImageDraw.text
+
+        def espia(self_d, xy, text, *a, **k):
+            dibujados.append(str(text))
+            return original(self_d, xy, text, *a, **k)
+
+        with mock.patch.object(ImageDraw.ImageDraw, "text", espia):
+            reel._scene_hook(DEAL, 0.0, thumb)
+        self.assertIn(f"ANTES {reel._fmt(DEAL['price_prev'])}", dibujados)
+        self.assertIn(reel._fmt(DEAL["price_cur"]), dibujados)
+        self.assertNotIn("%", " ".join(dibujados))
 
     def test_cierre_lleva_la_web(self):
         textos = self._textos(reel._scene_close, DEAL)

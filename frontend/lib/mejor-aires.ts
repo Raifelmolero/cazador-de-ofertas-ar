@@ -29,7 +29,7 @@ export const AIRES_HOY: AireHoy[] = [
   { id: 'MLA63226247', titulo: 'Aire Philco split inverter frío/calor 3225 fg', capacidad: '3225 frigorías', precio: 938899, url: link('MLA63226247'), verificado: '2026-12-23' },
   { id: 'MLA60932288', titulo: 'Aire Samsung split inverter frío/calor 2580F', capacidad: '2580 frigorías', precio: 1049999, url: link('MLA60932288'), verificado: '2026-12-23' },
   { id: 'MLA75793907', titulo: 'Aire Sansei split inverter frío/calor 3225F', capacidad: '3225 frigorías', precio: 1199999, url: link('MLA75793907'), verificado: '2026-12-23' },
-  { id: 'MLA67586818', titulo: 'Aire Philco split inverter 4730F', capacidad: '4730 frigorías', precio: 1299999, url: link('MLA67586818'), verificado: '2026-12-23' },
+  { id: 'MLA67586818', titulo: 'Aire Philco split inverter 4730F', capacidad: '4730 frigorías', precio: 1199999, url: link('MLA67586818'), verificado: '2027-01-01' },
   { id: 'MLA15316559', titulo: 'Aire LG DualCool 4500 frío/calor inverter', capacidad: '4500 frigorías', precio: 2056899, url: link('MLA15316559'), verificado: '2026-12-23' },
 ]
 

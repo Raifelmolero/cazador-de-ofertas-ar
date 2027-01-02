@@ -7,7 +7,7 @@
 import { BLACK_FRIDAY, CYBER_MONDAY } from './cybermonday'
 
 export interface Temporada {
-  id: 'madre' | 'cyber' | 'blackfriday' | 'blackfriday-finde' | 'navidad'
+  id: 'madre' | 'cyber' | 'blackfriday' | 'blackfriday-finde' | 'navidad' | 'reyes' | 'cole'
   href: string
   titulo: string
   bajada: string
@@ -88,8 +88,30 @@ export const TEMPORADAS: Temporada[] = [
     caja: 'border-green-400/30 bg-green-500/10 hover:border-green-400/60',
     texto: 'text-green-200',
     desde: diaSiguiente(BLACK_FRIDAY.ultimoDia),
-    hasta: '2027-01-06',
+    hasta: '2026-12-25',
     escena: '/personaje/escena-navidad.webp',
+  },
+  {
+    // 2/1/2027: el banner de Navidad seguía hasta el 6/1.
+    id: 'reyes',
+    href: '/guias/regalos-de-reyes-2027-segun-presupuesto',
+    titulo: '🎁 Reyes: miércoles 6 de enero',
+    bajada: 'Ideas por presupuesto → revisá la fecha de entrega antes de pagar',
+    caja: 'border-yellow-400/30 bg-yellow-400/10 hover:border-yellow-400/60',
+    texto: 'text-yellow-200',
+    desde: '2026-12-26',
+    hasta: '2027-01-06',
+    cuenta: true,
+  },
+  {
+    id: 'cole',
+    href: '/guias/vuelta-al-cole-2027-que-comprar-y-cuando',
+    titulo: '🎒 Vuelta al cole 2027',
+    bajada: 'Notebook, tablet, mochila y escritorio: qué comprar ahora y qué puede esperar →',
+    caja: 'border-cyan-400/30 bg-cyan-500/10 hover:border-cyan-400/60',
+    texto: 'text-cyan-200',
+    desde: '2027-01-07',
+    hasta: '2027-03-07',
   },
 ]
 

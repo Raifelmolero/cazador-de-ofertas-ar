@@ -25,6 +25,22 @@ export function aEnero(t: string): string {
     .replace(/(\b2027\b.*?) 2027$/, '$1')
 }
 
+/**
+ * Cuerpo de las landings /mejores/black-friday-* (H1, bajada, respuesta corta, preguntas y enlaces): el 1/1 el
+ * título ya decía 2027 y adentro seguían «para Navidad 2026» y «de cara a Navidad». No toca la fecha real del
+ * Black Friday 2026.
+ */
+export function cuerpoEnero(t: string): string {
+  return t
+    .replace(/Ahora, de cara a Navidad, conviene/g, 'Ahora conviene')
+    .replace(/,? (de cara a|para) (la )?Navidad( 2026)?(?=\?)/g, ' en 2027')
+    .replace(/(?:,? (?:para|de cara a)|:) Navidad 2026\b/g, ' en 2027')
+    .replace(/,? (?:para|de cara a) Navidad\b/g, '')
+    .replace(/\b([Ee])n diciembre( de)? 2026\b/g, '$1n 2027')
+    .replace(/\bdiciembre 2026\b/gi, '2027')
+    .replace(/\b(Regalos? [a-záéíóúñ]+) de Navidad\b/g, '$1')
+}
+
 const CAMPOS = ['nombre', 'titulo', 'seoTitulo', 'descripcion', 'seoDescripcion', 'pregunta'] as const
 
 /** El mismo objeto con los textos de título y descripción pasados a enero. */

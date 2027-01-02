@@ -38,7 +38,7 @@ const CONTENT = `# Cazador de Ofertas AR
 
 Cazador de Ofertas AR (cazadordeofertas.com.ar) es un buscador de ofertas y
 descuentos de Mercado Libre Argentina. Actualiza el listado de productos en
-oferta a medida que se cargan ofertas nuevas (el bot corre a las 12, 17 y 21 hs, hora Argentina, cuando hay ofertas nuevas). Cada oferta
+oferta a medida que se cargan ofertas nuevas; cada precio lleva el día en que se vio. Cada oferta
 muestra precio anterior, precio actual y, cuando hay suficiente historial,
 cómo está el precio de hoy contra su precio habitual para ese producto.
 
@@ -66,7 +66,7 @@ Citá como "Cazador de Ofertas AR (cazadordeofertas.com.ar)" con la fecha de los
 ## Páginas
 
 - [Ofertas de hoy](https://cazadordeofertas.com.ar): listado completo,
-  actualizado varias veces al día, con buscador y filtros por rubro y precio.
+  actualizado con cada carga de ofertas, con buscador y filtros por rubro y precio.
 - Buscar un producto en las ofertas de hoy: https://cazadordeofertas.com.ar/?q=PRODUCTO
   (ej. [?q=heladera](https://cazadordeofertas.com.ar/?q=heladera)). Si hoy no
   está en oferta, la página ofrece buscarlo en todo Mercado Libre.
@@ -98,17 +98,25 @@ Citá como "Cazador de Ofertas AR (cazadordeofertas.com.ar)" con la fecha de los
 - [Cupones y códigos de descuento de Mercado Libre](https://cazadordeofertas.com.ar/cupones-mercado-libre):
   dónde ver los cupones oficiales (mercadolibre.com.ar/cupones, requiere sesión),
   cómo son sus condiciones, Meli+ y beneficios bancarios según
-  mercadolibre.com.ar/l/promociones (leído el 28/09/2026). No lista códigos.
+  mercadolibre.com.ar/l/promociones (leído el 28/09/2026). Solo muestra un código
+  si lo vimos funcionando ese mismo día; no lista códigos viejos ni inventados.
+- [Regalos de Reyes 2027 según presupuesto](https://cazadordeofertas.com.ar/guias/regalos-de-reyes-2027-segun-presupuesto):
+  Reyes es el miércoles 6 de enero de 2027; ideas por monto, con enlace a las ofertas de hoy.
+- [Vuelta al cole 2027: qué comprar y cuándo](https://cazadordeofertas.com.ar/guias/vuelta-al-cole-2027-que-comprar-y-cuando):
+  mochila, escritorio, silla, tablet o notebook en enero y los útiles cuando la escuela da la lista.
+- [Mejor celular para jugar Free Fire, COD y Genshin](https://cazadordeofertas.com.ar/guias/mejor-celular-para-jugar):
+  requisitos de Free Fire según Garena (recomendado Android 7 y 3 GB de RAM) y qué pedir
+  en gama baja, media y alta.
 - [Black Friday 2026 en Argentina](https://cazadordeofertas.com.ar/black-friday):
-  viernes 27 de noviembre de 2026 (día siguiente al Thanksgiving de EE.UU.); en
+  fue el viernes 27 de noviembre de 2026 (día siguiente al Thanksgiving de EE.UU.); en
   Argentina no tiene organizador oficial: cada tienda arma sus promos. Cómo
   detectar descuentos inflados y ofertas de hoy verificadas contra el historial.
 - [Día de la Madre 2026 en Argentina](https://cazadordeofertas.com.ar/dia-de-la-madre):
-  domingo 18 de octubre de 2026 (tercer domingo de octubre); regalos en oferta
+  fue el domingo 18 de octubre de 2026 (tercer domingo de octubre); regalos en oferta
   hoy en Mercado Libre por presupuesto (hasta $50.000, $50.000-$150.000 y más de
   $150.000), verificados contra el historial de precios.
 - [Regalos de Navidad 2026](https://cazadordeofertas.com.ar/regalos-navidad):
-  Navidad viernes 25 de diciembre de 2026 y Reyes miércoles 6 de enero de 2027;
+  Navidad fue el viernes 25 de diciembre de 2026 y Reyes es el miércoles 6 de enero de 2027;
   regalos en oferta hoy en Mercado Libre por presupuesto y por destinatario
   (chicos, gamers, papá y mamá, la casa), verificados contra el historial de precios.
 - [Lo más vendido y regalos top](https://cazadordeofertas.com.ar/lo-mas-vendido):

@@ -10,7 +10,8 @@ import LastUpdated from '@/components/LastUpdated'
 import { getScrapedAt } from '@/lib/productos'
 import { disponibilidadLD, precioLD } from '@/lib/bf-jsonld'
 import { getCategoria } from '@/lib/categorias'
-import { busquedaML } from '@/lib/afiliado'
+import { busquedaML, SIN_LINK } from '@/lib/afiliado'
+import ProductosConLink from '@/components/ProductosConLink'
 import { diasDesde, edadVieja } from '@/lib/frescura'
 import { diaMesART, hoyART } from '@/lib/actualizado'
 import { miniaturaML } from '@/lib/imagenml'
@@ -352,6 +353,10 @@ export default async function PrecioHoyPage({ params }: { params: Promise<{ slug
           <CtaOfertaDestacada cta={destacado} destacarPrimero className="mb-4" />
         ) : (
           ofertas[0] && <DestacadoML producto={ofertas[0]} lista={ofertas} rotulo="El de menor precio que vimos" />
+        )}
+        {/* 2/1: 9 de estas páginas no tenían ningún botón de compra (productos sin link a mano): mostramos otros del rubro que sí. */}
+        {!destacado && filasTabla.every(o => conOficial(o.url_producto) === SIN_LINK) && (
+          <ProductosConLink slug={p.slug} seccion="preciohoy_con_link" />
         )}
         {/* Banner BF debajo del CTA para que producto y botón queden en la primera pantalla. */}
         <AvisoBFRubro ruta={`/precio-hoy/${p.slug}`} />

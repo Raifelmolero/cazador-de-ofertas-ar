@@ -19,3 +19,8 @@ No volver a tocar una página dentro de los 14 días. Datos: últimos 28 días.
 | 2026-12-28 | /guias/samsung-galaxy-a-o-s-cual-conviene | 0,7 % | 1.727 | ¿Qué Samsung conviene, Galaxy A o S? Diferencias 2026 |
 | 2026-12-28 | /guias/cuanto-consume-un-aire-acondicionado | 0,6 % | 1.426 | Aire de 3000 frigorías: consumo en watts y amperes (2026) |
 | 2026-12-28 | /guias/ventilador-de-pie-de-techo-o-turbo | 0,3 % | 1.234 | Diferencia entre ventilador y turbo: cuál conviene (2026) |
+| 2026-12-31 | /guias/heladera-cuantos-litros-necesito | 0,3 % | 1.116 | Litros y medidas de heladera: cuál te conviene (2027) |
+| 2026-12-31 | /guias/que-xiaomi-redmi-comprar | 0,4 % | 984 | ¿Qué Redmi es mejor? Redmi, Redmi Note o Poco (2027) |
+| 2026-12-31 | /guias/freidora-de-aire-cuantos-litros-conviene | 0,6 % | 978 | Freidora de aire: cuántos litros para 2, 3, 4 o 5 personas |
+| 2026-12-31 | /guias/switch-1-oled-o-switch-2-cual-comprar | 0,2 % | 974 | Switch 1, OLED o Switch 2: cuál es la mejor en 2027 |
+| 2026-12-31 | /vs/moto-g06-vs-moto-g15 | 0,4 % | 836 | Moto G06 vs Moto G15: cuál es mejor y diferencias (2027) |

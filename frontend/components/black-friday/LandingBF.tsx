@@ -18,6 +18,9 @@ import EnlaceNavidad from '@/components/EnlaceNavidad'
 import RegaloNavidadPresupuesto, { rubroDeLanding } from '@/components/RegaloNavidadPresupuesto'
 import { enlaceNavidadVigente, FAQ_ENVIO_NAVIDAD } from '@/lib/navidad-post-bf'
 import { conOficial } from '@/lib/links-oficiales'
+import { SIN_LINK } from '@/lib/afiliado'
+import { cuerpoEnero } from '@/lib/enero'
+import ProductosConLink from '@/components/ProductosConLink'
 
 const DEALS_URL = 'https://cazadordeofertas.com.ar'
 
@@ -165,7 +168,8 @@ export function OtrosDestacados({ productos, seccion, desde }: { productos: Prod
 export default function LandingBFPage({ l }: { l: LandingBF }) {
   // Modo del día (lib/cybermonday.ts): previa / hoy / últimas horas / terminó. Se evalúa en el render (ISR).
   const modo = modoBF()
-  const h1 = textoModoBF(l.h1, modo)
+  const texto = (t: string) => cuerpoEnero(textoModoBF(t, modo))
+  const h1 = texto(l.h1)
   // Sin BGH, Likon, HP, OMEN ni Victus (productosDeItems ya filtra marcas; excluidoDeCta suma ids sueltos).
   const productos = productosBF(l).filter(p => !excluidoDeCta(p))
   const destacados = destacadosLandingBF(productos)
@@ -173,6 +177,8 @@ export default function LandingBFPage({ l }: { l: LandingBF }) {
   const enDestacados = new Set(destacados.map(p => p.id))
   const resto = productos.filter(p => !enDestacados.has(p.id))
   const url = `${DEALS_URL}/mejores/${l.slug}`
+  // 2/1/2027: ninguna de las 15 landings tenía un solo botón de compra (sus productos no tienen link propio).
+  const sinBotones = productos.every(p => conOficial(p.url) === SIN_LINK)
   const otras = LANDINGS_BF.filter(x => x.slug !== l.slug)
   const actualizado = actualizadoBF(productos)
   const termino = modo === 'termino'
@@ -181,8 +187,8 @@ export default function LandingBFPage({ l }: { l: LandingBF }) {
     ...l.faq.map(f =>
       termino
         ? {
-            q: textoModoBF(f.q.replace('¿Cuándo es el Black Friday', '¿Cuándo fue el Black Friday'), modo),
-            a: textoModoBF(f.a.replace(/^El viernes 27 de noviembre de 2026\./, 'Fue el viernes 27 de noviembre de 2026.'), modo),
+            q: texto(f.q.replace('¿Cuándo es el Black Friday', '¿Cuándo fue el Black Friday')),
+            a: texto(f.a.replace(/^El viernes 27 de noviembre de 2026\./, 'Fue el viernes 27 de noviembre de 2026.')),
           }
         : f,
     ),
@@ -287,7 +293,7 @@ export default function LandingBFPage({ l }: { l: LandingBF }) {
             Podemos cobrar comisión; pagás lo mismo que entrando directo a Mercado Libre. Confirmá el precio ahí antes de comprar.
           </p>
 
-          <RespuestaCorta texto={textoModoBF(l.respuestaCorta, modo)} actualizado={actualizado} />
+          <RespuestaCorta texto={texto(l.respuestaCorta)} actualizado={actualizado} />
         </div>
       </section>
 
@@ -295,7 +301,8 @@ export default function LandingBFPage({ l }: { l: LandingBF }) {
         {/* Del Black Friday a Navidad (27/11): /regalos-navidad, sin cambiar la URL de la landing */}
         <EnlaceNavidad seccion={`navidad_${l.slug}`} className="mb-6" />
         {rubroNavidad && <RegaloNavidadPresupuesto rubro={rubroNavidad} seccion={`navidad_presupuesto_${l.slug}`} className="mb-6" />}
-        <p className="text-zinc-300 leading-relaxed [text-wrap:pretty]">{textoModoBF(l.intro, modo)}</p>
+        {sinBotones && <ProductosConLink slug={l.slug} seccion={`bf_${l.slug}_con_link`} />}
+        <p className="text-zinc-300 leading-relaxed [text-wrap:pretty]">{texto(l.intro)}</p>
 
         {resto.length > 0 && (
           <section className="mt-6">
@@ -348,7 +355,7 @@ export default function LandingBFPage({ l }: { l: LandingBF }) {
             <ul className="mt-4 space-y-1.5 text-sm">
               {l.enlaces.map(e => (
                 <li key={e.href}>
-                  <Link href={e.href} className="font-bold text-yellow-400 hover:underline">{e.texto} →</Link>
+                  <Link href={e.href} className="font-bold text-yellow-400 hover:underline">{cuerpoEnero(e.texto)} →</Link>
                 </li>
               ))}
             </ul>

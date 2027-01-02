@@ -19,6 +19,7 @@ import { enlacesAfines } from '@/lib/afines'
 import SinOfertas from '@/components/SinOfertas'
 import TarjetaCurso, { cursosDeCategoria } from '@/components/TarjetaCurso'
 import { RUBROS_REGALO } from '@/lib/puentes-navidad'
+import { enlaceNavidadVigente } from '@/lib/navidad-post-bf'
 import { seguidosDeCategoria, slugPorId } from '@/lib/seguimiento'
 import { busquedaML, conEtiqueta, ETIQUETA_JSONLD } from '@/lib/afiliado'
 import DestacadoML, { elegirDestacado } from '@/components/DestacadoML'
@@ -230,7 +231,7 @@ export default async function CategoriaPage({ params }: { params: Promise<{ slug
               Qué mirar antes de comprar ↓
             </a>
           </p>
-          {RUBROS_REGALO.has(c.slug) && (
+          {RUBROS_REGALO.has(c.slug) && enlaceNavidadVigente() && (
             <p className="mt-3 text-sm">
               <Link href="/regalos-navidad" data-evento="navidad_enlace" className="font-bold text-green-300 hover:underline">
                 Regalos de Navidad 2026 por presupuesto →

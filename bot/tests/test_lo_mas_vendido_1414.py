@@ -172,6 +172,8 @@ class TestPaginaSinInternosNiPalabrasProhibidas(unittest.TestCase):
         self.assertIn("/lo-mas-vendido", leer("lib/guias-navidad-1313.ts"))
         for ruta in ("/notebooks-para-regalar-segun-presupuesto", "/hasta-cuando-comprar-para-navidad"):
             for f in ("app/sitemap.ts", "components/Footer.tsx", "app/llms.txt/route.ts", "lib/guias-navidad-1313.ts"):
+                if f == "components/Footer.tsx" and "navidad" in ruta:
+                    continue  # 2/1/2027: el pie ya no manda a «hasta cuándo comprar para Navidad»
                 self.assertIn(ruta, leer(f), f)
         self.assertIn("/lo-mas-vendido", leer("lib/calc-ofertas.ts"))
 

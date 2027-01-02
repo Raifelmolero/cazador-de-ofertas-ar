@@ -434,8 +434,16 @@ export const GUIAS_TECNO: Guia[] = [
       'Los mejores celulares para jugar Free Fire, COD y Genshin: cuánta RAM y qué procesador pedir, baratos y de gama alta, con precio en pesos.',
     pregunta: '¿Qué celular conviene para jugar?',
     respuestaCorta:
-      'Para jugar fluido conviene un gama media alta con buen procesador, 8 GB de RAM real, pantalla de 120 Hz o más y 256 GB de memoria: el Motorola Edge Fusion, el Poco X de Xiaomi o los Galaxy A37 y A57 de Samsung. Para Free Fire alcanza con un gama media común; para Genshin Impact o COD con gráficos altos, cuanto mejor el procesador, mejor. Desconfiá de los "24 GB de RAM" en el título: suele ser memoria virtual.',
+      'Para jugar Free Fire alcanza con un celular barato de 4 GB de RAM: Garena, que hace el juego, recomienda Android 7 y 3 GB. Para jugarlo bien fluido, o para Genshin Impact y COD, conviene un gama media alta con buen procesador, 8 GB de RAM real y pantalla de 120 Hz, como el Galaxy A37, el A57 o el Motorola Edge 60 Fusion. Desconfiá de los "24 GB de RAM" en el título: suele ser memoria virtual.',
     secciones: [
+      {
+        h: 'Mejores celulares para jugar Free Fire: baratos, gama media y gama alta',
+        p: [
+          'Barato: uno de 4 GB de RAM o más y 128 GB de memoria ya está por encima de lo que recomienda Garena (Android 7, 3 GB de RAM y 3 GB libres). El mínimo para que abra es Android 4.4 y 1 GB de RAM, pero Garena misma avisa que así puede no andar fluido.',
+          'Gama media: con 8 GB de RAM real y pantalla de 120 Hz, como el Samsung Galaxy A37 o el Motorola Edge 60 Fusion, jugás cómodo y te queda margen para juegos más pesados.',
+          'Gama alta: un Galaxy S o un iPhone reciente. Para Free Fire solo no hace falta; rinde si además jugás Genshin Impact o Call of Duty Mobile con gráficos altos.',
+        ],
+      },
       {
         h: 'Procesador: lo que más pesa',
         p: [
@@ -472,7 +480,11 @@ export const GUIAS_TECNO: Guia[] = [
       },
       {
         q: '¿Qué celular necesito para Free Fire?',
-        a: 'Free Fire corre bien en casi cualquier celular actual de gama media. Para jugarlo con 90 o 120 cuadros por segundo conviene una pantalla de más de 60 Hz y un procesador de gama media alta.',
+        a: 'Garena recomienda Android 7 o más nuevo, 3 GB de RAM y 3 GB libres (en iPhone, iOS 11 y 3 GB de RAM). El mínimo es Android 4.4 y 1 GB de RAM, pero puede no andar fluido. Casi cualquier celular nuevo lo cumple.',
+      },
+      {
+        q: '¿Cuál es el mejor celular barato para jugar Free Fire?',
+        a: 'Uno nuevo con 4 GB de RAM real o más y 128 GB de memoria: supera lo que recomienda Garena. Si podés estirarte, 8 GB de RAM y pantalla de 120 Hz se notan más que cualquier otra mejora.',
       },
       {
         q: '¿Vale la pena una pantalla de 144 Hz?',
@@ -1916,7 +1928,7 @@ export const GUIAS_TECNO: Guia[] = [
   // ── 23/11: PS5 Digital, Standard o Pro (Tendencias 22/11: Consolas +174 %, los 3 más vendidos) ──
   {
     slug: 'ps5-digital-standard-o-pro',
-    titulo: 'PS5 Digital, Standard o Pro: cuál conviene comprar en el Black Friday',
+    titulo: 'PS5 Digital, Standard o Pro: cuál conviene comprar',
     descripcion:
       'PS5 Slim Digital, Slim Standard con lectora o PS5 Pro: qué diferencia hay, para quién conviene cada una, cómo comparar los combos con juegos y qué revisar en la publicación de Mercado Libre.',
     pregunta: '¿Qué PS5 conviene comprar: Digital, Standard (con lectora) o Pro?',
@@ -1986,8 +1998,8 @@ export const GUIAS_TECNO: Guia[] = [
         a: 'Sí, con la lectora externa oficial de Sony. Antes de comprarla comparalo con el precio de la PS5 Standard.',
       },
       {
-        q: '¿Conviene comprar la PS5 en el Black Friday?',
-        a: 'Es una de las categorías que más crece en esas semanas, con combos con juegos y cuotas. Compará siempre contra su precio habitual de esa misma versión y fijate qué incluye el combo. El Black Friday 2026 es el 27 de noviembre.',
+        q: '¿Conviene esperar al Hot Sale o al Black Friday para comprar la PS5?',
+        a: 'En esas semanas aparecen más combos con juegos y cuotas, pero no siempre a menor precio. Compará contra el precio habitual de esa misma versión y fijate qué incluye el combo: si hoy está por debajo, esperar no aporta.',
       },
     ],
     enlaces: [
@@ -2126,9 +2138,9 @@ export const GUIAS_TECNO: Guia[] = [
     titulo: 'Switch 1, OLED o Switch 2: cuál conviene comprar en 2026',
     descripcion:
       'Cuál de las tres Nintendo Switch conviene comprar o regalar según el caso: si arrancás de cero, si ya tenés una Switch, si el presupuesto es ajustado o si juegan en familia.',
-    seoTitulo: 'Switch 1, OLED o Switch 2: cuál conviene comprar en 2026',
+    seoTitulo: 'Switch 1, OLED o Switch 2: cuál es la mejor en 2027',
     seoDescripcion:
-      'Switch 1, OLED o Switch 2: diferencias clave, qué juegos corre cada una y cuál conviene comprar o regalar según el caso. Precio de hoy en cada ficha.',
+      '¿Vale la pena la Switch OLED? Sí para el catálogo de Switch; para los juegos nuevos, la Switch 2. Diferencias y cuál comprar según tu caso.',
     pregunta: '¿Qué Nintendo Switch conviene comprar: la Switch 1, la OLED o la Switch 2?',
     respuestaCorta:
       'Si arrancás de cero, la Switch 2: es la única que corre los juegos nuevos de Switch 2 y también los compatibles de Switch. Si el presupuesto no llega, la OLED juega todo el catálogo de Switch con mejor pantalla que la Switch 1. Si ya tenés una Switch 1 u OLED, pasar a la Switch 2 vale la pena solo si querés los juegos nuevos.',

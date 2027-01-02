@@ -39,6 +39,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Texto permanente de las comparativas (lib/comparativas-contenido.ts): su fecha
   // real de cambio, no la del scraper. Subirla solo cuando se edite ese archivo.
   const comparativasModificado = new Date('2026-10-15T00:00:00Z')
+  // Las comparativas muestran precios: si la última lectura es más nueva que el texto, esa es la fecha real.
+  const comparativasFecha = lastModified > comparativasModificado ? lastModified : comparativasModificado
 
   // El mismo deploy sirve los dos dominios. Google marca error si un sitemap
   // lista URLs de otro dominio (le pasaba al de cazadordeofertas: 1 error y
@@ -63,7 +65,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // en next.config.ts; el sitemap solo lista URLs finales, sin redirección.
     ...COMPARATIVAS.filter(c => indexable(c) && !c.slug.includes('cyber-monday')).map(c => ({
       url: `${DEALS_URL}/mejores/${c.slug}`,
-      lastModified: comparativasModificado,
+      lastModified: comparativasFecha,
       changeFrequency: 'weekly' as const,
       priority: 0.8,
     })),
@@ -71,7 +73,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...NICHOS.map(n => ({ url: `${DEALS_URL}/${n.slug}`, lastModified, changeFrequency: 'daily' as const, priority: 0.9 })),
     { url: `${DEALS_URL}/estudio/descuentos-inflados-mercado-libre`, lastModified, changeFrequency: 'daily' as const, priority: 0.9 },
     { url: `${DEALS_URL}/aliexpress`, lastModified: textoModificado, changeFrequency: 'weekly' as const, priority: 0.5 },
-    { url: `${DEALS_URL}/cupones-mercado-libre`, lastModified: textoModificado, changeFrequency: 'weekly' as const, priority: 0.8 },
+    { url: `${DEALS_URL}/cupones-mercado-libre`, lastModified, changeFrequency: 'daily' as const, priority: 0.8 },
     { url: `${DEALS_URL}/descuentos-inflados`, lastModified, changeFrequency: 'daily' as const, priority: 0.8 },
     { url: `${DEALS_URL}/calculadora-frigorias`, lastModified: textoModificado, changeFrequency: 'weekly' as const, priority: 0.8 },
     { url: `${DEALS_URL}/datos`, lastModified, changeFrequency: 'daily' as const, priority: 0.8 },

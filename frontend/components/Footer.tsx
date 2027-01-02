@@ -85,16 +85,17 @@ export default function Footer({ brand = 'calculadora', sinCupones = false }: { 
                 Celulares para regalar
               </a>
               {' · '}
-              <a href="https://cazadordeofertas.com.ar/regalos-papa-noel" className="underline hover:text-yellow-400 transition-colors">
-                Regalos de Papá Noel
+              {/* 2/1: todas las páginas mandaban a Papá Noel y «hasta cuándo comprar para Navidad»; ahora, a lo que se busca en enero. */}
+              <a href="https://cazadordeofertas.com.ar/verano" className="underline hover:text-yellow-400 transition-colors">
+                Ofertas de verano
               </a>
               {' · '}
-              <a href="https://cazadordeofertas.com.ar/consolas-para-regalar-en-navidad" className="underline hover:text-yellow-400 transition-colors">
-                Consolas para regalar
+              <a href="https://cazadordeofertas.com.ar/mejor/aires-acondicionados" className="underline hover:text-yellow-400 transition-colors">
+                Mejores aires acondicionados
               </a>
               {' · '}
-              <a href="https://cazadordeofertas.com.ar/hasta-cuando-comprar-para-navidad" className="underline hover:text-yellow-400 transition-colors">
-                Hasta cuándo comprar para Navidad
+              <a href="https://cazadordeofertas.com.ar/guias/vuelta-al-cole-2027-que-comprar-y-cuando" className="underline hover:text-yellow-400 transition-colors">
+                Vuelta al cole 2027
               </a>
               <br />
               Comparadores:{' '}

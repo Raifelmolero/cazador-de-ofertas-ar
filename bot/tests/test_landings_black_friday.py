@@ -563,7 +563,8 @@ class TestGeoYConversionBF(unittest.TestCase):
         cls.bloques = _bloques(cls.src)
         cls.mapa = dict(re.findall(r"^  '([a-z0-9-]+)': (?:'([a-z0-9-]+)'|null),", BF_GUIAS.read_text(encoding="utf-8"), re.M))
         cls.guias_src = "".join((FRONT / "lib" / f).read_text(encoding="utf-8") for f in (
-            "guias.ts", "guias-long-tail.ts", "guias-tecno.ts", "guias-bf-2026.ts", "guias-ticket-alto.ts"))
+            "guias.ts", "guias-long-tail.ts", "guias-tecno.ts", "guias-bf-2026.ts", "guias-ticket-alto.ts",
+            "guias-cole-2912.ts", "guias-dic-0912.ts"))
         cls.guias = {}
         for parte in re.split(r"\n  \{\n    slug: '", cls.guias_src)[1:]:
             cls.guias.setdefault(parte.split("'", 1)[0], parte.split("\n  },\n")[0])

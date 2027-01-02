@@ -22,10 +22,10 @@ const ICONOS = {
       <circle cx="7.5" cy="7.5" r="1.5" />
     </svg>
   ),
-  regalos: (
+  verano: (
     <svg {...svg}>
-      <rect x="3" y="8" width="18" height="4" rx="1" />
-      <path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5" />
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
     </svg>
   ),
   rubros: (
@@ -55,7 +55,7 @@ export default function NavInferior({
   const base = pagina === 'hoy' ? '' : DEALS_URL
   const items: Item[] = [
     { href: pagina === 'hoy' ? '#ofertas' : DEALS_URL, texto: 'Ofertas', icono: ICONOS.ofertas, actual: pagina === 'hoy' },
-    { href: '/regalos-navidad', texto: 'Regalos', icono: ICONOS.regalos },
+    { href: '/verano', texto: 'Verano', icono: ICONOS.verano },
     { href: `${base}/#rubros`, texto: 'Rubros', icono: ICONOS.rubros },
     ...(cta ? [] : [{ href: '#verificador-movil', texto: 'Verificar', icono: ICONOS.verificar }]),
   ]

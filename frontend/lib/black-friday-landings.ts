@@ -758,7 +758,7 @@ export const LANDINGS_BF: LandingBF[] = [
     ],
     busqueda: busquedaML('taladro percutor inalambrico'),
     enlaces: [
-      { href: '/guias/que-regalarle-a-un-hombre-en-navidad', texto: 'Guía: qué regalarle a un hombre en Navidad' },
+      { href: '/guias/que-regalarle-a-un-hombre-en-navidad', texto: 'Guía: qué regalarle a un hombre' },
       { href: '/guias/que-taladro-comprar-para-la-casa', texto: 'Guía: qué taladro comprar para la casa' },
       { href: '/guias/herramientas-electricas-cyber-monday-black-friday', texto: 'Guía: herramientas eléctricas para Navidad' },
       { href: '/mejores/mejores-taladros', texto: 'Taladros en oferta hoy' },
@@ -772,10 +772,10 @@ export const LANDINGS_BF: LandingBF[] = [
     h1: 'Juguetes en oferta para Navidad 2026',
     titulo: 'Juguetes para Navidad 2026 Argentina: regalos en oferta',
     descripcion:
-      'Diciembre 2026 en Argentina, para Navidad: Lego, bloques magnéticos, Cry Babies y Babycorns para adelantar los regalos de Navidad, con link a ML.',
+      'Diciembre 2026 en Argentina, para Navidad: Lego, bloques magnéticos, Cry Babies y Babycorns para regalar, con link a Mercado Libre.',
     keywords: ['black friday 2026 juguetes argentina', 'juguetes black friday 2026', 'lego black friday argentina', 'regalos navidad black friday', 'juguetes cyber monday'],
     intro:
-      'Juguetes de marcas conocidas para adelantar los regalos de Navidad: sets para armar y muñecas. Arriba, el que más recomendamos para chicos que ya arman solos.',
+      'Juguetes de marcas conocidas para regalar: sets para armar y muñecas. Arriba, el que más recomendamos para chicos que ya arman solos.',
     respuestaCorta:
       'Para un regalo que se arma y se vuelve a armar, el Lego Speed Champions Chevrolet Corvette (76903), de 512 piezas. Para los más chicos, los bloques magnéticos Alamix de 300 piezas; si buscan muñecas, la Cry Babies Sam o la Babycorns interactiva de Zuru.',
     items: [
@@ -789,22 +789,22 @@ export const LANDINGS_BF: LandingBF[] = [
     ],
     criterios: [
       'Edad recomendada: está en la caja y en la publicación; en sets con piezas chicas, respetala.',
-      'Comprá con tiempo: la semana previa al 24 de diciembre los envíos se cargan.',
+      'Si es para una fecha, comprá con tiempo: mirá en la publicación qué día llega a tu código postal.',
       'Preferí tiendas oficiales o vendedores con buena reputación: hay copias de las marcas más conocidas.',
       'Fijate si usa pilas y si vienen incluidas.',
     ],
     faq: [
       { q: '¿Qué juguete conviene comprar para Navidad 2026?', a: 'Para chicos que ya arman solos, un set de Lego como el Speed Champions Corvette de esta página. Para los más chicos, bloques magnéticos; si buscan muñecas, Cry Babies o Babycorns.' },
-      { q: '¿Conviene comprar los juguetes de Navidad ahora?', a: 'Si encontrás el juguete que buscás a buen precio, sí: te ahorrás la semana previa al 24, cuando los envíos se cargan y algunos productos se agotan.' },
+      { q: '¿Conviene comprar los juguetes con anticipación?', a: 'Si encontrás el que buscás a buen precio, sí: en los días previos a Reyes, el Día del Niño o Navidad algunos se agotan y los envíos tardan más.' },
       { q: '¿Cuándo fue el Black Friday 2026 y qué conviene ahora?', a: 'Fue el viernes 27 de noviembre de 2026. Ahora, de cara a Navidad, conviene mirar el historial de precios de cada producto antes de comprar: si está por debajo de su precio habitual, esperar no aporta.' },
       { q: '¿El precio es el mismo que en Mercado Libre?', a: 'Sí. Los botones llevan a la publicación de Mercado Libre y podemos cobrar una comisión: pagás lo mismo que entrando directo. El precio puede cambiar, confirmalo ahí antes de comprar.' },
     ],
     busqueda: busquedaML('lego'),
     enlaces: [
-      { href: '/guias/que-regalarle-a-un-chico-en-navidad', texto: 'Guía: qué regalarle a un chico en Navidad' },
-      { href: '/guias/que-regalar-en-navidad-segun-presupuesto', texto: 'Guía: qué regalar en Navidad según el presupuesto' },
-      { href: '/regalos-navidad', texto: 'Regalos de Navidad' },
-      { href: '/mejores/regalos-de-navidad', texto: 'Regalos de Navidad en oferta hoy' },
+      { href: '/guias/regalos-de-reyes-2027-segun-presupuesto', texto: 'Guía: regalos de Reyes según el presupuesto' },
+      { href: '/guias/regalos-de-reyes-2027-ideas-para-chicos', texto: 'Guía: regalos de Reyes para chicos, por edad' },
+      { href: '/bebes-y-jugueteria', texto: 'Ofertas de bebés y juguetería' },
+      { href: '/categoria/bebes-y-jugueteria', texto: 'Juguetes en oferta hoy' },
     ],
   },
 ]

@@ -189,7 +189,8 @@ class TestPaginas(unittest.TestCase):
             self.assertIn(ruta, leer("app/sitemap.ts"), ruta)
             self.assertIn(ruta, leer("app/llms.txt/route.ts"), ruta)
         footer = leer("components/Footer.tsx")
-        for ruta in ("/celulares-para-regalar-segun-presupuesto", "/regalos-papa-noel", "/consolas-para-regalar-en-navidad"):
+        # Desde el 2/1/2027 el pie enlaza lo de temporada (verano, aires, vuelta al cole) y no las páginas de Navidad.
+        for ruta in ("/celulares-para-regalar-segun-presupuesto", "/verano", "/guias/vuelta-al-cole-2027-que-comprar-y-cuando"):
             self.assertIn(ruta, footer)
         for origen in ("app/lo-mas-vendido/page.tsx", "app/hoy/page.tsx", "lib/guias-navidad-1313.ts"):
             src = leer(origen)

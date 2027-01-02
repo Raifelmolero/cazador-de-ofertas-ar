@@ -78,9 +78,9 @@ INSTANTES = {
     "2026-11-30T03:00:00Z": (True, "navidad", True),
     "2026-12-24T12:00:00-03:00": (True, "navidad", True),
     "2026-12-25T23:59:59-03:00": (True, "navidad", True),
-    "2026-12-26T00:00:00-03:00": (True, "navidad", False),
-    "2027-01-06T23:59:59-03:00": (True, "navidad", False),
-    "2027-01-07T00:00:00-03:00": (True, None, False),
+    "2026-12-26T00:00:00-03:00": (True, "reyes", False),
+    "2027-01-06T23:59:59-03:00": (True, "reyes", False),
+    "2027-01-07T00:00:00-03:00": (True, "cole", False),
 }
 
 GUIAS = {

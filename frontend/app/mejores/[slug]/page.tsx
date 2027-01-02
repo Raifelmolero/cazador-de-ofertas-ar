@@ -3,7 +3,8 @@ import { aEnero } from '@/lib/enero'
 import Link from 'next/link'
 import { LANDINGS_CYBER } from '@/lib/cybertecno'
 import { etapaCyber, aBlackFridayTrasCyber as bf, modoBF, textoModoBF, tituloLandingModoBF } from '@/lib/cybermonday'
-import { busquedaML, conEtiqueta, ETIQUETA_JSONLD } from '@/lib/afiliado'
+import { busquedaML, conEtiqueta, ETIQUETA_JSONLD, SIN_LINK } from '@/lib/afiliado'
+import ProductosConLink from '@/components/ProductosConLink'
 import { descripcionSeo, tituloSeo, MAX_TITULO } from '@/lib/seo'
 import type { ProductWithMargins } from '@/lib/productos'
 import type { Metadata } from 'next'
@@ -31,7 +32,7 @@ import { BOTON_ML, UltVerificacion } from '@/components/PartesTarjeta'
 import { getLandingBF } from '@/lib/black-friday-landings'
 import LandingBFPage from '@/components/black-friday/LandingBF'
 import EnlaceNavidad from '@/components/EnlaceNavidad'
-import { descripcionConNavidad, terminoBF } from '@/lib/navidad-post-bf'
+import { descripcionConNavidad, enlaceNavidadVigente, terminoBF } from '@/lib/navidad-post-bf'
 import CtaOfertaDestacada from '@/components/CtaOfertaDestacada'
 import EnlacesVerano from '@/components/EnlacesVerano'
 import { cuadroVerano, getLandingVerano } from '@/lib/verano-ticket-alto'
@@ -304,8 +305,13 @@ export default async function ComparativaPage({ params }: { params: Promise<{ sl
             {terminoBF() ? (
               // Pasado el Black Friday (29/11), «el próximo evento es el Black Friday» quedaba viejo.
               <>
-                El Cyber Monday y el Black Friday ya terminaron. Lo que viene es <strong>Navidad</strong>:{' '}
-                <Link href="/regalos-navidad" className="text-yellow-400 underline">mirá los regalos por presupuesto</Link>.
+                El Cyber Monday y el Black Friday ya terminaron.{' '}
+                {enlaceNavidadVigente() && (
+                  <>
+                    Lo que viene es <strong>Navidad</strong>:{' '}
+                    <Link href="/regalos-navidad" className="text-yellow-400 underline">mirá los regalos por presupuesto</Link>.
+                  </>
+                )}
               </>
             ) : (
               <>
@@ -330,6 +336,8 @@ export default async function ComparativaPage({ params }: { params: Promise<{ sl
         )}
         {/* Verano: el cuadro reemplaza al destacado de arriba (el destacado sigue en la barra fija del celular). */}
         {cuadro ? <CtaOfertaDestacada cta={cuadro} className="mb-6" /> : destacado && <DestacadoML producto={destacado} lista={productos} />}
+        {/* 2/1: comparativas sin ningún botón de compra: otros productos del rubro que sí tienen link a mano. */}
+        {productos.every(p => conOficial(p.url_producto) === SIN_LINK) && <ProductosConLink slug={c.slug} seccion="mejores_con_link" />}
         {/* El texto va después del primer producto */}
         <p className="text-base text-zinc-400 leading-relaxed mb-3 [text-wrap:pretty]">{textoModoBF(c.intro, modoBF())}</p>
         <p className="text-base sm:text-xs text-zinc-400 mb-6">

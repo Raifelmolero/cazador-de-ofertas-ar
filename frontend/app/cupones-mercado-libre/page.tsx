@@ -27,7 +27,7 @@ const TITULO = 'Cupones de Mercado Libre hoy: códigos de descuento y cómo usar
 const DESCRIPCION =
   'Cupones y códigos de descuento de Mercado Libre Argentina: dónde verlos, cómo usarlos, qué pasa con Meli+ y los bancos, y cómo saber si el descuento es real. Sin códigos inventados.'
 /** Última edición del texto de esta guía (solo para el JSON-LD; no se muestra: la fecha visible es la de la lectura de cupones). */
-const MODIFICADO = '2026-12-14'
+const MODIFICADO = '2027-01-02'
 /** Comparativas de ticket alto: donde un cupón con tope rinde más. */
 const TICKET_ALTO = ['mejores-aires-acondicionados', 'mejores-smart-tv', 'mejores-heladeras', 'mejores-lavarropas', 'mejores-notebooks', 'mejores-celulares']
 const MAX_OFERTAS = 8
@@ -57,6 +57,10 @@ const FUENTES = [
 ]
 
 const FAQS = [
+  {
+    q: '¿Hay cupón de Mercado Libre hoy?',
+    a: 'Si confirmamos uno, está arriba de esta página con su código, la compra mínima y hasta cuándo sirve. Si no hay ninguno arriba, hoy no vimos uno para todos: entrá con tu cuenta a mercadolibre.com.ar/cupones, porque puede haber cupones solo para tu usuario.',
+  },
   {
     q: '¿Hay códigos de descuento de Mercado Libre que sirvan para todos?',
     a: 'A veces sí: Mercado Libre publica cupones del día para todos (con compra mínima y vigencia de un día) y cuando hay uno vigente lo mostramos arriba de esta página. El resto de los cupones se muestran por usuario en mercadolibre.com.ar/cupones (hay que iniciar sesión) y cada uno tiene sus condiciones. Desconfiá de páginas que listan "códigos" sin fuente ni fecha: muchos son viejos o de otra campaña.',
@@ -142,7 +146,8 @@ export default function CuponesPage() {
       description: DESCRIPCION,
       inLanguage: 'es-AR',
       datePublished: '2026-09-28',
-      dateModified: MODIFICADO,
+      // El texto cambia poco, pero los cupones y los precios de la página se leen con cada actualización.
+      dateModified: scrapedAt.slice(0, 10) > MODIFICADO ? scrapedAt : MODIFICADO,
       mainEntityOfPage: URL,
       author: { '@type': 'Organization', '@id': ORG_ID, name: 'Cazador de Ofertas AR', url: DEALS_URL },
       publisher: { '@type': 'Organization', '@id': ORG_ID, name: 'Cazador de Ofertas AR', url: DEALS_URL },

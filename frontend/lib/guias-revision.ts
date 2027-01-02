@@ -27,7 +27,7 @@ export const REVISION_GUIAS: Record<string, string> = {
   'iphone-17-vs-galaxy-s26-ultra': '2026-12-07',
   'mejor-aire-acondicionado-2026': '2026-12-15',
   'mejor-celular-calidad-precio-2026': '2026-11-30',
-  'mejor-celular-para-jugar': '2026-11-23',
+  'mejor-celular-para-jugar': '2027-01-02',
   'mejor-notebook-calidad-precio-para-estudiar-y-trabajar': '2026-12-14',
   'mejor-pileta-estructural': '2026-11-30',
   'mejor-smartwatch-calidad-precio': '2026-12-01',

@@ -6,32 +6,34 @@
       "id": "MLA69124900",
       "titulo": "Notebook Acer Aspire Go 15 Ryzen 7 7730U 16GB 512GB SSD",
       "categoria": "Notebooks",
-      "precio": 1701999,
+      "precio": 1650939,
       "url": "https://www.mercadolibre.com.ar/notebook-acer-aspire-go-15-156-full-hd-ryzen-7-7730u-16gb-ram-512gb-ssd-wifi-6-windows-11-home-plateada/p/MLA69124900",
       "leido_en": "2026-12-19T08:49:00-03:00",
-      "nota": "Vendedor: tienda oficial ESPACIO ELECTRONICA. La publicación mostraba «9 cuotas de $236.154,44 con Mercado Crédito (con interés)». +50 disponibles, llega hoy.",
+      "nota": "Vendedor: tienda oficial ESPACIO ELECTRONICA.",
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_2X_876025-MLA111198115363_052026-F.webp",
-      "orden": 1
+      "orden": 1,
+      "precio_tachado": 2389195
     },
     {
       "id": "MLA1066172678",
       "titulo": "Apple MacBook Neo 13 A18 Pro 8GB 256GB Índigo",
       "categoria": "Notebooks",
-      "precio": 1799999,
+      "precio": 2369999,
       "url": "https://www.mercadolibre.com.ar/p/MLA1066172678",
       "leido_en": "2026-12-19T08:50:00-03:00",
-      "nota": "Vendedor: Distribuidor autorizado Apple (Tienda oficial Apple). La publicación mostraba «9x $249.752,06 con Mercado Crédito (con interés)». +50 disponibles.",
+      "nota": "Vendedor: Distribuidor autorizado Apple (Tienda oficial Apple).",
       "orden": 2
     },
     {
       "id": "MLA1066172675",
       "titulo": "Apple MacBook Neo 13 A18 Pro 8GB 256GB Rosa Rubor",
       "categoria": "Notebooks",
-      "precio": 1999999,
+      "precio": 3127999,
       "url": "https://www.mercadolibre.com.ar/apple-2026-macbook-neo-de-13-pulgadas-chip-a18-pro-de-apple-con-cpu-de-6-nucleos-y-gpu-de-5-nucleos-8gb-memoria-unificada-256gb-rosa-rubor-distribuidor-autorizado/p/MLA1066172675",
       "leido_en": "2026-12-19T08:49:00-03:00",
       "orden": 3,
-      "nota": "Vendedor: Distribuidor autorizado Apple (Tienda oficial Apple). La publicación mostraba «12x $222.926,56 con Mercado Crédito (con interés)». +25 disponibles."
+      "nota": "Vendedor: Distribuidor autorizado Apple (Tienda oficial Apple).",
+      "precio_tachado": 3399999
     },
     {
       "id": "MLA83732279",
@@ -58,11 +60,12 @@
       "id": "MLA1066159867",
       "titulo": "MacBook Air 13 M5 512GB Azul cielo",
       "categoria": "Notebooks",
-      "precio": 3399999,
+      "precio": 3499999,
       "url": "https://www.mercadolibre.com.ar/p/MLA1066159867",
       "leido_en": "2026-12-19T08:50:00-03:00",
-      "nota": "Vendedor: Distribuidor autorizado Apple (Tienda oficial Apple). La publicación mostraba «Mismo precio en 12 cuotas de $283.333,25 (sin interés)». +10 disponibles.",
-      "orden": 6
+      "nota": "Vendedor: Distribuidor autorizado Apple (Tienda oficial Apple).",
+      "orden": 6,
+      "precio_tachado": 3889999
     },
     {
       "id": "MLA80705739",
@@ -78,11 +81,12 @@
       "id": "MLA72201391",
       "titulo": "Notebook Lenovo V15 Gen 5 15.6\" Full HD Core i5 16GB 512GB SSD",
       "categoria": "Notebooks",
-      "precio": 2025869,
+      "precio": 2318999,
       "url": "https://www.mercadolibre.com.ar/p/MLA72201391",
       "leido_en": "2026-12-19T08:46:00-03:00",
       "orden": 9,
-      "nota": "Vendedor: tienda oficial PC CENTER COMPUTERS. La publicación mostraba «12 cuotas de $225.810,14 con Mercado Crédito (con interés)». +50 disponibles, envío gratis lunes."
+      "nota": "Vendedor: tienda oficial PC CENTER COMPUTERS.",
+      "precio_tachado": 2728299
     }
   ]
 }

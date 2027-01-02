@@ -4,7 +4,7 @@
 // público para actualizarse sin deploy. Si el fetch falla o el JSON no valida, queda
 // lo del build. Todo el texto se renderiza como texto (React lo escapa).
 import { useEffect, useState } from 'react'
-import { paginaML } from '@/lib/afiliado'
+import { paginaML, SIN_LINK } from '@/lib/afiliado'
 import { cuponesConfirmadosHoy, hoyAR, textoCupon, textoConfirmado, validarListaCupones, type CuponDelDia } from '@/lib/cuponesCore'
 
 const FUENTE_JSON = 'https://raw.githubusercontent.com/Raifelmolero/cazador-de-ofertas-ar/main/frontend/data/cupones-del-dia.json'
@@ -39,6 +39,8 @@ export default function CuponesHoy({ inicial }: { inicial: CuponDelDia[] }) {
   const fecha = ahora
     ? (([y, m, d]) => `${d}/${m}/${y}`)(hoyAR(ahora).split('-'))
     : null
+
+  const linkCupones = paginaML(CUPONES_OFICIAL)
 
   return (
     <section data-seccion="cupones_hoy" className="mb-6">
@@ -75,14 +77,25 @@ export default function CuponesHoy({ inicial }: { inicial: CuponDelDia[] }) {
             Solo mostramos cupones que vimos funcionando en Mercado Libre el mismo día. Mientras tanto, podés ver los que
             tenés disponibles en tu cuenta (los cupones son por usuario).
           </p>
-          <a
-            href={paginaML(CUPONES_OFICIAL)}
-            target="_blank"
-            rel="sponsored nofollow noopener"
-            className="mt-3 flex items-center justify-center rounded-xl bg-yellow-400 px-4 py-3 font-black text-black hover:bg-yellow-300 transition-colors"
-          >
-            Ver mis cupones en Mercado Libre ↗
-          </a>
+          {/* Sin link a mano a la página de cupones, ese botón quedaba oculto: el paso siguiente son las ofertas. */}
+          {linkCupones === SIN_LINK ? (
+            <a
+              href="#ofertas-arriba"
+              data-seccion="cupones_vacio_ofertas"
+              className="mt-3 flex items-center justify-center rounded-xl bg-yellow-400 px-4 py-3 font-black text-black hover:bg-yellow-300 transition-colors"
+            >
+              🔥 Ver productos en oferta ↓
+            </a>
+          ) : (
+            <a
+              href={paginaML(CUPONES_OFICIAL)}
+              target="_blank"
+              rel="sponsored nofollow noopener"
+              className="mt-3 flex items-center justify-center rounded-xl bg-yellow-400 px-4 py-3 font-black text-black hover:bg-yellow-300 transition-colors"
+            >
+              Ver mis cupones en Mercado Libre ↗
+            </a>
+          )}
           <p className="text-xs text-zinc-500 mt-2">Página oficial: mercadolibre.com.ar/cupones (pide iniciar sesión).</p>
         </div>
       )}

@@ -3,7 +3,7 @@ import fs from 'fs'
 import path from 'path'
 import { CARGO_REFERENCIA, costoFijo, netoML } from '@/lib/costosml'
 import { precioVencido } from '@/lib/frescura'
-import { conOficial } from '@/lib/links-oficiales'
+import { conOficial, linkOficial } from '@/lib/links-oficiales'
 
 export interface ProductWithMargins {
   id_ml: string
@@ -139,11 +139,15 @@ export function getOfertas(): ProductWithMargins[] {
   const items = (readJson().items as ProductWithMargins[]).filter(o => !precioVencido(o.precio_visto))
   return items.sort(
     (a, b) =>
+      conBoton(b) - conBoton(a) ||
       (b.prioridad ?? 0) - (a.prioridad ?? 0) ||
       Number(b.minimo_historico ?? false) - Number(a.minimo_historico ?? false) ||
       (b.descuento_pct ?? 0) - (a.descuento_pct ?? 0)
   )
 }
+
+/** 1 si tiene link de compra propio: sin link la tarjeta no lleva botón, así que va después (1/1/2027). */
+const conBoton = (o: ProductWithMargins) => Number(linkOficial(o.url_producto) !== null)
 
 /**
  * Solo las ofertas vencidas (más de DIAS_VIGENCIA días desde que se vio el precio), más recientes primero.

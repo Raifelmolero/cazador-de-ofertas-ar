@@ -6,44 +6,45 @@
       "id": "MLA45515203",
       "titulo": "Samsung Galaxy S25 Ultra 512gb Titanium Gray 5G",
       "categoria": "Celulares",
-      "precio": 2378080,
+      "precio": 2422999,
       "url": "https://www.mercadolibre.com.ar/samsung-galaxy-s25-ultra-512gb-titanium-gray-5g/p/MLA45515203",
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_2X_878082-MLA107519518875_022026-F.webp",
       "leido_en": "2026-12-19T08:49:00-03:00",
       "orden": 1,
-      "nota": "Vendedor: rhttecno (tercero, no MercadoLíder visible; Tienda oficial Samsung solo en otra oferta). La publicación mostraba «12x $265.068,72 con Mercado Crédito (con interés)». (2 disponibles)."
+      "nota": "Vendedor: rhttecno (tercero, no MercadoLíder visible; Tienda oficial Samsung solo en otra oferta).",
+      "precio_tachado": 2599999
     },
     {
       "id": "MLA81055912",
       "titulo": "Celular Motorola Signature 27 512 GB Gris",
       "categoria": "Celulares",
-      "precio": 3158749,
+      "precio": 3757460,
       "url": "https://www.mercadolibre.com.ar/celular-motorola-signature-27-512gb-gris/p/MLA81055912",
       "leido_en": "2026-12-19T08:48:00-03:00",
       "orden": 2,
-      "nota": "Vendedor: tienda oficial Mercado Libre. La publicación mostraba «Mismo precio en 18 cuotas de $175.486,06 (sin interés)». +50 disponibles."
+      "nota": "Vendedor: tienda oficial Mercado Libre."
     },
     {
       "id": "MLA1055308917",
       "titulo": "Apple iPhone 17 256 GB negro",
       "categoria": "Celulares",
-      "precio": 2499999,
+      "precio": 2999999,
       "url": "https://www.mercadolibre.com.ar/apple-iphone-17-256-gb-negro-distribuidor-autorizado/p/MLA1055308917",
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_908347-MLA104127137314_012026-O.webp",
       "leido_en": "2026-12-19T08:45:00-03:00",
-      "nota": "Vendedor: tienda oficial Apple (Full). La publicación mostraba «Mismo precio en 12 cuotas de $208.333,25 (sin interés)». +50 disponibles, Full, envío gratis mañana.",
+      "nota": "Vendedor: tienda oficial Apple (Full).",
       "orden": 3,
-      "cuotas_sin_interes": 18
+      "cuotas_sin_interes": 9
     },
     {
       "id": "MLA1055308835",
       "titulo": "Apple iPhone 17 256 GB lavanda (distribuidor autorizado)",
       "categoria": "Celulares",
-      "precio": 2499999,
+      "precio": 2999999,
       "url": "https://www.mercadolibre.com.ar/p/MLA1055308835",
       "leido_en": "2026-12-19T08:45:00-03:00",
       "orden": 4,
-      "nota": "Vendedor: tienda oficial Apple, vendido por MERCADOLIBRE_IMPORTACIONES. La publicación mostraba «Mismo precio en 12 cuotas de $208.333,25 (sin interés)». +50 disponibles, Full, envío gratis mañana."
+      "nota": "Vendedor: tienda oficial Apple, vendido por MERCADOLIBRE_IMPORTACIONES."
     }
   ],
   "fichas": {

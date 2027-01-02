@@ -45,13 +45,13 @@
       "id": "MLA81055912",
       "titulo": "Celular Motorola Signature 27 512 GB Gris",
       "categoria": "Celulares",
-      "precio": 3158749,
+      "precio": 3757460,
       "comision_pct": 7.0,
-      "ganancia_estimada_por_clic": 11056,
+      "ganancia_estimada_por_clic": 13151,
       "url": "https://www.mercadolibre.com.ar/p/MLA81055912",
       "leido_en": "2026-12-19T08:48:00-03:00",
       "orden": 4,
-      "nota": "Vendedor: tienda oficial Mercado Libre. La publicación mostraba «Mismo precio en 18 cuotas de $175.486,06 (sin interés)». +50 disponibles.",
+      "nota": "Vendedor: tienda oficial Mercado Libre.",
       "cuotas_sin_interes": 18
     },
     {
@@ -68,6 +68,45 @@
       "nota": "Vendedor: tienda oficial ACUARIO INSUMOS Y TECNOLOGIA. La publicación mostraba «Mismo precio en 6 cuotas de $522.497,67 (sin interés)». +25 disponibles."
     },
     {
+      "id": "MLA1066172675",
+      "titulo": "Apple MacBook Neo 13 A18 Pro 8GB 256GB Rosa Rubor",
+      "categoria": "Notebooks",
+      "precio": 3127999,
+      "precio_tachado": 3399999,
+      "comision_pct": 7.0,
+      "ganancia_estimada_por_clic": 10948,
+      "url": "https://www.mercadolibre.com.ar/apple-2026-macbook-neo-de-13-pulgadas-chip-a18-pro-de-apple-con-cpu-de-6-nucleos-y-gpu-de-5-nucleos-8gb-memoria-unificada-256gb-rosa-rubor-distribuidor-autorizado/p/MLA1066172675",
+      "leido_en": "2026-12-19T08:49:00-03:00",
+      "orden": 6,
+      "nota": "Vendedor: Distribuidor autorizado Apple (Tienda oficial Apple)."
+    },
+    {
+      "id": "MLA1055308835",
+      "titulo": "Apple iPhone 17 256 GB lavanda (distribuidor autorizado)",
+      "categoria": "Celulares",
+      "precio": 2999999,
+      "comision_pct": 7.0,
+      "ganancia_estimada_por_clic": 10500,
+      "url": "https://www.mercadolibre.com.ar/p/MLA1055308835",
+      "leido_en": "2026-12-19T08:45:00-03:00",
+      "orden": 7,
+      "nota": "Vendedor: tienda oficial Apple, vendido por MERCADOLIBRE_IMPORTACIONES."
+    },
+    {
+      "id": "MLA1055308917",
+      "titulo": "Apple iPhone 17 256 GB negro",
+      "categoria": "Celulares",
+      "precio": 2999999,
+      "comision_pct": 7.0,
+      "ganancia_estimada_por_clic": 10500,
+      "url": "https://www.mercadolibre.com.ar/apple-iphone-17-256-gb-negro-distribuidor-autorizado/p/MLA1055308917",
+      "imagen": "https://http2.mlstatic.com/D_NQ_NP_908347-MLA104127137314_012026-O.webp",
+      "leido_en": "2026-12-19T08:45:00-03:00",
+      "nota": "Vendedor: tienda oficial Apple (Full).",
+      "orden": 8,
+      "cuotas_sin_interes": 9
+    },
+    {
       "id": "MLA3968836670",
       "titulo": "Samsung Galaxy S26 Ultra 256gb 12gb Dual Sim",
       "categoria": "Celulares",
@@ -77,76 +116,36 @@
       "url": "https://www.mercadolibre.com.ar/samsung-galaxy-s26-ultra-256gb-12gb-dual-sim/up/MLAU5152441937?pdp_filters=item_id:MLA3968836670",
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_920485-MLA119438000490_112026-O.webp",
       "leido_en": "2026-12-19T08:49:00-03:00",
-      "orden": 6,
+      "orden": 9,
       "nota": "Vendedor: PRIMUSELECTRONICS (MercadoLíder, tercero, sin oficial). La publicación mostraba «Mismo precio en 12 cuotas de $241.666,67 (sin interés)». +25 disponibles, envío gratis hoy.",
       "cuotas_sin_interes": 12
-    },
-    {
-      "id": "MLA1055308835",
-      "titulo": "Apple iPhone 17 256 GB lavanda (distribuidor autorizado)",
-      "categoria": "Celulares",
-      "precio": 2499999,
-      "precio_tachado": 2929999,
-      "comision_pct": 7.0,
-      "ganancia_estimada_por_clic": 8750,
-      "url": "https://www.mercadolibre.com.ar/p/MLA1055308835",
-      "leido_en": "2026-12-19T08:45:00-03:00",
-      "orden": 7,
-      "nota": "Vendedor: tienda oficial Apple, vendido por MERCADOLIBRE_IMPORTACIONES. La publicación mostraba «Mismo precio en 12 cuotas de $208.333,25 (sin interés)». +50 disponibles, Full, envío gratis mañana."
-    },
-    {
-      "id": "MLA1055308917",
-      "titulo": "Apple iPhone 17 256 GB negro",
-      "categoria": "Celulares",
-      "precio": 2499999,
-      "precio_tachado": 2999999,
-      "comision_pct": 7.0,
-      "ganancia_estimada_por_clic": 8750,
-      "url": "https://www.mercadolibre.com.ar/apple-iphone-17-256-gb-negro-distribuidor-autorizado/p/MLA1055308917",
-      "imagen": "https://http2.mlstatic.com/D_NQ_NP_908347-MLA104127137314_012026-O.webp",
-      "leido_en": "2026-12-19T08:45:00-03:00",
-      "nota": "Vendedor: tienda oficial Apple (Full). La publicación mostraba «Mismo precio en 12 cuotas de $208.333,25 (sin interés)». +50 disponibles, Full, envío gratis mañana.",
-      "orden": 8,
-      "cuotas_sin_interes": 18
     },
     {
       "id": "MLA45515203",
       "titulo": "Samsung Galaxy S25 Ultra 512gb Titanium Gray 5G",
       "categoria": "Celulares",
-      "precio": 2378080,
+      "precio": 2422999,
       "comision_pct": 7.0,
-      "ganancia_estimada_por_clic": 8323,
+      "ganancia_estimada_por_clic": 8480,
       "url": "https://www.mercadolibre.com.ar/samsung-galaxy-s25-ultra-512gb-titanium-gray-5g/p/MLA45515203",
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_2X_878082-MLA107519518875_022026-F.webp",
       "leido_en": "2026-12-19T08:49:00-03:00",
-      "orden": 9,
-      "nota": "Vendedor: rhttecno (tercero, no MercadoLíder visible; Tienda oficial Samsung solo en otra oferta). La publicación mostraba «12x $265.068,72 con Mercado Crédito (con interés)». (2 disponibles)."
+      "orden": 10,
+      "nota": "Vendedor: rhttecno (tercero, no MercadoLíder visible; Tienda oficial Samsung solo en otra oferta).",
+      "precio_tachado": 2599999
     },
     {
       "id": "MLA72201391",
       "titulo": "Notebook Lenovo V15 Gen 5 15.6\" Full HD Core i5 16GB 512GB SSD",
       "categoria": "Notebooks",
-      "precio": 2025869,
-      "precio_tachado": 2082395,
+      "precio": 2318999,
+      "precio_tachado": 2728299,
       "comision_pct": 7.0,
-      "ganancia_estimada_por_clic": 7091,
+      "ganancia_estimada_por_clic": 8116,
       "url": "https://www.mercadolibre.com.ar/p/MLA72201391",
       "leido_en": "2026-12-19T08:46:00-03:00",
-      "orden": 10,
-      "nota": "Vendedor: tienda oficial PC CENTER COMPUTERS. La publicación mostraba «12 cuotas de $225.810,14 con Mercado Crédito (con interés)». +50 disponibles, envío gratis lunes."
-    },
-    {
-      "id": "MLA1066172675",
-      "titulo": "Apple MacBook Neo 13 A18 Pro 8GB 256GB Rosa Rubor",
-      "categoria": "Notebooks",
-      "precio": 1999999,
-      "precio_tachado": 2369999,
-      "comision_pct": 7.0,
-      "ganancia_estimada_por_clic": 7000,
-      "url": "https://www.mercadolibre.com.ar/apple-2026-macbook-neo-de-13-pulgadas-chip-a18-pro-de-apple-con-cpu-de-6-nucleos-y-gpu-de-5-nucleos-8gb-memoria-unificada-256gb-rosa-rubor-distribuidor-autorizado/p/MLA1066172675",
-      "leido_en": "2026-12-19T08:49:00-03:00",
       "orden": 11,
-      "nota": "Vendedor: Distribuidor autorizado Apple (Tienda oficial Apple). La publicación mostraba «12x $222.926,56 con Mercado Crédito (con interés)». +25 disponibles."
+      "nota": "Vendedor: tienda oficial PC CENTER COMPUTERS."
     },
     {
       "id": "MLA83732279",
@@ -166,14 +165,15 @@
       "id": "MLA69124900",
       "titulo": "Notebook Acer Aspire Go 15 Ryzen 7 7730U 16GB 512GB SSD",
       "categoria": "Notebooks",
-      "precio": 1701999,
+      "precio": 1650939,
       "comision_pct": 7.0,
-      "ganancia_estimada_por_clic": 5957,
+      "ganancia_estimada_por_clic": 5778,
       "url": "https://www.mercadolibre.com.ar/notebook-acer-aspire-go-15-156-full-hd-ryzen-7-7730u-16gb-ram-512gb-ssd-wifi-6-windows-11-home-plateada/p/MLA69124900",
       "leido_en": "2026-12-19T08:49:00-03:00",
-      "nota": "Vendedor: tienda oficial ESPACIO ELECTRONICA. La publicación mostraba «9 cuotas de $236.154,44 con Mercado Crédito (con interés)». +50 disponibles, llega hoy.",
+      "nota": "Vendedor: tienda oficial ESPACIO ELECTRONICA.",
       "orden": 13,
-      "imagen": "https://http2.mlstatic.com/D_NQ_NP_2X_876025-MLA111198115363_052026-F.webp"
+      "imagen": "https://http2.mlstatic.com/D_NQ_NP_2X_876025-MLA111198115363_052026-F.webp",
+      "precio_tachado": 2389195
     },
     {
       "id": "MLAU126361700",
@@ -198,22 +198,20 @@
       "url": "https://www.mercadolibre.com.ar/smart-tv-65-4k-qled-65p7l-google-tv-hasta-120-hz-dolby-vision/p/MLA70269412",
       "leido_en": "2026-12-23T20:20:00-03:00",
       "orden": 15,
-      "precio_tachado": 1499999,
       "nota": "Vendedor: tienda oficial Baires IT. La publicación mostraba «6x $255.251,79 con Mercado Crédito (con interés)». +10 disponibles, envío gratis lunes."
     },
     {
       "id": "MLA54106888",
       "titulo": "Apple AirPods Pro 3",
       "categoria": "Audio",
-      "precio": 448499,
+      "precio": 699000,
       "comision_pct": 2.5,
-      "ganancia_estimada_por_clic": 561,
+      "ganancia_estimada_por_clic": 874,
       "url": "https://www.mercadolibre.com.ar/p/MLA54106888",
       "leido_en": "2026-12-19T08:50:00-03:00",
       "orden": 16,
       "imagen": "https://http2.mlstatic.com/D_NQ_NP_2X_889162-MLA92242288687_092025-F.webp",
-      "nota": "Vendedor: DISA1659985 (MercadoLíder, tercero). La publicación mostraba «6x $74.749,88 con Mercado Crédito (con interés)». +25 disponibles.",
-      "precio_tachado": 649999
+      "nota": "Vendedor: DISA1659985 (MercadoLíder, tercero)."
     }
   ]
 }

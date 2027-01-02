@@ -66,8 +66,8 @@ class TestDatosCelulares(unittest.TestCase):
 
     def test_precios_son_los_publicos_y_no_los_del_cupon_privado(self):
         precios = {p["id"]: p["precio"] for p in self.d["productos"]}
-        self.assertEqual(precios["MLA45515203"], 2378080)  # 19/12: relectura 08:56, vendedor tercero rhttecno (18/12 eran 2.500.000)
-        self.assertEqual(precios["MLA81055912"], 3158749)  # 19/12: relectura 08:48 (18/12 eran 3.499.999)
+        self.assertEqual(precios["MLA45515203"], 2422999)  # 2/1: «En cuotas» releído (19/12 eran 2.378.080)
+        self.assertEqual(precios["MLA81055912"], 3757460)  # 2/1: precio único releído (19/12 eran 3.158.749)
         for privado in (1849999, 3426969, 2094995, 3599999):
             self.assertNotIn(privado, precios.values())
 

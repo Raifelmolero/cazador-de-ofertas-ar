@@ -63,7 +63,7 @@ class TestLandingsBlackFriday(unittest.TestCase):
         p = self.catalogo.get("MLA61338032")
         if p:  # el bot poda a los 14 días: si sigue, tiene que ser la de 16/512
             self.assertIn("ideapad slim 3", p["titulo"].lower())
-            self.assertEqual(int(p["precio_actual"]), 1387099)
+            self.assertRegex(p["titulo"].lower(), r"16 ?gb.*512 ?gb")  # el precio cambia con cada lectura: no se fija acá
 
     def test_productos_del_repo_y_sin_marcas_prohibidas(self):
         for slug, b in self.bloques.items():

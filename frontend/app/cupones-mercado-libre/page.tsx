@@ -10,6 +10,8 @@ import { tituloSeo, descripcionSeo } from '@/lib/seo'
 import Footer from '@/components/Footer'
 import LastUpdated from '@/components/LastUpdated'
 import { paginaML, SIN_LINK } from '@/lib/afiliado'
+import { conLinkPrimero } from '@/lib/links-oficiales'
+import { DESTACADOS, TarjetasDestacadas, rubroDe } from '@/components/PortadaAMano'
 import OfertaCard, { type OfertaLight } from '@/components/OfertaCard'
 import { getOfertas, getScrapedAt } from '@/lib/productos'
 import { slugPorId } from '@/lib/seguimiento'
@@ -100,14 +102,18 @@ function LinkML({ href, children }: { href: string; children: React.ReactNode })
 }
 
 export default function CuponesPage() {
+  const linkCupones = paginaML('https://www.mercadolibre.com.ar/cupones')
   const scrapedAt = getScrapedAt().toISOString()
   const cupones = cuponesConfirmadosHoy()
   const historial = slugPorId()
   // Quien busca cupones es comprador de casa: sin equipamiento gastronómico industrial
   const gastro = getCategoria('equipamiento-gastronomico')
-  const ofertas: OfertaLight[] = getOfertas()
-    .filter(o => !gastro || !enCategoria(gastro, o.titulo))
-    .filter(o => esReciente(o.precio_visto, scrapedAt))
+  // Primero las que tienen botón de compra
+  const ofertas: OfertaLight[] = conLinkPrimero(
+    getOfertas()
+      .filter(o => !gastro || !enCategoria(gastro, o.titulo))
+      .filter(o => esReciente(o.precio_visto, scrapedAt)),
+  )
     .slice(0, MAX_OFERTAS)
     .map(o => ({
       id_ml: o.id_ml,
@@ -195,37 +201,45 @@ export default function CuponesPage() {
 
         <div className="rounded-2xl border border-yellow-400/30 bg-yellow-400/5 px-5 py-4 mb-8">
           <p className="text-xs font-bold text-yellow-400 mb-1">RESPUESTA CORTA</p>
-          <div data-seccion="cupones_hero_arriba" className="mb-3">
-            <a
-              href={paginaML('https://www.mercadolibre.com.ar/cupones')}
-              target="_blank"
-              rel="sponsored nofollow noopener"
-              className="flex items-center justify-center rounded-xl bg-yellow-400 px-4 py-3 font-black text-black hover:bg-yellow-300 transition-colors"
-            >
-              🎟️ Ver mis cupones en Mercado Libre ↗
-            </a>
+          {linkCupones !== SIN_LINK && (
+            <div data-seccion="cupones_hero_arriba" className="mb-3">
+              <a
+                href={linkCupones}
+                target="_blank"
+                rel="sponsored nofollow noopener"
+                className="flex items-center justify-center rounded-xl bg-yellow-400 px-4 py-3 font-black text-black hover:bg-yellow-300 transition-colors"
+              >
+                🎟️ Ver mis cupones en Mercado Libre ↗
+              </a>
+            </div>
+          )}
+          {/* Los productos antes del texto: botón de compra sin tener que leer el párrafo. */}
+          <div id="ofertas-arriba" data-seccion="cupones_hero_ofertas" className="mb-4 scroll-mt-20">
+            {ofertas.length > 0 ? (
+              <div className="grid grid-cols-2 gap-3">
+                {ofertas.slice(0, 4).map((o, i) => (
+                  <OfertaCard key={o.id_ml} producto={o} priority={i < 2} />
+                ))}
+              </div>
+            ) : (
+              // Sin precios leídos hace poco: un producto con link propio por rubro, sin precio.
+              <TarjetasDestacadas items={['celulares', 'notebooks', 'tv', 'aires'].flatMap(r => DESTACADOS.filter(p => rubroDe(p.nombre) === r).slice(0, 1))} />
+            )}
           </div>
           <p className="text-zinc-200 leading-relaxed">
             No hay un código mágico que sirva para todos. Los cupones de Mercado Libre se ven con tu cuenta en{' '}
-            <LinkML href={paginaML('https://www.mercadolibre.com.ar/cupones')}>mercadolibre.com.ar/cupones</LinkML>, cada uno con sus condiciones, y en general se usa uno por compra. Acá no
+            <LinkML href={linkCupones}>mercadolibre.com.ar/cupones</LinkML>, cada uno con sus condiciones, y en general se usa uno por compra. Acá no
             vas a encontrar códigos inventados: te explicamos dónde están los reales y cómo comprobar que el precio
             con descuento sea de verdad bajo.
           </p>
           <div data-seccion="cupones_hero" className="mt-4 flex flex-col gap-2">
             <a
-              href="#ofertas-hoy"
+              href={ofertas.length > 0 ? '#ofertas-hoy' : DEALS_URL}
               className="flex items-center justify-center rounded-xl border border-yellow-400/40 px-4 py-3 font-bold text-yellow-200 hover:border-yellow-400 transition-colors"
             >
-              🔥 Ver las ofertas de hoy con descuento real ↓
+              🔥 Ver todas las ofertas →
             </a>
           </div>
-          {ofertas.length > 0 && (
-            <div data-seccion="cupones_hero_ofertas" className="mt-4 grid grid-cols-2 gap-3">
-              {ofertas.slice(0, 4).map((o, i) => (
-                <OfertaCard key={o.id_ml} producto={o} priority={i < 2} />
-              ))}
-            </div>
-          )}
         </div>
 
         <div className="space-y-8 text-zinc-400 leading-relaxed">

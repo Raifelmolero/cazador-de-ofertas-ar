@@ -152,6 +152,23 @@ def test_con_escaneo_pausado_las_manuales_se_suman_al_catalogo(monkeypatch, tmp_
     assert d["metadata"]["total_items"] == 2
 
 
+def test_mezclar_si_subio_pasa_al_precio_de_hoy_o_sale(monkeypatch, tmp_path):
+    site = tmp_path / "productos.json"
+    site.write_text(json.dumps({"metadata": {"scraped_at": "2026-12-27T19:30:23+00:00"},
+                                "items": [{"id_ml": "MLA1", "precio_actual": 834199.0}, {"id_ml": "MLA2", "precio_actual": 500000.0},
+                                          {"id_ml": "MLA3", "precio_actual": 90000.0}]}), encoding="utf-8")
+    monkeypatch.setattr(bot, "SITE_DATA_PATH", site)
+    subio = dict(inflada=True, agregada="2026-12-30")
+    bot.write_site_data([_deal()], "afi", mezclar=True, subieron=[
+        _deal(id="MLA1", price_cur=1086399, price_prev=2060319, discount=47, **subio),   # sigue, con el precio de hoy
+        _deal(id="MLA2", price_cur=560000, price_prev=600000, discount=7, **subio),      # casi sin descuento: sale
+        _deal(id="MLA9", price_cur=560000, price_prev=900000, discount=38, **subio)])    # no estaba: no entra
+    items = {i["id_ml"]: i for i in json.loads(site.read_text(encoding="utf-8"))["items"]}
+    assert set(items) == {"MLA777", "MLA1", "MLA3"}
+    assert items["MLA1"]["precio_actual"] == 1086399 and items["MLA1"]["precio_visto"] == "2026-12-30"
+    assert not items["MLA1"]["minimo_historico"]
+
+
 def test_mezclar_con_carga_nueva_refresca_la_fecha(monkeypatch, tmp_path):
     site = tmp_path / "productos.json"
     site.write_text(json.dumps({"metadata": {"scraped_at": "2026-10-13T05:18:57+00:00"}, "items": []}), encoding="utf-8")

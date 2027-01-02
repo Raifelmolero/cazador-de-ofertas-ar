@@ -109,7 +109,12 @@ export function conEtiqueta(href: string, etiqueta: string): string {
   return reetiquetar(href, etiqueta, SOLO_WEB) ?? href
 }
 
-/** Cupones y promociones: solo si ya es un link del generador; si no, sin botón. */
+/** Link que Rai saca a mano con «Compartir» en mercadolibre.com.ar/cupones. Pegarlo entre las comillas prende
+ *  todos los botones «Ver mis cupones»; vacío, quedan ocultos. */
+export const LINK_CUPONES = ''
+
+/** Cupones y promociones: solo si ya es un link del generador (o la página de cupones con su link); si no, sin botón. */
 export function paginaML(url: string, _etiqueta = 'web') {
+  if (url === 'https://www.mercadolibre.com.ar/cupones' && esLinkGenerado(LINK_CUPONES)) return LINK_CUPONES
   return esLinkGenerado(url) ? url : SIN_LINK
 }

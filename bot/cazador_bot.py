@@ -442,6 +442,7 @@ def parse_cards(html: str) -> list[dict]:
 PRICE_HISTORY_PATH = BASE_DIR / "state" / "price_history.json"
 HIST_MIN_AGE_DAYS = 3        # historia mínima antes de declarar "precio más bajo"
 HIST_INFLATED_MARGIN = 0.95  # lo vimos ≥5% más barato → el descuento está inflado
+SUBIO_MIN_DESCUENTO = 15     # ya estaba en la web y subió: sigue, con el precio de hoy, si ML marca este descuento o más
 HIST_MAX_ITEMS = 6000
 
 
@@ -790,7 +791,8 @@ def manual_vencida(item: dict, hoy: date | None = None) -> bool:
 def write_site_data(deals: list[dict], affiliate_id: str,
                     exclusive_ids: set[str] | None = None,
                     history: dict | None = None,
-                    mezclar: bool = False) -> None:
+                    mezclar: bool = False,
+                    subieron: list[dict] | None = None) -> None:
     """Actualiza el JSON de CalculadoraML con las ofertas del día.
 
     mezclar=True (escaneo de ML pausado): las ofertas nuevas se SUMAN al
@@ -799,12 +801,28 @@ def write_site_data(deals: list[dict], affiliate_id: str,
     cargadas a mano después de esa fecha: el cartel «Actualizado» de la web
     tiene que decir la verdad.
 
+    subieron: ofertas releídas que quedaron infladas (las vimos más baratas). Si ya
+    estaban en la web, pasan al precio de hoy mientras Mercado Libre les marque
+    SUBIO_MIN_DESCUENTO o más; con menos, salen. Antes quedaba la entrada vieja y
+    la web mostraba un precio más barato que el real (1/1/2027). Las que no estaban
+    no entran: no se suman infladas nuevas.
+
     Las ofertas exclusivas del canal de Telegram se excluyen de la web para
     que el "SOLO EN EL CANAL" sea verdad — es el gancho para sumar miembros.
     """
     exclusive_ids = exclusive_ids or set()
     history = history or {}
     word_web = os.getenv("ML_WORD_WEB", "web")
+    previo: dict = {}
+    if mezclar:
+        try:
+            with open(SITE_DATA_PATH, encoding="utf-8") as f:
+                previo = json.load(f)
+        except (FileNotFoundError, json.JSONDecodeError):
+            pass
+    en_web = {i.get("id_ml"): i for i in previo.get("items", [])}
+    releidas = {d["id"]: d for d in subieron or [] if d["id"] in en_web}
+    deals = deals + [d for d in releidas.values() if d["discount"] >= SUBIO_MIN_DESCUENTO]
     items = []
     for d in deals:
         if d["id"] in exclusive_ids:
@@ -850,23 +868,19 @@ def write_site_data(deals: list[dict], affiliate_id: str,
             }
         )
     scraped_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    if mezclar:
-        try:
-            with open(SITE_DATA_PATH, encoding="utf-8") as f:
-                previo = json.load(f)
-            nuevos = {i["id_ml"] for i in items}
-            vigentes = [i for i in previo.get("items", [])
-                        if i.get("id_ml") not in nuevos and not manual_vencida(i)]
-            items = items + vigentes
-            # Si entraron ofertas cargadas después de la fecha que muestra el
-            # sitio, el catálogo SÍ se actualizó ahora (cartel «hace 6 días»
-            # con ofertas cargadas hoy espantaba compradores).
-            previo_ts = previo.get("metadata", {}).get("scraped_at")
-            ultima_carga = max((d["agregada"] for d in deals if d.get("agregada")), default="")
-            if previo_ts and ultima_carga <= previo_ts[:10]:
-                scraped_at = previo_ts
-        except (FileNotFoundError, json.JSONDecodeError):
-            pass
+    if previo:
+        nuevos = {i["id_ml"] for i in items}
+        vigentes = [i for i in previo.get("items", [])
+                    if i.get("id_ml") not in nuevos and i.get("id_ml") not in releidas
+                    and not manual_vencida(i)]
+        items = items + vigentes
+        # Si entraron ofertas cargadas después de la fecha que muestra el
+        # sitio, el catálogo SÍ se actualizó ahora (cartel «hace 6 días»
+        # con ofertas cargadas hoy espantaba compradores).
+        previo_ts = previo.get("metadata", {}).get("scraped_at")
+        ultima_carga = max((d["agregada"] for d in deals if d.get("agregada")), default="")
+        if previo_ts and ultima_carga <= previo_ts[:10]:
+            scraped_at = previo_ts
     payload = {
         "metadata": {
             "scraped_at": scraped_at,
@@ -2682,7 +2696,8 @@ def main() -> int:
         # con carga a mano dejaban afuera ofertas ya elegidas (362 → 300, 19/10).
         write_site_data(deals_para_sitio(deals, scrape), affiliate_id,
                         exclusive_ids if scrape else set(), history,
-                        mezclar=not scrape)
+                        mezclar=not scrape,
+                        subieron=[d for d in deals if d.get("inflada")])
         update_seguimiento(deals, history, affiliate_id)
         if scrape:  # con el escaneo pausado hay pocas ofertas: la muestra de infladas queda como está
             try:  # best-effort: la muestra de infladas nunca frena la publicación

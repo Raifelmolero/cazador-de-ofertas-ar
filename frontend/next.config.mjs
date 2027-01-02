@@ -52,7 +52,7 @@ const nextConfig = {
       'cyber-monday', 'black-friday', 'cupones-mercado-libre', 'regalos-navidad', 'verano',
       'dia-de-la-madre', 'descuentos-inflados', 'tecno', 'hogar', 'gamer', 'gastronomia',
       'bebes-y-jugueteria', 'pequenos-electrodomesticos', 'vehiculos', 'aliexpress',
-      'guias', 'comparador', 'familia',
+      'guias', 'comparador', 'familia', 'juego',
     ]
     const aOfertas = calcHosts.flatMap(host =>
       ofertas.flatMap(p => [`/${p}`, `/${p}/:path*`]).map(source => ({

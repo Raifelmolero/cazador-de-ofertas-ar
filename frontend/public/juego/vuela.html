@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head><meta charset="utf-8">
+<title>Ofertín vuela</title>
+<!-- El juego de /juego (app/juego/page.tsx lo muestra en un marco). Reglas y ajustes: juego.js. -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://cazadordeofertas.com.ar/juego">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f9bea">
+<link rel="preload" href="letras/lilita.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="three.module.min.js">
+<link rel="modulepreload" href="modelos.js">
+<style>
+@font-face{font-family:"Lilita One";font-weight:400;font-display:swap;src:url(letras/lilita.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(letras/nunito-700.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(letras/nunito-800.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:900;font-display:swap;src:url(letras/nunito-900.woff2) format('woff2')}
+:root{--y:#facc15;--n:#16161a;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:linear-gradient(#4a86dd,#ffd09a 62%,#1a719f);color-scheme:light;color:var(--n);font:800 16px/1.35 Nunito,system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+#juego{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0;opacity:0;transition:opacity .5s}
+.listo #juego{opacity:1}
+.capa{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column}
+.capa>*{pointer-events:auto}
+[hidden]{display:none!important}
+button,.boton{font:400 21px/1 "Lilita One",Nunito,sans-serif;border:0;border-radius:18px;min-height:58px;padding:0 24px;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:var(--n);background:#fff;box-shadow:0 5px 0 #00000030;cursor:pointer;width:100%}
+button:active,.boton:active{transform:translateY(4px);box-shadow:0 1px 0 #00000030}
+:focus-visible{outline:4px solid #1d4ed8;outline-offset:3px}
+.pri{background:var(--y);box-shadow:0 6px 0 #b88a00;font-size:26px;min-height:66px}
+.pri:active{box-shadow:0 2px 0 #b88a00}
+/* inicio */
+#p-inicio{justify-content:space-between;padding:calc(26px + var(--st)) 20px calc(22px + var(--sb));align-items:center}
+h1{margin:0;font:400 clamp(54px,17vw,92px)/.86 "Lilita One",Nunito,sans-serif;text-align:center;color:#fff;text-shadow:0 5px 0 #16161a,0 0 2px #16161a;-webkit-text-stroke:3px #16161a;paint-order:stroke fill;transform:rotate(-3deg)}
+h1 span{display:block;color:var(--y)}
+.pie{width:min(420px,100%);display:grid;gap:12px}
+.guia{background:#fff;border-radius:22px;padding:14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;text-align:center;font-size:16px;line-height:1.2}
+.guia div{display:grid;justify-items:center;gap:6px}
+.guia p{grid-column:1/-1;margin:0;font-weight:900;font-size:17px}
+.guia svg{height:44px;width:auto}
+.chico{margin:0;text-align:center;color:#fff;font-size:14px;text-shadow:0 1px 3px #0009}
+.chico:empty{display:none}.chico a{color:#fff;display:inline-block;padding:6px 10px}
+/* tablero */
+#p-juego{padding:calc(12px + var(--st)) 14px 0;pointer-events:none;gap:10px}
+#p-juego>*{pointer-events:none}
+.fila{display:flex;align-items:center;gap:10px}
+.fila button{pointer-events:auto;width:48px;min-height:48px;height:48px;padding:0;border-radius:50%;flex:none;box-shadow:0 3px 0 #0000002e}
+.fila button svg{width:24px;height:24px}
+.cuenta{display:flex;align-items:center;gap:8px;background:var(--n);color:#fff;border-radius:99px;height:52px;padding:0 18px 0 8px;font:400 30px/1 "Lilita One",Nunito,sans-serif}
+.cuenta svg{width:38px;height:38px}
+#n{display:inline-block;min-width:1ch;font-variant-numeric:tabular-nums}
+.pum{animation:pum .25s}
+@keyframes pum{40%{transform:scale(1.35);color:var(--y)}}
+#vidas{display:flex;gap:3px;margin-left:auto}
+#vidas svg{width:31px;height:27px;transition:.3s;filter:drop-shadow(0 2px 1px #0005)}
+#vidas .ido{opacity:.28;filter:grayscale(1);transform:scale(.8)}
+.tiempo{flex:1;height:18px;border-radius:99px;background:#16161a;padding:4px;overflow:hidden}
+#reloj{height:100%;border-radius:99px;background:var(--y);transform-origin:left}
+#reloj.poco{background:#ff5148}
+#seg{font:400 22px/1 "Lilita One",Nunito,sans-serif;color:#fff;-webkit-text-stroke:4px #16161a;paint-order:stroke fill;width:30px;text-align:right;font-variant-numeric:tabular-nums}
+#gritos{position:fixed;left:0;right:0;top:25%;text-align:center;pointer-events:none}
+.grito{font:400 clamp(40px,12vw,68px)/1 "Lilita One",Nunito,sans-serif;color:var(--y);-webkit-text-stroke:8px #16161a;paint-order:stroke fill;animation:grito 1.05s both cubic-bezier(.2,1.4,.4,1)}
+.malo{color:#ff6058}
+@keyframes grito{0%{transform:scale(.3) rotate(-8deg);opacity:0}22%{transform:scale(1.06) rotate(-3deg);opacity:1}72%{transform:scale(1) rotate(-3deg);opacity:1}100%{transform:scale(1.05) translateY(-24px);opacity:0}}
+/* final */
+#p-fin{justify-content:flex-end;align-items:center;padding:0 12px calc(12px + var(--sb))}
+.tarjeta{width:min(440px,100%);background:#fff;border-radius:28px;padding:16px 18px 18px;display:grid;gap:11px;animation:sube .55s .55s both cubic-bezier(.2,1.1,.4,1)}
+@keyframes sube{from{transform:translateY(110%)}}
+.res{display:flex;align-items:center;gap:14px}
+#f-n{font:400 74px/.85 "Lilita One",Nunito,sans-serif;font-variant-numeric:tabular-nums}
+.res b{display:block;font:400 25px/1.05 "Lilita One",Nunito,sans-serif}
+.res span{display:block;font-size:15px;color:#4a4a52}
+.premio{background:#fff3bf;border-radius:16px;padding:10px 14px;font-size:16px}
+.barra{height:10px;border-radius:9px;background:#e6cf74;margin-top:7px;overflow:hidden}.barra i{display:block;height:100%;background:var(--n);border-radius:9px;transition:width 1s 1s}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dos button{font-size:17px;min-height:52px;padding:0 8px;line-height:1.1;background:#ececf0;box-shadow:0 4px 0 #c9c9d2}
+.dos button:active{box-shadow:0 1px 0 #c9c9d2}
+#pausa-caja{position:fixed;inset:0;background:#16161a99;display:grid;place-items:center;padding:24px}
+#pausa-caja div{background:#fff;border-radius:26px;padding:24px;display:grid;gap:16px;width:min(320px,100%);text-align:center}
+#pausa-caja b{font:400 32px/1 "Lilita One",Nunito,sans-serif}
+body:not([data-modo=inicio]) #p-inicio,body:not([data-modo=juego]) #p-juego,body:not([data-modo=juego]) #pausa-caja,body:not([data-modo=fin]) #p-fin{display:none}
+#error{position:fixed;inset:auto 20px 30%;background:#fff;border-radius:20px;padding:20px;text-align:center}
+#sonido[aria-pressed=true] .on{display:none}#sonido:not([aria-pressed=true]) .off{display:none}
+@media (min-aspect-ratio:8/10){
+ #p-inicio{align-items:flex-start;padding-left:max(6vw,28px);justify-content:center;gap:26px}#p-inicio h1{text-align:left;font-size:clamp(48px,min(9vw,17vh),118px)}
+ #p-fin{justify-content:center;align-items:flex-start;padding-left:max(5vw,20px)}
+}
+@media (max-height:640px){.guia svg{height:32px}.guia{padding:10px 14px;gap:6px 12px}#f-n{font-size:58px}.tarjeta{gap:8px;padding:12px 14px 14px}button,.boton{min-height:48px}.pri{min-height:54px;font-size:22px}}
+@media (prefers-reduced-motion:reduce){.grito,.tarjeta,.pum{animation-duration:.01s;animation-delay:0s}.grito{animation:none}}
+</style>
+<script type="importmap">{"imports":{"three":"./three.module.min.js","three/addons/":"./addons/"}}</script>
+</head><body>
+<canvas id="juego" tabindex="0" aria-label="Ofertín volando en su avión de cartón. Se maneja con el dedo, el mouse o las flechas."></canvas>
+
+<section class="capa" id="p-inicio">
+  <h1>Ofertín <span>vuela</span></h1>
+  <div class="pie">
+    <div class="guia"><p>Deslizá el dedo para volar</p>
+      <div><svg viewBox="0 0 60 50" aria-hidden="true"><rect x="17" y="3" width="26" height="44" rx="6" fill="#22242d"/><rect x="20" y="7" width="20" height="36" rx="3" fill="#4cc9ff"/><path d="M20 30 40 12v28a3 3 0 0 1-3 3H23a3 3 0 0 1-3-3z" fill="#ff5fa2"/><rect x="34" y="1" width="25" height="17" rx="7" fill="#16a34a" stroke="#fff" stroke-width="2"/><path d="m41 9 4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Cazá ofertas</div>
+      <div><svg viewBox="0 0 60 50" aria-hidden="true"><path d="M30 38v12" stroke="#16161a" stroke-width="1.5"/><path d="M30 2c12 0 20 8 20 18 0 11-11 19-20 19S10 31 10 20C10 10 18 2 30 2z" fill="#f0262f"/><path d="m26 38 4-3 4 3-1 4h-6z" fill="#c9141d"/><ellipse cx="20" cy="12" rx="4" ry="6" transform="rotate(35 20 12)" fill="#ffffff80"/><text x="31" y="27" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="17" fill="#fff">$$$</text></svg>Esquivá precios inflados</div>
+    </div>
+    <button class="pri" id="jugar">Jugar</button>
+    <p class="chico" id="i-record"></p>
+    <p class="chico"><a href="https://cazadordeofertas.com.ar/" target="_top">Ir a las ofertas de hoy</a></p>
+  </div>
+</section>
+
+<section class="capa" id="p-juego" aria-live="off">
+  <div class="fila">
+    <div class="cuenta"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M22 3h12a3 3 0 0 1 3 3v12L19 36a3 3 0 0 1-4 0L4 25a3 3 0 0 1 0-4z" fill="#facc15"/><circle cx="29" cy="11" r="3.2" fill="#16161a"/><path d="m12 22 5 5 9-10" fill="none" stroke="#16161a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="n">0</span></div>
+    <div id="vidas" role="img" aria-label="3 vidas"><svg viewBox="0 0 34 28"><use href="#casco"/></svg><svg viewBox="0 0 34 28"><use href="#casco"/></svg><svg viewBox="0 0 34 28"><use href="#casco"/></svg></div>
+    <button id="b-pausa" aria-label="Pausa"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="2" fill="#16161a"/><rect x="14" y="4" width="5" height="16" rx="2" fill="#16161a"/></svg></button>
+  </div>
+  <div class="fila"><div class="tiempo"><div id="reloj"></div></div><span id="seg">45</span></div>
+</section>
+<div id="gritos" aria-live="polite"></div>
+
+<section class="capa" id="p-fin">
+  <div class="tarjeta">
+    <div class="res"><div id="f-n">0</div><div><span id="f-t">ofertas cazadas</span><b id="f-rango">Cazador</b><span id="f-record"></span></div></div>
+    <div class="premio"><span id="f-premio"></span><div class="barra"><i id="f-barra" style="width:0"></i></div></div>
+    <button class="pri" id="otra">Jugar otra vez</button>
+    <a class="boton" id="f-web" href="https://cazadordeofertas.com.ar/" target="_top" style="background:#16161a;color:#fff;min-height:56px">Ver las ofertas</a>
+    <div class="dos" style="grid-template-columns:1fr"><button id="f-copiar">Desafiar a un amigo</button></div>
+  </div>
+</section>
+
+<div id="pausa-caja" hidden><div><b>En pausa</b><button class="pri" id="seguir">Seguir</button>
+  <button id="sonido" aria-pressed="false"><span class="on">Sonido prendido</span><span class="off">Sonido apagado</span></button></div></div>
+<div id="error" hidden>No pude abrir el juego en este navegador. Probá con Chrome o Safari actualizado y con internet.</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="casco" viewBox="0 0 34 28"><path d="M1 21c4-4 28-4 32 0 1 3-8 6-16 6S0 24 1 21z" fill="#dcb672" stroke="#16161a" stroke-width="1.6"/><path d="M6 19C6 8 11 2 17 2s11 6 11 17c-6-3-16-3-22 0z" fill="#e8c583" stroke="#16161a" stroke-width="1.6"/><path d="M6 18.500C6.100 16 6.300 14 6.800 12.200c6-2.400 14.400-2.400 20.400 0 .5 1.800.7 3.800.8 6.300-6-3-16-3-22 0z" fill="#facc15" stroke="#16161a" stroke-width="1.6"/></symbol></svg>
+<script>addEventListener('error',function(e){if(!document.body.classList.contains('listo'))document.getElementById('error').hidden=false},true);setTimeout(function(){if(!document.body.classList.contains('listo'))document.getElementById('error').hidden=false},30000)</script>
+<script type="module" src="juego.js"></script>
+</body></html>

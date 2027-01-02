@@ -105,6 +105,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${DEALS_URL}/precio-hoy`, lastModified, changeFrequency: 'daily' as const, priority: 0.8 },
     ...preciosHoyVisibles().map(p => ({ url: `${DEALS_URL}/precio-hoy/${p.slug}`, lastModified: ultimaVista(p) ?? lastModified, changeFrequency: 'daily' as const, priority: 0.8 })),
     { url: `${DEALS_URL}/precio`, lastModified, changeFrequency: 'daily' as const, priority: 0.8 },
+    { url: `${DEALS_URL}/juego`, lastModified: new Date('2027-01-02T00:00:00Z'), changeFrequency: 'monthly' as const, priority: 0.5 },
     { url: `${DEALS_URL}/privacidad`, changeFrequency: 'yearly' as const, priority: 0.1 },
     { url: `${DEALS_URL}/terminos`, changeFrequency: 'yearly' as const, priority: 0.1 },
     ...[...getSeguidosPrincipales(), ...getSeguidosSinPrecio()].map(s => ({

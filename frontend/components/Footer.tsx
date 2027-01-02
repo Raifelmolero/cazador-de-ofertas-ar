@@ -69,6 +69,10 @@ export default function Footer({ brand = 'calculadora', sinCupones = false }: { 
                 Cursos online
               </a>
               {' · '}
+              <a href="https://cazadordeofertas.com.ar/juego" className="underline hover:text-yellow-400 transition-colors">
+                Juego de Ofertín
+              </a>
+              {' · '}
               <a href="https://cazadordeofertas.com.ar/mejores" className="underline hover:text-yellow-400 transition-colors">
                 Mejores en oferta
               </a>

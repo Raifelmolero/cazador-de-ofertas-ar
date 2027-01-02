@@ -8,6 +8,7 @@
 // Nada de specs inventadas: lo que se muestra sale del título de ML.
 import { normalizar } from '@/lib/categorias'
 import { equiposDe, getComparador, USADOS, type Equipo } from '@/lib/comparador'
+import { esUsadoPorUrl } from '@/lib/usados'
 
 export interface Modelo {
   nombre: string // "iPhone 17 Pro"
@@ -143,7 +144,7 @@ export interface DueloArmado {
 
 function lado(modelo: Modelo, equipos: Equipo[]): Lado | null {
   // Solo equipos nuevos: un reacondicionado bajaría el "desde" y el duelo compararía cosas distintas.
-  const xs = equipos.filter(e => modelo.re.test(normalizar(e.titulo)) && !USADOS.test(normalizar(e.titulo)))
+  const xs = equipos.filter(e => modelo.re.test(normalizar(e.titulo)) && !USADOS.test(normalizar(e.titulo)) && !esUsadoPorUrl(e.id))
   if (!xs.length) return null
   const mins = xs.map(e => e.minimo).filter((n): n is number => typeof n === 'number')
   const memorias = [...new Set(xs.map(e => e.orden.memoria ?? e.orden.disco).filter(n => n > 0))]

@@ -15,6 +15,7 @@ import { nombreBusqueda } from '@/lib/nombrebusqueda'
 import { CALC_URL } from '@/lib/vender'
 import { COMPARATIVAS } from '@/lib/comparativas'
 import { ofertasDeCategoria } from '@/lib/categorias'
+import { alternativasConLink } from '@/lib/alternativas'
 import { NICHOS } from '@/lib/nichos'
 import { preciosHoyVisibles, seguidosDe } from '@/lib/preciohoy'
 import { conEtiqueta, ETIQUETA_JSONLD, SIN_LINK } from '@/lib/afiliado'
@@ -202,7 +203,11 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
   // Si hoy no está en oferta, mostramos las de su categoría que sí lo están
   const tieneLink = conOficial(s.url) !== SIN_LINK
   // Solo las que tienen link generado a mano, entre la mitad y el doble de precio, las más parecidas primero.
-  const alternativas = (!enOferta || !tieneLink) && cat
+  // Sin link propio siempre hay qué tocar (lib/alternativas.ts), aunque la categoría no tenga parecidos.
+  const suplentes = tieneLink ? null : alternativasConLink(s.id, s.titulo, hoy, cat ? sinOmen(ofertasDeCategoria(cat)) : [], sinOmen(getOfertas()))
+  const alternativas = suplentes
+    ? suplentes.items
+    : !enOferta && cat
     ? sinOmen(ofertasDeCategoria(cat))
         .filter(o => o.id_ml !== s.id && conOficial(o.url_producto) !== SIN_LINK && o.precio_actual >= hoy / 2 && o.precio_actual <= hoy * 2)
         .sort((a, b) => Math.abs(a.precio_actual - hoy) - Math.abs(b.precio_actual - hoy))
@@ -210,8 +215,8 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
     : []
   // Sin link propio la ficha no tiene botón: las parecidas que sí se pueden comprar van en ese lugar.
   const bloqueAlternativas = alternativas.length > (tieneLink ? 0 : 1) && (
-          <section className="mb-8" aria-label="En oferta hoy">
-            <p className="text-xs font-bold tracking-widest text-yellow-400 mb-2">{tieneLink ? '🔥 OTROS DE ESTA CATEGORÍA' : '🛒 PARECIDOS CON COMPRA DIRECTA'}</p>
+          <section id="parecidos" className="mb-8 scroll-mt-20" aria-label="En oferta hoy">
+            <p className="text-xs font-bold tracking-widest text-yellow-400 mb-2">{tieneLink ? '🔥 OTROS DE ESTA CATEGORÍA' : suplentes?.parecidos ? '🛒 PARECIDOS CON COMPRA DIRECTA' : '🛒 OFERTAS CON COMPRA DIRECTA'}</p>
             <ul className="grid grid-cols-2 gap-3">
               {alternativas.map(p => (
                 <li key={p.id_ml} className="min-w-0 rounded-2xl border border-zinc-800 bg-zinc-900 p-2">
@@ -232,6 +237,10 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
             </ul>
           </section>
         )
+  // Foto, nombre, precio y sello: a Mercado Libre si hay link; si no, bajan a los que sí se pueden comprar.
+  const destino = tieneLink || !bloqueAlternativas
+    ? { href: conOficial(s.url), target: '_blank', rel: 'sponsored nofollow noopener' }
+    : { href: '#parecidos' }
   const comparativas = cat ? COMPARATIVAS.filter(c => c.categoria === cat.slug).slice(0, 3) : []
   const nicho = cat ? NICHOS.find(n => n.categorias.includes(cat.slug)) : undefined
   const preciosHoy = preciosHoyVisibles().filter(
@@ -385,10 +394,8 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
         <div className="flex flex-row gap-3 sm:gap-5 mb-3">
           {s.img && (
             <a
-              href={conOficial(s.url)}
-              data-seccion="precio_foto"
-              target="_blank"
-              rel="sponsored nofollow noopener"
+              {...destino}
+              data-seccion={tieneLink ? 'precio_foto' : 'precio_foto_parecidos'}
               className="shrink-0"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -408,22 +415,20 @@ export default async function PrecioPage({ params }: { params: Promise<{ slug: s
             {/* Celular: 2 líneas a la vista; el título completo sigue en el HTML */}
             <h1 className="line-clamp-2 sm:line-clamp-none font-display text-base sm:text-4xl font-black leading-tight tracking-tight mb-1.5 [text-wrap:balance]">
               {/* Clarity 21-23/10: el título se tocaba sin respuesta (clic muerto) */}
-              <a href={conOficial(s.url)} data-seccion="precio_titulo" target="_blank" rel="sponsored nofollow noopener" className="hover:text-yellow-300">
+              <a {...destino} data-seccion={tieneLink ? 'precio_titulo' : 'precio_titulo_parecidos'} className="hover:text-yellow-300">
                 {s.titulo}
               </a>
               : historial de precios
             </h1>
             <a
-              href={conOficial(s.url)}
-              data-seccion="precio_cabecera"
-              target="_blank"
-              rel="sponsored nofollow noopener"
+              {...destino}
+              data-seccion={tieneLink ? 'precio_cabecera' : 'precio_cabecera_parecidos'}
               className="block font-display text-2xl sm:text-3xl font-black text-yellow-400 leading-tight tabular-nums"
             >
               {precio(hoy)}
             </a>
             {verificadoSerie && (
-              <a href={conOficial(s.url)} data-seccion="precio_sello" target="_blank" rel="sponsored nofollow noopener" className="presionable mt-1 inline-flex rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-xs font-semibold text-emerald-300">
+              <a {...destino} data-seccion={tieneLink ? 'precio_sello' : 'precio_sello_parecidos'} className="presionable mt-1 inline-flex rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-xs font-semibold text-emerald-300">
                 Precio verificado el {verificadoSerie} →
               </a>
             )}

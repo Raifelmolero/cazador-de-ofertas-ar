@@ -7,6 +7,7 @@
 // Si el título no lo dice, no suma: nunca se adivina una spec.
 import { normalizar } from '@/lib/categorias'
 import { equiposDe, getComparador, rangoOficial, USADOS, type Equipo } from '@/lib/comparador'
+import { esUsadoPorUrl } from '@/lib/usados'
 import { DIAS_VIGENCIA, tramoEdad } from '@/lib/frescura'
 import { MARCAS_EXCLUIDAS_CTA } from '@/lib/cta-destacados'
 
@@ -97,7 +98,7 @@ const vencido = (e: Equipo) => (e.dias ?? 0) > DIAS_VIGENCIA
 export function armarPresupuesto(p: Presupuesto): PresupuestoArmado | null {
   // Solo lo que entra en el presupuesto y del que sabemos algo más que el precio.
   // Solo equipos nuevos: nada de usados ni reacondicionados.
-  const sirve = (e: Equipo) => e.precio <= p.hasta && puntaje(p.comparador, e) > 0 && !USADOS.test(normalizar(e.titulo))
+  const sirve = (e: Equipo) => e.precio <= p.hasta && puntaje(p.comparador, e) > 0 && !USADOS.test(normalizar(e.titulo)) && !esUsadoPorUrl(e.id)
   const xs = equipos(p.comparador).filter(sirve)
   if (xs.length < MIN_EQUIPOS) {
     // Decisión 16/11: la página no se oculta. Se completa hasta MIN_EQUIPOS con el último precio conocido

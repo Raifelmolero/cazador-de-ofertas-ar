@@ -249,8 +249,9 @@ export default async function PresupuestoPage({ params }: { params: Promise<{ sl
 
         <section className="mb-8">
           <ul className="grid gap-3 sm:grid-cols-2">
-            <Tarjeta e={x.recomendado} destacado={fem ? 'La que más trae' : 'El que más trae'} />
+            {/* 2/1: la primera tarjeta siempre es una que se puede comprar desde acá */}
             {paraComprar && paraComprar !== x.recomendado && <Tarjeta e={paraComprar} destacado="Con compra directa" />}
+            <Tarjeta e={x.recomendado} destacado={fem ? 'La que más trae' : 'El que más trae'} />
             {x.masBarato !== x.recomendado && x.masBarato !== paraComprar && <Tarjeta e={x.masBarato} destacado="Menor precio de la lista" />}
           </ul>
         </section>
